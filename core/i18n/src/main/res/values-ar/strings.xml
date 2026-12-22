@@ -408,7 +408,6 @@
     <string name="preference_shortcut_badges">شارات الاختصارات</string>
     <string name="preference_shortcut_badges_summary">إظهار شارة تشير إلى التطبيق الذي ينتمي إليه الاختصار</string>
     <string name="preference_owncloud_signin">تسجيل الدخول إلى Owncloud</string>
-    <string name="preference_about_telegram">مجموعة Telegram</string>
     <string name="preference_category_license">الترخيص</string>
     <string name="preference_category_grid">الشبكة</string>
     <string name="preference_grid_labels">إظهار التسميات</string>
@@ -534,7 +533,6 @@
     <string name="preference_suspended_badges_summary">إظهار شارة للتطبيقات المعلقة</string>
     <string name="preference_plugin_badges">شارات المكونات الإضافية</string>
     <string name="preference_plugin_badges_summary">تشير إلى المكون الإضافي الذي أنشأ نتيجة البحث</string>
-    <string name="preference_about_fdroid">مستودع F-Droid</string>
     <string name="preference_enforce_icon_shape">فرض الشكل</string>
     <string name="preference_screen_weatherwidget">الطقس</string>
     <string name="preference_screen_clockwidget">الساعة</string>
@@ -939,7 +937,6 @@
     <string name="theme_import_title">استيراد مظهر</string>
     <string name="typo_preview_long">الثعلب البني السريع\nيقفز فوق 1234790</string>
     <string name="uv_index">UV %1$d</string>
-    <string name="preference_category_donate">ادعم المطورين</string>
     <string name="typo_preview_medium2">معاينة</string>
     <string name="typo_preview_medium1">هامبورغ</string>
     <string name="typo_preview_short2">يكتب</string>

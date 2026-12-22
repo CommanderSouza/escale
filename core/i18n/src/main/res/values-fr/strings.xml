@@ -174,8 +174,6 @@
     <string name="preference_shortcut_badges_summary">Afficher un badge qui indique à quelle application le raccourci appartient</string>
     <string name="preference_nextcloud_signin">Se connecter avec Nextcloud</string>
     <string name="preference_nextcloud_signin_summary">Se connecter pour rechercher dans votre serveur Nextcloud</string>
-    <string name="preference_about_telegram">Groupe Telegram</string>
-    <string name="preference_about_fdroid">Dépôt F-Droid</string>
     <string name="menu_item_edit_favs">Modifier les favoris</string>
     <string name="edit_favorites_dialog_unpinned">Pas épinglé – fréquemment utilisé</string>
     <string name="edit_favorites_dialog_pinned_unsorted">Épinglé – trié automatiquement</string>
@@ -956,7 +954,6 @@
     <string name="edit_tag_title">Modifier l’étiquette</string>
     <string name="typo_preview_short1">Ava</string>
     <string name="typo_preview_medium1">Hambourg</string>
-    <string name="preference_category_donate">Soutenir le développement</string>
     <string name="uv_index">UV %1$d</string>
     <string name="preference_clockwidget_battery_part_always_show">Toujours afficher</string>
     <string name="preference_clockwidget_battery_part_show">Afficher quand la batterie est faible ou en charge</string>

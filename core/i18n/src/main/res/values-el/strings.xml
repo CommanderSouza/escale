@@ -192,7 +192,6 @@
     <string name="preference_nextcloud">Nextcloud</string>
     <string name="preference_owncloud">Owncloud</string>
     <string name="preference_owncloud_signin">Σύνδεση σε Owncloud</string>
-    <string name="preference_about_telegram">Ομάδα Telegram</string>
     <string name="preference_about_license_summary">Άδεια χρήσης υπό την άδεια GNU General Public License 3.0</string>
     <string name="preference_grid_labels">Εμφάνιση ταμπελών</string>
     <string name="preference_screen_debug">Αποσφαλμάτωση</string>
@@ -335,7 +334,6 @@
     <string name="preference_debug_cleanup_database_summary">Καταργήστε κατεστραμμένες και αχρησιμοποίητες εγγραφές από τη βάση δεδομένων της εφαρμογής</string>
     <string name="preference_owncloud_signin_summary">Σύνδεση για αναζήτηση σε Owncloud server</string>
     <string name="preference_category_icons">Εικονίδια</string>
-    <string name="preference_about_fdroid">Αποθετήριο F-Droid</string>
     <string name="preference_cards_stroke_width">Πλάτος περιγράμματος</string>
     <string name="preference_icon_shape">Σχήμα</string>
     <string name="preference_enforce_icon_shape">Επιβολή σχήματος</string>

@@ -246,8 +246,6 @@
     <string name="preference_nextcloud_signin">登陆到Nextcloud</string>
     <string name="preference_owncloud">Owncloud</string>
     <string name="preference_owncloud_signin_summary">登陆以查找你的Owncloud服务</string>
-    <string name="preference_about_telegram">Telegram群组</string>
-    <string name="preference_about_fdroid">F-Droid 储存库</string>
     <string name="preference_category_license">许可证</string>
     <string name="preference_about_license_summary">根据 GNU 通用公共许可证 3.0 授权</string>
     <string name="preference_category_grid">网格</string>
@@ -916,7 +914,6 @@
     <string name="preference_calendar_system">历制</string>
     <string name="preference_calendar_system_primary">主历制</string>
     <string name="preference_calendar_system_secondary">第二历制</string>
-    <string name="preference_category_donate">支持开发</string>
     <string name="preference_search_apps_show_details">显示应用信息</string>
     <string name="preference_search_apps_show_details_summary">在上下文菜单中显示应用的版本与包名</string>
     <string name="search_query_private_space">私密空间</string>

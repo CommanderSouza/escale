@@ -379,8 +379,6 @@
     <string name="preference_clockwidget_date_part_summary">Адлюстроўвае дату</string>
     <string name="preference_clockwidget_favorites_part">Док-панэль</string>
     <string name="preference_clockwidget_favorites_part_summary">Адлюстроўвае замацаваныя ярлыкі ў доке</string>
-    <string name="preference_about_telegram">Група ў Telegram</string>
-    <string name="preference_about_fdroid">Рэпазіторый F-Droid</string>
     <string name="preference_category_license">Ліцэнзія</string>
     <string name="preference_clockwidget_music_part_summary">Адлюстроўвае кнопкі кіравання мультымедыя, калі ёсць актыўны сеанс медыя</string>
     <string name="preference_screen_backup">Рэзервовае капіраванне і аднаўленне</string>
@@ -947,7 +945,6 @@
     <string name="typo_preview_medium1">Гамбург</string>
     <string name="typo_preview_medium2">Прагляд</string>
     <string name="typo_preview_long">Я жорстка заб’ю проста ў 12345\nгэты расквечаны профіль, 67890</string>
-    <string name="preference_category_donate">Падтрымаць распрацоўку</string>
     <string name="preference_search_apps_show_details">Паказваць звесткі праграм</string>
     <string name="preference_search_apps_show_details_summary">Адлюстроўваць версію і назву пакета праграмы ў кантэкстным меню</string>
     <string name="preference_currency_settings">Налады валют</string>

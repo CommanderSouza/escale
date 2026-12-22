@@ -39,7 +39,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.DropdownMenuPopup
@@ -448,7 +448,7 @@ private fun InitWebSearchPage(viewModel: EditSearchActionSheetVM) {
             enabled = !loading,
             trailingIcon = {
                 if (loading) {
-                    CircularProgressIndicator(modifier = Modifier.size(24.dp))
+                    LoadingIndicator(modifier = Modifier.size(24.dp))
                 }
             }
         )
@@ -540,7 +540,7 @@ fun CustomizeWebSearch(viewModel: EditSearchActionSheetVM) {
                                             .build()
                                             .launchUrl(
                                                 context,
-                                                Uri.parse("https://kvaesitso.mm20.de/docs/user-guide/search/quickactions#web-search")
+                                                Uri.parse("https://git.disroot.org/souzaricardo/escale/src/branch/main/docs/user-guide/search/quickactions.md#web-search")
                                             )
                                     },
                                 color = MaterialTheme.colorScheme.secondary,

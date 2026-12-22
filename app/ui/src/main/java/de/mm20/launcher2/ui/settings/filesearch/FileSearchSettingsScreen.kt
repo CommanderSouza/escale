@@ -3,7 +3,7 @@ package de.mm20.launcher2.ui.settings.filesearch
 import android.app.PendingIntent
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -53,7 +53,7 @@ fun FileSearchSettingsScreen() {
     PreferenceScreen(title = stringResource(R.string.preference_search_files)) {
         if (loading == true) {
             item {
-                LinearProgressIndicator(
+                LinearWavyProgressIndicator(
                     modifier = Modifier.fillMaxWidth()
                 )
             }

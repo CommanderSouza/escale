@@ -497,7 +497,6 @@
     <string name="login_flow_continue">Jätka</string>
     <string name="preference_category_location">Asukoht</string>
     <string name="preference_system_bar_icons_auto">Automaatne</string>
-    <string name="preference_about_telegram">Telegrammi grupp</string>
     <string name="preference_screen_clockwidget_summary">Seadista kella stiili ja komponente</string>
     <string name="preference_clock_widget_time_format_12h">12-tundi</string>
     <string name="preference_debug_reinstall_iconpacks">Paigalda ikoonipaketid uuesti</string>

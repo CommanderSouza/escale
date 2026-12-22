@@ -375,8 +375,6 @@
     <string name="preference_owncloud">Owncloud</string>
     <string name="preference_owncloud_signin">Đăng nhập vào Owncloud</string>
     <string name="preference_owncloud_signin_summary">Đăng nhập để tìm kiếm máy chủ Owncloud của bạn</string>
-    <string name="preference_about_telegram">Nhóm Telegram</string>
-    <string name="preference_about_fdroid">Kho lưu trữ F-Droid</string>
     <string name="preference_enforce_icon_shape">Hình dạng lực</string>
     <string name="preference_enforce_icon_shape_summary">Áp dụng hình dạng cho tất cả các biểu tượng, kể cả những biểu tượng thường không hỗ trợ nó</string>
     <string name="preference_category_license">Giấy phép</string>

@@ -38,7 +38,7 @@ fun FeedIntegrationSettingsScreen() {
     val providers = remember { viewModel.getFeedProviders(context) }
     PreferenceScreen(
         title = stringResource(R.string.preference_feed_integration),
-        helpUrl = "https://kvaesitso.mm20.de/docs/user-guide/integrations/feed"
+        helpUrl = "https://git.disroot.org/souzaricardo/escale/src/branch/main/docs/user-guide/integrations/feed.md"
     ) {
         if (providers.isEmpty()) {
             item {

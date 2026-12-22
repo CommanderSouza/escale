@@ -300,8 +300,6 @@
     <string name="preference_owncloud">Owncloud</string>
     <string name="preference_owncloud_signin">登入到 Owncloud</string>
     <string name="preference_owncloud_signin_summary">登入以查詢您的 Owncloud 服務</string>
-    <string name="preference_about_telegram">Telegram 群組</string>
-    <string name="preference_about_fdroid">F-Droid 儲存庫</string>
     <string name="preference_enforce_icon_shape">強制設定形狀</string>
     <string name="preference_enforce_icon_shape_summary">給所有包括正常情況下不支援調整形狀的圖示設定形狀</string>
     <string name="preference_category_license">許可證</string>
@@ -827,7 +825,7 @@
     <plurals name="calendar_widget_running_tasks">
         <item quantity="other">%1$d 個未完成任務</item>
     </plurals>
-    <string name="missing_permission_tasks_integration">需要 Tasks 權限以與 Kvaesitso 啟動器整合</string>
+    <string name="missing_permission_tasks_integration">需要 Tasks 權限以與 Escale 啟動器整合</string>
     <string name="missing_permission_tasks_search_settings">需要 Tasks 權限以搜尋任務</string>
     <string name="preference_tasks_integration_description">Tasks 是一個開源待辦事項與備忘錄應用程式。若已安裝，%1$s 可以顯示並從 Tasks 應用程式中搜尋任務。</string>
     <string name="preference_tasks_integration_ready">已將 Tasks 整合並可供使用。</string>
@@ -898,7 +896,6 @@
     <string name="preference_calendar_system">曆制</string>
     <string name="preference_calendar_system_primary">主曆制</string>
     <string name="preference_calendar_system_secondary">第二曆制</string>
-    <string name="preference_category_donate">支持開發</string>
     <string name="uv_index">UV %1$d</string>
     <string name="preference_clockwidget_battery_part_always_show">永遠顯示</string>
     <string name="preference_clockwidget_battery_part_show">低電量時或充電時顯示</string>

@@ -242,8 +242,6 @@
     <string name="preference_owncloud">Owncloud</string>
     <string name="preference_owncloud_signin">Accedi a Owncloud</string>
     <string name="preference_owncloud_signin_summary">Accedi per cercare sul tuo server Owncloud</string>
-    <string name="preference_about_telegram">Gruppo Telegram</string>
-    <string name="preference_about_fdroid">Repository F-Droid</string>
     <string name="preference_category_license">Licenza</string>
     <string name="preference_category_grid">Griglia</string>
     <string name="preference_grid_column_count">Numero colonne</string>
@@ -924,7 +922,6 @@
     <string name="preference_create_transparency">Nuovo combinazione di trasparenza</string>
     <string name="add_font_style">Aggiungi stile del font</string>
     <string name="remove_font_style">Rimuovi questo stile del font</string>
-    <string name="preference_category_donate">Sostieni lo sviluppo</string>
     <string name="gesture_action_widgets_indexed">Widget (%1$d)</string>
     <string name="preference_calendar_system">Il sistema di calendario preferito (ad esempio calendario gregoriano, calendario ebraico, calendario persiano)</string>
     <string name="preference_calendar_system_primary">Calendario primario</string>

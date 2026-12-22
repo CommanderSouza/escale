@@ -551,8 +551,6 @@
     <string name="preference_owncloud">Owncloud</string>
     <string name="preference_owncloud_signin">Owncloud\'a giriş yap</string>
     <string name="preference_owncloud_signin_summary">Owncloud sunucunuzda arama yapmak için giriş yapın</string>
-    <string name="preference_about_telegram">Telegram grubu</string>
-    <string name="preference_about_fdroid">F-Droid deposu</string>
     <string name="preference_enforce_icon_shape">Şekli zorla</string>
     <string name="preference_enforce_icon_shape_summary">Normalde desteklemeyecek olanlar da dahil olmak üzere tüm simgelere şekil uygula</string>
     <string name="preference_category_license">Lisans</string>
@@ -675,7 +673,7 @@
     <string name="preference_weather_integration">Hava Durumu</string>
     <string name="preference_media_integration">Medya kontrolü</string>
     <string name="preference_tasks_integration">Görevler</string>
-    <!-- %1$s: app name (Kvaesitso) -->
+    <!-- %1$s: app name (Escale) -->
     <string name="preference_tasks_integration_description">Tasks, ücretsiz ve açık kaynaklı bir yapılacaklar listesi ve hatırlatıcı uygulamasıdır. Yüklüyse, %1$s görevlerinizi Tasks uygulamasından görüntüleyebilir ve arayabilir.</string>
     <string name="preference_tasks_integration_ready">Görevler entegrasyonu tamamen kuruldu ve kullanıma hazır.</string>
     <string name="preference_launch_tasks_app">Tasks uygulamasını aç</string>
@@ -1108,7 +1106,6 @@
     <string name="preference_calendar_system_secondary">İkincil takvim</string>
     <string name="preference_currencies">Para birimi</string>
     <string name="preference_add_currency">Para birimi ekle</string>
-    <string name="preference_category_donate">Geliştirmeyi destekle</string>
     <string name="gesture_action_category_launcher">Başlatıcı sayfaları</string>
     <string name="gesture_action_category_system">Sistem eylemleri</string>
     <string name="gesture_action_category_apps">Uygulamalar ve kısayollar</string>

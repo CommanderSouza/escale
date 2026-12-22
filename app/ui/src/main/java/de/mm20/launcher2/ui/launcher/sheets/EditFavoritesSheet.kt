@@ -30,7 +30,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.DropdownMenuPopup
@@ -115,7 +115,7 @@ fun EditFavoritesSheet(
                     .aspectRatio(1f)
                     .padding(16.dp)
             ) {
-                CircularProgressIndicator(
+                LoadingIndicator(
                     modifier = Modifier
                         .size(48.dp)
                         .align(Alignment.Center)

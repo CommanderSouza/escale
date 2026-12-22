@@ -193,8 +193,6 @@
     <string name="preference_shortcut_badges_summary">Für Shortcuts anzeigen, zu welcher App diese gehören</string>
     <string name="preference_nextcloud_signin">Bei Nextcloud anmelden</string>
     <string name="preference_nextcloud_signin_summary">Anmelden, um Ihren Nextcloud-Server durchsuchen zu können</string>
-    <string name="preference_about_telegram">Telegram-Gruppe</string>
-    <string name="preference_about_fdroid">F-Droid-Repository</string>
     <string name="menu_item_edit_favs">Favoriten bearbeiten</string>
     <string name="edit_favorites_dialog_unpinned">Nicht angeheftet – häufig genutzt</string>
     <string name="edit_favorites_dialog_pinned_unsorted">Angeheftet – automatisch sortiert</string>
@@ -921,7 +919,6 @@
     <string name="preference_clockwidget_battery_part_always_show">Immer anzeigen</string>
     <string name="preference_clockwidget_battery_part_show">Wenn niedrig und beim Laden</string>
     <string name="preference_clockwidget_battery_part_hide">Aus</string>
-    <string name="preference_category_donate">Entwicklung unterstützen</string>
     <string name="uv_index">UV %1$d</string>
     <string name="gesture_action_category_launcher">Launcherseiten</string>
     <string name="gesture_action_category_system">Systemaktionen</string>

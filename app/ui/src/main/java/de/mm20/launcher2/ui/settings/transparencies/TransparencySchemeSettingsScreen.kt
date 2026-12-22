@@ -107,7 +107,7 @@ fun TransparencySchemeSettingsScreen(themeId: UUID) {
                 },
             )
         },
-        helpUrl = "https://kvaesitso.mm20.de/docs/user-guide/customization/color-schemes",
+        helpUrl = "https://git.disroot.org/souzaricardo/escale/src/branch/main/docs/user-guide/customization/color-schemes.md",
     ) {
         if (theme == null) return@PreferenceScreen
 

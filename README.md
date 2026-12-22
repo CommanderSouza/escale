@@ -7,8 +7,8 @@ apps: [Carnet](https://git.disroot.org/souzaricardo/carnet-android) (notes),
 [Navette](https://git.disroot.org/souzaricardo/navette-android) (WebDAV sync). It also builds
 in the things those apps leave to others: a news feed, calendar and contact sync, and LocalSend.
 
-**Status: planned.** The plan is set (2026-12-22); there is no code yet. Work starts with
-phase 0 below.
+**Status: phase 0.** The launcher is forked from Kvaesitso 1.42.2 and rebranded. The rest of the
+plan below is still to come.
 
 ## What it will be
 
@@ -56,6 +56,17 @@ Each phase ends in a release.
 New work lives in its own modules (`core/theme-contract`, `features/integrations`,
 `features/localsend`, `features/feed`, `features/dav`). Escale goes its own way from
 Kvaesitso and picks up upstream fixes from new releases.
+
+## Build
+
+The toolchain is pinned in `mise.toml`; the Android SDK path goes in `local.properties`.
+
+```sh
+mise exec -- gradle testDebugUnitTest assembleDebug
+```
+
+The Kotlin packages keep Kvaesitso's names (`de.mm20.launcher2`), so its fixes still apply.
+Kvaesitso backups can be restored in Escale. The [user guide](docs/user-guide) is in this repo.
 
 ## Licence
 

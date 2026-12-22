@@ -36,7 +36,7 @@ fun CrashReporterScreen() {
     val showCrashes by viewModel.showCrashes
     PreferenceScreen(
         title = stringResource(R.string.preference_crash_reporter),
-        helpUrl = "https://kvaesitso.mm20.de/docs/user-guide/troubleshooting/crashreporter"
+        helpUrl = "https://git.disroot.org/souzaricardo/escale/src/branch/main/docs/user-guide/troubleshooting/crashreporter.md"
     ) {
         reports?.let {
             item {
@@ -116,7 +116,7 @@ fun CrashReporterScreen() {
                 }
             }
         } ?: item {
-            LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+            LinearWavyProgressIndicator(modifier = Modifier.fillMaxWidth())
         }
     }
 }

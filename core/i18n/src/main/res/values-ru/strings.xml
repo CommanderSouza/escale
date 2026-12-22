@@ -249,8 +249,6 @@
     <string name="preference_dim_wallpaper_summary">Затемнять обои в тёмных темах</string>
     <string name="preference_wallpaper_summary">Выберите обои</string>
     <string name="preference_nextcloud">Nextcloud</string>
-    <string name="preference_about_telegram">Группа Telegram</string>
-    <string name="preference_about_fdroid">Репозиторий F-Droid</string>
     <string name="preference_category_license">Лицензия</string>
     <string name="preference_category_grid">Сетка</string>
     <string name="preference_grid_column_count">Количество столбцов</string>
@@ -961,5 +959,4 @@
     <string name="typo_preview_medium1">Гамбург</string>
     <string name="typo_preview_medium2">Экземпляр</string>
     <string name="typo_preview_long">В чащах юга жил\nцитрус 1234790</string>
-    <string name="preference_category_donate">Поддержите разработку</string>
 </resources>

@@ -132,7 +132,7 @@ fun SearchActionsSettingsScreen() {
                             )
                             .build().launchUrl(
                                 context,
-                                Uri.parse("https://kvaesitso.mm20.de/docs/user-guide/search/quickactions")
+                                Uri.parse("https://git.disroot.org/souzaricardo/escale/src/branch/main/docs/user-guide/search/quickactions.md")
                             )
                     }) {
                         Icon(

@@ -155,8 +155,6 @@
     <string name="preference_nextcloud_signin">Zaloguj się do Nextcloud</string>
     <string name="preference_owncloud">Owncloud</string>
     <string name="preference_owncloud_signin">Zaloguj się do Owncloud</string>
-    <string name="preference_about_telegram">Grupa Telegram</string>
-    <string name="preference_about_fdroid">Repozytorium F-Droid</string>
     <string name="preference_owncloud_signin_summary">Zaloguj się, aby móc przeszukiwać twój serwer Owncloud</string>
     <string name="preference_about_license">Ta aplikacja jest wolnym oprogramowaniem.</string>
     <string name="preference_category_grid">Siatka</string>

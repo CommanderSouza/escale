@@ -177,7 +177,6 @@
     <string name="preference_category_badges">Selos</string>
     <string name="preference_notification_badges">Selos de notificação</string>
     <string name="preference_category_wallpaper">Papel de parede</string>
-    <string name="preference_about_telegram">Grupo do Telegram</string>
     <string name="battery_part_charging">Carregando</string>
     <plurals name="calendar_widget_running_events">
         <item quantity="one">+%1$d evento em andamento nos últimos dias</item>
@@ -250,7 +249,6 @@
     <string name="preference_nextcloud">Nextcloud</string>
     <string name="preference_owncloud">Owncloud</string>
     <string name="preference_owncloud_signin_summary">Entrar para pesquisar no seu servidor Owncloud</string>
-    <string name="preference_about_fdroid">Repositório F-Droid</string>
     <string name="preference_category_license">Licença</string>
     <string name="preference_about_license">Este aplicativo é um software livre.</string>
     <string name="preference_about_license_summary">Licenciado sob a GNU General Public License 3.0</string>
@@ -910,7 +908,6 @@
     <string name="typo_preview_medium1">Hamburgo</string>
     <string name="typo_preview_medium2">Prévia</string>
     <string name="typo_preview_long">Só juíza chata não vê\ncâmera frágil\n1234790</string>
-    <string name="preference_category_donate">Apoie o desenvolvimento</string>
     <string name="preference_search_apps">Aplicativos</string>
     <string name="preference_category_feed_provider">Provedor de feed</string>
     <string name="preference_feed_enable_summary">Deslize para a direita na tela inicial para abrir o feed</string>

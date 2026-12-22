@@ -32,22 +32,13 @@ class CrashReportScreenVM : ViewModel() {
         val deviceInfo = getDeviceInformation(context)
         val url = Uri.Builder()
             .scheme("https")
-            .authority("github.com")
-            .path("MM2-0/Kvaesitso/issues/new")
-            .appendQueryParameter("template", "99-crash-report.yml")
+            .authority("git.disroot.org")
+            .path("souzaricardo/escale/issues/new")
             .appendQueryParameter("title", title)
-            .appendQueryParameter("stacktrace", stacktrace)
-            .appendQueryParameter("app_version", deviceInfo.appVersion)
-            .appendQueryParameter("channel", deviceInfo.appChannel.value)
             .appendQueryParameter(
-                "android_version",
-                "Android ${deviceInfo.androidVersion} (${deviceInfo.buildNumber}, ${deviceInfo.buildTags})"
+                "body",
+                "```\n${deviceInfo.toFormattedString()}\n```\n\n```\n$stacktrace\n```"
             )
-            .appendQueryParameter(
-                "device_model",
-                "${deviceInfo.manufacturer} ${deviceInfo.model} (${deviceInfo.product})"
-            )
-            .appendQueryParameter("cpu_abi", deviceInfo.abis.joinToString())
             .build()
             .toString()
 

@@ -476,8 +476,6 @@
     <string name="preference_suspended_badges_summary">הצגת תג עבור יישומים מושעים</string>
     <string name="preference_owncloud_signin">התחברות ל-Owncloud</string>
     <string name="preference_owncloud_signin_summary">התחברות כדי לחפש את שרת ה-Owncloud שלך</string>
-    <string name="preference_about_telegram">קבוצת טלגרם</string>
-    <string name="preference_about_fdroid">מאגר F-Droid</string>
     <string name="preference_enforce_icon_shape">אכיפת צורה</string>
     <string name="preference_grid_list_style">הצג יישומים ברשימה</string>
     <string name="preference_grid_list_icons">הצגת סמלי היישומים ברשימה</string>
@@ -926,7 +924,6 @@
     <string name="preference_calendar_system">סוג לוח-השנה</string>
     <string name="preference_calendar_system_primary">לוח-השנה הראשי</string>
     <string name="preference_calendar_system_secondary">לוח-שנה משני</string>
-    <string name="preference_category_donate">תמיכה במפתחים</string>
     <string name="preference_clockwidget_battery_part_always_show">הצגה תמיד</string>
     <string name="preference_clockwidget_battery_part_show">הצגה כאשר נמוכה או בעת טעינה</string>
     <string name="preference_clockwidget_battery_part_hide">מוסתר</string>

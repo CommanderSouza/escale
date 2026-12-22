@@ -227,8 +227,6 @@
     <string name="preference_nextcloud">Nextcloud</string>
     <string name="preference_owncloud">Owncloud</string>
     <string name="preference_owncloud_signin">Owncloud-en izena eman</string>
-    <string name="preference_about_telegram">Telegram taldea</string>
-    <string name="preference_about_fdroid">F-Droid biltegia</string>
     <string name="preference_enforce_icon_shape">Forma behartu</string>
     <string name="preference_category_license">Lizentzia</string>
     <string name="preference_about_license_summary">GNU General Public License 3.0 lizentziapean</string>

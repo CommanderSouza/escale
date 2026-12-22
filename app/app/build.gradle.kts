@@ -1,10 +1,14 @@
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.android.application)
 }
+
+// The release key lives outside the repo and the cloud: ~/.secrets/escale-android.jks, its
+// password in escale-android.pass. Without them, release builds come out unsigned.
+val secrets = File(System.getProperty("user.home"), ".secrets")
+val releaseKey = File(secrets, "escale-android.jks")
+val releasePassword = File(secrets, "escale-android.pass")
 
 android {
     androidResources {
@@ -30,61 +34,37 @@ android {
         }
     }
     defaultConfig {
-        applicationId = "de.mm20.launcher2"
+        applicationId = "local.escale.android"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = System.getenv("VERSION_CODE_OVERRIDE")?.toIntOrNull() ?: 2026122000
-        versionName = "1.42.2"
-        signingConfig = signingConfigs.getByName("debug")
+        versionCode = 1
+        versionName = "0.1.0"
     }
 
     signingConfigs {
-        create("gh-actions") {
-            storeFile = file("${System.getenv("RUNNER_TEMP")}/keystore/keystore.jks")
-            storePassword = System.getenv("KEYSTORE_PASSWORD")
-            keyAlias = System.getenv("SIGNING_KEY_ALIAS")
-            keyPassword = System.getenv("SIGNING_KEY_PASSWORD")
+        if (releaseKey.exists() && releasePassword.exists()) {
+            create("release") {
+                storeFile = releaseKey
+                storePassword = releasePassword.readText().trim()
+                keyAlias = "escale"
+                keyPassword = storePassword
+            }
         }
     }
 
     buildTypes {
         release {
-            applicationIdSuffix = ".release"
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            signingConfig = signingConfigs.findByName("release")
         }
         debug {
             applicationIdSuffix = ".debug"
             isDebuggable = true
-        }
-        create("nightly") {
-            initWith(getByName("release"))
-            matchingFallbacks += "release"
-            applicationIdSuffix = ".nightly"
-            versionNameSuffix = "-${LocalDate.now().format(DateTimeFormatter.ofPattern("yyyyMMdd"))}-nightly"
-            signingConfig = signingConfigs.findByName("gh-actions")
-
-            isMinifyEnabled = true
-            isShrinkResources = true
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
-        }
-
-        flavorDimensions += "variant"
-        productFlavors {
-            create("default") {
-                dimension = "variant"
-            }
-            create("fdroid") {
-                dimension = "variant"
-                versionNameSuffix = "-fdroid"
-            }
         }
     }
 

@@ -282,7 +282,6 @@
     <string name="preference_wallpaper_summary">Velg en bakgrunn</string>
     <string name="preference_nextcloud">Nextcloud</string>
     <string name="preference_owncloud">Owncloud</string>
-    <string name="preference_about_telegram">Telegram-gruppe</string>
     <string name="preference_enforce_icon_shape">Tving form</string>
     <string name="preference_category_license">Lisens</string>
     <string name="preference_about_license">Denne appen er fri programvare.</string>
@@ -432,7 +431,6 @@
     <string name="task_due_time">Forfaller klokka %1$s</string>
     <string name="preference_hide_status_bar">Skjul statusmeny</string>
     <string name="preference_debug_reinstall_iconpacks_summary">Tøm og bygg ikonpakke-mellomlager på nytt</string>
-    <string name="preference_about_fdroid">F-Droid-pakkebrønn</string>
     <string name="preference_clock_widget_show_seconds">Vis sekunder</string>
     <string name="preference_search_files_summary">Søk i lokale filer og skylagrede filer</string>
     <string name="preference_grid_labels">Vis merkelapper</string>

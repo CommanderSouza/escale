@@ -334,7 +334,7 @@
     <string name="gesture_action_open_search">Keresés / alkalmazásfiók</string>
     <string name="gesture_action_launch_app">Alkalmazásindítás</string>
     <string name="preference_layout_fixed_rotation_summary">Képernyő elforgatásának zárolása portré módban</string>
-    <string name="missing_permission_accessibility_gesture_settings">Ehhez a művelethez engedélyezni kell az Kvaesitso kisegítő lehetőségek szolgáltatását.</string>
+    <string name="missing_permission_accessibility_gesture_settings">Ehhez a művelethez engedélyezni kell az Escale kisegítő lehetőségek szolgáltatását.</string>
     <string name="preference_search_result_ordering_weight_factor_default">Kiegyensúlyozott</string>
     <string name="note_widget_action_unlink_file">Leválasztás</string>
     <string name="note_widget_conflict_keep_selected">Maradjon kiválasztva</string>
@@ -419,8 +419,6 @@
     <string name="experimental_feature">Kísérleti</string>
     <string name="preference_plugin_badges">Bővítményjelvények</string>
     <string name="preference_plugin_badges_summary">Jelezze, hogy a keresési eredményt melyik bővítmény hozta létre</string>
-    <string name="preference_about_telegram">Telegram csoport</string>
-    <string name="preference_about_fdroid">F-Droid tároló</string>
     <string name="preference_enforce_icon_shape">Kényszerített alakzat</string>
     <string name="preference_search_contacts">Névjegyek</string>
     <string name="preference_edit_button">Szerkesztésgomb</string>
@@ -554,7 +552,7 @@
     <string name="gesture_action_notifications">Értesítések</string>
     <string name="gesture_action_lock_screen">Képernyő kikapcsolása</string>
     <string name="gesture_action_quick_settings">Gyorsbeállítások</string>
-    <string name="missing_permission_accessibility_gesture_failed">A művelet végrehajtásához engedélyezni kell a Kvaesitso kisegítő lehetőségek szolgáltatását.</string>
+    <string name="missing_permission_accessibility_gesture_failed">A művelet végrehajtásához engedélyezni kell a Escale kisegítő lehetőségek szolgáltatását.</string>
     <string name="preference_search_result_ordering_weight_factor">Rugalmasság a rangsorolásban</string>
     <string name="preference_search_result_ordering_weight_factor_low">Stabil</string>
     <string name="preference_mdy_color_source_system">Rendszer</string>
@@ -915,7 +913,6 @@
     <string name="preference_calendar_system">Naptárrendszer</string>
     <string name="preference_calendar_system_primary">Elsődleges naptár</string>
     <string name="preference_calendar_system_secondary">Másodlagos naptár</string>
-    <string name="preference_category_donate">Fejlesztés támogatása</string>
     <string name="preference_clockwidget_battery_part_always_show">Megjelenítés mindig</string>
     <string name="preference_clockwidget_battery_part_show">Megjelenítés csak akkor, amikor alacsony vagy töltődik</string>
     <string name="preference_clockwidget_battery_part_hide">Kikapcsolás</string>

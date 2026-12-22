@@ -185,8 +185,6 @@
     <string name="preference_nextcloud_signin_summary">ลงชื่อเข้าใช้เพื่อค้นหาในเซิร์ฟเวอร์ Nextcloud</string>
     <string name="preference_nextcloud">Nextcloud</string>
     <string name="preference_owncloud">Owncloud</string>
-    <string name="preference_about_telegram">กลุ่ม Telegram</string>
-    <string name="preference_about_fdroid">คลังโปรแกรม F-Droid</string>
     <string name="preference_category_license">ใบอนุญาต</string>
     <string name="preference_about_license">แอปนี้เป็นซอฟต์แวร์เสรี</string>
     <string name="preference_about_license_summary">ได้รับการอนุญาตให้ใช้ภายใต้สัญญาอนุญาตสาธารณะทั่วไปของกนู 3.0</string>
@@ -924,5 +922,4 @@
     <string name="typo_preview_medium1">กรุงเทพฯ</string>
     <string name="typo_preview_medium2">ถนนจตุรทิศ</string>
     <string name="typo_preview_long">นายสมศักดิ์ ภูมิใจ\nหมายเลขบัตร 124790</string>
-    <string name="preference_category_donate">สนับสนุนการพัฒนา</string>
 </resources>

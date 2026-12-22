@@ -278,8 +278,6 @@
     <string name="preference_owncloud">Owncloud</string>
     <string name="preference_owncloud_signin">Inloggen bij Owncloud</string>
     <string name="preference_owncloud_signin_summary">Log in om jouw Owncloudserver te doorzoeken</string>
-    <string name="preference_about_telegram">Telegramgroep</string>
-    <string name="preference_about_fdroid">F-Droid repository</string>
     <string name="preference_enforce_icon_shape">Vorm forceren</string>
     <string name="preference_enforce_icon_shape_summary">Pas de vorm toe op alle pictogrammen, ook deze die het normaal niet ondersteunen</string>
     <string name="preference_about_license_summary">Deze software valt onder de GNU General Public License 3.0</string>
@@ -596,7 +594,7 @@
     <string name="location_open">Open</string>
     <string name="location_opens">Gaat open om %1$s</string>
     <string name="preference_search_locations">Plaatsen</string>
-    <string name="preference_mdy_color_source">Kleuren om vanaf Android 12 te gebruiken voor Material You kleurenschema\'s: wat het systeem voorstelt of de eigen kleurextractie uit de achtergrond van Kvaesitso</string>
+    <string name="preference_mdy_color_source">Kleuren om vanaf Android 12 te gebruiken voor Material You kleurenschema\'s: wat het systeem voorstelt of de eigen kleurextractie uit de achtergrond van Escale</string>
     <string name="preference_mdy_color_source_system">Material You systeemkleuren gebruiken</string>
     <string name="preference_mdy_color_source_wallpaper">Material You kleuren uit de achtergrond halen. Dit is de standaardinstelling op Android 11 en lager, maar kan ook aangezet worden op Android 12 en hoger voor compatibiliteit</string>
     <string name="widget_use_theme_colors">Themakleur gebruiken</string>
@@ -917,7 +915,6 @@
     <string name="preference_calendar_system">Kalendersysteem</string>
     <string name="preference_calendar_system_primary">Voorkeurskalender</string>
     <string name="preference_calendar_system_secondary">Bijkomende kalender</string>
-    <string name="preference_category_donate">Ondersteun de ontwikkeling</string>
     <string name="preference_clockwidget_battery_part_always_show">Altijd tonen</string>
     <string name="preference_clockwidget_battery_part_show">Tonen bij opladen of laag niveau</string>
     <string name="preference_clockwidget_battery_part_hide">Uit</string>

@@ -210,8 +210,6 @@
     <string name="preference_owncloud">Owncloud</string>
     <string name="preference_owncloud_signin">Prisijunkite su Owncloud</string>
     <string name="preference_owncloud_signin_summary">Prisijunkite ,kad ieškoti Owncloud serverį</string>
-    <string name="preference_about_telegram">Telegram grupę</string>
-    <string name="preference_about_fdroid">F-Droid repozitorija</string>
     <string name="preference_category_license">Licensija</string>
     <string name="preference_about_license">Ši programa yra laisva programa.</string>
     <string name="preference_about_license_summary">Licensuota pagal GNU General Public License 3.0</string>

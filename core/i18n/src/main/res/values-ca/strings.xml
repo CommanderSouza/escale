@@ -253,8 +253,6 @@
     <string name="preference_nextcloud_signin_summary">Inicieu la sessió per cercar al vostre servidor Nextcloud</string>
     <string name="preference_owncloud">Owncloud</string>
     <string name="preference_owncloud_signin_summary">Inicieu la sessió per cercar al vostre servidor Owncloud</string>
-    <string name="preference_about_telegram">Grup de Telegram</string>
-    <string name="preference_about_fdroid">Catàleg F-Droid</string>
     <string name="preference_enforce_icon_shape">Forçar forma</string>
     <string name="preference_category_license">Llicència</string>
     <string name="preference_about_license">Aquesta aplicació és de programari lliure.</string>

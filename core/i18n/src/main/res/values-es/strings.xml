@@ -209,7 +209,6 @@
     <string name="preference_owncloud">Owncloud</string>
     <string name="preference_owncloud_signin">Iniciar sesión en Owncloud</string>
     <string name="preference_owncloud_signin_summary">Inicia sesión para buscar en tu servidor de Owncloud</string>
-    <string name="preference_about_fdroid">Repositorio de F-Droid</string>
     <string name="preference_enforce_icon_shape">Forzar forma</string>
     <string name="preference_themed_icons_summary">Iconos con esquema de color de la aplicación</string>
     <string name="preference_category_system_bars">Barras de sistema</string>
@@ -259,7 +258,6 @@
     <string name="preference_cloud_badges">Insignias de la nube</string>
     <string name="preference_shortcut_badges">Insignias de accesos directos</string>
     <string name="preference_shortcut_badges_summary">Mostrar insignia que indica la aplicación a la cual pertenece el acceso directo</string>
-    <string name="preference_about_telegram">Grupo de Telegram</string>
     <string name="preference_enforce_icon_shape_summary">Aplicar forma a todos los iconos incluidos los que normalmente no tienen soporte</string>
     <string name="preference_category_license">Licencia</string>
     <string name="preference_about_license_summary">Licenciado bajo GNU General Public License 3.0</string>
@@ -938,7 +936,6 @@
     <string name="typo_preview_medium1">Barcelona</string>
     <string name="typo_preview_medium2">Vista previa</string>
     <string name="typo_preview_long">José compró en Perú una vieja zampoña.\nExcusándose, Sofía tiró su whisky al desagüe de la banqueta. 1234790</string>
-    <string name="preference_category_donate">Apoya el desarrollo</string>
     <string name="preference_search_apps_show_details">Mostrar información de la aplicación</string>
     <string name="preference_search_apps_show_details_summary">Mostrar versión y nombre del paquete de la aplicación en su menú contextual</string>
     <string name="preference_currency_settings">Ajustes de divisa</string>

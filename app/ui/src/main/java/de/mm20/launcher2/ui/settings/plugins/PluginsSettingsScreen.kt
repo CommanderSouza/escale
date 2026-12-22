@@ -39,7 +39,7 @@ fun PluginsSettingsScreen() {
     val disabledPackages by viewModel.disabledPluginPackages.collectAsState(emptyList())
     PreferenceScreen(
         title = stringResource(R.string.preference_screen_plugins),
-        helpUrl = "https://kvaesitso.mm20.de/docs/user-guide/concepts/plugins"
+        helpUrl = "https://git.disroot.org/souzaricardo/escale/src/branch/main/docs/user-guide/concepts/plugins.md"
     ) {
         when {
             pluginPackages?.isEmpty() == true -> {

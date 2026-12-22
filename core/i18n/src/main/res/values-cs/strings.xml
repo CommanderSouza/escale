@@ -277,8 +277,6 @@
     <string name="preference_nextcloud">Nextcloud</string>
     <string name="preference_owncloud">Owncloud</string>
     <string name="preference_owncloud_signin">Přihlásit se k Owncloudu</string>
-    <string name="preference_about_telegram">Telegram skupina</string>
-    <string name="preference_about_fdroid">F-Droid repozitář</string>
     <string name="preference_enforce_icon_shape">Vynutit tvar</string>
     <string name="preference_enforce_icon_shape_summary">Použít tvar na všechny ikony včetně těch, které by to normálně nepodporovaly</string>
     <string name="preference_category_license">Licence</string>
@@ -928,7 +926,6 @@
     <string name="preference_calendar_system">Kalendářový systém</string>
     <string name="preference_calendar_system_primary">Primární kalendář</string>
     <string name="preference_calendar_system_secondary">Sekundární kalendář</string>
-    <string name="preference_category_donate">Podpořte vývoj</string>
     <string name="preference_clockwidget_battery_part_always_show">Vždy zobrazit</string>
     <string name="preference_clockwidget_battery_part_show">Zobrazit při nízké hodnotě nebo při nabíjení</string>
     <string name="preference_clockwidget_battery_part_hide">Vypnuto</string>

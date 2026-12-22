@@ -43,7 +43,7 @@ fun UnitConverterHelpSettingsScreen() {
     PreferenceScreen(
         title = stringResource(R.string.preference_search_unitconverter),
         verticalArrangement = Arrangement.spacedBy(2.dp),
-        helpUrl = "https://kvaesitso.mm20.de/docs/user-guide/search/unit-converter"
+        helpUrl = "https://git.disroot.org/souzaricardo/escale/src/branch/main/docs/user-guide/search/unit-converter.md"
     ) {
         for (i in availableConverters.indices) {
             stickyHeader {

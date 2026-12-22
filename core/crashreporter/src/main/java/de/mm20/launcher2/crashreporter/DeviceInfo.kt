@@ -2,17 +2,8 @@ package de.mm20.launcher2.crashreporter
 
 import android.os.Build
 
-enum class AppChannel(val value: String) {
-    GitHub("GitHub"),
-    FDroid("F-Droid"),
-    Nightly("Nightly"),
-    Debug("Debug"),
-    Custom("Custom")
-}
-
 data class DeviceInfo(
     val appVersion: String,
-    val appChannel: AppChannel,
     val manufacturer: String = Build.MANUFACTURER,
     val model: String = Build.MODEL,
     val product: String = Build.PRODUCT,
@@ -23,7 +14,6 @@ data class DeviceInfo(
 ) {
     fun toFormattedString(): String {
         return "App Version: $appVersion\n" +
-                "App Channel: $appChannel\n" +
                 "Manufacturer: $manufacturer\n" +
                 "Model: $model\n" +
                 "Product: $product\n" +

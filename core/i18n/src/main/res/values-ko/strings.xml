@@ -135,7 +135,6 @@
     <string name="preference_owncloud">Owncloud</string>
     <string name="edit_favorites_dialog_pinned_unsorted">고정됨 – 자동 정렬됨</string>
     <string name="edit_favorites_dialog_empty_section">여기에 항목 끌어다 놓기</string>
-    <string name="preference_about_telegram">텔레그램 그룹</string>
     <string name="show_all">모두 표시</string>
     <string name="preference_screen_debug">디버그</string>
     <string name="preference_screen_weatherwidget">날씨</string>
@@ -185,7 +184,6 @@
     <string name="preference_category_searchbar">검색 표시줄</string>
     <string name="preference_icon_pack">아이콘 팩</string>
     <string name="preference_force_themed_icons_summary">지원하지 않는 아이콘을 포함한 모든 아이콘에 애플리케이션의 색상 적용 (권장 안 함)</string>
-    <string name="preference_about_fdroid">F-Droid 리포지터리</string>
     <string name="preference_category_license">라이선스</string>
     <string name="preference_grid_labels">라벨 표시</string>
     <string name="preference_grid_labels_summary">아이콘 밑에 앱 이름 표시</string>

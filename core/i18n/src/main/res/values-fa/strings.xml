@@ -190,7 +190,6 @@
     <string name="preference_icon_shape_pebble">سنگریزه</string>
     <string name="preference_dim_wallpaper_summary">در پوسته‌های تیره، پس‌زمینه را تیره کنید</string>
     <string name="preference_owncloud_signin_summary">ورود به Owncloud برای جستجوی کارساز خود</string>
-    <string name="preference_about_telegram">گروه تلگرام</string>
     <string name="preference_clockwidget_layout_vertical">پیش‌گزیده</string>
     <string name="create_search_action_pick_app">انتخاب یک برنامه برای جستجو:</string>
     <string name="create_search_action_website_url">نشانی وبگاه را وارد کنید:</string>
@@ -263,7 +262,6 @@
     <string name="preference_category_badges">نشان‌ها</string>
     <string name="preference_notification_badges">نشان‌های آگاه‌ساز</string>
     <string name="preference_enforce_icon_shape">اجبار شکل</string>
-    <string name="preference_about_fdroid">مخزن F-Droid</string>
     <string name="preference_category_license">مجوز</string>
     <string name="preference_about_license">این برنامه نرم‌افزار آزاد است.</string>
     <string name="preference_screen_weatherwidget">آب و هوا</string>

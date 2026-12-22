@@ -381,8 +381,6 @@
     <string name="preference_owncloud">Owncloud</string>
     <string name="preference_owncloud_signin">Iniciar sesión en Owncloud</string>
     <string name="preference_owncloud_signin_summary">Inicia sesión para buscar no teu servidor Owncloud</string>
-    <string name="preference_about_telegram">Grupo de Telegram</string>
-    <string name="preference_about_fdroid">Repositorio de F-Droid</string>
     <string name="preference_enforce_icon_shape">Forzar a forma</string>
     <string name="preference_enforce_icon_shape_summary">Aplicar a forma a todas as iconas, tamén naquelas que normalmente non a admitirían</string>
     <string name="preference_category_license">Licenza</string>
@@ -937,6 +935,5 @@
     <string name="typo_preview_medium1">Rediola</string>
     <string name="typo_preview_medium2">Vista previa</string>
     <string name="typo_preview_long">Polo mar abaixo vai\nunha troita de pé 1234790</string>
-    <string name="preference_category_donate">Apoia o desenvolvemento</string>
     <string name="file_meta_date">Data: %1$s</string>
 </resources>

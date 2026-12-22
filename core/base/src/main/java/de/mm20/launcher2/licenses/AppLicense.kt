@@ -8,10 +8,10 @@ object AppLicense {
         return OpenSourceLibrary(
             name = context.getString(R.string.app_name),
             description = context.getString(R.string.preference_about_license),
-            copyrightNote = "Copyright (C) 2021–2026 MM2-0 and the Kvaesitso contributors",
+            copyrightNote = "Copyright (C) 2026 Ricardo Souza\nBased on Kvaesitso, copyright (C) 2021–2026 MM2-0 and the Kvaesitso contributors",
             licenseName = R.string.gpl3_name,
             licenseText = R.raw.license_gpl_3,
-            url = "https://github.com/MM2-0/Kvaesitso"
+            url = "https://git.disroot.org/souzaricardo/escale"
         )
     }
 }

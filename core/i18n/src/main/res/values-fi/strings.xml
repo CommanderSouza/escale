@@ -375,8 +375,6 @@
     <string name="preference_owncloud">Owncloud</string>
     <string name="preference_owncloud_signin">Kirjaudu Owncloud-tilille</string>
     <string name="preference_owncloud_signin_summary">Kirjaudu hakeaksesi Owncloud-palvelimeltasi</string>
-    <string name="preference_about_telegram">Telegram-ryhmä</string>
-    <string name="preference_about_fdroid">F-Droid-pakettivarasto</string>
     <string name="preference_enforce_icon_shape">Pakota muoto</string>
     <string name="preference_grid_labels">Näytä nimikkeet</string>
     <string name="preference_grid_labels_summary">Näytä sovelluksen nimi kuvakkeen alla</string>

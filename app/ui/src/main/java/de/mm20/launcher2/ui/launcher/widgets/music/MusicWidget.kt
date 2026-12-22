@@ -40,7 +40,7 @@ import androidx.compose.material3.FilledTonalIconToggleButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Slider
@@ -58,7 +58,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.boundsInWindow
@@ -209,12 +208,12 @@ fun MusicWidget(widget: MusicWidget) {
                                         }
                                     )
                                 } else {
-                                    LinearProgressIndicator(
+                                    LinearWavyProgressIndicator(
                                         progress = { (pos?.toFloat() ?: 0f) / dur.toFloat() },
                                         modifier = Modifier
                                             .fillMaxWidth()
                                             .padding(vertical = 8.dp, horizontal = 16.dp),
-                                        strokeCap = StrokeCap.Round,
+                                        amplitude = { if (playbackState == PlaybackState.Playing) 1f else 0f },
                                     )
                                 }
                             }

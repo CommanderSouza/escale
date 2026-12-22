@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.LoadingIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -47,7 +47,7 @@ fun CreateBackupSheet(
                 ZonedDateTime.now().format(
                     DateTimeFormatter.ISO_INSTANT
                 ).replace(":", "_")
-            }.kvaesitso"
+            }.escale"
             backupLauncher.launch(fileName)
         }
 
@@ -65,7 +65,7 @@ fun CreateBackupSheet(
                         .aspectRatio(1f),
                     contentAlignment = Alignment.Center
                 ) {
-                    CircularProgressIndicator(
+                    LoadingIndicator(
                         modifier = Modifier.size(48.dp)
                     )
                 }

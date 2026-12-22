@@ -4,7 +4,7 @@ import android.content.Intent
 import android.os.Debug
 import android.widget.Toast
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -50,7 +50,7 @@ fun DebugSettingsScreen() {
     ) {
         if (dumpingHeap) {
             item {
-                LinearProgressIndicator(
+                LinearWavyProgressIndicator(
                     modifier = Modifier.fillMaxWidth()
                 )
             }
@@ -81,7 +81,7 @@ fun DebugSettingsScreen() {
                             val df = SimpleDateFormat("yyyy-MM-dd-HH-mm-ss")
                             val path = File(
                                 context.externalCacheDir,
-                                "kvaesitso-dump-${df.format(Date(System.currentTimeMillis()))}.hprof"
+                                "escale-dump-${df.format(Date(System.currentTimeMillis()))}.hprof"
                             ).absolutePath
                             delay(100)
                             withContext(Dispatchers.Default) {

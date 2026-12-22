@@ -213,12 +213,10 @@
     <string name="preference_colors_default">デフォルト</string>
     <string name="preference_category_licenses">オープンソースライセンス</string>
     <string name="preference_screen_icons_summary">グリッド、アイコンのサイズ、アイコンパック、バッジ</string>
-    <string name="preference_about_fdroid">F-Droid リポジトリ</string>
     <string name="preference_screen_search">検索</string>
     <string name="preference_screen_debug">デバッグ</string>
     <string name="preference_screen_debug_summary">トラブルシューティングのツール</string>
     <string name="preference_screen_gestures">ジェスチャー</string>
-    <string name="preference_about_telegram">Telegram グループ</string>
     <string name="icon_picker_default_icon">デフォルト</string>
     <string name="restore_complete">バックアップが復元されました。</string>
     <string name="preference_cards">カード</string>

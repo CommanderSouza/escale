@@ -565,8 +565,6 @@
     <string name="preference_owncloud">Owncloud</string>
     <string name="preference_owncloud_signin">Sign in to Owncloud</string>
     <string name="preference_owncloud_signin_summary">Sign in to search your Owncloud server</string>
-    <string name="preference_about_telegram">Telegram group</string>
-    <string name="preference_about_fdroid">F-Droid repository</string>
     <string name="preference_enforce_icon_shape">Enforce shape</string>
     <string name="preference_enforce_icon_shape_summary">Apply shape to all icons including those that would normally not support it</string>
     <string name="preference_category_license">License</string>
@@ -703,7 +701,7 @@
     <string name="preference_weather_integration">Weather</string>
     <string name="preference_media_integration">Media control</string>
     <string name="preference_tasks_integration">Tasks</string>
-    <!-- %1$s: app name (Kvaesitso) -->
+    <!-- %1$s: app name (Escale) -->
     <string name="preference_tasks_integration_description">Tasks is a free and open source to-do list and reminders app. If installed, %1$s can display and search your tasks from the Tasks app.</string>
     <string name="preference_tasks_integration_ready">Tasks integration is fully set up and ready to use.</string>
     <string name="preference_launch_tasks_app">Open Tasks app</string>
@@ -1130,7 +1128,6 @@
     <string name="typo_preview_medium1">Hamburg</string>
     <string name="typo_preview_medium2">Preview</string>
     <string name="typo_preview_long">The quick brown fox\njumps over 1234790</string>
-    <string name="preference_category_donate">Support the development</string>
     <string name="hold_to_close">Hold to close</string>
     <string name="release_to_close">Release to close</string>
 </resources>

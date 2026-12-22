@@ -330,8 +330,6 @@
     <string name="preference_nextcloud">Nextcloud</string>
     <string name="preference_owncloud">Owncloud</string>
     <string name="preference_owncloud_signin">Iniciar sessão em Owncloud</string>
-    <string name="preference_about_telegram">Grupo no Telegram</string>
-    <string name="preference_about_fdroid">Repositório F-Droid</string>
     <string name="preference_enforce_icon_shape">Impor forma</string>
     <string name="preference_enforce_icon_shape_summary">Aplicar forma a todos os ícones, incluindo aqueles que, normalmente, não permitem formas</string>
     <string name="preference_category_license">Licença</string>
