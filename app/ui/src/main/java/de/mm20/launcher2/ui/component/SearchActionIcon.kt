@@ -130,5 +130,6 @@ fun getSearchActionIconVector(icon: SearchActionIcon): Int {
         SearchActionIcon.Note -> R.drawable.sticky_note_2_24px
         SearchActionIcon.Share -> R.drawable.share_24px
         SearchActionIcon.PrivateSpace -> R.drawable.encrypted_24px
+        SearchActionIcon.Code -> R.drawable.qr_code_2_24px
     }
 }

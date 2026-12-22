@@ -22,6 +22,7 @@ import de.mm20.launcher2.preferences.ui.ClockWidgetSettings
 import de.mm20.launcher2.preferences.ui.GestureSettings
 import de.mm20.launcher2.preferences.ui.IconSettings
 import de.mm20.launcher2.preferences.ui.LocaleSettings
+import de.mm20.launcher2.preferences.ui.ScanSettings
 import de.mm20.launcher2.preferences.ui.SearchUiSettings
 import de.mm20.launcher2.preferences.ui.UiSettings
 import de.mm20.launcher2.preferences.ui.UiState
@@ -51,6 +52,7 @@ val preferencesModule = module {
     factory { WeatherSettings(get()) }
     factory { GestureSettings(get()) }
     factory { AssistantSettings(get()) }
+    factory { ScanSettings(get()) }
     factory { CalculatorSearchSettings(get()) }
     factory { ClockWidgetSettings(get()) }
     factory { LocationSearchSettings(get()) }

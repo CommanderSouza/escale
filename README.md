@@ -12,7 +12,8 @@ in the things those apps leave to others: a news feed, calendar and contact sync
 Tirelire and Coffret follow its palette and roundness ([the contract](docs/theme-contract.md)) and show up in its
 search and widgets ([integrations](docs/integrations.md)). [LocalSend](docs/localsend.md), the
 [feed](docs/feed.md), [calendar and contact sync](docs/dav.md),
-[network shares](docs/shares.md) and the [notification light](docs/light.md) are built in.
+[network shares](docs/shares.md), the [notification light](docs/light.md) and a
+[code scanner](docs/scan.md) are built in.
 
 ## What it will be
 
@@ -31,6 +32,9 @@ search and widgets ([integrations](docs/integrations.md)). [LocalSend](docs/loca
   and wherever an app opens or saves a file.
 - **Claude, or another assistant.** Holding the power button opens it, and the search bar can hand it
   what you typed ([how](docs/user-guide/integrations/assistant.md)).
+- **Codes, scanned and made.** QR codes and barcodes from the camera or a picture, with what to do
+  next: join the Wi-Fi, save the contact, check where a link leads, pay a Pix
+  ([how](docs/user-guide/integrations/codes.md)).
 - **A notification light.** A ring, a dot or another shape on the always-on display, in the colour
   of the app that has something new.
 - **LocalSend built in.** A Kotlin implementation of the
@@ -107,6 +111,10 @@ Thanks to these open source projects:
   idea and the model for network shares.
 - [AODLed](https://github.com/7Ds7/AODLed) by BinaryUnit (GPL-3.0): the notification light, itself
   after [HoleyLight](https://github.com/Chainfire/HoleyLight) by Chainfire.
+- [Binary Eye](https://github.com/markusfisch/BinaryEye) by Markus Fisch (MIT): the model for the code
+  scanner, and its checks for misleading web addresses.
+- [zxing-cpp](https://github.com/zxing-cpp/zxing-cpp) and [ZXing](https://github.com/zxing/zxing)
+  (Apache-2.0): reading and making codes.
 - [smbj](https://github.com/hierynomus/smbj) (Apache-2.0),
   [Bouncy Castle](https://www.bouncycastle.org) and
   [MBassador](https://github.com/bennidi/mbassador) (MIT): the SMB client.

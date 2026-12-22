@@ -152,6 +152,28 @@ val OpenSourceLicenses = arrayOf(
         copyrightNote = "Copyright (c) 2012 Benjamin Diedrichsen",
     ),
     OpenSourceLibrary(
+        name = "Binary Eye",
+        description = "The checks for misleading web addresses and the kinds of content codes hold",
+        licenseName = R.string.mit_license_name,
+        licenseText = R.raw.license_mit,
+        url = "https://github.com/markusfisch/BinaryEye",
+        copyrightNote = "Copyright (c) Markus Fisch",
+    ),
+    OpenSourceLibrary(
+        name = "zxing-cpp",
+        description = "Reads QR codes and barcodes",
+        licenseName = R.string.apache_license_name,
+        licenseText = R.raw.license_apache_2,
+        url = "https://github.com/zxing-cpp/zxing-cpp",
+    ),
+    OpenSourceLibrary(
+        name = "ZXing",
+        description = "Makes QR codes and barcodes",
+        licenseName = R.string.apache_license_name,
+        licenseText = R.raw.license_apache_2,
+        url = "https://github.com/zxing/zxing",
+    ),
+    OpenSourceLibrary(
         name = "Readability4J",
         description = "Finds the article in a web page, a Kotlin port of Mozilla's Readability",
         licenseName = R.string.apache_license_name,

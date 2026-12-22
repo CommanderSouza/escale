@@ -99,6 +99,11 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodelcompose)
     implementation(libs.androidx.lifecycle.runtimecompose)
 
+    implementation(libs.androidx.camera.core)
+    implementation(libs.androidx.camera.camera2)
+    implementation(libs.androidx.camera.lifecycle)
+    implementation(libs.androidx.camera.compose)
+
     implementation(libs.koin.android)
     implementation(libs.koin.androidxcompose)
 
@@ -153,6 +158,7 @@ dependencies {
     implementation(project(":features:dav"))
     implementation(project(":features:shares"))
     implementation(project(":features:light"))
+    implementation(project(":features:scan"))
     implementation(project(":core:theme-contract"))
     implementation(project(":features:integrations"))
     implementation(project(":features:localsend"))

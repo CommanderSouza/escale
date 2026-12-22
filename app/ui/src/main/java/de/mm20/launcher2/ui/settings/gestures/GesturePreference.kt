@@ -275,6 +275,15 @@ internal fun GesturePreference(
                                 )
                             }
                             GestureItem(
+                                title = stringResource(R.string.scan_start),
+                                icon = R.drawable.qr_code_scanner_24px,
+                                selected = value is GestureAction.Scan,
+                                onClick = {
+                                    onValueChanged(GestureAction.Scan, null)
+                                    showSheet = false
+                                }
+                            )
+                            GestureItem(
                                 title = stringResource(R.string.settings),
                                 icon = R.drawable.settings_24px,
                                 selected = value is GestureAction.LauncherSettings,
@@ -411,6 +420,7 @@ private fun getActionLabel(
         GestureAction.Recents -> resources.getString(R.string.gesture_action_recents)
         GestureAction.ScreenLock -> resources.getString(R.string.gesture_action_lock_screen)
         GestureAction.Search -> resources.getString(R.string.gesture_action_open_search)
+        GestureAction.Scan -> resources.getString(R.string.scan_start)
         GestureAction.LauncherSettings -> resources.getString(R.string.settings)
         is GestureAction.Widgets -> {
             when (action.target) {

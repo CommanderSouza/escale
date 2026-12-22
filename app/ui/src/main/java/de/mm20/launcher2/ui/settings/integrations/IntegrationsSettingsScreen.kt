@@ -20,6 +20,7 @@ import de.mm20.launcher2.ui.settings.localsend.LocalSendSettingsRoute
 import de.mm20.launcher2.ui.settings.media.MediaIntegrationSettingsRoute
 import de.mm20.launcher2.ui.settings.nextcloud.NextcloudSettingsRoute
 import de.mm20.launcher2.ui.settings.owncloud.OwncloudSettingsRoute
+import de.mm20.launcher2.ui.settings.scan.ScanSettingsRoute
 import de.mm20.launcher2.ui.settings.shares.SharesSettingsRoute
 import de.mm20.launcher2.ui.settings.smartspacer.SmartspacerSettingsRoute
 import de.mm20.launcher2.ui.settings.tasks.TasksIntegrationSettingsRoute
@@ -82,6 +83,13 @@ fun IntegrationsSettingsScreen() {
                     icon = R.drawable.devices_24px,
                     onClick = {
                         backStack.add(LocalSendSettingsRoute)
+                    }
+                )
+                Preference(
+                    title = stringResource(R.string.scan_name),
+                    icon = R.drawable.qr_code_scanner_24px,
+                    onClick = {
+                        backStack.add(ScanSettingsRoute)
                     }
                 )
                 Preference(

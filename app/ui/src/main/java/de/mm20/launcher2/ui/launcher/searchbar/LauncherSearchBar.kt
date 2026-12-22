@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardActionScope
 import androidx.compose.material3.Badge
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -21,6 +21,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -28,12 +29,15 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import de.mm20.launcher2.preferences.SearchBarStyle
+import de.mm20.launcher2.preferences.ui.ScanSettings
 import de.mm20.launcher2.searchactions.actions.SearchAction
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.component.SearchBar
 import de.mm20.launcher2.ui.component.SearchBarLevel
 import de.mm20.launcher2.ui.launcher.search.SearchVM
 import de.mm20.launcher2.ui.launcher.sheets.LocalBottomSheetManager
+import de.mm20.launcher2.ui.scan.ScanActivity
+import org.koin.compose.koinInject
 
 @Composable
 fun LauncherSearchBar(
@@ -56,6 +60,10 @@ fun LauncherSearchBar(
     val searchVM: SearchVM = viewModel()
     val hiddenItemsButtonEnabled by searchVM.hiddenResultsButton.collectAsState(false)
     val hiddenItems = searchVM.hiddenResults
+
+    val context = LocalContext.current
+    val scanSettings: ScanSettings = koinInject()
+    val scanButton by scanSettings.button.collectAsState(false)
 
     val sheetManager = LocalBottomSheetManager.current
 
@@ -130,6 +138,15 @@ fun LauncherSearchBar(
                                 )
                             }
                         }
+                    }
+                }
+                AnimatedVisibility(
+                    scanButton && value.isEmpty(),
+                    enter = scaleIn(tween(100)),
+                    exit = scaleOut(tween(100))
+                ) {
+                    IconButton(onClick = { context.startActivity(ScanActivity.intent(context)) }) {
+                        Icon(painterResource(R.drawable.qr_code_scanner_24px), stringResource(R.string.scan_start))
                     }
                 }
                 SearchBarMenu(searchBarValue = value, onInputClear = {

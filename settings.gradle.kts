@@ -37,6 +37,7 @@ include(":features:feed")
 include(":features:dav")
 include(":features:shares")
 include(":features:light")
+include(":features:scan")
 
 include(":data:appshortcuts")
 include(":data:customattrs")

@@ -235,6 +235,10 @@ data class LauncherSettingsData internal constructor(
 
     val feed: FeedOptions = FeedOptions(),
 
+    /** A button in the search bar that scans codes. */
+    val scanButton: Boolean = true,
+    val scanHistory: Boolean = true,
+
     val localSendEnabled: Boolean = false,
     /** The name other devices see; the phone's own when empty. */
     val localSendAlias: String = "",
@@ -428,6 +432,10 @@ sealed interface GestureAction {
     @Serializable
     @SerialName("feed")
     data object Feed : GestureAction
+
+    @Serializable
+    @SerialName("scan")
+    data object Scan : GestureAction
 
     @Serializable
     @SerialName("launcher_settings")

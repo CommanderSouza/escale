@@ -125,6 +125,8 @@ import de.mm20.launcher2.ui.settings.log.LogRoute
 import de.mm20.launcher2.ui.settings.log.LogScreen
 import de.mm20.launcher2.ui.settings.main.MainRoute
 import de.mm20.launcher2.ui.settings.main.MainSettingsScreen
+import de.mm20.launcher2.ui.settings.scan.ScanSettingsRoute
+import de.mm20.launcher2.ui.settings.scan.ScanSettingsScreen
 import de.mm20.launcher2.ui.settings.localsend.LocalSendSettingsRoute
 import de.mm20.launcher2.ui.settings.localsend.LocalSendSettingsScreen
 import de.mm20.launcher2.ui.settings.media.MediaIntegrationSettingsRoute
@@ -271,6 +273,9 @@ class SettingsActivity : BaseActivity() {
             }
             entry<WeatherIntegrationSettingsRoute> {
                 WeatherIntegrationSettingsScreen()
+            }
+            entry<ScanSettingsRoute> {
+                ScanSettingsScreen()
             }
             entry<LocalSendSettingsRoute> {
                 LocalSendSettingsScreen()
