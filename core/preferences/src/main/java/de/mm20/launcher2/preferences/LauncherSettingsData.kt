@@ -1,6 +1,7 @@
 package de.mm20.launcher2.preferences
 
 import android.content.Context
+import de.mm20.launcher2.preferences.feed.FeedOptions
 import de.mm20.launcher2.search.SearchFilters
 import de.mm20.launcher2.serialization.UUIDSerializer
 import kotlinx.serialization.SerialName
@@ -12,6 +13,8 @@ import java.util.UUID
 @ConsistentCopyVisibility
 data class LauncherSettingsData internal constructor(
     val schemaVersion: Int = 6,
+    /** Escale's own migrations, apart from [schemaVersion], which follows Kvaesitso. */
+    val escaleVersion: Int = 0,
 
     val uiColorScheme: ColorScheme = ColorScheme.System,
     @Serializable(with = UUIDSerializer::class)
@@ -227,7 +230,7 @@ data class LauncherSettingsData internal constructor(
      */
     val localeCurrencies: List<String> = emptyList(),
 
-    val feedProviderPackage: String? = null,
+    val feed: FeedOptions = FeedOptions(),
 
     val localSendEnabled: Boolean = false,
     /** The name other devices see; the phone's own when empty. */

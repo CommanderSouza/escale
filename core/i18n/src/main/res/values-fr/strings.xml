@@ -902,9 +902,7 @@
     <string name="tag_icon_emoji">Émoji</string>
     <string name="action_quit">Quitter</string>
     <string name="preference_clock_widget_monospaced">Largeur fixe pour les chiffres</string>
-    <string name="preference_category_feed_provider">Fournisseur de fil d’actualité</string>
     <string name="preference_feed_enable_summary">Balayez vers la droite sur l’écran d’accueil pour ouvrir le fil d’actualité</string>
-    <string name="no_feed_providers">Aucun fournisseur de fil d’actualité installé</string>
     <string name="tag_name_empty_error">Le nom ne peut pas être vide</string>
     <string name="gesture_action_feed">Fil d’actualité</string>
     <string name="preference_typography_fonts">Styles de police</string>

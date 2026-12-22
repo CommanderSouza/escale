@@ -7,10 +7,10 @@ apps: [Carnet](https://git.disroot.org/souzaricardo/carnet-android) (notes),
 [Navette](https://git.disroot.org/souzaricardo/navette-android) (WebDAV sync). It also builds
 in the things those apps leave to others: a news feed, calendar and contact sync, and LocalSend.
 
-**Status: phase 2.** The launcher is forked from Kvaesitso 1.42.2 and rebranded. Navette, Carnet and
+**Status: phase 3.** The launcher is forked from Kvaesitso 1.42.2 and rebranded. Navette, Carnet and
 Tirelire follow its palette and roundness ([the contract](docs/theme-contract.md)) and show up in its
-search and widgets ([integrations](docs/integrations.md)), and [LocalSend](docs/localsend.md) is built
-in. The feed and DAV sync are still to come.
+search and widgets ([integrations](docs/integrations.md)). [LocalSend](docs/localsend.md) and the
+[feed](docs/feed.md) are built in. DAV sync is still to come.
 
 ## What it will be
 
@@ -82,6 +82,8 @@ Thanks to these open source projects:
   the launcher Escale is forked from.
 - [Nunti](https://gitlab.com/ondrejfoltyn/nunti) by Ondřej Foltýn (GPL-3.0): the ideas behind
   the feed and its ranking.
+- [Readability4J](https://github.com/dankito/Readability4J) (Apache-2.0) and
+  [jsoup](https://github.com/jhy/jsoup) (MIT): the reader view and reading feeds.
 - [DAVx5](https://github.com/bitfireAT/davx5-ose) and [ICSx5](https://github.com/bitfireAT/icsx5)
   by bitfire web engineering (GPL-3.0), with dav4jvm, synctools and cert4android: calendar and
   contact sync and webcal subscriptions.

@@ -899,7 +899,6 @@
     <string name="tag_icon_emoji">Emoji</string>
     <string name="select_tag">Seleccionar etiqueta</string>
     <string name="preference_feed_integration">Feed</string>
-    <string name="no_feed_providers">No hay ningún provedor de feed instalado</string>
     <string name="gesture_action_feed">Feed</string>
     <string name="action_quit">Salir</string>
     <string name="uv_index">UV %1$d</string>
@@ -910,7 +909,6 @@
     <string name="preference_clockwidget_battery_part_always_show">Mostrar siempre</string>
     <string name="preference_clockwidget_battery_part_show">Mostrar cuando está baja o cargando</string>
     <string name="preference_clockwidget_battery_part_hide">Apagado</string>
-    <string name="preference_category_feed_provider">Proveedor de feeds</string>
     <string name="preference_feed_enable_summary">Desliza hacia la derecha en la pantalla de inicio para abrir el feed</string>
     <string name="create_search_action_title">Nueva acción rápida</string>
     <string name="edit_search_action_title">Editar acción rápida</string>

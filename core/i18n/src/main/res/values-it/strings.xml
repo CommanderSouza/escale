@@ -899,9 +899,7 @@
     <string name="preference_smartspacer_enable">Abilita integrazione Smartspacer</string>
     <string name="preference_launch_smartspacer_app">Apri Smartspacer</string>
     <string name="preference_feed_integration">Feed</string>
-    <string name="no_feed_providers">Nessun provider di feed installato</string>
     <string name="gesture_action_feed">Feed</string>
-    <string name="preference_category_feed_provider">Fornitore di feed</string>
     <string name="preference_feed_enable_summary">Scorri verso destra nella schermata iniziale per aprire il feed</string>
     <string name="action_quit">Abbandona</string>
     <string name="create_search_action_title">Nuova azione rapida</string>

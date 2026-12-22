@@ -896,9 +896,7 @@
     <string name="preference_smartspacer_enable">Уключыць інтэграцыю «Разумная прастора»</string>
     <string name="preference_launch_smartspacer_app">Адкрыць разумную прастору</string>
     <string name="preference_feed_integration">Стужка</string>
-    <string name="preference_category_feed_provider">Пастаўшчык стужкі</string>
     <string name="preference_feed_enable_summary">Чырканіце ўправа на галоўным экране, каб адкрыць стужку</string>
-    <string name="no_feed_providers">Пастаўшчыкоў стужкі не ўсталявана</string>
     <string name="create_search_action_title">Новае хуткае дзеянне</string>
     <string name="edit_search_action_title">Рэдагаваць хуткае дзеянне</string>
     <string name="tag_name_empty_error">Назва не можа быць пустой</string>

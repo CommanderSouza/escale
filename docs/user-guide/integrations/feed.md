@@ -1,38 +1,39 @@
 # Feed
 
-The feed is a personalized content page that lives to the left of your home screen, which can be
-opened without leaving the launcher. Traditionally, launchers show the Google Discover feed here,
-but there are other alternatives.
+The feed is a page of articles to the left of the home screen. Swipe right on the home screen to
+open it. It reads RSS and Atom feeds you choose. The ranking and everything it learns stay on the
+device.
 
-## Feed providers
+## Add feeds
 
-The feed content is provided by a third party app, which needs to be installed on the device.
+Under Settings > Integrations > Feed > Feeds:
 
-### Google Discover
+- **Add a feed**: the address of a feed, or of a site. Escale looks for the site's feed.
+- **Import from a file**: an OPML list from any feed reader, or a backup from Nunti. OPML folders
+  become tags.
+- **Export as OPML** saves the list for another reader.
 
-On most devices, the Google app is preinstalled as a feed provider. Unfortunately, the Google app
-can't be embedded as a feed directly, because it only allows to be embedded by system apps and
-development builds. If you want to use Google Discover as your feed provider, you can
-install [AIDL Bridge](https://github.com/amirzaidi/AIDLBridge/releases)
-as a workaround. AIDL Bridge acts as a bridge to allow third party apps to connect to the
-Google Discover feed.
+Tap a feed to change its name or tags, hide its pictures, leave it out for a while, or hide articles
+with certain words.
 
-> [!WARNING]
-> AIDL Bridge uses an unofficial workaround to expose the Google Discover feed to third party apps.
-> This workaround might stop working without further notice. Use at your own risk.
+## Read
 
-### Other providers
+Tap an article to open it in the reader, which shows only the text and pictures. The button at the
+top right opens its page in the browser. With **Reader view** off, articles always open there.
 
-The following feed providers have been tested and are known to be working:
+Every article can be liked, disliked, saved and shared. Saved articles stay until you remove them;
+the others go after two weeks. Articles you opened or rated stay in place, dimmed, and leave with
+the next fetch.
 
-- **[Neo-Feed](https://github.com/NeoApplications/Neo-Feed)**: A simple RSS feed reader
-- **[Smartspacer](https://github.com/KieronQuinn/Smartspacer)**: A customizable widgets page
+**Read offline** keeps the pages of the first 20 articles after each fetch.
 
-## Enable the feed
+## Order
 
-After you have installed at least one feed provider, you can enable it under Settings >
-Integrations > Feed. Then you can assign the feed action to the swipe right gesture under Settings >
-Gestures
+With **Best first**, articles are ordered by what you open, like and dislike. Until 50 articles were
+opened or rated there is too little to learn from. **Start learning again** forgets the tastes.
 
-> [!NOTE]
-> The feed can only be assigned to the swipe right gesture
+**Group similar articles** shows one card for a story that several feeds tell.
+
+## Cards
+
+The calendar, Tirelire's month and Navette's sync status can be shown above the articles.

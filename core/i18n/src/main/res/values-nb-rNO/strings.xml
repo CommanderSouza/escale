@@ -732,9 +732,7 @@
     <string name="preference_smartspacer_enable">Skru på integreringen med Smartspacer</string>
     <string name="preference_launch_smartspacer_app">Åpne Smartspacer</string>
     <string name="preference_feed_integration">Feed</string>
-    <string name="preference_category_feed_provider">Feed-leverandør</string>
     <string name="preference_feed_enable_summary">Sveip til høyre på hjemskjermen for å åpne feeden</string>
-    <string name="no_feed_providers">Ingen feed-leverandører installert</string>
     <string name="preference_contacts_call_on_tap">Trykk for å ringe</string>
     <string name="preference_contacts_call_on_tap_summary">Start et anrop uten bekreftelse når man trykker på et telefonnummer</string>
     <string name="apps_profile_private">Privat</string>

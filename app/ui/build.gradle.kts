@@ -149,7 +149,7 @@ dependencies {
     implementation(project(":services:global-actions"))
     implementation(project(":services:widgets"))
     implementation(project(":services:favorites"))
-    implementation(project(":services:feed"))
+    implementation(project(":features:feed"))
     implementation(project(":features:integrations"))
     implementation(project(":features:localsend"))
     implementation(project(":core:devicepose"))

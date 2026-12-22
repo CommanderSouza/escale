@@ -875,9 +875,7 @@
     <string name="preference_transliteration">字母轉寫偏好</string>
     <string name="preference_value_disabled">停用</string>
     <string name="preference_feed_integration">Feed</string>
-    <string name="preference_category_feed_provider">Feed 提供者</string>
     <string name="preference_feed_enable_summary">在主畫面向右滑動開啟 Feed</string>
-    <string name="no_feed_providers">未安裝任何 Feed 提供者</string>
     <string name="gesture_action_feed">Feed</string>
     <string name="create_tag_title">新增標籤</string>
     <string name="edit_tag_title">編輯標籤</string>

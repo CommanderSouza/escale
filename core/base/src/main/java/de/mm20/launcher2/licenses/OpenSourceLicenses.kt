@@ -83,6 +83,13 @@ val OpenSourceLicenses = arrayOf(
         url = "https://github.com/shred/commons-suncalc"
     ),
     OpenSourceLibrary(
+        name = "Readability4J",
+        description = "Finds the article in a web page, a Kotlin port of Mozilla's Readability",
+        licenseName = R.string.apache_license_name,
+        licenseText = R.raw.license_apache_2,
+        url = "https://github.com/dankito/Readability4J"
+    ),
+    OpenSourceLibrary(
         name = "Jsoup",
         description = "A Java library for working with real-world HTML",
         licenseName = R.string.mit_license_name,

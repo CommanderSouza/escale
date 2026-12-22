@@ -890,9 +890,7 @@
     <string name="preference_launch_smartspacer_app">Smartspacer öffnen</string>
     <string name="action_quit">Verlassen</string>
     <string name="preference_feed_integration">Feed</string>
-    <string name="preference_category_feed_provider">Feedanbieter</string>
     <string name="preference_feed_enable_summary">Auf dem Startbildschirm nach rechts wischen, um das Feed zu öffnen</string>
-    <string name="no_feed_providers">Keine Feedanbieter installiert</string>
     <string name="create_search_action_title">Neue Schnellaktion</string>
     <string name="edit_search_action_title">Schnellaktion bearbeiten</string>
     <string name="tag_name_empty_error">Name kann nicht leer sein</string>

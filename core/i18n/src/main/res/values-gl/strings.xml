@@ -529,9 +529,7 @@
     <string name="preference_smartspacer_enable">Activar a integración con Smartspacer</string>
     <string name="preference_launch_smartspacer_app">Abrir Smartspacer</string>
     <string name="preference_feed_integration">Fonte de novas</string>
-    <string name="preference_category_feed_provider">Provedor de novas</string>
     <string name="preference_feed_enable_summary">Esvara o dedo cara á dereita na pantalla de inicio para abrir o provedor</string>
-    <string name="no_feed_providers">Non hai provedores de fontes instalados</string>
     <string name="preference_contacts_call_on_tap">Preme para chamar</string>
     <string name="preference_contacts_call_on_tap_summary">Iniciar unha chamada sen confirmación ao premer nun número de teléfono</string>
     <string name="no_account_nextcloud">Aínda non conectaches unha conta de Nextcloud</string>

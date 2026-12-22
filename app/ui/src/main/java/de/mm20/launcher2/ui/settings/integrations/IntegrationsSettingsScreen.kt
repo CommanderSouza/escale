@@ -12,7 +12,7 @@ import de.mm20.launcher2.ui.component.preferences.PreferenceCategory
 import de.mm20.launcher2.ui.component.preferences.PreferenceScreen
 import de.mm20.launcher2.ui.locals.LocalBackStack
 import de.mm20.launcher2.ui.settings.breezyweather.BreezyWeatherSettingsRoute
-import de.mm20.launcher2.ui.settings.feed.FeedIntegrationSettingsRoute
+import de.mm20.launcher2.ui.settings.feed.FeedSettingsRoute
 import de.mm20.launcher2.ui.settings.localsend.LocalSendSettingsRoute
 import de.mm20.launcher2.ui.settings.media.MediaIntegrationSettingsRoute
 import de.mm20.launcher2.ui.settings.nextcloud.NextcloudSettingsRoute
@@ -48,15 +48,13 @@ fun IntegrationsSettingsScreen() {
                         backStack.add(MediaIntegrationSettingsRoute)
                     }
                 )
-                if (FeatureFlags.feed) {
-                    Preference(
-                        title = stringResource(R.string.preference_feed_integration),
-                        icon = R.drawable.news_24px,
-                        onClick = {
-                            backStack.add(FeedIntegrationSettingsRoute)
-                        }
-                    )
-                }
+                Preference(
+                    title = stringResource(R.string.preference_feed_integration),
+                    icon = R.drawable.news_24px,
+                    onClick = {
+                        backStack.add(FeedSettingsRoute)
+                    }
+                )
             }
         }
         item {

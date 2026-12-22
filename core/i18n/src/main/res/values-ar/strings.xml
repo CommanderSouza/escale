@@ -876,7 +876,6 @@
     <string name="missing_permission_tasks_search_settings">يتطلب إذن الوصول للبحث في المهام</string>
     <string name="music_widget_interactive_progress_bar">شريط التقدم القابل للتفاعل</string>
     <string name="new_theme_name">(بدون اسم)</string>
-    <string name="no_feed_providers">لم يتم تثبيت تطبيقات الأخبار</string>
     <string name="poi_category_climbing_gym">صالة تسلق جبال</string>
     <string name="poi_category_hackerspace">مختبر حاسوب</string>
     <string name="poi_category_stationery">محل أدوات مكتبية</string>
@@ -884,7 +883,6 @@
     <string name="preference_breezyweather_integration_description">Breezy Weather تطبيق طقس مجاني ومفتوح المصدر. إن وُجد، يمكنه إمداد %1$s ببيانات الطقس.</string>
     <string name="preference_breezyweather_integration_instructions">لتفعيل Breezy Weather كموفر الطقس:\n\n1. اذهب إلى Breezy Weather &gt; الإعدادات &gt; الأدوات &gt; تفعيل %1$s\n\n2. اختر Breezy Weather من إعدادات الطقس في %1$s</string>
     <string name="preference_category_enabled_plugins">مفعلة</string>
-    <string name="preference_category_feed_provider">مصدر الأخبار</string>
     <string name="preference_category_installed_plugins">مثبتة</string>
     <string name="preference_clock_widget_monospaced">أرقام متساوية المسافة</string>
     <string name="preference_clockwidget_dock_rows">عدد الصفوف</string>

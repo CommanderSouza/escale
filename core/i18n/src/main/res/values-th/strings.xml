@@ -871,9 +871,7 @@
     <string name="preference_smartspacer_enable">เปิดใช้งานการเชื่อมต่อกับ Smartspacer</string>
     <string name="preference_launch_smartspacer_app">เปิด Smartspacer</string>
     <string name="preference_feed_integration">ฟีด</string>
-    <string name="preference_category_feed_provider">ผู้ให้บริการฟีด</string>
     <string name="preference_feed_enable_summary">ปัดไปทางขวาบนหน้าจอหลักเพื่อเปิดฟีด</string>
-    <string name="no_feed_providers">ยังไม่ไ่ด้ติดตั้งผู้ให้บริการฟีดใด</string>
     <string name="search_query_private_space">พื้นที่ส่วนตัว</string>
     <string name="search_action_private_space_lock">ล็อกพื้นที่ส่วนตัว</string>
     <string name="search_action_private_space_unlock">ปลดล็อกพื้นที่ส่วนตัว</string>

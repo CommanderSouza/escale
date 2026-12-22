@@ -71,8 +71,12 @@ import de.mm20.launcher2.ui.settings.easteregg.EasterEggSettingsRoute
 import de.mm20.launcher2.ui.settings.easteregg.EasterEggSettingsScreen
 import de.mm20.launcher2.ui.settings.favorites.FavoritesSettingsRoute
 import de.mm20.launcher2.ui.settings.favorites.FavoritesSettingsScreen
-import de.mm20.launcher2.ui.settings.feed.FeedIntegrationSettingsRoute
-import de.mm20.launcher2.ui.settings.feed.FeedIntegrationSettingsScreen
+import de.mm20.launcher2.ui.settings.feed.FeedSettingsRoute
+import de.mm20.launcher2.ui.settings.feed.FeedSettingsScreen
+import de.mm20.launcher2.ui.settings.feed.SubscriptionRoute
+import de.mm20.launcher2.ui.settings.feed.SubscriptionScreen
+import de.mm20.launcher2.ui.settings.feed.SubscriptionsRoute
+import de.mm20.launcher2.ui.settings.feed.SubscriptionsScreen
 import de.mm20.launcher2.ui.settings.filesearch.FileSearchSettingsRoute
 import de.mm20.launcher2.ui.settings.filesearch.FileSearchSettingsScreen
 import de.mm20.launcher2.ui.settings.filterbar.FilterBarSettingsRoute
@@ -334,8 +338,14 @@ class SettingsActivity : BaseActivity() {
             entry<SmartspacerSettingsRoute> {
                 SmartspacerSettingsScreen()
             }
-            entry<FeedIntegrationSettingsRoute> {
-                FeedIntegrationSettingsScreen()
+            entry<FeedSettingsRoute> {
+                FeedSettingsScreen()
+            }
+            entry<SubscriptionsRoute> {
+                SubscriptionsScreen()
+            }
+            entry<SubscriptionRoute> {
+                SubscriptionScreen(it.url)
             }
         }
 
@@ -414,6 +424,8 @@ class SettingsActivity : BaseActivity() {
             ROUTE_WEATHER_INTEGRATION -> WeatherIntegrationSettingsRoute
             ROUTE_MEDIA_INTEGRATION -> MediaIntegrationSettingsRoute
             ROUTE_LOCALSEND -> LocalSendSettingsRoute
+            ROUTE_FEED -> FeedSettingsRoute
+            ROUTE_SUBSCRIPTIONS -> SubscriptionsRoute
             ROUTE_SEARCH_ACTIONS -> SearchActionsSettingsRoute
             ROUTE_HIDDEN_ITEMS -> HiddenItemsSettingsRoute
             ROUTE_CRASH_REPORT if (intent.hasExtra(EXTRA_CRASH_REPORT_PATH)) -> {
@@ -428,6 +440,8 @@ class SettingsActivity : BaseActivity() {
         const val EXTRA_ROUTE = "de.mm20.launcher2.settings.ROUTE"
         const val ROUTE_WEATHER_INTEGRATION = "settings/integrations/weather"
         const val ROUTE_MEDIA_INTEGRATION = "settings/integrations/media"
+        const val ROUTE_FEED = "settings/integrations/feed"
+        const val ROUTE_SUBSCRIPTIONS = "settings/integrations/feed/subscriptions"
         const val ROUTE_LOCALSEND = "settings/integrations/localsend"
         const val ROUTE_SEARCH_ACTIONS = "settings/search/searchactions"
         const val ROUTE_HIDDEN_ITEMS = "settings/search/hiddenitems"

@@ -798,7 +798,6 @@
         <item quantity="other">+%1$d tarefas inacabadas</item>
     </plurals>
     <string name="preference_tasks_integration_description">Tasks é um aplicativo gratuito e open source de lista de tarefas e lembretes. Se instalado, %1$s poderá exibir e procurar suas tarefas do aplicativo Tasks.</string>
-    <string name="no_feed_providers">Nenhum provedor de feed instalado</string>
     <string name="preference_contacts_call_on_tap">Toque para chamar</string>
     <string name="preference_breezyweather_integration_description">Breezy Weather é um aplicativo de clima gratuito e open source. Se instalado, %1$s poderá usar Breezy Weather como uma fonte de dados para dados de clima.</string>
     <string name="poi_category_optician">Oftalmologista</string>
@@ -910,7 +909,6 @@
     <string name="typo_preview_medium2">Prévia</string>
     <string name="typo_preview_long">Só juíza chata não vê\ncâmera frágil\n1234790</string>
     <string name="preference_search_apps">Aplicativos</string>
-    <string name="preference_category_feed_provider">Provedor de feed</string>
     <string name="preference_feed_enable_summary">Deslize para a direita na tela inicial para abrir o feed</string>
     <string name="preference_launch_smartspacer_app">Abrir o Smartspacer</string>
     <string name="preference_feed_integration">Feed</string>
@@ -1006,4 +1004,73 @@
         <item quantity="many">%1$d arquivos, %2$s</item>
         <item quantity="other">%1$d arquivos, %2$s</item>
     </plurals>
+
+    <!-- Feed -->
+    <string name="feed_empty">Adicione os sites que você gosta de ler, e as notícias deles aparecem aqui.</string>
+    <string name="feed_add_feeds">Adicionar feeds</string>
+    <string name="feed_nothing_new">Nada novo para ler</string>
+    <string name="feed_refresh">Buscar novos artigos</string>
+    <string name="feed_all">Todos</string>
+    <string name="feed_saved">Salvos</string>
+    <string name="feed_saved_none">Os artigos que você salvar ficam aqui</string>
+    <string name="feed_like">Mais como este</string>
+    <string name="feed_dislike">Menos como este</string>
+    <string name="feed_save">Salvar para depois</string>
+    <string name="feed_unsave">Remover dos salvos</string>
+    <string name="feed_offline">Não foi possível conectar</string>
+    <plurals name="feed_similar">
+        <item quantity="one">%1$d artigo parecido</item>
+        <item quantity="many">%1$d artigos parecidos</item>
+        <item quantity="other">%1$d artigos parecidos</item>
+    </plurals>
+    <string name="reader_open_page">Abrir a página</string>
+    <string name="reader_no_article">Esta página não tem um artigo que o leitor possa mostrar.</string>
+    <string name="reader_no_connection">Não foi possível conectar, e este artigo não foi guardado para ler offline.</string>
+    <string name="preference_feeds">Feeds</string>
+    <plurals name="preference_feeds_summary">
+        <item quantity="one">%1$d feed</item>
+        <item quantity="many">%1$d feeds</item>
+        <item quantity="other">%1$d feeds</item>
+    </plurals>
+    <string name="preference_feed_category_reading">Leitura</string>
+    <string name="preference_feed_taste">Melhores primeiro</string>
+    <string name="preference_feed_taste_summary">Ordena os artigos pelo que você abre, gosta e não gosta. Senão, os mais novos vêm primeiro.</string>
+    <string name="preference_feed_group">Agrupar artigos parecidos</string>
+    <string name="preference_feed_group_summary">Um cartão por notícia, mesmo quando vários feeds a contam</string>
+    <string name="preference_feed_reader">Modo leitor</string>
+    <string name="preference_feed_reader_summary">Mostra só o artigo. Senão, a página abre no navegador.</string>
+    <string name="preference_feed_category_updates">Atualizações</string>
+    <string name="preference_feed_background">Buscar em segundo plano</string>
+    <string name="preference_feed_background_summary">A cada três horas</string>
+    <string name="preference_feed_offline">Ler offline</string>
+    <string name="preference_feed_offline_summary">Guarda as páginas dos primeiros 20 artigos</string>
+    <string name="preference_feed_unmetered">Só no Wi-Fi</string>
+    <string name="preference_feed_unmetered_summary">Não busca pelos dados móveis, a menos que você peça</string>
+    <string name="preference_feed_category_cards">Cartões acima dos artigos</string>
+    <string name="preference_feed_learning">Aprendizado</string>
+    <string name="preference_feed_learning_progress">%1$d de %2$d artigos até haver o bastante para ordenar</string>
+    <string name="preference_feed_learning_ready">Aprendeu com %1$d abertos ou curtidos e %2$d não curtidos. Tudo fica neste aparelho.</string>
+    <string name="preference_feed_forget">Recomeçar o aprendizado</string>
+    <string name="preference_feed_forget_confirm">O Escale esquece o que você gosta de ler. Os feeds e os artigos salvos ficam.</string>
+    <string name="feeds_add">Adicionar um feed</string>
+    <string name="feeds_add_hint">Endereço de um site ou feed</string>
+    <string name="feeds_not_found">Nenhum feed foi encontrado ali</string>
+    <string name="feeds_import">Importar de um arquivo</string>
+    <string name="feeds_import_summary">OPML, ou um backup do Nunti</string>
+    <string name="feeds_import_failed">Este arquivo não tem feeds</string>
+    <plurals name="feeds_imported">
+        <item quantity="one">%1$d feed novo</item>
+        <item quantity="many">%1$d feeds novos</item>
+        <item quantity="other">%1$d feeds novos</item>
+    </plurals>
+    <string name="feeds_export">Exportar como OPML</string>
+    <string name="feeds_error">A última busca falhou: %1$s</string>
+    <string name="feed_name">Nome</string>
+    <string name="feed_address">Endereço</string>
+    <string name="feed_tags">Etiquetas</string>
+    <string name="feed_tags_summary">Separadas por vírgulas. Cada etiqueta filtra a página do feed.</string>
+    <string name="feed_hide">Ocultar artigos com</string>
+    <string name="feed_hide_summary">Palavras separadas por vírgulas, ou /expressões regulares/</string>
+    <string name="feed_enabled">Mostrar no feed</string>
+    <string name="feed_images">Imagens</string>
 </resources>

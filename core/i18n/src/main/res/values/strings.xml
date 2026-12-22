@@ -715,9 +715,7 @@
     <string name="preference_smartspacer_enable">Enable Smartspacer integration</string>
     <string name="preference_launch_smartspacer_app">Open Smartspacer</string>
     <string name="preference_feed_integration">Feed</string>
-    <string name="preference_category_feed_provider">Feed provider</string>
     <string name="preference_feed_enable_summary">Swipe right on the home screen to open the feed</string>
-    <string name="no_feed_providers">No feed providers installed</string>
     <string name="preference_contacts_call_on_tap">Tap to call</string>
     <string name="preference_contacts_call_on_tap_summary">Start a call without confirmation when tapping a phone number</string>
     <!-- Used in an info banner if a specific feature requires a Nextcloud account -->
@@ -1207,4 +1205,70 @@
         <item quantity="one">%1$d file, %2$s</item>
         <item quantity="other">%1$d files, %2$s</item>
     </plurals>
+
+    <!-- Feed -->
+    <string name="feed_empty">Add the sites you like to read, and their news shows up here.</string>
+    <string name="feed_add_feeds">Add feeds</string>
+    <string name="feed_nothing_new">Nothing new to read</string>
+    <string name="feed_refresh">Fetch new articles</string>
+    <string name="feed_all">All</string>
+    <string name="feed_saved">Saved</string>
+    <string name="feed_saved_none">Articles you save are kept here</string>
+    <string name="feed_like">More like this</string>
+    <string name="feed_dislike">Less like this</string>
+    <string name="feed_save">Save for later</string>
+    <string name="feed_unsave">Remove from saved</string>
+    <string name="feed_offline">Could not connect</string>
+    <plurals name="feed_similar">
+        <item quantity="one">%1$d similar article</item>
+        <item quantity="other">%1$d similar articles</item>
+    </plurals>
+    <string name="reader_open_page">Open the page</string>
+    <string name="reader_no_article">This page has no article the reader can show.</string>
+    <string name="reader_no_connection">Could not connect, and this article was not kept for reading offline.</string>
+    <string name="preference_feeds">Feeds</string>
+    <plurals name="preference_feeds_summary">
+        <item quantity="one">%1$d feed</item>
+        <item quantity="other">%1$d feeds</item>
+    </plurals>
+    <string name="preference_feed_category_reading">Reading</string>
+    <string name="preference_feed_taste">Best first</string>
+    <string name="preference_feed_taste_summary">Order articles by what you open, like and dislike. Otherwise the newest come first.</string>
+    <string name="preference_feed_group">Group similar articles</string>
+    <string name="preference_feed_group_summary">One card for each story, also when several feeds tell it</string>
+    <string name="preference_feed_reader">Reader view</string>
+    <string name="preference_feed_reader_summary">Show only the article. Otherwise its page opens in the browser.</string>
+    <string name="preference_feed_category_updates">Updates</string>
+    <string name="preference_feed_background">Fetch in the background</string>
+    <string name="preference_feed_background_summary">Every three hours</string>
+    <string name="preference_feed_offline">Read offline</string>
+    <string name="preference_feed_offline_summary">Keep the pages of the first 20 articles</string>
+    <string name="preference_feed_unmetered">Only on Wi-Fi</string>
+    <string name="preference_feed_unmetered_summary">Do not fetch over mobile data, unless you ask</string>
+    <string name="preference_feed_category_cards">Cards above the articles</string>
+    <string name="preference_feed_learning">Learning</string>
+    <string name="preference_feed_learning_progress">%1$d of %2$d articles until there is enough to order by</string>
+    <string name="preference_feed_learning_ready">Learned from %1$d opened or liked and %2$d disliked. All of it stays on this device.</string>
+    <string name="preference_feed_forget">Start learning again</string>
+    <string name="preference_feed_forget_confirm">Escale forgets what you like to read. Feeds and saved articles stay.</string>
+    <string name="feeds_add">Add a feed</string>
+    <string name="feeds_add_hint">Address of a site or feed</string>
+    <string name="feeds_not_found">No feed was found there</string>
+    <string name="feeds_import">Import from a file</string>
+    <string name="feeds_import_summary">OPML, or a Nunti backup</string>
+    <string name="feeds_import_failed">This file has no feeds</string>
+    <plurals name="feeds_imported">
+        <item quantity="one">%1$d new feed</item>
+        <item quantity="other">%1$d new feeds</item>
+    </plurals>
+    <string name="feeds_export">Export as OPML</string>
+    <string name="feeds_error">Last fetch failed: %1$s</string>
+    <string name="feed_name">Name</string>
+    <string name="feed_address">Address</string>
+    <string name="feed_tags">Tags</string>
+    <string name="feed_tags_summary">Separated by commas. Each tag filters the feed page.</string>
+    <string name="feed_hide">Hide articles with</string>
+    <string name="feed_hide_summary">Words separated by commas, or /regular expressions/</string>
+    <string name="feed_enabled">Show in the feed</string>
+    <string name="feed_images">Pictures</string>
 </resources>

@@ -1056,9 +1056,7 @@
     <string name="preference_smartspacer_enable">Smartspacer entegrasyonunu etkinleştir</string>
     <string name="preference_launch_smartspacer_app">Smartspacer\'ı aç</string>
     <string name="preference_feed_integration">Akış</string>
-    <string name="preference_category_feed_provider">Akış sağlayıcısı</string>
     <string name="preference_feed_enable_summary">Akışı açmak için ana ekranda sağa kaydırın</string>
-    <string name="no_feed_providers">Yüklü akış sağlayıcısı yok</string>
     <string name="tag_icon_customicon">Simge</string>
     <string name="tag_icon_emoji">Emoji</string>
     <string name="gesture_action_feed">Akış</string>
