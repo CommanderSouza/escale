@@ -928,7 +928,7 @@
     <string name="preference_transliteration">Transliteração preferida</string>
     <string name="tag_icon_emoji">Emoji</string>
 
-    <!-- Companion apps: Carnet, Tirelire, Navette and Coffret -->
+    <!-- Companion apps: Carnet, Tirelire, Navette, Coffret and Gallery -->
     <string name="vault_copy_password">Copiar senha</string>
     <string name="vault_copy_user">Copiar nome de usuário</string>
     <string name="vault_copy_code">Copiar código único</string>
@@ -937,6 +937,14 @@
     <string name="vault_failed">O Coffret não conseguiu copiar</string>
     <string name="widget_name_recent_notes">Notas recentes</string>
     <string name="widget_name_month">Orçamento do mês</string>
+    <string name="widget_name_recent_photos">Fotos recentes</string>
+    <string name="photos_none">Nenhuma foto ainda</string>
+    <string name="photos_locked">A Galeria está bloqueada, então as fotos ficam lá</string>
+    <plurals name="photo_count">
+        <item quantity="one">%d item</item>
+        <item quantity="many">%d itens</item>
+        <item quantity="other">%d itens</item>
+    </plurals>
     <string name="widget_name_sync">Estado da sincronização</string>
     <string name="companion_missing">%1$s não está instalado</string>
     <string name="companion_silent">%1$s não respondeu. Está atualizado?</string>

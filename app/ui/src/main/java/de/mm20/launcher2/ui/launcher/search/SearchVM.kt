@@ -53,7 +53,9 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.koin.core.component.KoinComponent
+import local.escale.integrations.Album
 import local.escale.integrations.Note
+import local.escale.integrations.Photo
 import local.escale.integrations.VaultEntry
 import org.koin.core.component.inject
 import kotlin.sequences.distinctBy
@@ -110,6 +112,8 @@ class SearchVM : ViewModel(), KoinComponent {
     val articleResults = mutableStateListOf<Article>()
     val websiteResults = mutableStateListOf<Website>()
     val noteResults = mutableStateListOf<Note>()
+    val photoResults = mutableStateListOf<Photo>()
+    val albumResults = mutableStateListOf<Album>()
     val vaultResults = mutableStateListOf<VaultEntry>()
     val calculatorResults = mutableStateListOf<Calculator>()
     val unitConverterResults = mutableStateListOf<UnitConverter>()
@@ -283,9 +287,11 @@ class SearchVM : ViewModel(), KoinComponent {
                             ?.filterNot { hiddenKeys.contains(it.key) }
                             ?.applyRanking(query)
                         )
+                        // Gallery's photos have a place of their own
+                        val photoPaths = results.photos?.photos.orEmpty().mapTo(mutableSetOf()) { it.path }
                         fileResults.updateItems(
                             results.files
-                            ?.filterNot { hiddenKeys.contains(it.key) }
+                            ?.filterNot { hiddenKeys.contains(it.key) || it.path in photoPaths }
                             ?.applyRanking(query)
                         )
 
@@ -317,6 +323,8 @@ class SearchVM : ViewModel(), KoinComponent {
                             results.websites?.applyRanking(query)
                         )
                         noteResults.updateItems(results.notes)
+                        photoResults.updateItems(results.photos?.photos)
+                        albumResults.updateItems(results.photos?.albums)
                         vaultResults.updateItems(results.vault)
                         calculatorResults.updateItems(results.calculators)
                         unitConverterResults.updateItems(results.unitConverters)

@@ -48,9 +48,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -303,254 +301,246 @@ fun WidgetPickerSheet(
         val appWidgetGroups by viewModel.appWidgetGroups.collectAsState(emptyList())
         val expandAllGroups by viewModel.expandAllGroups.collectAsState(false)
 
-        val colorSurface = MaterialTheme.colorScheme.surfaceContainerLow
-
         val query by viewModel.searchQuery.collectAsState("")
 
         val builtIn by viewModel.builtInWidgets.collectAsState(emptyList())
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(
-                start = 16.dp,
-                end = 16.dp,
-                bottom = WindowInsets.navigationBars.asPaddingValues()
-                    .calculateBottomPadding() + 16.dp
-            ),
-            verticalArrangement = Arrangement.spacedBy(1.dp),
-        ) {
-            stickyHeader {
-                DockedSearchBar(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .drawBehind {
-                            drawRect(
-                                brush = Brush.verticalGradient(
-                                    0.5f to colorSurface,
-                                    0.5f to colorSurface.copy(alpha = 0f),
-                                )
-                            )
-                        }
-                        .padding(bottom = 16.dp),
-                    expanded = false,
-                    onExpandedChange = {},
-                    inputField = {
-                        SearchBarDefaults.InputField(
-                            leadingIcon = {
-                                Icon(
-                                    painterResource(R.drawable.search_24px),
-                                    contentDescription = null
-                                )
-                            },
-                            trailingIcon = {
-                                if (query.isNotEmpty()) {
-                                    IconButton(
-                                        modifier = Modifier.offset(16.dp),
-                                        onClick = { viewModel.search("") }
-                                    ) {
-                                        Icon(painterResource(R.drawable.close_24px), null)
-                                    }
-                                }
-                            },
-                            onSearch = {},
-                            expanded = false,
-                            onExpandedChange = {},
-                            query = query,
-                            onQueryChange = {
-                                viewModel.search(it)
-                            },
-                            placeholder = {
-                                Text(stringResource(R.string.search_bar_placeholder))
-                            },
-                        )
-                    }
-                ) {
-                }
-            }
-            if (includeBuiltinWidgets) {
-                itemsIndexed(builtIn) { i, it ->
-                    val shape = when {
-                        builtIn.size == 1 -> singleShape
-                        i == 0 -> topShape
-                        i == builtIn.lastIndex -> bottomShape
-                        else -> middleShape
-                    }
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(shape)
-                            .background(
-                                MaterialTheme.colorScheme.surfaceBright,
-                            )
-                            .clickable {
-                                val id = UUID.randomUUID()
-                                val widget = when (it.type) {
-                                    WeatherWidget.Type -> WeatherWidget(id)
-                                    CalendarWidget.Type -> CalendarWidget(id)
-                                    MusicWidget.Type -> MusicWidget(id)
-                                    AppsWidget.Type -> AppsWidget(id)
-                                    NotesWidget.Type -> NotesWidget(id)
-                                    else -> CompanionWidget(id, CompanionWidget.Kind.of(it.type) ?: return@clickable)
-                                }
-                                onWidgetSelected(widget)
-                                onDismiss()
-                            }
-                            .padding(16.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(16.dp)
-                    ) {
-                        Icon(
-                            painter =
-                                painterResource(
-                                    when (it.type) {
-                                        WeatherWidget.Type -> R.drawable.light_mode_24px
-                                        CalendarWidget.Type -> R.drawable.today_24px
-                                        MusicWidget.Type -> R.drawable.music_note_24px
-                                        AppsWidget.Type -> R.drawable.apps_24px
-                                        NotesWidget.Type -> R.drawable.sticky_note_2_24px
-                                        CompanionWidget.Kind.Notes.type -> R.drawable.notes_24px
-                                        CompanionWidget.Kind.Month.type -> R.drawable.savings_24px
-                                        CompanionWidget.Kind.Sync.type -> R.drawable.sync_24px
-                                        else -> R.drawable.widgets_24px
-                                    }
-                                ),
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                        )
-                        Text(
-                            text = it.label,
-                            style = MaterialTheme.typography.titleMedium
-                        )
-                    }
-                }
-            }
-            for (group in appWidgetGroups) {
-                val expanded = viewModel.expandedGroup.value == group.packageName || expandAllGroups
-                item(
-                    key = group.packageName,
-                ) {
-                    val shape by animateShapeAsState(
-                        if (expanded && group.widgets.isNotEmpty()) topShape else singleShape
-                    )
-                    val icon = remember(group.packageName) {
-                        try {
-                            context.packageManager.getApplicationIcon(group.packageName)
-                        } catch (e: PackageManager.NameNotFoundException) {
-                            null
-                        }
-                    }
-                    Row(
-                        modifier = Modifier
-                            .padding(top = 7.dp)
-                            .clip(shape)
-                            .background(MaterialTheme.colorScheme.surfaceBright)
-                            .clickable(enabled = !expandAllGroups) {
-                                viewModel.toggleGroup(group.packageName)
-                            }
-                            .padding(horizontal = 16.dp, vertical = 16.dp)
-                            .animateItem(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(16.dp)
-                    ) {
-                        AsyncImage(
-                            model = ImageRequest.Builder(context).data(icon).crossfade(false).build(),
-                            contentDescription = null,
-                            modifier = Modifier
-                                .size(24.dp),
-
-                        )
-                        Text(
-                            modifier = Modifier.weight(1f),
-                            text = group.appName,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            style = MaterialTheme.typography.titleMedium
-                        )
-                        val rotate by animateFloatAsState(
-                            if (expanded) 180f else 0f, label = "expandIcon"
-                        )
-                        if (!expandAllGroups) {
+        Column(Modifier.fillMaxSize()) {
+            // Not in the list, which would scroll to it at each letter and drag the sheet along
+            DockedSearchBar(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+                expanded = false,
+                onExpandedChange = {},
+                inputField = {
+                    SearchBarDefaults.InputField(
+                        leadingIcon = {
                             Icon(
-                                modifier = Modifier.rotate(rotate),
-                                painter = painterResource(R.drawable.keyboard_arrow_down_24px),
+                                painterResource(R.drawable.search_24px),
                                 contentDescription = null
                             )
+                        },
+                        trailingIcon = {
+                            if (query.isNotEmpty()) {
+                                IconButton(
+                                    modifier = Modifier.offset(16.dp),
+                                    onClick = { viewModel.search("") }
+                                ) {
+                                    Icon(painterResource(R.drawable.close_24px), null)
+                                }
+                            }
+                        },
+                        onSearch = {},
+                        expanded = false,
+                        onExpandedChange = {},
+                        query = query,
+                        onQueryChange = {
+                            viewModel.search(it)
+                        },
+                        placeholder = {
+                            Text(stringResource(R.string.search_bar_placeholder))
+                        },
+                    )
+                }
+            ) {
+            }
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(
+                    start = 16.dp,
+                    end = 16.dp,
+                    bottom = WindowInsets.navigationBars.asPaddingValues()
+                        .calculateBottomPadding() + 16.dp
+                ),
+                verticalArrangement = Arrangement.spacedBy(1.dp),
+            ) {
+                if (includeBuiltinWidgets) {
+                    itemsIndexed(builtIn) { i, it ->
+                        val shape = when {
+                            builtIn.size == 1 -> singleShape
+                            i == 0 -> topShape
+                            i == builtIn.lastIndex -> bottomShape
+                            else -> middleShape
+                        }
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(shape)
+                                .background(
+                                    MaterialTheme.colorScheme.surfaceBright,
+                                )
+                                .clickable {
+                                    val id = UUID.randomUUID()
+                                    val widget = when (it.type) {
+                                        WeatherWidget.Type -> WeatherWidget(id)
+                                        CalendarWidget.Type -> CalendarWidget(id)
+                                        MusicWidget.Type -> MusicWidget(id)
+                                        AppsWidget.Type -> AppsWidget(id)
+                                        NotesWidget.Type -> NotesWidget(id)
+                                        else -> CompanionWidget(id, CompanionWidget.Kind.of(it.type) ?: return@clickable)
+                                    }
+                                    onWidgetSelected(widget)
+                                    onDismiss()
+                                }
+                                .padding(16.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(16.dp)
+                        ) {
+                            Icon(
+                                painter =
+                                    painterResource(
+                                        when (it.type) {
+                                            WeatherWidget.Type -> R.drawable.light_mode_24px
+                                            CalendarWidget.Type -> R.drawable.today_24px
+                                            MusicWidget.Type -> R.drawable.music_note_24px
+                                            AppsWidget.Type -> R.drawable.apps_24px
+                                            NotesWidget.Type -> R.drawable.sticky_note_2_24px
+                                            CompanionWidget.Kind.Notes.type -> R.drawable.notes_24px
+                                            CompanionWidget.Kind.Month.type -> R.drawable.savings_24px
+                                            CompanionWidget.Kind.Sync.type -> R.drawable.sync_24px
+                                            CompanionWidget.Kind.Photos.type -> R.drawable.photo_library_24px
+                                            else -> R.drawable.widgets_24px
+                                        }
+                                    ),
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                            )
+                            Text(
+                                text = it.label,
+                                style = MaterialTheme.typography.titleMedium
+                            )
                         }
                     }
                 }
-                if (expanded) {
-                    itemsIndexed(
-                        group.widgets,
-                        key = { _, it -> it }
-                    ) { i, it ->
-                        val shape = if (i == group.widgets.lastIndex) bottomShape else middleShape
-                        val previewImage = remember(it.provider) {
-                            it.loadPreviewImage(context, (160f * density.density).roundToInt())
+                for (group in appWidgetGroups) {
+                    val expanded = viewModel.expandedGroup.value == group.packageName || expandAllGroups
+                    item(
+                        key = group.packageName,
+                    ) {
+                        val shape by animateShapeAsState(
+                            if (expanded && group.widgets.isNotEmpty()) topShape else singleShape
+                        )
+                        val icon = remember(group.packageName) {
+                            try {
+                                context.packageManager.getApplicationIcon(group.packageName)
+                            } catch (e: PackageManager.NameNotFoundException) {
+                                null
+                            }
                         }
-                        val icon = remember(it.provider) {
-                            it.loadIcon(context, (160f * density.density).roundToInt())
-                        }
-                        Column(
+                        Row(
                             modifier = Modifier
-                                .animateItem()
-                                .fillMaxWidth()
+                                .padding(top = 7.dp)
                                 .clip(shape)
                                 .background(MaterialTheme.colorScheme.surfaceBright)
-                                .clickable {
-                                    bindAppWidgetStarter.launch(it)
+                                .clickable(enabled = !expandAllGroups) {
+                                    viewModel.toggleGroup(group.packageName)
                                 }
+                                .padding(horizontal = 16.dp, vertical = 16.dp)
+                                .animateItem(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(16.dp)
                         ) {
-                            if (previewImage != null) {
-                                AsyncImage(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(it.minHeight.dp.coerceIn(60.dp, 200.dp))
-                                        .background(MaterialTheme.colorScheme.surfaceVariant)
-                                        .padding(16.dp),
-                                    model = previewImage, contentDescription = null
+                            AsyncImage(
+                                model = ImageRequest.Builder(context).data(icon).crossfade(false).build(),
+                                contentDescription = null,
+                                modifier = Modifier
+                                    .size(24.dp),
+
+                            )
+                            Text(
+                                modifier = Modifier.weight(1f),
+                                text = group.appName,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                style = MaterialTheme.typography.titleMedium
+                            )
+                            val rotate by animateFloatAsState(
+                                if (expanded) 180f else 0f, label = "expandIcon"
+                            )
+                            if (!expandAllGroups) {
+                                Icon(
+                                    modifier = Modifier.rotate(rotate),
+                                    painter = painterResource(R.drawable.keyboard_arrow_down_24px),
+                                    contentDescription = null
                                 )
                             }
-
-                            Row(
-                                modifier = Modifier.padding(16.dp),
-                                verticalAlignment = Alignment.CenterVertically
+                        }
+                    }
+                    if (expanded) {
+                        itemsIndexed(
+                            group.widgets,
+                            key = { _, it -> it }
+                        ) { i, it ->
+                            val shape = if (i == group.widgets.lastIndex) bottomShape else middleShape
+                            val previewImage = remember(it.provider) {
+                                it.loadPreviewImage(context, (160f * density.density).roundToInt())
+                            }
+                            val icon = remember(it.provider) {
+                                it.loadIcon(context, (160f * density.density).roundToInt())
+                            }
+                            Column(
+                                modifier = Modifier
+                                    .animateItem()
+                                    .fillMaxWidth()
+                                    .clip(shape)
+                                    .background(MaterialTheme.colorScheme.surfaceBright)
+                                    .clickable {
+                                        bindAppWidgetStarter.launch(it)
+                                    }
                             ) {
-                                AsyncImage(
-                                    model = icon,
-                                    contentDescription = null,
-                                    modifier = Modifier
-                                        .padding(end = 16.dp)
-                                        .size(24.dp)
-                                )
-                                Column(
-                                    modifier = Modifier.weight(1f)
-                                ) {
-                                    Text(
-                                        text = it.loadLabel(context.packageManager),
-                                        style = MaterialTheme.typography.titleSmall,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
+                                if (previewImage != null) {
+                                    AsyncImage(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .height(it.minHeight.dp.coerceIn(60.dp, 200.dp))
+                                            .background(MaterialTheme.colorScheme.surfaceVariant)
+                                            .padding(16.dp),
+                                        model = previewImage, contentDescription = null
                                     )
-                                    if (isAtLeastApiLevel(31)) {
-                                        val description = it.loadDescription(context)
-                                        if (!description.isNullOrBlank()) {
-                                            Text(description.toString(),
-                                                style = MaterialTheme.typography.bodySmall,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                                            )
+                                }
+
+                                Row(
+                                    modifier = Modifier.padding(16.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    AsyncImage(
+                                        model = icon,
+                                        contentDescription = null,
+                                        modifier = Modifier
+                                            .padding(end = 16.dp)
+                                            .size(24.dp)
+                                    )
+                                    Column(
+                                        modifier = Modifier.weight(1f)
+                                    ) {
+                                        Text(
+                                            text = it.loadLabel(context.packageManager),
+                                            style = MaterialTheme.typography.titleSmall,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                        )
+                                        if (isAtLeastApiLevel(31)) {
+                                            val description = it.loadDescription(context)
+                                            if (!description.isNullOrBlank()) {
+                                                Text(description.toString(),
+                                                    style = MaterialTheme.typography.bodySmall,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                                )
+                                            }
                                         }
                                     }
-                                }
-                                if (it.profile != Process.myUserHandle()) {
-                                    Icon(
-                                        modifier = Modifier
-                                            .padding(start = 16.dp)
-                                            .size(24.dp)
-                                            .clip(CircleShape)
-                                            .background(MaterialTheme.colorScheme.tertiaryContainer)
-                                            .padding(4.dp),
-                                        painter = painterResource(R.drawable.enterprise_24px),
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.onTertiaryContainer
-                                    )
+                                    if (it.profile != Process.myUserHandle()) {
+                                        Icon(
+                                            modifier = Modifier
+                                                .padding(start = 16.dp)
+                                                .size(24.dp)
+                                                .clip(CircleShape)
+                                                .background(MaterialTheme.colorScheme.tertiaryContainer)
+                                                .padding(4.dp),
+                                            painter = painterResource(R.drawable.enterprise_24px),
+                                            contentDescription = null,
+                                            tint = MaterialTheme.colorScheme.onTertiaryContainer
+                                        )
+                                    }
                                 }
                             }
                         }

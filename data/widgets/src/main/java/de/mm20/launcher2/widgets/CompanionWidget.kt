@@ -14,7 +14,8 @@ data class CompanionWidget(
     enum class Kind(val type: String, @StringRes val label: Int) {
         Notes("escale-notes", R.string.widget_name_recent_notes),
         Month("escale-month", R.string.widget_name_month),
-        Sync("escale-sync", R.string.widget_name_sync);
+        Sync("escale-sync", R.string.widget_name_sync),
+        Photos("escale-photos", R.string.widget_name_recent_photos);
 
         companion object {
             fun of(type: String) = entries.firstOrNull { it.type == type }

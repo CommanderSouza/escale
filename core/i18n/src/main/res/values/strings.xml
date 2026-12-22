@@ -1130,7 +1130,7 @@
     <string name="hold_to_close">Hold to close</string>
     <string name="release_to_close">Release to close</string>
 
-    <!-- Companion apps: Carnet, Tirelire, Navette and Coffret -->
+    <!-- Companion apps: Carnet, Tirelire, Navette, Coffret and Gallery -->
     <string name="vault_copy_password">Copy password</string>
     <string name="vault_copy_user">Copy user name</string>
     <string name="vault_copy_code">Copy one-time code</string>
@@ -1139,6 +1139,13 @@
     <string name="vault_failed">Coffret could not copy it</string>
     <string name="widget_name_recent_notes">Recent notes</string>
     <string name="widget_name_month">Month budget</string>
+    <string name="widget_name_recent_photos">Recent photos</string>
+    <string name="photos_none">No photos yet</string>
+    <string name="photos_locked">Gallery is locked, so its photos stay there</string>
+    <plurals name="photo_count">
+        <item quantity="one">%d item</item>
+        <item quantity="other">%d items</item>
+    </plurals>
     <string name="widget_name_sync">Sync status</string>
     <string name="companion_missing">%1$s is not installed</string>
     <string name="companion_silent">%1$s did not answer. Is it up to date?</string>

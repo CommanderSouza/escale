@@ -2,10 +2,13 @@ package local.escale.integrations
 
 import android.app.PendingIntent
 import android.content.Intent
+import android.graphics.Bitmap
 import android.os.Bundle
+import android.util.LruCache
 import androidx.core.os.BundleCompat
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flowOf
@@ -62,6 +65,15 @@ data class VaultEntry(val id: String, val name: String, val detail: String, val 
     enum class Part(internal val number: Int) { Password(1), User(2), Code(4) }
 }
 
+/** A photo or video in Gallery; [added] is in ms. */
+data class Photo(val id: String, val path: String, val name: String, val video: Boolean, val added: Long)
+
+/** A folder in Gallery; [cover] is the id of its newest photo. */
+data class Album(val path: String, val name: String, val cover: String, val count: Int)
+
+/** Photos and folders; nothing while Gallery is [locked] as a whole. */
+data class Photos(val photos: List<Photo>, val albums: List<Album>, val locked: Boolean = false)
+
 sealed interface CopyResult {
     data object Copied : CopyResult
 
@@ -80,7 +92,7 @@ data class SyncStatus(val online: Boolean, val folders: List<SyncFolder>) {
     val troubled get() = failed.firstOrNull() ?: folders.firstOrNull { it.conflicts > 0 }
 }
 
-/** Notes, the month, sync and the vault, from Carnet, Tirelire, Navette and Coffret. */
+/** Notes, the month, sync, the vault and photos, from Carnet, Tirelire, Navette, Coffret and Gallery. */
 class Integrations(val companions: Companions) {
     /**
      * Follows [app]: asks again when it says something changed, when it is installed or removed, and
@@ -120,6 +132,28 @@ class Integrations(val companions: Companions) {
         return BundleCompat.getParcelable(answer, "ask", PendingIntent::class.java)?.let { CopyResult.Ask(it) } ?: CopyResult.Failed
     }
 
+    fun recentPhotos(limit: Int): Flow<Answer<Photos>> = follow(
+        CompanionApp.Gallery, "recent", extras = Bundle().apply { putInt("limit", limit) },
+        // Android says several things about each new photo
+        also = companions.mediaChanges().drop(1).debounce(500),
+        read = ::readPhotos,
+    )
+
+    suspend fun searchPhotos(query: String, limit: Int = 20): Photos? {
+        val found = companions.ask(CompanionApp.Gallery, "search", query, Bundle().apply { putInt("limit", limit) })
+        return (answer(found, ::readPhotos) as? Answer.Ready)?.value
+    }
+
+    private val thumbnails = LruCache<String, Bitmap>(60)
+
+    /** The picture of a photo or video, about [size] pixels wide; null when there is none. */
+    suspend fun thumbnail(id: String, size: Int): Bitmap? {
+        val key = "$id-$size"
+        thumbnails[key]?.let { return it }
+        val answer = companions.ask(CompanionApp.Gallery, "thumbnail", id, Bundle().apply { putInt("size", size) }) ?: return null
+        return BundleCompat.getParcelable(answer, "thumbnail", Bitmap::class.java)?.also { thumbnails.put(key, it) }
+    }
+
     /** The budget of [month] (`YYYY-MM`), or of the current month. */
     fun month(month: String? = null): Flow<Answer<Month>> = follow(CompanionApp.Tirelire, "month", month, read = ::readMonth)
 
@@ -131,6 +165,9 @@ class Integrations(val companions: Companions) {
     fun open(app: CompanionApp): Intent = companions.intent(app, Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
     fun openNote(note: Note): Intent = companions.intent(CompanionApp.Carnet, "local.carnet.action.OPEN").putExtra("path", note.path)
     fun openVault(entry: VaultEntry): Intent = companions.intent(CompanionApp.Coffret, "local.coffret.action.OPEN").putExtra("id", entry.id)
+    fun openPhoto(photo: Photo): Intent = openInGallery(photo.path)
+    fun openAlbum(album: Album): Intent = openInGallery(album.path)
+    private fun openInGallery(path: String) = companions.intent(CompanionApp.Gallery, "local.gallery.action.OPEN").putExtra("path", path)
     fun quickNote(): Intent = companions.intent(CompanionApp.Carnet, "local.carnet.action.CAPTURE")
     fun addPurchase(): Intent = companions.intent(CompanionApp.Tirelire, "local.tirelire.action.ADD")
     fun openMonth(): Intent = companions.intent(CompanionApp.Tirelire, "local.tirelire.action.MONTH")
@@ -160,6 +197,21 @@ class Integrations(val companions: Companions) {
                 VaultEntry.Part.entries.filterTo(mutableSetOf()) { it.number and offers[i] != 0 },
             )
         }
+    }
+
+    private fun readPhotos(b: Bundle): Photos {
+        if (b.getBoolean("locked")) return Photos(emptyList(), emptyList(), locked = true)
+        val paths = b.getStringArray("paths").orEmpty()
+        val names = b.getStringArray("names").orEmpty()
+        val videos = b.getBooleanArray("videos") ?: BooleanArray(0)
+        val added = b.getLongArray("added") ?: LongArray(0)
+        val folderNames = b.getStringArray("folderNames").orEmpty()
+        val covers = b.getStringArray("folderCovers").orEmpty()
+        val counts = b.getIntArray("folderCounts") ?: IntArray(0)
+        return Photos(
+            b.getStringArray("ids").orEmpty().mapIndexed { i, id -> Photo(id, paths[i], names[i], videos[i], added[i]) },
+            b.getStringArray("folderPaths").orEmpty().mapIndexed { i, path -> Album(path, folderNames[i], covers[i], counts[i]) },
+        )
     }
 
     private fun readMonth(b: Bundle) = Month(

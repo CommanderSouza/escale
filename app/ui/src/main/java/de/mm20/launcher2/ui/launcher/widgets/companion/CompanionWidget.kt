@@ -8,6 +8,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
@@ -39,6 +41,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.mm20.launcher2.ktx.tryStartActivity
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.launcher.search.notes.NoteRow
+import de.mm20.launcher2.ui.launcher.search.photos.PhotoTile
 import de.mm20.launcher2.ui.theme.transparency.transparency
 import de.mm20.launcher2.widgets.CompanionWidget
 import kotlinx.coroutines.launch
@@ -57,6 +60,7 @@ fun CompanionWidget(widget: CompanionWidget) {
             CompanionWidget.Kind.Notes -> NotesContent()
             CompanionWidget.Kind.Month -> MonthContent()
             CompanionWidget.Kind.Sync -> SyncContent()
+            CompanionWidget.Kind.Photos -> PhotosContent()
         }
     }
 }
@@ -235,7 +239,28 @@ private fun folderState(folder: SyncFolder, online: Boolean): String = when {
     else -> stringResource(R.string.sync_up_to_date_since, DateUtils.getRelativeTimeSpanString(folder.lastSync).toString())
 }
 
-// The parts the three share.
+@Composable
+private fun PhotosContent() {
+    val integrations: Integrations = koinInject()
+    val photos by remember { integrations.recentPhotos(PHOTO_COLUMNS * 2) }.collectAsStateWithLifecycle(null)
+    Header(stringResource(R.string.widget_name_recent_photos)) { OpenApp(CompanionApp.Gallery) }
+    WhenReady(photos, CompanionApp.Gallery) { shown ->
+        if (shown.photos.isEmpty()) {
+            Tile { Hint(stringResource(if (shown.locked) R.string.photos_locked else R.string.photos_none)) }
+            return@WhenReady
+        }
+        Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            for (row in shown.photos.chunked(PHOTO_COLUMNS)) Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                for (photo in row) PhotoTile(photo, Modifier.weight(1f).aspectRatio(1f))
+                repeat(PHOTO_COLUMNS - row.size) { Spacer(Modifier.weight(1f)) }
+            }
+        }
+    }
+}
+
+private const val PHOTO_COLUMNS = 4
+
+// The parts they share.
 
 @Composable
 private fun Header(title: String, actions: @Composable () -> Unit) {

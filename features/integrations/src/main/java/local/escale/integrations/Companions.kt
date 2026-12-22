@@ -10,6 +10,7 @@ import android.database.ContentObserver
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.provider.MediaStore
 import android.util.Log
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -60,7 +61,9 @@ class Companions(private val context: Context) {
     fun isInstalled(app: CompanionApp): Boolean {
         val name = packageOf(app)
         val packages = context.packageManager
+        val enabled = runCatching { packages.getApplicationInfo(name, 0).enabled }.getOrDefault(false)
         return when {
+            !enabled -> false
             debug -> packages.checkSignatures(context.packageName, name) == PackageManager.SIGNATURE_MATCH
             // Older systems cannot check a certificate this way, and the apps need a newer one anyway.
             Build.VERSION.SDK_INT < Build.VERSION_CODES.P -> false
@@ -86,16 +89,21 @@ class Companions(private val context: Context) {
     }
 
     /** Emits at once, and again whenever [app] says that what it shares has changed. */
-    internal fun changes(app: CompanionApp): Flow<Unit> = callbackFlow {
+    internal fun changes(app: CompanionApp): Flow<Unit> = changes(Uri.parse("content://${authority(app)}"))
+
+    /** The same for the photos and videos on the device, which change without Gallery running. */
+    internal fun mediaChanges(): Flow<Unit> = changes(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, MediaStore.Video.Media.EXTERNAL_CONTENT_URI)
+
+    private fun changes(vararg uris: Uri): Flow<Unit> = callbackFlow {
         val observer = object : ContentObserver(null) {
             override fun onChange(selfChange: Boolean) {
                 trySend(Unit)
             }
         }
         try {
-            context.contentResolver.registerContentObserver(Uri.parse("content://${authority(app)}"), true, observer)
+            for (uri in uris) context.contentResolver.registerContentObserver(uri, true, observer)
         } catch (e: SecurityException) {
-            Log.w("Escale", "${app.name} has no provider for Escale", e) // an older version of the app
+            Log.w("Escale", "Nothing to follow at ${uris.first()}", e) // an older version of the app
         }
         trySend(Unit)
         awaitClose { context.contentResolver.unregisterContentObserver(observer) }

@@ -4,12 +4,15 @@ Escale is a search-first Android launcher. It is a fork of
 [Kvaesitso](https://github.com/MM2-0/Kvaesitso), made into the hub of a small family of
 apps: [Carnet](https://git.disroot.org/souzaricardo/carnet-android) (notes),
 [Tirelire](https://git.disroot.org/souzaricardo/tirelire-android) (budget),
-[Coffret](https://git.disroot.org/souzaricardo/coffret-android) (passwords) and
+[Coffret](https://git.disroot.org/souzaricardo/coffret-android) (passwords),
+[Gallery](https://git.disroot.org/souzaricardo/gallery-android) (photos and videos) and
 [Navette](https://git.disroot.org/souzaricardo/navette-android) (WebDAV sync). It also builds
 in the things those apps leave to others: a news feed, calendar and contact sync, and LocalSend.
 
+<img src="docs/screenshot.png" alt="Escale: the home screen, and a search with a note and photos" width="620">
+
 **Status: phase 6, the last one planned.** The launcher is forked from Kvaesitso 1.42.2 and rebranded. Navette, Carnet,
-Tirelire and Coffret follow its palette and roundness ([the contract](docs/theme-contract.md)) and show up in its
+Tirelire, Coffret and Gallery follow its palette and roundness ([the contract](docs/theme-contract.md)) and show up in its
 search and widgets ([integrations](docs/integrations.md)). [LocalSend](docs/localsend.md), the
 [feed](docs/feed.md), [calendar and contact sync](docs/dav.md),
 [network shares](docs/shares.md), the [notification light](docs/light.md) and a
@@ -46,6 +49,7 @@ search and widgets ([integrations](docs/integrations.md)). [LocalSend](docs/loca
   - Tirelire: a month-summary widget.
   - Navette: sync status, "Sync now" and conflicts.
   - Coffret: passwords in search. A tap copies one, and Escale never sees it.
+  - Gallery: photos and folders in search, a recent-photos widget.
 - **One theme for every app.** Escale publishes its palette and a roundness setting, where 0
   means square corners, and the family's apps follow them. Without Escale, they keep the
   device's dynamic colours.
@@ -61,7 +65,7 @@ Each phase ends in a release.
    (`local.escale.android.theme`) with the colour roles and the corner size, plus a
    `local.escale.THEME_CHANGED` broadcast. Each app carries one small client file,
    `EscaleTheme.kt`.
-2. **Integrations.** Carnet, Tirelire, Navette and Coffret each expose a small provider. Escale checks
+2. **Integrations.** Carnet, Tirelire, Navette, Coffret and Gallery each expose a small provider. Escale checks
    each app's signing certificate before trusting it. LocalSend gets its own module and
    service.
 3. **Feed.** The left page, its feeds, offline cache, reader and ranking.

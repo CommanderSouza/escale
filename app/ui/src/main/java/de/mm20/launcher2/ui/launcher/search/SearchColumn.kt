@@ -52,6 +52,7 @@ import de.mm20.launcher2.ui.launcher.search.favorites.SearchFavoritesVM
 import de.mm20.launcher2.ui.launcher.search.files.FileResults
 import de.mm20.launcher2.ui.launcher.search.filters.SearchFilters
 import de.mm20.launcher2.ui.launcher.search.notes.NoteResults
+import de.mm20.launcher2.ui.launcher.search.photos.PhotoResults
 import de.mm20.launcher2.ui.launcher.search.vault.VaultResults
 import de.mm20.launcher2.ui.launcher.search.location.LocationResults
 import de.mm20.launcher2.ui.launcher.search.shortcut.ShortcutResults
@@ -103,6 +104,8 @@ fun SearchColumn(
     val unitConverter = viewModel.unitConverterResults
     val calculator = viewModel.calculatorResults
     val notes = viewModel.noteResults
+    val photos = viewModel.photoResults
+    val albums = viewModel.albumResults
     val vault = viewModel.vaultResults
     val wikipedia = viewModel.articleResults
     val locations = viewModel.locationResults
@@ -300,6 +303,12 @@ fun SearchColumn(
 
                     NoteResults(
                         notes = notes,
+                        reverse = reverse,
+                    )
+
+                    PhotoResults(
+                        photos = photos,
+                        albums = albums,
                         reverse = reverse,
                     )
 
