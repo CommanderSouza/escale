@@ -164,6 +164,9 @@ data class LauncherSettingsData internal constructor(
     val gesturesLongPress: GestureAction = GestureAction.NoAction,
     val gesturesHomeButton: GestureAction = GestureAction.NoAction,
 
+    /** What opens when Escale is the assistant: a package, or null for the search. */
+    val assistantApp: String? = null,
+
     val animationsCharging: Boolean = true,
 
     val stateTagsMultiline: Boolean = false,

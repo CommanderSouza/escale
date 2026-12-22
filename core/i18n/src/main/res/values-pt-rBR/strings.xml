@@ -1162,6 +1162,16 @@
     <string name="shares_problem_not_found">Essa pasta não existe</string>
     <string name="shares_problem_other">O computador respondeu com um erro</string>
     <string name="accessibility_service_description">Bloqueia a tela, abre o menu de energia e os apps recentes por gestos e desenha a luz de notificação na tela sempre ativa. Não lê a tela.</string>
+    <string name="assistant_name">Assistente</string>
+    <string name="assistant_power_button">Botão liga/desliga</string>
+    <string name="assistant_system">Assistente digital do Android</string>
+    <string name="assistant_system_summary">Escolha o Escale aqui para usar o app abaixo</string>
+    <string name="assistant_system_none">Nenhum. Escolha o Escale aqui para usar o app abaixo</string>
+    <string name="assistant_opens">O Escale abre</string>
+    <string name="assistant_opens_search">A própria busca</string>
+    <string name="assistant_ask">Barra de busca</string>
+    <string name="assistant_ask_app">Perguntar ao %1$s</string>
+    <string name="assistant_ask_summary">Envia o que você digitou</string>
     <string name="light_name">Luz de notificação</string>
     <string name="light_needs_listener">O Escale precisa de acesso às notificações para saber quando acender. O texto delas não é lido para isso.</string>
     <string name="light_needs_accessibility">Só um serviço de acessibilidade pode desenhar na tela sempre ativa. Ative o do Escale.</string>

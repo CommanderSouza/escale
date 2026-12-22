@@ -10,7 +10,7 @@ class CustomIntentAction(
     val query: String,
     private val queryKey: String?,
     private val queryTemplate: String? = null,
-    private val baseIntent: Intent,
+    val baseIntent: Intent,
     override val icon: SearchActionIcon = SearchActionIcon.Custom,
     override val iconColor: Int = 1,
     override val customIcon: String? = null,

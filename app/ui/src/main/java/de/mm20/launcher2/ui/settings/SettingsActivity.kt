@@ -105,6 +105,8 @@ import de.mm20.launcher2.ui.settings.integrations.IntegrationsSettingsRoute
 import de.mm20.launcher2.ui.settings.integrations.IntegrationsSettingsScreen
 import de.mm20.launcher2.ui.settings.license.LicenseRoute
 import de.mm20.launcher2.ui.settings.license.LicenseScreen
+import de.mm20.launcher2.ui.settings.assistant.AssistantSettingsRoute
+import de.mm20.launcher2.ui.settings.assistant.AssistantSettingsScreen
 import de.mm20.launcher2.ui.settings.light.LightAppsRoute
 import de.mm20.launcher2.ui.settings.light.LightAppsScreen
 import de.mm20.launcher2.ui.settings.light.LightSettingsRoute
@@ -362,6 +364,9 @@ class SettingsActivity : BaseActivity() {
             }
             entry<CalendarSubscriptionRoute> {
                 CalendarSubscriptionScreen(it.id)
+            }
+            entry<AssistantSettingsRoute> {
+                AssistantSettingsScreen()
             }
             entry<LightSettingsRoute> {
                 if (Build.VERSION.SDK_INT >= 31) LightSettingsScreen()

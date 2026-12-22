@@ -28,6 +28,8 @@ search and widgets ([integrations](docs/integrations.md)). [LocalSend](docs/loca
   Android's own calendar and contacts.
 - **Network shares built in.** Folders on a computer in your network (SMB) appear in the Files app
   and wherever an app opens or saves a file.
+- **Claude, or another assistant.** Holding the power button opens it, and the search bar can hand it
+  what you typed ([how](docs/user-guide/integrations/assistant.md)).
 - **A notification light.** A ring, a dot or another shape on the always-on display, in the colour
   of the app that has something new.
 - **LocalSend built in.** A Kotlin implementation of the

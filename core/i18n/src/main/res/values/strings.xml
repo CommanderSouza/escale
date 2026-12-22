@@ -1358,6 +1358,16 @@
     <string name="shares_problem_not_found">There is no such folder</string>
     <string name="shares_problem_other">The computer answered with an error</string>
     <string name="accessibility_service_description">Locks the screen, opens the power menu and the recent apps for gestures, and draws the notification light on the always-on display. It does not read the screen.</string>
+    <string name="assistant_name">Assistant</string>
+    <string name="assistant_power_button">Power button</string>
+    <string name="assistant_system">Android’s digital assistant</string>
+    <string name="assistant_system_summary">Choose Escale here to use the app below</string>
+    <string name="assistant_system_none">None. Choose Escale here to use the app below</string>
+    <string name="assistant_opens">Escale opens</string>
+    <string name="assistant_opens_search">Its search</string>
+    <string name="assistant_ask">Search bar</string>
+    <string name="assistant_ask_app">Ask %1$s</string>
+    <string name="assistant_ask_summary">Hands over what you typed</string>
     <string name="light_name">Notification light</string>
     <string name="light_needs_listener">Escale needs access to notifications to know when to light up. Their text is not read for this.</string>
     <string name="light_needs_accessibility">Only an accessibility service may draw on the always-on display. Turn on Escale’s.</string>

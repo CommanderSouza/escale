@@ -51,6 +51,16 @@
             android:theme="@style/AssistantTheme"
             android:windowSoftInputMode="stateHidden|adjustResize"
             android:enableOnBackInvokedCallback="true">
+        </activity>
+
+        <!-- Android's assistant, held power button included: opens the app chosen for that -->
+        <activity
+            android:name=".assistant.AssistGatewayActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay">
             <intent-filter>
                 <action android:name="android.intent.action.ASSIST" />
                 <category android:name="android.intent.category.DEFAULT" />

@@ -22,9 +22,11 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import de.mm20.launcher2.searchactions.actions.AppSearchAction
+import de.mm20.launcher2.searchactions.actions.CustomIntentAction
 import de.mm20.launcher2.searchactions.actions.SearchAction
 import de.mm20.launcher2.searchactions.actions.SearchActionIcon
 import de.mm20.launcher2.searchactions.builders.AppSearchActionBuilder
+import de.mm20.launcher2.searchactions.builders.CustomIntentActionBuilder
 import de.mm20.launcher2.searchactions.builders.CustomizableSearchActionBuilder
 import de.mm20.launcher2.ui.R
 import kotlinx.coroutines.Dispatchers
@@ -86,7 +88,7 @@ fun SearchActionIcon(action: SearchAction, size: Dp = 20.dp) {
         icon = action.icon,
         color = action.iconColor,
         customIcon = action.customIcon,
-        componentName = (action as? AppSearchAction)?.baseIntent?.component,
+        componentName = ((action as? AppSearchAction)?.baseIntent ?: (action as? CustomIntentAction)?.baseIntent)?.component,
         size = size,
     )
 }
@@ -97,7 +99,7 @@ fun SearchActionIcon(builder: CustomizableSearchActionBuilder, size: Dp = 20.dp)
         icon = builder.icon,
         color = builder.iconColor,
         customIcon = builder.customIcon,
-        componentName = (builder as? AppSearchActionBuilder)?.baseIntent?.component,
+        componentName = ((builder as? AppSearchActionBuilder)?.baseIntent ?: (builder as? CustomIntentActionBuilder)?.baseIntent)?.component,
         size = size,
     )
 }
