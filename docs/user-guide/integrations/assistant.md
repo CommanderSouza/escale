@@ -15,8 +15,9 @@ Escale then starts the app itself. If the app is uninstalled, Escale's own searc
 You can also choose the assistant directly in Android and leave Escale out. An assistant that draws
 over the screen only does so that way; through Escale its app opens.
 
-If holding the button does nothing, look at **Android's digital assistant** first: Android may clear
-that choice when the assistant's app is updated.
+If an assistant chosen directly in Android stops answering the button, Android has lost half of the
+setting, as can happen when the assistant is updated. Choose **None** as the digital assistant, then
+the app again. With Escale in between this does not happen.
 
 ## Search bar
 
