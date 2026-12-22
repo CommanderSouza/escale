@@ -41,6 +41,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -69,6 +70,7 @@ import de.mm20.launcher2.widgets.AppWidget
 import de.mm20.launcher2.widgets.AppWidgetConfig
 import de.mm20.launcher2.widgets.AppsWidget
 import de.mm20.launcher2.widgets.CalendarWidget
+import de.mm20.launcher2.widgets.CompanionWidget
 import de.mm20.launcher2.widgets.MusicWidget
 import de.mm20.launcher2.widgets.NotesWidget
 import de.mm20.launcher2.widgets.WeatherWidget
@@ -273,6 +275,7 @@ fun WidgetPickerSheet(
         val context = LocalContext.current
         val density = LocalDensity.current
         val viewModel: WidgetPickerSheetVM = viewModel(factory = WidgetPickerSheetVM.Factory)
+        LaunchedEffect(Unit) { viewModel.search("") } // not the search from the last time it was open
 
         val bindAppWidgetStarter =
             rememberLauncherForActivityResult(BindAndConfigureAppWidgetContract(density)) {
@@ -386,7 +389,7 @@ fun WidgetPickerSheet(
                                     MusicWidget.Type -> MusicWidget(id)
                                     AppsWidget.Type -> AppsWidget(id)
                                     NotesWidget.Type -> NotesWidget(id)
-                                    else -> return@clickable
+                                    else -> CompanionWidget(id, CompanionWidget.Kind.of(it.type) ?: return@clickable)
                                 }
                                 onWidgetSelected(widget)
                                 onDismiss()
@@ -404,6 +407,9 @@ fun WidgetPickerSheet(
                                         MusicWidget.Type -> R.drawable.music_note_24px
                                         AppsWidget.Type -> R.drawable.apps_24px
                                         NotesWidget.Type -> R.drawable.sticky_note_2_24px
+                                        CompanionWidget.Kind.Notes.type -> R.drawable.notes_24px
+                                        CompanionWidget.Kind.Month.type -> R.drawable.savings_24px
+                                        CompanionWidget.Kind.Sync.type -> R.drawable.sync_24px
                                         else -> R.drawable.widgets_24px
                                     }
                                 ),

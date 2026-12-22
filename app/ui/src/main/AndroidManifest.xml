@@ -89,6 +89,22 @@
                 <data android:mimeType="application/vnd.de.mm20.launcher2.theme" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".localsend.ShareActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:icon="@drawable/devices_24px"
+            android:label="@string/localsend_name"
+            android:taskAffinity="${applicationId}.localsend"
+            android:theme="@style/DialogTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity>
     </application>
 
 </manifest>

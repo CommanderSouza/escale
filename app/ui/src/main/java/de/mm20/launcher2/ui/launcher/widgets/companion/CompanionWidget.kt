@@ -1,0 +1,297 @@
+package de.mm20.launcher2.ui.launcher.widgets.companion
+
+import android.content.Intent
+import android.text.format.DateUtils
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import de.mm20.launcher2.ktx.tryStartActivity
+import de.mm20.launcher2.ui.R
+import de.mm20.launcher2.ui.launcher.search.notes.NoteRow
+import de.mm20.launcher2.ui.theme.transparency.transparency
+import de.mm20.launcher2.widgets.CompanionWidget
+import kotlinx.coroutines.launch
+import local.escale.integrations.Answer
+import local.escale.integrations.CompanionApp
+import local.escale.integrations.Integrations
+import local.escale.integrations.SyncFolder
+import org.koin.compose.koinInject
+import java.time.YearMonth
+import java.time.format.DateTimeFormatter
+
+@Composable
+fun CompanionWidget(widget: CompanionWidget) {
+    Column(modifier = Modifier.padding(8.dp)) {
+        when (widget.kind) {
+            CompanionWidget.Kind.Notes -> NotesContent()
+            CompanionWidget.Kind.Month -> MonthContent()
+            CompanionWidget.Kind.Sync -> SyncContent()
+        }
+    }
+}
+
+@Composable
+private fun NotesContent() {
+    val integrations: Integrations = koinInject()
+    val notes by remember { integrations.recentNotes(5) }.collectAsStateWithLifecycle(null)
+    Header(stringResource(R.string.widget_name_recent_notes)) {
+        Action(R.drawable.add_24px, stringResource(R.string.notes_quick_note), integrations.quickNote())
+        OpenApp(CompanionApp.Carnet)
+    }
+    WhenReady(notes, CompanionApp.Carnet) { list ->
+        Tile {
+            if (list.isEmpty()) Hint(stringResource(R.string.notes_none))
+            for (note in list) NoteRow(note, Modifier.padding(horizontal = 12.dp, vertical = 8.dp))
+        }
+    }
+}
+
+@Composable
+private fun MonthContent() {
+    val integrations: Integrations = koinInject()
+    val context = LocalContext.current
+    // Null follows the current month.
+    var chosen by rememberSaveable { mutableStateOf<String?>(null) }
+    val answer by remember(chosen) { integrations.month(chosen) }.collectAsStateWithLifecycle(null)
+    // The month before stays while the next one is read, so the card does not jump.
+    var shown by remember { mutableStateOf(answer) }
+    if (answer != null) shown = answer
+    val month = (shown as? Answer.Ready)?.value
+
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        IconButton(enabled = month != null, onClick = { chosen = month?.previous }) {
+            Icon(painterResource(R.drawable.chevron_backward_24px), stringResource(R.string.month_previous))
+        }
+        TextButton(modifier = Modifier.weight(1f), onClick = { chosen = null }) {
+            Text(
+                month?.let { monthName(it.month) } ?: stringResource(R.string.widget_name_month),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        IconButton(enabled = month != null, onClick = { chosen = month?.next }) {
+            Icon(painterResource(R.drawable.chevron_forward_24px), stringResource(R.string.month_next))
+        }
+        Action(R.drawable.add_24px, stringResource(R.string.month_add_purchase), integrations.addPurchase())
+        OpenApp(CompanionApp.Tirelire)
+    }
+    WhenReady(shown, CompanionApp.Tirelire) {
+        val amounts = it.amounts
+        val open = { context.tryStartActivity(integrations.openMonth()); Unit }
+        if (amounts == null) {
+            Tile(onClick = open) { Hint(stringResource(R.string.month_none)) }
+            return@WhenReady
+        }
+        Tile(onClick = open) {
+            Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
+                Amount(R.string.month_in, amounts["in"])
+                for ((key, label) in inParts) Amount(label, amounts[key], part = true)
+                Amount(R.string.month_out, amounts["out"], Modifier.padding(top = 8.dp))
+                for ((key, label) in outParts) Amount(label, amounts[key], part = true)
+            }
+        }
+        Tile(color = MaterialTheme.colorScheme.primary, onClick = open) {
+            Amount(
+                R.string.month_free, amounts["free"], Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                style = MaterialTheme.typography.titleMedium,
+            )
+        }
+    }
+}
+
+private val inParts = listOf(
+    "carry" to R.string.month_carry, "pay" to R.string.month_pay,
+    "income" to R.string.month_income, "repayments" to R.string.month_repayments,
+)
+private val outParts = listOf("bills" to R.string.month_bills, "cards" to R.string.month_cards, "oneoffs" to R.string.month_oneoffs)
+
+/** `December`, with the year when it is not this one. */
+private fun monthName(month: String): String {
+    val ym = YearMonth.parse(month)
+    val pattern = if (ym.year == YearMonth.now().year) "LLLL" else "LLLL yyyy"
+    return ym.format(DateTimeFormatter.ofPattern(pattern)).replaceFirstChar { it.uppercase() }
+}
+
+@Composable
+private fun Amount(
+    @StringRes label: Int,
+    amount: String?,
+    modifier: Modifier = Modifier,
+    part: Boolean = false,
+    style: TextStyle = if (part) MaterialTheme.typography.bodySmall else MaterialTheme.typography.titleSmall,
+) {
+    val color = if (part) MaterialTheme.colorScheme.onSurfaceVariant else Color.Unspecified
+    Row(modifier = modifier.fillMaxWidth().padding(start = if (part) 12.dp else 0.dp, top = if (part) 2.dp else 0.dp)) {
+        Text(stringResource(label), Modifier.weight(1f), style = style, color = color, maxLines = 1)
+        Text(amount.orEmpty(), style = style, color = color, maxLines = 1)
+    }
+}
+
+@Composable
+private fun SyncContent() {
+    val integrations: Integrations = koinInject()
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val status by remember { integrations.syncStatus() }.collectAsStateWithLifecycle(null)
+    val ready = (status as? Answer.Ready)?.value
+    Header(stringResource(R.string.widget_name_sync)) {
+        IconButton(
+            enabled = ready != null && !ready.busy && ready.online,
+            onClick = {
+                scope.launch {
+                    // The system may not let Navette start its service from here; opened, it syncs too.
+                    if (!integrations.syncNow()) context.tryStartActivity(integrations.open(CompanionApp.Navette))
+                }
+            },
+        ) { Icon(painterResource(R.drawable.sync_24px), stringResource(R.string.sync_now)) }
+        OpenApp(CompanionApp.Navette)
+    }
+    WhenReady(status, CompanionApp.Navette) { sync ->
+        Tile {
+            if (sync.folders.isEmpty()) Hint(stringResource(R.string.sync_no_folders))
+            for (folder in sync.folders) FolderRow(folder, sync.online) { context.tryStartActivity(integrations.openFolder(folder)) }
+        }
+    }
+}
+
+@Composable
+private fun FolderRow(folder: SyncFolder, online: Boolean, onClick: () -> Unit) {
+    val trouble = folder.failed || folder.conflicts > 0
+    Column(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 12.dp, vertical = 8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            Icon(
+                painterResource(
+                    when {
+                        trouble -> R.drawable.sync_problem_24px
+                        folder.busy -> R.drawable.sync_24px
+                        else -> R.drawable.check_circle_24px
+                    }
+                ),
+                contentDescription = null,
+                tint = if (trouble) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
+            )
+            Column(Modifier.weight(1f)) {
+                Text(folder.name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    folderState(folder, online),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (trouble) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+        if (folder.state == SyncFolder.State.Syncing && folder.total > 0) LinearProgressIndicator(
+            progress = { folder.done.toFloat() / folder.total },
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+        )
+    }
+}
+
+@Composable
+private fun folderState(folder: SyncFolder, online: Boolean): String = when {
+    folder.state == SyncFolder.State.Paused -> stringResource(R.string.sync_paused)
+    folder.state == SyncFolder.State.Listing -> stringResource(R.string.sync_checking)
+    folder.state == SyncFolder.State.Syncing -> stringResource(R.string.sync_progress, folder.done, folder.total)
+    folder.state == SyncFolder.State.Stopped -> stringResource(R.string.sync_stopped)
+    folder.state == SyncFolder.State.Error -> folder.error
+    folder.conflicts > 0 -> pluralStringResource(R.plurals.sync_conflicts, folder.conflicts, folder.conflicts)
+    !online || folder.state == SyncFolder.State.Offline -> stringResource(R.string.sync_offline)
+    folder.lastSync == 0L -> stringResource(R.string.sync_up_to_date)
+    System.currentTimeMillis() - folder.lastSync < DateUtils.MINUTE_IN_MILLIS -> stringResource(R.string.sync_just_now)
+    else -> stringResource(R.string.sync_up_to_date_since, DateUtils.getRelativeTimeSpanString(folder.lastSync).toString())
+}
+
+// The parts the three share.
+
+@Composable
+private fun Header(title: String, actions: @Composable () -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            title,
+            modifier = Modifier.weight(1f).padding(start = 8.dp),
+            style = MaterialTheme.typography.titleMedium,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        actions()
+    }
+}
+
+@Composable
+private fun Action(@DrawableRes icon: Int, label: String, intent: Intent) {
+    val context = LocalContext.current
+    IconButton(onClick = { context.tryStartActivity(intent) }) { Icon(painterResource(icon), label) }
+}
+
+@Composable
+private fun OpenApp(app: CompanionApp) =
+    Action(R.drawable.open_in_new_24px, stringResource(R.string.companion_open, app.name), koinInject<Integrations>().open(app))
+
+@Composable
+private fun Tile(
+    color: Color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = MaterialTheme.transparency.surface),
+    onClick: (() -> Unit)? = null,
+    content: @Composable () -> Unit,
+) {
+    val modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+    val shape = MaterialTheme.shapes.small
+    if (onClick == null) Surface(modifier, shape, color) { Column { content() } }
+    else Surface(onClick, modifier, shape = shape, color = color) { Column { content() } }
+}
+
+@Composable
+private fun Hint(text: String) = Text(
+    text,
+    modifier = Modifier.fillMaxWidth().padding(16.dp),
+    style = MaterialTheme.typography.bodyMedium,
+    color = MaterialTheme.colorScheme.onSurfaceVariant,
+    textAlign = TextAlign.Center,
+)
+
+/** Shows [content] once the app has answered, or what is in the way. */
+@Composable
+private fun <T> WhenReady(answer: Answer<T>?, app: CompanionApp, content: @Composable (T) -> Unit) {
+    val context = LocalContext.current
+    val integrations: Integrations = koinInject()
+    when (answer) {
+        null -> {}
+        is Answer.Ready -> content(answer.value)
+        Answer.Missing -> Tile { Hint(stringResource(R.string.companion_missing, app.name)) }
+        Answer.Silent -> Tile(onClick = { context.tryStartActivity(integrations.open(app)) }) { Hint(stringResource(R.string.companion_silent, app.name)) }
+        Answer.SetUp -> Tile(onClick = { context.tryStartActivity(integrations.open(app)) }) { Hint(stringResource(R.string.companion_set_up, app.name)) }
+    }
+}

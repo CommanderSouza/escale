@@ -8,6 +8,7 @@ import android.os.Build
 import androidx.core.content.getSystemService
 import de.mm20.launcher2.widgets.CalendarWidget
 import de.mm20.launcher2.widgets.AppsWidget
+import de.mm20.launcher2.widgets.CompanionWidget
 import de.mm20.launcher2.widgets.MusicWidget
 import de.mm20.launcher2.widgets.NotesWidget
 import de.mm20.launcher2.widgets.WeatherWidget
@@ -15,14 +16,16 @@ import de.mm20.launcher2.widgets.Widget
 import de.mm20.launcher2.widgets.WidgetRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
+import local.escale.integrations.CompanionApp
+import local.escale.integrations.Companions
 import java.util.UUID
 
 class WidgetsService(
     private val context: Context,
     private val widgetRepository: WidgetRepository,
+    private val companions: Companions,
 ) {
     suspend fun getAppWidgetProviders(): List<AppWidgetProviderInfo> = withContext(Dispatchers.IO) {
         val appWidgetManager = AppWidgetManager.getInstance(context)
@@ -45,7 +48,7 @@ class WidgetsService(
     }
 
     fun getAvailableBuiltInWidgets(): Flow<List<BuiltInWidgetInfo>> {
-        return flowOf(getBuiltInWidgets())
+        return companions.installed.map { getBuiltInWidgets() + getCompanionWidgets(it) }
     }
 
     fun getBuiltInWidgets(): List<BuiltInWidgetInfo> {
@@ -72,6 +75,15 @@ class WidgetsService(
             ),
         )
     }
+
+    /** Widgets of the companion apps that are installed. */
+    private fun getCompanionWidgets(installed: Set<CompanionApp>) = CompanionWidget.Kind.entries.filter {
+        when (it) {
+            CompanionWidget.Kind.Notes -> CompanionApp.Carnet
+            CompanionWidget.Kind.Month -> CompanionApp.Tirelire
+            CompanionWidget.Kind.Sync -> CompanionApp.Navette
+        } in installed
+    }.map { BuiltInWidgetInfo(type = it.type, label = context.getString(it.label)) }
 
     fun addWidget(widget: Widget, position: Int, parentId: UUID? = null) {
         widgetRepository.create(widget, position, parentId)

@@ -56,6 +56,7 @@ dependencies {
     implementation(project(":data:unitconverter"))
     implementation(project(":data:customattrs"))
     implementation(project(":data:search-actions"))
+    api(project(":features:integrations"))
 
     implementation(project(":core:base"))
     implementation(project(":core:preferences"))

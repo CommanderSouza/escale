@@ -1131,4 +1131,80 @@
     <string name="typo_preview_long">The quick brown fox\njumps over 1234790</string>
     <string name="hold_to_close">Hold to close</string>
     <string name="release_to_close">Release to close</string>
+
+    <!-- Companion apps: Carnet, Tirelire and Navette -->
+    <string name="widget_name_recent_notes">Recent notes</string>
+    <string name="widget_name_month">Month budget</string>
+    <string name="widget_name_sync">Sync status</string>
+    <string name="companion_missing">%1$s is not installed</string>
+    <string name="companion_silent">%1$s did not answer. Is it up to date?</string>
+    <string name="companion_set_up">Open %1$s to finish setting it up</string>
+    <string name="companion_open">Open %1$s</string>
+    <string name="notes_quick_note">Quick note</string>
+    <string name="notes_none">No notes yet</string>
+    <string name="month_previous">Previous month</string>
+    <string name="month_next">Next month</string>
+    <string name="month_add_purchase">Add purchase</string>
+    <string name="month_none">No budget for this month</string>
+    <string name="month_in">In</string>
+    <string name="month_carry">Carried over</string>
+    <string name="month_pay">Payroll</string>
+    <string name="month_income">Other income</string>
+    <string name="month_repayments">Paid back</string>
+    <string name="month_out">Out</string>
+    <string name="month_bills">Bills</string>
+    <string name="month_cards">Cards</string>
+    <string name="month_oneoffs">One-offs</string>
+    <string name="month_free">Free</string>
+    <string name="sync_now">Sync now</string>
+    <string name="sync_offline">Waiting for the network</string>
+    <string name="sync_checking">Checking for changes</string>
+    <string name="sync_progress">Syncing %1$d of %2$d</string>
+    <string name="sync_up_to_date">Up to date</string>
+    <string name="sync_just_now">Up to date, just now</string>
+    <string name="sync_up_to_date_since">Up to date, %1$s</string>
+    <string name="sync_paused">Paused</string>
+    <string name="sync_stopped">Stopped, needs your decision</string>
+    <string name="sync_no_folders">No folders to sync</string>
+    <string name="sync_needs_attention">%1$s needs attention</string>
+    <plurals name="sync_conflicts">
+        <item quantity="one">%1$d conflict</item>
+        <item quantity="other">%1$d conflicts</item>
+    </plurals>
+
+    <!-- LocalSend -->
+    <string name="localsend_name" translatable="false">LocalSend</string>
+    <string name="localsend_ready">Ready to receive as %1$s</string>
+    <string name="localsend_port_taken">Cannot receive: another app uses port %1$d. Is LocalSend still installed?</string>
+    <string name="localsend_channel_service">LocalSend is on</string>
+    <string name="localsend_channel_questions">Files offered and messages</string>
+    <string name="localsend_channel_transfers">Transfers</string>
+    <string name="localsend_asks">%1$s wants to send</string>
+    <string name="localsend_accept">Accept</string>
+    <string name="localsend_decline">Decline</string>
+    <string name="localsend_receiving">Receiving from %1$s</string>
+    <string name="localsend_received">Received from %1$s</string>
+    <string name="localsend_nothing_received">Nothing arrived from %1$s</string>
+    <string name="localsend_incomplete">%1$s, %2$d missing</string>
+    <string name="localsend_waiting">Waiting for %1$s to accept</string>
+    <string name="localsend_sending">Sending to %1$s</string>
+    <string name="localsend_sent">Sent to %1$s</string>
+    <string name="localsend_declined">%1$s declined</string>
+    <string name="localsend_busy">%1$s is busy with another transfer</string>
+    <string name="localsend_pin">%1$s asks for a PIN, which Escale cannot send</string>
+    <string name="localsend_unreachable">%1$s cannot be reached</string>
+    <string name="localsend_failed">Sending to %1$s failed</string>
+    <string name="localsend_off">LocalSend is off. Turn it on to send files.</string>
+    <string name="localsend_send">Send with LocalSend</string>
+    <string name="localsend_send_to">Send to</string>
+    <string name="localsend_searching">Looking for devices nearby</string>
+    <string name="localsend_nothing_shared">There is nothing here to send</string>
+    <string name="preference_localsend_enable">Receive files</string>
+    <string name="preference_localsend_enable_summary">Other devices on the network can offer files, saved in Downloads once you accept</string>
+    <string name="preference_localsend_alias">Device name</string>
+    <string name="preference_localsend_nearby">Nearby devices</string>
+    <plurals name="localsend_files">
+        <item quantity="one">%1$d file, %2$s</item>
+        <item quantity="other">%1$d files, %2$s</item>
+    </plurals>
 </resources>

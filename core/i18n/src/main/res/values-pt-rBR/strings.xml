@@ -929,4 +929,81 @@
     <string name="create_search_action_title">Nova ação rápida</string>
     <string name="preference_transliteration">Transliteração preferida</string>
     <string name="tag_icon_emoji">Emoji</string>
+
+    <!-- Companion apps: Carnet, Tirelire and Navette -->
+    <string name="widget_name_recent_notes">Notas recentes</string>
+    <string name="widget_name_month">Orçamento do mês</string>
+    <string name="widget_name_sync">Estado da sincronização</string>
+    <string name="companion_missing">%1$s não está instalado</string>
+    <string name="companion_silent">%1$s não respondeu. Está atualizado?</string>
+    <string name="companion_set_up">Abra o %1$s para terminar a configuração</string>
+    <string name="companion_open">Abrir o %1$s</string>
+    <string name="notes_quick_note">Nota rápida</string>
+    <string name="notes_none">Nenhuma nota ainda</string>
+    <string name="month_previous">Mês anterior</string>
+    <string name="month_next">Próximo mês</string>
+    <string name="month_add_purchase">Adicionar compra</string>
+    <string name="month_none">Sem orçamento para este mês</string>
+    <string name="month_in">Entradas</string>
+    <string name="month_carry">Do mês anterior</string>
+    <string name="month_pay">Salário</string>
+    <string name="month_income">Outras entradas</string>
+    <string name="month_repayments">Reembolsos</string>
+    <string name="month_out">Saídas</string>
+    <string name="month_bills">Contas</string>
+    <string name="month_cards">Cartões</string>
+    <string name="month_oneoffs">Avulsos</string>
+    <string name="month_free">Livre</string>
+    <string name="sync_now">Sincronizar agora</string>
+    <string name="sync_offline">Esperando a rede</string>
+    <string name="sync_checking">Procurando mudanças</string>
+    <string name="sync_progress">Sincronizando %1$d de %2$d</string>
+    <string name="sync_up_to_date">Em dia</string>
+    <string name="sync_just_now">Em dia, agora mesmo</string>
+    <string name="sync_up_to_date_since">Em dia, %1$s</string>
+    <string name="sync_paused">Pausado</string>
+    <string name="sync_stopped">Parado, precisa da sua decisão</string>
+    <string name="sync_no_folders">Nenhuma pasta para sincronizar</string>
+    <string name="sync_needs_attention">%1$s precisa de atenção</string>
+    <plurals name="sync_conflicts">
+        <item quantity="one">%1$d conflito</item>
+        <item quantity="many">%1$d conflitos</item>
+        <item quantity="other">%1$d conflitos</item>
+    </plurals>
+
+    <!-- LocalSend -->
+    <string name="localsend_ready">Pronto para receber como %1$s</string>
+    <string name="localsend_port_taken">Não é possível receber: outro app usa a porta %1$d. O LocalSend ainda está instalado?</string>
+    <string name="localsend_channel_service">LocalSend ligado</string>
+    <string name="localsend_channel_questions">Arquivos oferecidos e mensagens</string>
+    <string name="localsend_channel_transfers">Transferências</string>
+    <string name="localsend_asks">%1$s quer enviar</string>
+    <string name="localsend_accept">Aceitar</string>
+    <string name="localsend_decline">Recusar</string>
+    <string name="localsend_receiving">Recebendo de %1$s</string>
+    <string name="localsend_received">Recebido de %1$s</string>
+    <string name="localsend_nothing_received">Nada chegou de %1$s</string>
+    <string name="localsend_incomplete">%1$s, faltando %2$d</string>
+    <string name="localsend_waiting">Esperando %1$s aceitar</string>
+    <string name="localsend_sending">Enviando para %1$s</string>
+    <string name="localsend_sent">Enviado para %1$s</string>
+    <string name="localsend_declined">%1$s recusou</string>
+    <string name="localsend_busy">%1$s está ocupado com outra transferência</string>
+    <string name="localsend_pin">%1$s pede um PIN, que o Escale não sabe enviar</string>
+    <string name="localsend_unreachable">Não foi possível alcançar %1$s</string>
+    <string name="localsend_failed">O envio para %1$s falhou</string>
+    <string name="localsend_off">O LocalSend está desligado. Ligue-o para enviar arquivos.</string>
+    <string name="localsend_send">Enviar com o LocalSend</string>
+    <string name="localsend_send_to">Enviar para</string>
+    <string name="localsend_searching">Procurando dispositivos por perto</string>
+    <string name="localsend_nothing_shared">Não há nada para enviar aqui</string>
+    <string name="preference_localsend_enable">Receber arquivos</string>
+    <string name="preference_localsend_enable_summary">Outros dispositivos da rede podem oferecer arquivos, salvos em Downloads depois que você aceitar</string>
+    <string name="preference_localsend_alias">Nome do dispositivo</string>
+    <string name="preference_localsend_nearby">Dispositivos por perto</string>
+    <plurals name="localsend_files">
+        <item quantity="one">%1$d arquivo, %2$s</item>
+        <item quantity="many">%1$d arquivos, %2$s</item>
+        <item quantity="other">%1$d arquivos, %2$s</item>
+    </plurals>
 </resources>

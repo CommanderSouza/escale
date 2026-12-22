@@ -440,17 +440,20 @@ internal data class LocalFile(
     override val canShare: Boolean
         get() = !isDirectory
 
-    override fun share(context: Context) {
-        val shareIntent = Intent(Intent.ACTION_SEND)
-        shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    override val shareIntent = { context: Context ->
         val uri = FileProvider.getUriForFile(
             context,
             context.applicationContext.packageName + ".fileprovider",
             java.io.File(path)
         )
-        shareIntent.putExtra(Intent.EXTRA_STREAM, uri)
-        shareIntent.type = mimeType
-        context.startActivity(Intent.createChooser(shareIntent, null))
+        Intent(Intent.ACTION_SEND)
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            .putExtra(Intent.EXTRA_STREAM, uri)
+            .setType(mimeType)
+    }
+
+    override fun share(context: Context) {
+        context.startActivity(Intent.createChooser(shareIntent(context), null))
     }
 
     override fun getSerializer(): SearchableSerializer {

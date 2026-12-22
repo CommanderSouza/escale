@@ -1,5 +1,9 @@
 package de.mm20.launcher2.ui.launcher.search.files
 
+import org.koin.compose.koinInject
+import de.mm20.launcher2.ui.localsend.ShareActivity
+import de.mm20.launcher2.preferences.localsend.LocalSendSettings
+import de.mm20.launcher2.ktx.tryStartActivity
 import android.icu.text.DateFormat
 import android.icu.util.ULocale
 import android.text.format.DateUtils
@@ -192,6 +196,19 @@ fun FileItem(
                                 icon = R.drawable.share_24px,
                                 action = {
                                     file.share(context)
+                                }
+                            ))
+                    }
+
+                    val localSend by koinInject<LocalSendSettings>().enabled.collectAsState(false)
+                    val shareIntent = file.shareIntent
+                    if (localSend && file.canShare && shareIntent != null) {
+                        toolbarActions.add(
+                            DefaultToolbarAction(
+                                label = stringResource(R.string.localsend_send),
+                                icon = R.drawable.send_24px,
+                                action = {
+                                    context.tryStartActivity(shareIntent(context).setClass(context, ShareActivity::class.java))
                                 }
                             ))
                     }

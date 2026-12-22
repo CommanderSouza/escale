@@ -53,6 +53,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.koin.core.component.KoinComponent
+import local.escale.integrations.Note
 import org.koin.core.component.inject
 import kotlin.sequences.distinctBy
 
@@ -107,6 +108,7 @@ class SearchVM : ViewModel(), KoinComponent {
     val calendarResults = mutableStateListOf<CalendarEvent>()
     val articleResults = mutableStateListOf<Article>()
     val websiteResults = mutableStateListOf<Website>()
+    val noteResults = mutableStateListOf<Note>()
     val calculatorResults = mutableStateListOf<Calculator>()
     val unitConverterResults = mutableStateListOf<UnitConverter>()
     val searchActionResults = mutableStateListOf<SearchAction>()
@@ -312,6 +314,7 @@ class SearchVM : ViewModel(), KoinComponent {
                         websiteResults.updateItems(
                             results.websites?.applyRanking(query)
                         )
+                        noteResults.updateItems(results.notes)
                         calculatorResults.updateItems(results.calculators)
                         unitConverterResults.updateItems(results.unitConverters)
 

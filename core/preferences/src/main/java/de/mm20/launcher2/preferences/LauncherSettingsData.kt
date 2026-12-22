@@ -227,8 +227,11 @@ data class LauncherSettingsData internal constructor(
      */
     val localeCurrencies: List<String> = emptyList(),
 
-    val feedProviderPackage: String? = null
+    val feedProviderPackage: String? = null,
 
+    val localSendEnabled: Boolean = false,
+    /** The name other devices see; the phone's own when empty. */
+    val localSendAlias: String = "",
 
     ) {
     constructor(

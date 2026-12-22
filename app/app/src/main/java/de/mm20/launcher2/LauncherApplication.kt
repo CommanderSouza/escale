@@ -47,6 +47,9 @@ import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
 import org.koin.core.context.startKoin
 import local.escale.theme.ThemePublisher
+import local.escale.integrations.integrationsModule
+import local.escale.localsend.LocalSend
+import local.escale.localsend.localSendModule
 import local.escale.theme.themeContractModule
 import org.koin.android.ext.android.get
 import org.koin.core.logger.Level
@@ -106,6 +109,8 @@ class LauncherApplication : Application(), CoroutineScope, ImageLoaderFactory {
                     profilesModule,
                     i18nDataModule,
                     feedModule,
+                    integrationsModule,
+                    localSendModule,
                 )
             )
         }

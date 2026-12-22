@@ -27,6 +27,8 @@ include(":core:permissions")
 include(":core:shared")
 include(":core:applock")
 include(":core:theme-contract")
+include(":features:integrations")
+include(":features:localsend")
 
 include(":data:appshortcuts")
 include(":data:customattrs")

@@ -7,9 +7,10 @@ apps: [Carnet](https://git.disroot.org/souzaricardo/carnet-android) (notes),
 [Navette](https://git.disroot.org/souzaricardo/navette-android) (WebDAV sync). It also builds
 in the things those apps leave to others: a news feed, calendar and contact sync, and LocalSend.
 
-**Status: phase 1.** The launcher is forked from Kvaesitso 1.42.2 and rebranded, and Navette, Carnet
-and Tirelire follow its palette and roundness ([the contract](docs/theme-contract.md)). The rest of
-the plan below is still to come.
+**Status: phase 2.** The launcher is forked from Kvaesitso 1.42.2 and rebranded. Navette, Carnet and
+Tirelire follow its palette and roundness ([the contract](docs/theme-contract.md)) and show up in its
+search and widgets ([integrations](docs/integrations.md)), and [LocalSend](docs/localsend.md) is built
+in. The feed and DAV sync are still to come.
 
 ## What it will be
 

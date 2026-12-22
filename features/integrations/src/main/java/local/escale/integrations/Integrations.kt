@@ -1,0 +1,140 @@
+package local.escale.integrations
+
+import android.content.Intent
+import android.os.Bundle
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.merge
+
+/** What a companion app answered. */
+sealed interface Answer<out T> {
+    /** The app is not installed, or is not the real one. */
+    data object Missing : Answer<Nothing>
+
+    /** The app did not answer: too old, or it failed. */
+    data object Silent : Answer<Nothing>
+
+    /** The app has to be opened first, to give it access or choose its folder. */
+    data object SetUp : Answer<Nothing>
+
+    data class Ready<T>(val value: T) : Answer<T>
+}
+
+/** A note in Carnet; [path] is relative to its vault. */
+data class Note(val path: String, val title: String, val excerpt: String, val modified: Long) {
+    /** The folder it is in, or empty at the top of the vault. */
+    val folder: String get() = path.substringBeforeLast('/', "")
+}
+
+/** A month's budget in Tirelire, `YYYY-MM`; [amounts] are ready to show, and null without a budget. */
+data class Month(val month: String, val previous: String, val next: String, val current: Boolean, val amounts: Map<String, String>?)
+
+/** One of Navette's folders. */
+data class SyncFolder(
+    val name: String,
+    val state: State,
+    val error: String,
+    /** When it last finished, in ms; 0 when not since Navette started. */
+    val lastSync: Long,
+    val done: Int,
+    val total: Int,
+    val conflicts: Int,
+) {
+    enum class State { Idle, Listing, Syncing, Error, Stopped, Paused, Offline }
+
+    val busy get() = state == State.Listing || state == State.Syncing
+    val failed get() = state == State.Error || state == State.Stopped
+}
+
+data class SyncStatus(val online: Boolean, val folders: List<SyncFolder>) {
+    val busy get() = folders.any { it.busy }
+    val conflicts get() = folders.sumOf { it.conflicts }
+    val failed get() = folders.filter { it.failed }
+    val lastSync get() = folders.maxOfOrNull { it.lastSync } ?: 0L
+
+    /** The folder to look at first: a failed one, then one with conflicts. */
+    val troubled get() = failed.firstOrNull() ?: folders.firstOrNull { it.conflicts > 0 }
+}
+
+/** Notes, the month and sync, from Carnet, Tirelire and Navette. */
+class Integrations(val companions: Companions) {
+    /**
+     * Follows [app]: asks again when it says something changed, when it is installed or removed, and
+     * whenever [also] emits.
+     */
+    private fun <T> follow(
+        app: CompanionApp, method: String, arg: String? = null, extras: Bundle? = null, also: Flow<*> = emptyFlow<Unit>(),
+        read: (Bundle) -> T,
+    ): Flow<Answer<T>> =
+        companions.installed.map { app in it }.distinctUntilChanged().flatMapLatest { here ->
+            if (!here) flowOf(Answer.Missing)
+            else merge(companions.changes(app), also).conflate().map { answer(companions.ask(app, method, arg, extras), read) }.conflate()
+        }.distinctUntilChanged()
+
+    /** Carnet only hears of its own edits, so this also looks after each of Navette's syncs. */
+    fun recentNotes(limit: Int): Flow<Answer<List<Note>>> = follow(
+        CompanionApp.Carnet, "recent", extras = Bundle().apply { putInt("limit", limit) },
+        also = syncStatus().map { (it as? Answer.Ready)?.value?.lastSync }.distinctUntilChanged().drop(1),
+        read = ::readNotes,
+    )
+
+    suspend fun searchNotes(query: String, limit: Int = 5): List<Note> {
+        val found = companions.ask(CompanionApp.Carnet, "search", query, Bundle().apply { putInt("limit", limit) })
+        return (answer(found, ::readNotes) as? Answer.Ready)?.value.orEmpty()
+    }
+
+    /** The budget of [month] (`YYYY-MM`), or of the current month. */
+    fun month(month: String? = null): Flow<Answer<Month>> = follow(CompanionApp.Tirelire, "month", month, read = ::readMonth)
+
+    fun syncStatus(): Flow<Answer<SyncStatus>> = follow(CompanionApp.Navette, "status", read = ::readSync)
+
+    /** Has Navette check every folder now; false when it has to be opened for that. */
+    suspend fun syncNow(): Boolean = companions.ask(CompanionApp.Navette, "sync")?.getBoolean("started") == true
+
+    fun open(app: CompanionApp): Intent = companions.intent(app, Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+    fun openNote(note: Note): Intent = companions.intent(CompanionApp.Carnet, "local.carnet.action.OPEN").putExtra("path", note.path)
+    fun quickNote(): Intent = companions.intent(CompanionApp.Carnet, "local.carnet.action.CAPTURE")
+    fun addPurchase(): Intent = companions.intent(CompanionApp.Tirelire, "local.tirelire.action.ADD")
+    fun openMonth(): Intent = companions.intent(CompanionApp.Tirelire, "local.tirelire.action.MONTH")
+    fun openFolder(folder: SyncFolder): Intent = companions.intent(CompanionApp.Navette, "local.navette.action.PAIR").putExtra("name", folder.name)
+
+    private fun <T> answer(bundle: Bundle?, read: (Bundle) -> T): Answer<T> = when {
+        bundle == null -> Answer.Silent
+        !bundle.getBoolean("ready") -> Answer.SetUp
+        else -> runCatching { Answer.Ready(read(bundle)) }.getOrDefault(Answer.Silent)
+    }
+
+    private fun readNotes(b: Bundle): List<Note> {
+        val titles = b.getStringArray("titles")!!
+        val excerpts = b.getStringArray("excerpts")!!
+        val modified = b.getLongArray("modified")!!
+        return b.getStringArray("paths")!!.mapIndexed { i, path -> Note(path, titles[i], excerpts[i], modified[i]) }
+    }
+
+    private fun readMonth(b: Bundle) = Month(
+        month = b.getString("month")!!,
+        previous = b.getString("previous")!!,
+        next = b.getString("next")!!,
+        current = b.getBoolean("current"),
+        amounts = b.getBundle("amounts")?.let { a -> a.keySet().associateWith { a.getString(it).orEmpty() } },
+    )
+
+    private fun readSync(b: Bundle): SyncStatus {
+        val states = b.getStringArray("states")!!
+        val errors = b.getStringArray("errors")!!
+        val lastSync = b.getLongArray("lastSync")!!
+        val done = b.getIntArray("done")!!
+        val total = b.getIntArray("total")!!
+        val conflicts = b.getIntArray("conflicts")!!
+        return SyncStatus(b.getBoolean("online"), b.getStringArray("names")!!.mapIndexed { i, name ->
+            val state = SyncFolder.State.entries.firstOrNull { it.name.equals(states[i], ignoreCase = true) } ?: SyncFolder.State.Idle
+            SyncFolder(name, state, errors[i], lastSync[i], done[i], total[i], conflicts[i])
+        })
+    }
+}

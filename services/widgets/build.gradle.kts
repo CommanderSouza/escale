@@ -48,5 +48,6 @@ dependencies {
     implementation(project(":core:base"))
     implementation(project(":core:i18n"))
     implementation(project(":data:widgets"))
+    implementation(project(":features:integrations"))
 
 }

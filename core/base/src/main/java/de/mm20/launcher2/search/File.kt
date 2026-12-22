@@ -1,6 +1,7 @@
 package de.mm20.launcher2.search
 
 import android.content.Context
+import android.content.Intent
 import androidx.core.content.ContextCompat
 import de.mm20.launcher2.base.R
 import de.mm20.launcher2.icons.ColorLayer
@@ -135,6 +136,10 @@ interface File : SavableSearchable {
 
     val isDeletable: Boolean
         get() = false
+
+    /** The share intent itself, to hand to one app without asking which. */
+    val shareIntent: ((Context) -> Intent)?
+        get() = null
 
     val canShare: Boolean
         get() = false

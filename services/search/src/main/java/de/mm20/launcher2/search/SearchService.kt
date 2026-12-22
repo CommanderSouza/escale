@@ -25,6 +25,8 @@ import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.supervisorScope
+import local.escale.integrations.Integrations
+import local.escale.integrations.Note
 
 interface SearchService {
     fun search(
@@ -47,6 +49,7 @@ internal class SearchServiceImpl(
     private val unitConverterRepository: UnitConverterRepository,
     private val calculatorRepository: CalculatorRepository,
     private val websiteRepository: SearchableRepository<Website>,
+    private val integrations: Integrations,
     private val searchActionService: SearchActionService,
     private val customAttributesRepository: CustomAttributesRepository,
     private val profileManager: ProfileManager,
@@ -66,6 +69,7 @@ internal class SearchServiceImpl(
                         contacts = if (filters.contacts) it.contacts else null,
                         calendars = if (filters.events) it.calendars else null,
                         files = if (filters.files) it.files else null,
+                        notes = if (filters.files) it.notes else null,
                         calculators = if (filters.tools) it.calculators else null,
                         unitConverters = if (filters.tools) it.unitConverters else null,
                         websites = if (filters.websites) it.websites else null,
@@ -251,6 +255,10 @@ internal class SearchServiceImpl(
             }
             if (filters.files) {
                 launch {
+                    val notes = if (query.trim().length < 2) emptyList() else integrations.searchNotes(query)
+                    results.update { it.copy(notes = notes) }
+                }
+                launch {
                     fileRepository.search(
                         query,
                         filters.allowNetwork
@@ -321,6 +329,8 @@ data class SearchResults(
     val contacts: List<Contact>? = null,
     val calendars: List<CalendarEvent>? = null,
     val files: List<File>? = null,
+    /** Notes in Carnet; they open there, and cannot be pinned or renamed. */
+    val notes: List<Note>? = null,
     val calculators: List<Calculator>? = null,
     val unitConverters: List<UnitConverter>? = null,
     val websites: List<Website>? = null,

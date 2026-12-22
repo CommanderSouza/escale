@@ -103,6 +103,8 @@ import de.mm20.launcher2.ui.settings.log.LogRoute
 import de.mm20.launcher2.ui.settings.log.LogScreen
 import de.mm20.launcher2.ui.settings.main.MainRoute
 import de.mm20.launcher2.ui.settings.main.MainSettingsScreen
+import de.mm20.launcher2.ui.settings.localsend.LocalSendSettingsRoute
+import de.mm20.launcher2.ui.settings.localsend.LocalSendSettingsScreen
 import de.mm20.launcher2.ui.settings.media.MediaIntegrationSettingsRoute
 import de.mm20.launcher2.ui.settings.media.MediaIntegrationSettingsScreen
 import de.mm20.launcher2.ui.settings.nextcloud.NextcloudSettingsRoute
@@ -247,6 +249,9 @@ class SettingsActivity : BaseActivity() {
             }
             entry<WeatherIntegrationSettingsRoute> {
                 WeatherIntegrationSettingsScreen()
+            }
+            entry<LocalSendSettingsRoute> {
+                LocalSendSettingsScreen()
             }
             entry<MediaIntegrationSettingsRoute> {
                 MediaIntegrationSettingsScreen()
@@ -408,6 +413,7 @@ class SettingsActivity : BaseActivity() {
         return when (routeName) {
             ROUTE_WEATHER_INTEGRATION -> WeatherIntegrationSettingsRoute
             ROUTE_MEDIA_INTEGRATION -> MediaIntegrationSettingsRoute
+            ROUTE_LOCALSEND -> LocalSendSettingsRoute
             ROUTE_SEARCH_ACTIONS -> SearchActionsSettingsRoute
             ROUTE_HIDDEN_ITEMS -> HiddenItemsSettingsRoute
             ROUTE_CRASH_REPORT if (intent.hasExtra(EXTRA_CRASH_REPORT_PATH)) -> {
@@ -422,6 +428,7 @@ class SettingsActivity : BaseActivity() {
         const val EXTRA_ROUTE = "de.mm20.launcher2.settings.ROUTE"
         const val ROUTE_WEATHER_INTEGRATION = "settings/integrations/weather"
         const val ROUTE_MEDIA_INTEGRATION = "settings/integrations/media"
+        const val ROUTE_LOCALSEND = "settings/integrations/localsend"
         const val ROUTE_SEARCH_ACTIONS = "settings/search/searchactions"
         const val ROUTE_HIDDEN_ITEMS = "settings/search/hiddenitems"
         const val ROUTE_CRASH_REPORT = "settings/debug/crashreport"

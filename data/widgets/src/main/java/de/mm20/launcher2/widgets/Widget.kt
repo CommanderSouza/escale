@@ -68,7 +68,7 @@ sealed class Widget {
                     NotesWidget(entity.id, config)
                 }
 
-                else -> null
+                else -> CompanionWidget.Kind.of(entity.type)?.let { CompanionWidget(entity.id, it) }
             }
         }
     }
