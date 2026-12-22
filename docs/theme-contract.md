@@ -13,7 +13,7 @@ How Escale shares its look with the family's apps. Version 1.
 - **Broadcast:** `local.escale.THEME_CHANGED`, sent to each app's package when the theme changes. It
   carries no data: read the provider again.
 - **Client:** `core/theme-contract/client/EscaleTheme.kt`, copied unchanged into Navette, Carnet,
-  Tirelire and Coffret. Gallery, Contacts, Phone and Messages read the provider
+  Tirelire, Coffret and Keyboard. Gallery, Contacts, Phone and Messages read the provider
   through `EscaleLook` in escale-commons, as they are built with views. The client keeps the last theme, so an app draws at once and never waits for the launcher, and
   falls back to the device's dynamic colours when Escale is not installed. Change every copy together.
 
