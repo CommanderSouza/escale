@@ -7,10 +7,10 @@ apps: [Carnet](https://git.disroot.org/souzaricardo/carnet-android) (notes),
 [Navette](https://git.disroot.org/souzaricardo/navette-android) (WebDAV sync). It also builds
 in the things those apps leave to others: a news feed, calendar and contact sync, and LocalSend.
 
-**Status: phase 3.** The launcher is forked from Kvaesitso 1.42.2 and rebranded. Navette, Carnet and
+**Status: phase 4.** The launcher is forked from Kvaesitso 1.42.2 and rebranded. Navette, Carnet and
 Tirelire follow its palette and roundness ([the contract](docs/theme-contract.md)) and show up in its
-search and widgets ([integrations](docs/integrations.md)). [LocalSend](docs/localsend.md) and the
-[feed](docs/feed.md) are built in. DAV sync is still to come.
+search and widgets ([integrations](docs/integrations.md)). [LocalSend](docs/localsend.md), the
+[feed](docs/feed.md) and [calendar and contact sync](docs/dav.md) are built in.
 
 ## What it will be
 
@@ -54,6 +54,10 @@ Each phase ends in a release.
 3. **Feed.** The left page, its feeds, offline cache, reader and ranking.
 4. **DAV sync.** DAVx5's sync code and ICSx5's subscriptions in one module, using Escale's own
    account types. Upstream fixes are brought in by hand.
+5. **Network shares.** SMB shares in Android's file picker, after
+   [CIFS Documents Provider](https://github.com/wa2c/cifs-documents-provider).
+6. **Notification light** on the always-on display, after
+   [AODLed](https://github.com/7Ds7/AODLed).
 
 New work lives in its own modules (`core/theme-contract`, `features/integrations`,
 `features/localsend`, `features/feed`, `features/dav`). Escale goes its own way from
@@ -85,8 +89,11 @@ Thanks to these open source projects:
 - [Readability4J](https://github.com/dankito/Readability4J) (Apache-2.0) and
   [jsoup](https://github.com/jhy/jsoup) (MIT): the reader view and reading feeds.
 - [DAVx5](https://github.com/bitfireAT/davx5-ose) and [ICSx5](https://github.com/bitfireAT/icsx5)
-  by bitfire web engineering (GPL-3.0), with dav4jvm, synctools and cert4android: calendar and
-  contact sync and webcal subscriptions.
+  by bitfire web engineering (GPL-3.0), with synctools and
+  [dav4jvm](https://github.com/bitfireAT/dav4jvm) (MPL-2.0): calendar and contact sync and
+  webcal subscriptions.
+- [iCal4j](https://github.com/ical4j/ical4j) and [ez-vcard](https://github.com/mangstadt/ez-vcard)
+  (BSD): reading and writing calendars and contacts.
 - [LocalSend](https://github.com/localsend/localsend) and its
   [protocol](https://github.com/localsend/protocol) (MIT): nearby file sharing.
 - [Jetpack Compose and Material 3](https://developer.android.com/jetpack/androidx) and

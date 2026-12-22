@@ -150,6 +150,7 @@ dependencies {
     implementation(project(":services:widgets"))
     implementation(project(":services:favorites"))
     implementation(project(":features:feed"))
+    implementation(project(":features:dav"))
     implementation(project(":features:integrations"))
     implementation(project(":features:localsend"))
     implementation(project(":core:devicepose"))

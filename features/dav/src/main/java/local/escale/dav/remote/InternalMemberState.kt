@@ -1,0 +1,28 @@
+/* Adapted from DAVx5 (https://github.com/bitfireAT/davx5-ose), GPL-3.0. Copyright © All Contributors. */
+package local.escale.dav.remote
+
+import local.escale.dav.DavUtils.extractFileName
+import io.ktor.http.Url
+
+/**
+ * State of an internal member ("direct child") that is not a collection of a remote collection.
+ *
+ * @param href  URL of the member
+ * @param eTag  current ETag of the member; `null` if the server didn't send one (violates RFC 4791 5.3.4)
+ */
+internal data class InternalMemberState(
+    val href: Url,
+    val eTag: String?
+) {
+
+    /**
+     * Decoded (unescaped) file name of the member, i.e. the last path segment of [href] with
+     * percent-encoding resolved.
+     *
+     * **Attention:** Because it's decoded, it may contain characters like `/`  that would
+     * otherwise be path separators.
+     */
+    val fileName: String
+        get() = extractFileName(href)
+
+}

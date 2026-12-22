@@ -71,6 +71,13 @@ import de.mm20.launcher2.ui.settings.easteregg.EasterEggSettingsRoute
 import de.mm20.launcher2.ui.settings.easteregg.EasterEggSettingsScreen
 import de.mm20.launcher2.ui.settings.favorites.FavoritesSettingsRoute
 import de.mm20.launcher2.ui.settings.favorites.FavoritesSettingsScreen
+import local.escale.dav.DavAuthenticatorService
+import de.mm20.launcher2.ui.settings.dav.CalendarSubscriptionRoute
+import de.mm20.launcher2.ui.settings.dav.CalendarSubscriptionScreen
+import de.mm20.launcher2.ui.settings.dav.DavAccountRoute
+import de.mm20.launcher2.ui.settings.dav.DavAccountScreen
+import de.mm20.launcher2.ui.settings.dav.DavSettingsRoute
+import de.mm20.launcher2.ui.settings.dav.DavSettingsScreen
 import de.mm20.launcher2.ui.settings.feed.FeedSettingsRoute
 import de.mm20.launcher2.ui.settings.feed.FeedSettingsScreen
 import de.mm20.launcher2.ui.settings.feed.SubscriptionRoute
@@ -338,6 +345,15 @@ class SettingsActivity : BaseActivity() {
             entry<SmartspacerSettingsRoute> {
                 SmartspacerSettingsScreen()
             }
+            entry<DavSettingsRoute> {
+                DavSettingsScreen()
+            }
+            entry<DavAccountRoute> {
+                DavAccountScreen(it.id)
+            }
+            entry<CalendarSubscriptionRoute> {
+                CalendarSubscriptionScreen(it.id)
+            }
             entry<FeedSettingsRoute> {
                 FeedSettingsScreen()
             }
@@ -419,6 +435,7 @@ class SettingsActivity : BaseActivity() {
     }
 
     private fun getStartRoute(intent: Intent): NavKey? {
+        if (intent.action == DavAuthenticatorService.ACTION_SETTINGS) return DavSettingsRoute
         val routeName = intent.getStringExtra(EXTRA_ROUTE) ?: return null
         return when (routeName) {
             ROUTE_WEATHER_INTEGRATION -> WeatherIntegrationSettingsRoute

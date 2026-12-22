@@ -12,6 +12,7 @@ import de.mm20.launcher2.ui.component.preferences.PreferenceCategory
 import de.mm20.launcher2.ui.component.preferences.PreferenceScreen
 import de.mm20.launcher2.ui.locals.LocalBackStack
 import de.mm20.launcher2.ui.settings.breezyweather.BreezyWeatherSettingsRoute
+import de.mm20.launcher2.ui.settings.dav.DavSettingsRoute
 import de.mm20.launcher2.ui.settings.feed.FeedSettingsRoute
 import de.mm20.launcher2.ui.settings.localsend.LocalSendSettingsRoute
 import de.mm20.launcher2.ui.settings.media.MediaIntegrationSettingsRoute
@@ -59,6 +60,13 @@ fun IntegrationsSettingsScreen() {
         }
         item {
             PreferenceCategory {
+                Preference(
+                    title = stringResource(R.string.dav_name),
+                    icon = R.drawable.event_24px,
+                    onClick = {
+                        backStack.add(DavSettingsRoute)
+                    }
+                )
                 Preference(
                     title = stringResource(R.string.localsend_name),
                     icon = R.drawable.devices_24px,

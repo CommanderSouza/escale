@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<account-authenticator xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accountType="@string/ics_account_type"
+    android:icon="@mipmap/ic_launcher"
+    android:label="@string/dav_subscriptions"
+    android:smallIcon="@mipmap/ic_launcher" />

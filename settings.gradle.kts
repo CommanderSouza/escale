@@ -10,6 +10,10 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        // Only for dav4jvm, which is published nowhere else.
+        maven("https://jitpack.io") {
+            content { includeGroup("com.github.bitfireAT") }
+        }
     }
 }
 
@@ -30,6 +34,7 @@ include(":core:theme-contract")
 include(":features:integrations")
 include(":features:localsend")
 include(":features:feed")
+include(":features:dav")
 
 include(":data:appshortcuts")
 include(":data:customattrs")
@@ -62,6 +67,7 @@ include(":libs:material-color-utilities")
 include(":libs:nextcloud")
 include(":libs:owncloud")
 include(":libs:webdav")
+include(":libs:synctools")
 include(":libs:address-formatter")
 include(":services:global-actions")
 include(":services:widgets")

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Never change these: Android ties the accounts, calendars and contacts to them. -->
+    <string name="dav_account_type" translatable="false">local.escale.dav</string>
+    <string name="dav_book_account_type" translatable="false">local.escale.dav.contacts</string>
+    <string name="ics_account_type" translatable="false">local.escale.ics</string>
+</resources>

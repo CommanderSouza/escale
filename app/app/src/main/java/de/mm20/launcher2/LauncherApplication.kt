@@ -32,6 +32,7 @@ import de.mm20.launcher2.locations.locationsModule
 import de.mm20.launcher2.permissions.permissionsModule
 import de.mm20.launcher2.data.plugins.dataPluginsModule
 import de.mm20.launcher2.devicepose.devicePoseModule
+import local.escale.dav.davModule
 import local.escale.feed.feedModule
 import de.mm20.launcher2.plugins.servicesPluginsModule
 import de.mm20.launcher2.preferences.preferencesModule
@@ -108,6 +109,7 @@ class LauncherApplication : Application(), CoroutineScope, ImageLoaderFactory {
                     devicePoseModule,
                     profilesModule,
                     i18nDataModule,
+                    davModule,
                     feedModule,
                     integrationsModule,
                     localSendModule,
