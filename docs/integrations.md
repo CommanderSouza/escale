@@ -1,6 +1,7 @@
 # Integrations
 
-How Escale shows notes from Carnet, the month from Tirelire and sync from Navette.
+How Escale shows notes from Carnet, the month from Tirelire and sync from Navette, and copies from the
+vault in Coffret.
 
 ## Trust
 
@@ -23,13 +24,18 @@ opened first (no storage access, no account).
 | Carnet | `search` | the words; `limit` | `paths`, `titles`, `excerpts` (string arrays), `modified` (ms) |
 | Carnet | `recent` | `limit` | the same, newest first |
 | Tirelire | `month` | `YYYY-MM`, or none for the current month | `month`, `previous`, `next`, `current`, and `amounts` when there is a budget: `in`, `carry`, `pay`, `income`, `repayments`, `out`, `bills`, `cards`, `oneoffs`, `free`, as text ready to show |
+| Coffret | `search` | the words; `limit` | `ids`, `names`, `details` (string arrays), `kinds` (Bitwarden's numbers) and `offers` (what can be copied: 1 password, 2 user name, 4 one-time code, added up) |
+| Coffret | `copy` | the id; `what`, one of those numbers | `done`: Coffret put it on the clipboard. Otherwise `ask`, a `PendingIntent` for the page that unlocks or confirms, then copies |
 | Navette | `status` | | `online`, and per folder `names`, `states`, `errors`, `lastSync` (ms), `done`, `total`, `conflicts` |
 | Navette | `sync` | | `started`: false when Navette has to be opened |
+
+No secret passes through Escale. Coffret's `ready` is false while its vault is locked, unless the user lets it
+share the names then.
 
 An app says its data changed with `notifyChange` on `content://<package>.escale`; Escale asks again.
 
 ## Screens
 
 Explicit intents to `<package>.MainActivity`: `local.carnet.action.OPEN` (extra `path`),
-`local.carnet.action.CAPTURE`, `local.tirelire.action.ADD`, `local.tirelire.action.MONTH`,
+`local.carnet.action.CAPTURE`, `local.coffret.action.OPEN` (extra `id`), `local.tirelire.action.ADD`, `local.tirelire.action.MONTH`,
 `local.navette.action.PAIR` (extra `name`).

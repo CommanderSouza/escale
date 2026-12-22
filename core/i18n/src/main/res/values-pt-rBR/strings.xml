@@ -928,7 +928,13 @@
     <string name="preference_transliteration">Transliteração preferida</string>
     <string name="tag_icon_emoji">Emoji</string>
 
-    <!-- Companion apps: Carnet, Tirelire and Navette -->
+    <!-- Companion apps: Carnet, Tirelire, Navette and Coffret -->
+    <string name="vault_copy_password">Copiar senha</string>
+    <string name="vault_copy_user">Copiar nome de usuário</string>
+    <string name="vault_copy_code">Copiar código único</string>
+    <string name="vault_open">Abrir no Coffret</string>
+    <string name="vault_copied">Copiado por 30 segundos</string>
+    <string name="vault_failed">O Coffret não conseguiu copiar</string>
     <string name="widget_name_recent_notes">Notas recentes</string>
     <string name="widget_name_month">Orçamento do mês</string>
     <string name="widget_name_sync">Estado da sincronização</string>

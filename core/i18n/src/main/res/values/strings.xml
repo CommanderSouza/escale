@@ -1130,7 +1130,13 @@
     <string name="hold_to_close">Hold to close</string>
     <string name="release_to_close">Release to close</string>
 
-    <!-- Companion apps: Carnet, Tirelire and Navette -->
+    <!-- Companion apps: Carnet, Tirelire, Navette and Coffret -->
+    <string name="vault_copy_password">Copy password</string>
+    <string name="vault_copy_user">Copy user name</string>
+    <string name="vault_copy_code">Copy one-time code</string>
+    <string name="vault_open">Open in Coffret</string>
+    <string name="vault_copied">Copied for 30 seconds</string>
+    <string name="vault_failed">Coffret could not copy it</string>
     <string name="widget_name_recent_notes">Recent notes</string>
     <string name="widget_name_month">Month budget</string>
     <string name="widget_name_sync">Sync status</string>

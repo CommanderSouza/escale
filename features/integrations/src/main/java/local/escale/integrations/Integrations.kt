@@ -1,7 +1,9 @@
 package local.escale.integrations
 
+import android.app.PendingIntent
 import android.content.Intent
 import android.os.Bundle
+import androidx.core.os.BundleCompat
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.drop
@@ -52,6 +54,22 @@ data class SyncFolder(
     val failed get() = state == State.Error || state == State.Stopped
 }
 
+/** An item of the vault in Coffret: its name and what can be copied of it, never a secret. */
+data class VaultEntry(val id: String, val name: String, val detail: String, val kind: Kind, val offers: Set<Part>) {
+    /** In the order of Bitwarden's numbers for them. */
+    enum class Kind { Other, Login, Note, Card, Identity, SshKey }
+
+    enum class Part(internal val number: Int) { Password(1), User(2), Code(4) }
+}
+
+sealed interface CopyResult {
+    data object Copied : CopyResult
+
+    /** The vault has to be unlocked or the item confirmed first, on Coffret's [page], which then copies. */
+    data class Ask(val page: PendingIntent) : CopyResult
+    data object Failed : CopyResult
+}
+
 data class SyncStatus(val online: Boolean, val folders: List<SyncFolder>) {
     val busy get() = folders.any { it.busy }
     val conflicts get() = folders.sumOf { it.conflicts }
@@ -62,7 +80,7 @@ data class SyncStatus(val online: Boolean, val folders: List<SyncFolder>) {
     val troubled get() = failed.firstOrNull() ?: folders.firstOrNull { it.conflicts > 0 }
 }
 
-/** Notes, the month and sync, from Carnet, Tirelire and Navette. */
+/** Notes, the month, sync and the vault, from Carnet, Tirelire, Navette and Coffret. */
 class Integrations(val companions: Companions) {
     /**
      * Follows [app]: asks again when it says something changed, when it is installed or removed, and
@@ -89,6 +107,19 @@ class Integrations(val companions: Companions) {
         return (answer(found, ::readNotes) as? Answer.Ready)?.value.orEmpty()
     }
 
+    /** Items of the vault; none while it is locked, unless Coffret may share the names then. */
+    suspend fun searchVault(query: String, limit: Int = 5): List<VaultEntry> {
+        val found = companions.ask(CompanionApp.Coffret, "search", query, Bundle().apply { putInt("limit", limit) })
+        return (answer(found, ::readVault) as? Answer.Ready)?.value.orEmpty()
+    }
+
+    /** Has Coffret put a part of [entry] on the clipboard, which it clears again after a while. */
+    suspend fun copyFromVault(entry: VaultEntry, part: VaultEntry.Part): CopyResult {
+        val answer = companions.ask(CompanionApp.Coffret, "copy", entry.id, Bundle().apply { putInt("what", part.number) }) ?: return CopyResult.Failed
+        if (answer.getBoolean("done")) return CopyResult.Copied
+        return BundleCompat.getParcelable(answer, "ask", PendingIntent::class.java)?.let { CopyResult.Ask(it) } ?: CopyResult.Failed
+    }
+
     /** The budget of [month] (`YYYY-MM`), or of the current month. */
     fun month(month: String? = null): Flow<Answer<Month>> = follow(CompanionApp.Tirelire, "month", month, read = ::readMonth)
 
@@ -99,6 +130,7 @@ class Integrations(val companions: Companions) {
 
     fun open(app: CompanionApp): Intent = companions.intent(app, Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
     fun openNote(note: Note): Intent = companions.intent(CompanionApp.Carnet, "local.carnet.action.OPEN").putExtra("path", note.path)
+    fun openVault(entry: VaultEntry): Intent = companions.intent(CompanionApp.Coffret, "local.coffret.action.OPEN").putExtra("id", entry.id)
     fun quickNote(): Intent = companions.intent(CompanionApp.Carnet, "local.carnet.action.CAPTURE")
     fun addPurchase(): Intent = companions.intent(CompanionApp.Tirelire, "local.tirelire.action.ADD")
     fun openMonth(): Intent = companions.intent(CompanionApp.Tirelire, "local.tirelire.action.MONTH")
@@ -115,6 +147,19 @@ class Integrations(val companions: Companions) {
         val excerpts = b.getStringArray("excerpts")!!
         val modified = b.getLongArray("modified")!!
         return b.getStringArray("paths")!!.mapIndexed { i, path -> Note(path, titles[i], excerpts[i], modified[i]) }
+    }
+
+    private fun readVault(b: Bundle): List<VaultEntry> {
+        val names = b.getStringArray("names")!!
+        val details = b.getStringArray("details")!!
+        val kinds = b.getIntArray("kinds")!!
+        val offers = b.getIntArray("offers")!!
+        return b.getStringArray("ids")!!.mapIndexed { i, id ->
+            VaultEntry(
+                id, names[i], details[i], VaultEntry.Kind.entries.getOrElse(kinds[i]) { VaultEntry.Kind.Other },
+                VaultEntry.Part.entries.filterTo(mutableSetOf()) { it.number and offers[i] != 0 },
+            )
+        }
     }
 
     private fun readMonth(b: Bundle) = Month(

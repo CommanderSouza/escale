@@ -27,6 +27,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.supervisorScope
 import local.escale.integrations.Integrations
 import local.escale.integrations.Note
+import local.escale.integrations.VaultEntry
 
 interface SearchService {
     fun search(
@@ -70,6 +71,7 @@ internal class SearchServiceImpl(
                         calendars = if (filters.events) it.calendars else null,
                         files = if (filters.files) it.files else null,
                         notes = if (filters.files) it.notes else null,
+                        vault = if (filters.tools) it.vault else null,
                         calculators = if (filters.tools) it.calculators else null,
                         unitConverters = if (filters.tools) it.unitConverters else null,
                         websites = if (filters.websites) it.websites else null,
@@ -253,6 +255,12 @@ internal class SearchServiceImpl(
                         }
                 }
             }
+            if (filters.tools) {
+                launch {
+                    val vault = if (query.trim().length < 2) emptyList() else integrations.searchVault(query)
+                    results.update { it.copy(vault = vault) }
+                }
+            }
             if (filters.files) {
                 launch {
                     val notes = if (query.trim().length < 2) emptyList() else integrations.searchNotes(query)
@@ -331,6 +339,8 @@ data class SearchResults(
     val files: List<File>? = null,
     /** Notes in Carnet; they open there, and cannot be pinned or renamed. */
     val notes: List<Note>? = null,
+    /** Names from the vault in Coffret; like notes, they cannot be pinned or renamed. */
+    val vault: List<VaultEntry>? = null,
     val calculators: List<Calculator>? = null,
     val unitConverters: List<UnitConverter>? = null,
     val websites: List<Website>? = null,
