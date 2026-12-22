@@ -1,7 +1,7 @@
 # Integrations
 
-How Escale shows notes from Carnet, the month from Tirelire and sync from Navette, photos from Gallery,
-and copies from the vault in Coffret.
+How Escale shows notes from Carnet, the month from Tirelire, sync from Navette, photos from Gallery, private
+contacts from Contacts and calls from Phone, and copies from the vault in Coffret.
 
 ## Trust
 
@@ -29,6 +29,8 @@ opened first (no storage access, no account).
 | Gallery | `recent` | `limit` | `ids` (new when the file changes), `paths`, `names`, `videos` (true for a video), `added` (ms), newest first |
 | Gallery | `search` | the words; `limit` | the same, and `folderPaths`, `folderNames`, `folderCovers` (an id), `folderCounts` |
 | Gallery | `thumbnail` | an id; `size` in pixels | `thumbnail`, a `Bitmap`, unless the file has none |
+| Contacts | `search` | the words; `limit` | `ids` (int array), `names`, `numbers` (empty without one), of private contacts only |
+| Phone | `recent` | `limit` | `numbers` (empty when hidden), `names`, `times` (ms), `types` (Android's `CallLog.Calls` numbers) and `counts` (calls in a row with one number), newest first; and `favoriteNames`, `favoriteNumbers`, `favoritePhotos` (Android's contact pictures, or empty) |
 | Navette | `status` | | `online`, and per folder `names`, `states`, `errors`, `lastSync` (ms), `done`, `total`, `conflicts` |
 | Navette | `sync` | | `started`: false when Navette has to be opened |
 
@@ -38,11 +40,15 @@ share the names then.
 Gallery leaves out folders that are hidden, excluded or locked. With a lock on the whole app, `locked` is true and
 it shares nothing.
 
+Contacts finds nothing unless its setting to share private contacts is on; Android's own contacts Escale finds by itself.
+Phone never places a call for Escale: the widget opens the dialpad, or calls through Android with Escale's own
+permission when "call on tap" is on.
+
 An app says its data changed with `notifyChange` on `content://<package>.escale`; Escale asks again. New photos are seen
 in Android's own media store, as Gallery need not be running then.
 
 ## Screens
 
 Explicit intents to `<package>.MainActivity`: `local.carnet.action.OPEN` (extra `path`),
-`local.carnet.action.CAPTURE`, `local.coffret.action.OPEN` (extra `id`), `local.gallery.action.OPEN` (extra `path`, a file or a folder), `local.tirelire.action.ADD`, `local.tirelire.action.MONTH`,
+`local.carnet.action.CAPTURE`, `local.coffret.action.OPEN` (extra `id`), `local.gallery.action.OPEN` (extra `path`, a file or a folder), `local.contacts.action.OPEN` (extra `id`), `local.tirelire.action.ADD`, `local.tirelire.action.MONTH`,
 `local.navette.action.PAIR` (extra `name`).

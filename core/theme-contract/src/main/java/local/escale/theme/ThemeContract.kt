@@ -12,7 +12,10 @@ object ThemeContract {
     const val ACTION_CHANGED = "local.escale.THEME_CHANGED"
 
     /** The apps that follow the theme; a debug Escale tells their debug builds. */
-    private val clients = listOf("local.navette.android", "local.carnet.android", "local.tirelire.android", "local.coffret.android", "local.gallery.android")
+    private val clients = listOf(
+        "local.navette.android", "local.carnet.android", "local.tirelire.android", "local.coffret.android", "local.gallery.android",
+        "local.contacts.android", "local.phone.android",
+    )
 
     fun clientsOf(ownPackage: String): List<String> =
         if (ownPackage.endsWith(".debug")) clients.map { "$it.debug" } else clients

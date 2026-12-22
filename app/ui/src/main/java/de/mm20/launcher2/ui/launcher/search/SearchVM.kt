@@ -56,6 +56,7 @@ import org.koin.core.component.KoinComponent
 import local.escale.integrations.Album
 import local.escale.integrations.Note
 import local.escale.integrations.Photo
+import local.escale.integrations.PrivateContact
 import local.escale.integrations.VaultEntry
 import org.koin.core.component.inject
 import kotlin.sequences.distinctBy
@@ -108,6 +109,7 @@ class SearchVM : ViewModel(), KoinComponent {
     val appShortcutResults = mutableStateListOf<AppShortcut>()
     val fileResults = mutableStateListOf<File>()
     val contactResults = mutableStateListOf<Contact>()
+    val privateContactResults = mutableStateListOf<PrivateContact>()
     val calendarResults = mutableStateListOf<CalendarEvent>()
     val articleResults = mutableStateListOf<Article>()
     val websiteResults = mutableStateListOf<Website>()
@@ -323,6 +325,7 @@ class SearchVM : ViewModel(), KoinComponent {
                             results.websites?.applyRanking(query)
                         )
                         noteResults.updateItems(results.notes)
+                        privateContactResults.updateItems(results.privateContacts)
                         photoResults.updateItems(results.photos?.photos)
                         albumResults.updateItems(results.photos?.albums)
                         vaultResults.updateItems(results.vault)

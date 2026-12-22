@@ -12,6 +12,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -28,6 +32,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -39,7 +44,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.mm20.launcher2.ktx.tryStartActivity
+import de.mm20.launcher2.preferences.search.ContactSearchSettings
 import de.mm20.launcher2.ui.R
+import de.mm20.launcher2.ui.launcher.search.contacts.ContactAvatar
 import de.mm20.launcher2.ui.launcher.search.notes.NoteRow
 import de.mm20.launcher2.ui.launcher.search.photos.PhotoTile
 import de.mm20.launcher2.ui.theme.transparency.transparency
@@ -48,6 +55,7 @@ import kotlinx.coroutines.launch
 import local.escale.integrations.Answer
 import local.escale.integrations.CompanionApp
 import local.escale.integrations.Integrations
+import local.escale.integrations.RecentCall
 import local.escale.integrations.SyncFolder
 import org.koin.compose.koinInject
 import java.time.YearMonth
@@ -61,6 +69,7 @@ fun CompanionWidget(widget: CompanionWidget) {
             CompanionWidget.Kind.Month -> MonthContent()
             CompanionWidget.Kind.Sync -> SyncContent()
             CompanionWidget.Kind.Photos -> PhotosContent()
+            CompanionWidget.Kind.Calls -> CallsContent()
         }
     }
 }
@@ -259,6 +268,88 @@ private fun PhotosContent() {
 }
 
 private const val PHOTO_COLUMNS = 4
+
+@Composable
+private fun CallsContent() {
+    val integrations: Integrations = koinInject()
+    val context = LocalContext.current
+    val answer by remember { integrations.recentCalls(5) }.collectAsStateWithLifecycle(null)
+    val callOnTap by koinInject<ContactSearchSettings>().callOnTap.collectAsStateWithLifecycle(false)
+    fun call(number: String) {
+        // Nobody to call back when the number was hidden
+        context.tryStartActivity(if (number.isEmpty()) integrations.open(CompanionApp.Phone) else integrations.call(number, now = callOnTap))
+    }
+    Header(stringResource(R.string.widget_name_calls)) {
+        Action(R.drawable.dialpad_24px, stringResource(R.string.calls_dialpad), integrations.dialpad())
+        OpenApp(CompanionApp.Phone)
+    }
+    WhenReady(answer, CompanionApp.Phone) { calls ->
+        if (calls.favorites.isNotEmpty()) LazyRow(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            items(calls.favorites) { favorite ->
+                Column(
+                    Modifier.width(72.dp).clip(MaterialTheme.shapes.small).clickable { call(favorite.number) }.padding(vertical = 8.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    ContactAvatar(favorite.name, Modifier.size(48.dp), favorite.photo)
+                    Text(
+                        favorite.name.substringBefore(' '),
+                        Modifier.padding(horizontal = 4.dp),
+                        style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+        }
+        Tile {
+            if (calls.recent.isEmpty()) Hint(stringResource(R.string.calls_none))
+            for (recent in calls.recent) CallRow(recent) { call(recent.number) }
+        }
+    }
+}
+
+@Composable
+private fun CallRow(call: RecentCall, onClick: () -> Unit) {
+    val missed = call.kind == RecentCall.Kind.Missed
+    val name = call.name.ifEmpty { call.number }.ifEmpty { stringResource(R.string.calls_unknown) }
+    Row(
+        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 12.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Icon(
+            painterResource(
+                when (call.kind) {
+                    RecentCall.Kind.Incoming -> R.drawable.call_received_24px
+                    RecentCall.Kind.Outgoing -> R.drawable.call_made_24px
+                    RecentCall.Kind.Missed -> R.drawable.call_missed_24px
+                }
+            ),
+            stringResource(
+                when (call.kind) {
+                    RecentCall.Kind.Incoming -> R.string.calls_incoming
+                    RecentCall.Kind.Outgoing -> R.string.calls_outgoing
+                    RecentCall.Kind.Missed -> R.string.calls_missed
+                }
+            ),
+            tint = when (call.kind) {
+                RecentCall.Kind.Incoming -> MaterialTheme.colorScheme.tertiary
+                RecentCall.Kind.Outgoing -> MaterialTheme.colorScheme.primary
+                RecentCall.Kind.Missed -> MaterialTheme.colorScheme.error
+            },
+        )
+        Text(
+            if (call.count > 1) "$name (${call.count})" else name,
+            Modifier.weight(1f),
+            style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis,
+        )
+        Text(
+            DateUtils.getRelativeTimeSpanString(call.time, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS, DateUtils.FORMAT_ABBREV_ALL).toString(),
+            style = MaterialTheme.typography.bodySmall,
+            color = if (missed) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+        )
+    }
+}
 
 // The parts they share.
 

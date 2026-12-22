@@ -1130,7 +1130,7 @@
     <string name="hold_to_close">Hold to close</string>
     <string name="release_to_close">Release to close</string>
 
-    <!-- Companion apps: Carnet, Tirelire, Navette, Coffret and Gallery -->
+    <!-- Companion apps: Carnet, Tirelire, Navette, Coffret, Gallery, Contacts and Phone -->
     <string name="vault_copy_password">Copy password</string>
     <string name="vault_copy_user">Copy user name</string>
     <string name="vault_copy_code">Copy one-time code</string>
@@ -1146,6 +1146,15 @@
         <item quantity="one">%d item</item>
         <item quantity="other">%d items</item>
     </plurals>
+    <string name="widget_name_calls">Calls</string>
+    <string name="calls_none">No calls yet</string>
+    <string name="calls_unknown">Unknown caller</string>
+    <string name="calls_dialpad">Dialpad</string>
+    <string name="calls_incoming">Incoming call</string>
+    <string name="calls_outgoing">Outgoing call</string>
+    <string name="calls_missed">Missed call</string>
+    <string name="contact_private">Private contact</string>
+    <string name="contact_call">Call %1$s</string>
     <string name="widget_name_sync">Sync status</string>
     <string name="companion_missing">%1$s is not installed</string>
     <string name="companion_silent">%1$s did not answer. Is it up to date?</string>

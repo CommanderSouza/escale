@@ -2,8 +2,10 @@ package local.escale.integrations
 
 import android.app.PendingIntent
 import android.content.Intent
+import android.net.Uri
 import android.graphics.Bitmap
 import android.os.Bundle
+import android.provider.CallLog
 import android.util.LruCache
 import androidx.core.os.BundleCompat
 import kotlinx.coroutines.flow.Flow
@@ -74,6 +76,19 @@ data class Album(val path: String, val name: String, val cover: String, val coun
 /** Photos and folders; nothing while Gallery is [locked] as a whole. */
 data class Photos(val photos: List<Photo>, val albums: List<Album>, val locked: Boolean = false)
 
+/** A private contact, which only Contacts has; [number] is empty without one. */
+data class PrivateContact(val id: Int, val name: String, val number: String)
+
+/** The latest of [count] calls in a row with the same [number], which is empty when it was hidden. */
+data class RecentCall(val number: String, val name: String, val time: Long, val kind: Kind, val count: Int) {
+    enum class Kind { Incoming, Outgoing, Missed }
+}
+
+/** A favorite in Phone; [photo] is one of Android's contact pictures, or null. */
+data class Favorite(val name: String, val number: String, val photo: Uri?)
+
+data class Calls(val recent: List<RecentCall>, val favorites: List<Favorite>)
+
 sealed interface CopyResult {
     data object Copied : CopyResult
 
@@ -92,7 +107,7 @@ data class SyncStatus(val online: Boolean, val folders: List<SyncFolder>) {
     val troubled get() = failed.firstOrNull() ?: folders.firstOrNull { it.conflicts > 0 }
 }
 
-/** Notes, the month, sync, the vault and photos, from Carnet, Tirelire, Navette, Coffret and Gallery. */
+/** Notes, the month, sync, the vault, photos, private contacts and calls, from the apps in [CompanionApp]. */
 class Integrations(val companions: Companions) {
     /**
      * Follows [app]: asks again when it says something changed, when it is installed or removed, and
@@ -154,6 +169,14 @@ class Integrations(val companions: Companions) {
         return BundleCompat.getParcelable(answer, "thumbnail", Bitmap::class.java)?.also { thumbnails.put(key, it) }
     }
 
+    suspend fun searchPrivateContacts(query: String, limit: Int = 5): List<PrivateContact> {
+        val found = companions.ask(CompanionApp.Contacts, "search", query, Bundle().apply { putInt("limit", limit) })
+        return (answer(found, ::readPrivateContacts) as? Answer.Ready)?.value.orEmpty()
+    }
+
+    fun recentCalls(limit: Int): Flow<Answer<Calls>> =
+        follow(CompanionApp.Phone, "recent", extras = Bundle().apply { putInt("limit", limit) }, read = ::readCalls)
+
     /** The budget of [month] (`YYYY-MM`), or of the current month. */
     fun month(month: String? = null): Flow<Answer<Month>> = follow(CompanionApp.Tirelire, "month", month, read = ::readMonth)
 
@@ -165,6 +188,11 @@ class Integrations(val companions: Companions) {
     fun open(app: CompanionApp): Intent = companions.intent(app, Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
     fun openNote(note: Note): Intent = companions.intent(CompanionApp.Carnet, "local.carnet.action.OPEN").putExtra("path", note.path)
     fun openVault(entry: VaultEntry): Intent = companions.intent(CompanionApp.Coffret, "local.coffret.action.OPEN").putExtra("id", entry.id)
+    fun openPrivateContact(contact: PrivateContact): Intent = companions.intent(CompanionApp.Contacts, "local.contacts.action.OPEN").putExtra("id", contact.id)
+
+    /** Calls [number] at once if [now], for which Escale needs the permission to call, or puts it on the dialpad. */
+    fun call(number: String, now: Boolean): Intent = Intent(if (now) Intent.ACTION_CALL else Intent.ACTION_DIAL, Uri.fromParts("tel", number, null))
+    fun dialpad(): Intent = Intent(Intent.ACTION_DIAL)
     fun openPhoto(photo: Photo): Intent = openInGallery(photo.path)
     fun openAlbum(album: Album): Intent = openInGallery(album.path)
     private fun openInGallery(path: String) = companions.intent(CompanionApp.Gallery, "local.gallery.action.OPEN").putExtra("path", path)
@@ -197,6 +225,34 @@ class Integrations(val companions: Companions) {
                 VaultEntry.Part.entries.filterTo(mutableSetOf()) { it.number and offers[i] != 0 },
             )
         }
+    }
+
+    private fun readPrivateContacts(b: Bundle): List<PrivateContact> {
+        val names = b.getStringArray("names")!!
+        val numbers = b.getStringArray("numbers")!!
+        return b.getIntArray("ids")!!.mapIndexed { i, id -> PrivateContact(id, names[i], numbers[i]) }
+    }
+
+    private fun readCalls(b: Bundle): Calls {
+        val names = b.getStringArray("names")!!
+        val times = b.getLongArray("times")!!
+        val types = b.getIntArray("types")!!
+        val counts = b.getIntArray("counts")!!
+        val favoriteNumbers = b.getStringArray("favoriteNumbers")!!
+        val photos = b.getStringArray("favoritePhotos")!!
+        return Calls(
+            b.getStringArray("numbers")!!.mapIndexed { i, number ->
+                val kind = when (types[i]) {
+                    CallLog.Calls.OUTGOING_TYPE -> RecentCall.Kind.Outgoing
+                    CallLog.Calls.MISSED_TYPE -> RecentCall.Kind.Missed
+                    else -> RecentCall.Kind.Incoming
+                }
+                RecentCall(number, names[i], times[i], kind, counts[i])
+            },
+            b.getStringArray("favoriteNames")!!.mapIndexed { i, name ->
+                Favorite(name, favoriteNumbers[i], photos[i].takeIf { it.isNotEmpty() }?.let(Uri::parse))
+            },
+        )
     }
 
     private fun readPhotos(b: Bundle): Photos {

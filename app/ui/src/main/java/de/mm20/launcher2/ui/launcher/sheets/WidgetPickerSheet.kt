@@ -399,6 +399,7 @@ fun WidgetPickerSheet(
                                             CompanionWidget.Kind.Month.type -> R.drawable.savings_24px
                                             CompanionWidget.Kind.Sync.type -> R.drawable.sync_24px
                                             CompanionWidget.Kind.Photos.type -> R.drawable.photo_library_24px
+                                            CompanionWidget.Kind.Calls.type -> R.drawable.call_24px
                                             else -> R.drawable.widgets_24px
                                         }
                                     ),
