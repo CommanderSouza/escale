@@ -152,6 +152,7 @@ dependencies {
     implementation(project(":features:feed"))
     implementation(project(":features:dav"))
     implementation(project(":features:shares"))
+    implementation(project(":features:light"))
     implementation(project(":features:integrations"))
     implementation(project(":features:localsend"))
     implementation(project(":core:devicepose"))

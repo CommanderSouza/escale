@@ -7,11 +7,11 @@ apps: [Carnet](https://git.disroot.org/souzaricardo/carnet-android) (notes),
 [Navette](https://git.disroot.org/souzaricardo/navette-android) (WebDAV sync). It also builds
 in the things those apps leave to others: a news feed, calendar and contact sync, and LocalSend.
 
-**Status: phase 5.** The launcher is forked from Kvaesitso 1.42.2 and rebranded. Navette, Carnet and
+**Status: phase 6, the last one planned.** The launcher is forked from Kvaesitso 1.42.2 and rebranded. Navette, Carnet and
 Tirelire follow its palette and roundness ([the contract](docs/theme-contract.md)) and show up in its
 search and widgets ([integrations](docs/integrations.md)). [LocalSend](docs/localsend.md), the
-[feed](docs/feed.md), [calendar and contact sync](docs/dav.md) and
-[network shares](docs/shares.md) are built in.
+[feed](docs/feed.md), [calendar and contact sync](docs/dav.md),
+[network shares](docs/shares.md) and the [notification light](docs/light.md) are built in.
 
 ## What it will be
 
@@ -28,6 +28,8 @@ search and widgets ([integrations](docs/integrations.md)). [LocalSend](docs/loca
   Android's own calendar and contacts.
 - **Network shares built in.** Folders on a computer in your network (SMB) appear in the Files app
   and wherever an app opens or saves a file.
+- **A notification light.** A ring, a dot or another shape on the always-on display, in the colour
+  of the app that has something new.
 - **LocalSend built in.** A Kotlin implementation of the
   [LocalSend protocol](https://github.com/localsend/protocol), compatible with LocalSend on
   other devices. It finds nearby devices, receives in the background, sends from any file or
@@ -63,7 +65,7 @@ Each phase ends in a release.
    [AODLed](https://github.com/7Ds7/AODLed).
 
 New work lives in its own modules (`core/theme-contract`, `features/integrations`,
-`features/localsend`, `features/feed`, `features/dav`, `features/shares`). Escale goes its own way from
+`features/localsend`, `features/feed`, `features/dav`, `features/shares`, `features/light`). Escale goes its own way from
 Kvaesitso and picks up upstream fixes from new releases.
 
 ## Build
@@ -99,6 +101,8 @@ Thanks to these open source projects:
   (BSD): reading and writing calendars and contacts.
 - [CIFS Documents Provider](https://github.com/wa2c/cifs-documents-provider) by wa2c (MIT): the
   idea and the model for network shares.
+- [AODLed](https://github.com/7Ds7/AODLed) by BinaryUnit (GPL-3.0): the notification light, itself
+  after [HoleyLight](https://github.com/Chainfire/HoleyLight) by Chainfire.
 - [smbj](https://github.com/hierynomus/smbj) (Apache-2.0),
   [Bouncy Castle](https://www.bouncycastle.org) and
   [MBassador](https://github.com/bennidi/mbassador) (MIT): the SMB client.

@@ -10,6 +10,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import local.escale.light.LightNotifications
 import org.koin.android.ext.android.inject
 import java.lang.ref.WeakReference
 
@@ -21,6 +22,8 @@ class NotificationService : NotificationListenerService() {
 
     private val permissionsManager: PermissionsManager by inject()
 
+    private val light: LightNotifications by inject()
+
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         return Service.START_STICKY
     }
@@ -30,6 +33,7 @@ class NotificationService : NotificationListenerService() {
         Log.d("MM20", "Notification listener connected")
         permissionsManager.reportNotificationListenerState(true)
         instance = WeakReference(this)
+        light.connected(this)
 
         scope.launch {
             val statusBarNotifications = getNotifications().sortedBy { it.postTime }
@@ -47,6 +51,7 @@ class NotificationService : NotificationListenerService() {
 
     override fun onNotificationRankingUpdate(rankingMap: RankingMap?) {
         super.onNotificationRankingUpdate(rankingMap)
+        light.rebuild(rankingMap)
         scope.launch {
             val notifications = notificationRepository.getNotifications()
 
@@ -71,6 +76,7 @@ class NotificationService : NotificationListenerService() {
     override fun onNotificationRemoved(sbn: StatusBarNotification) {
         super.onNotificationRemoved(sbn)
         notificationRepository.onNotificationRemoved(sbn.key)
+        light.removed(sbn.key)
     }
 
     override fun onNotificationPosted(sbn: StatusBarNotification, rankingMap: RankingMap) {
@@ -81,11 +87,13 @@ class NotificationService : NotificationListenerService() {
         val notification = Notification(sbn, ranking)
 
         notificationRepository.onNotificationPosted(notification)
+        light.posted(sbn, rankingMap)
     }
 
     override fun onListenerDisconnected() {
         super.onListenerDisconnected()
         permissionsManager.reportNotificationListenerState(false)
+        light.disconnected()
         notificationRepository.setNotifications(emptyList())
         Log.d("MM20", "Notification listener disconnected")
     }

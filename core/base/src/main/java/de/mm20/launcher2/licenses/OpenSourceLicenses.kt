@@ -83,6 +83,14 @@ val OpenSourceLicenses = arrayOf(
         url = "https://github.com/shred/commons-suncalc"
     ),
     OpenSourceLibrary(
+        name = "AODLed",
+        description = "A notification light on the always-on display. Escale uses its drawing and overlay code",
+        licenseName = R.string.gpl3_name,
+        licenseText = R.raw.license_gpl_3,
+        url = "https://github.com/7Ds7/AODLed",
+        copyrightNote = "Copyright (C) 2026 BinaryUnit",
+    ),
+    OpenSourceLibrary(
         name = "DAVx5",
         description = "CalDAV, CardDAV and Webcal sync for Android. Escale uses parts of its sync code and its synctools library",
         licenseName = R.string.gpl3_name,

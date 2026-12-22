@@ -102,6 +102,14 @@
             android:theme="@style/Theme.AppCompat.DayNight.NoActionBar" />
 
         <activity
+            android:name=".settings.light.LightEditorActivity"
+            android:exported="false"
+            android:enableOnBackInvokedCallback="true"
+            android:screenOrientation="portrait"
+            android:taskAffinity="${applicationId}.settings"
+            android:theme="@style/Theme.AppCompat.NoActionBar" />
+
+        <activity
             android:name=".localsend.ShareActivity"
             android:excludeFromRecents="true"
             android:exported="true"

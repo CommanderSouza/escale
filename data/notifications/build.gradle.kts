@@ -49,5 +49,6 @@ dependencies {
     implementation(libs.koin.android)
 
     implementation(project(":core:permissions"))
+    implementation(project(":features:light"))
 
 }

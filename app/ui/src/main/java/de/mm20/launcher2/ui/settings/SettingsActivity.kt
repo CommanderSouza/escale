@@ -1,6 +1,7 @@
 package de.mm20.launcher2.ui.settings
 
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.setContent
@@ -104,6 +105,10 @@ import de.mm20.launcher2.ui.settings.integrations.IntegrationsSettingsRoute
 import de.mm20.launcher2.ui.settings.integrations.IntegrationsSettingsScreen
 import de.mm20.launcher2.ui.settings.license.LicenseRoute
 import de.mm20.launcher2.ui.settings.license.LicenseScreen
+import de.mm20.launcher2.ui.settings.light.LightAppsRoute
+import de.mm20.launcher2.ui.settings.light.LightAppsScreen
+import de.mm20.launcher2.ui.settings.light.LightSettingsRoute
+import de.mm20.launcher2.ui.settings.light.LightSettingsScreen
 import de.mm20.launcher2.ui.settings.locale.CalendarSettingsRoute
 import de.mm20.launcher2.ui.settings.locale.CalendarSettingsScreen
 import de.mm20.launcher2.ui.settings.locale.CurrencySettingsRoute
@@ -357,6 +362,12 @@ class SettingsActivity : BaseActivity() {
             }
             entry<CalendarSubscriptionRoute> {
                 CalendarSubscriptionScreen(it.id)
+            }
+            entry<LightSettingsRoute> {
+                if (Build.VERSION.SDK_INT >= 31) LightSettingsScreen()
+            }
+            entry<LightAppsRoute> {
+                LightAppsScreen()
             }
             entry<SharesSettingsRoute> {
                 SharesSettingsScreen()

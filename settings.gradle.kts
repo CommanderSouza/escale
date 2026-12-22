@@ -36,6 +36,7 @@ include(":features:localsend")
 include(":features:feed")
 include(":features:dav")
 include(":features:shares")
+include(":features:light")
 
 include(":data:appshortcuts")
 include(":data:customattrs")

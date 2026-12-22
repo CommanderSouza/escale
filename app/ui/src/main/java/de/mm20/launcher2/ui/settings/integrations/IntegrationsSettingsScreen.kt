@@ -14,6 +14,7 @@ import de.mm20.launcher2.ui.locals.LocalBackStack
 import de.mm20.launcher2.ui.settings.breezyweather.BreezyWeatherSettingsRoute
 import de.mm20.launcher2.ui.settings.dav.DavSettingsRoute
 import de.mm20.launcher2.ui.settings.feed.FeedSettingsRoute
+import de.mm20.launcher2.ui.settings.light.LightSettingsRoute
 import de.mm20.launcher2.ui.settings.localsend.LocalSendSettingsRoute
 import de.mm20.launcher2.ui.settings.media.MediaIntegrationSettingsRoute
 import de.mm20.launcher2.ui.settings.nextcloud.NextcloudSettingsRoute
@@ -80,6 +81,13 @@ fun IntegrationsSettingsScreen() {
                     icon = R.drawable.devices_24px,
                     onClick = {
                         backStack.add(LocalSendSettingsRoute)
+                    }
+                )
+                if (isAtLeastApiLevel(31)) Preference(
+                    title = stringResource(R.string.light_name),
+                    icon = R.drawable.wb_incandescent_24px,
+                    onClick = {
+                        backStack.add(LightSettingsRoute)
                     }
                 )
             }
