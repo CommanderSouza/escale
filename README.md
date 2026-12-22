@@ -1,0 +1,81 @@
+# Escale
+
+Escale is a search-first Android launcher. It is a fork of
+[Kvaesitso](https://github.com/MM2-0/Kvaesitso), made into the hub of a small family of
+apps: [Carnet](https://git.disroot.org/souzaricardo/carnet-android) (notes),
+[Tirelire](https://git.disroot.org/souzaricardo/tirelire-android) (budget) and
+[Navette](https://git.disroot.org/souzaricardo/navette-android) (WebDAV sync). It also builds
+in the things those apps leave to others: a news feed, calendar and contact sync, and LocalSend.
+
+**Status: planned.** The plan is set (2026-12-22); there is no code yet. Work starts with
+phase 0 below.
+
+## What it will be
+
+- **A launcher first.** Kvaesitso's search, favourites and widgets, restyled with Material 3
+  Expressive, dynamic colours and Material Symbols. No Google Play services, Firebase or
+  other non-free libraries.
+- **A feed on the left.** Swipe right from home for a news page in the style of Google
+  Discover, built from [Nunti](https://gitlab.com/ondrejfoltyn/nunti)'s ideas: RSS and Atom
+  feeds, OPML import, articles kept for offline reading, a reader view, and a ranking that
+  learns from what you read, all on the device.
+- **Calendar and contact sync built in.** CalDAV and CardDAV accounts from
+  [DAVx5](https://github.com/bitfireAT/davx5-ose) and webcal subscriptions from
+  [ICSx5](https://github.com/bitfireAT/icsx5), in one place in the settings, syncing into
+  Android's own calendar and contacts.
+- **LocalSend built in.** A Kotlin implementation of the
+  [LocalSend protocol](https://github.com/localsend/protocol), compatible with LocalSend on
+  other devices. It finds nearby devices, receives in the background, sends from any file or
+  search result and from the share sheet, and asks before accepting a transfer.
+- **Built-in plugins for the family.** The apps stay, and Escale shows them where you already look:
+  - Carnet: notes in search, a quick note, a recent-notes widget.
+  - Tirelire: a month-summary widget.
+  - Navette: sync status, "Sync now" and conflicts.
+- **One theme for every app.** Escale publishes its palette and a roundness setting, where 0
+  means square corners, and the family's apps follow them. Without Escale, they keep the
+  device's dynamic colours.
+
+## Plan
+
+Each phase ends in a release.
+
+0. **Fork, rebrand, restyle.** Bring in Kvaesitso's code with Escale's own package
+   (`local.escale.android`), name and icon. Remove the non-free parts and apply the Material 3
+   Expressive look.
+1. **Theme contract.** Palette and roundness settings. A read-only provider
+   (`local.escale.android.theme`) with the colour roles and the corner size, plus a
+   `local.escale.THEME_CHANGED` broadcast. Each app carries one small client file,
+   `EscaleTheme.kt`.
+2. **Integrations.** Carnet, Tirelire and Navette each expose a small provider. Escale checks
+   each app's signing certificate before trusting it. LocalSend gets its own module and
+   service.
+3. **Feed.** The left page, its feeds, offline cache, reader and ranking.
+4. **DAV sync.** DAVx5's sync code and ICSx5's subscriptions in one module, using Escale's own
+   account types. Upstream fixes are brought in by hand.
+
+New work lives in its own modules (`core/theme-contract`, `features/integrations`,
+`features/localsend`, `features/feed`, `features/dav`). Escale goes its own way from
+Kvaesitso and picks up upstream fixes from new releases.
+
+## Licence
+
+GPL-3.0-or-later. See [LICENSE](LICENSE).
+
+## Credits
+
+Thanks to these open source projects:
+
+- [Kvaesitso](https://github.com/MM2-0/Kvaesitso) by MM2-0 (GPL-3.0; plugin SDK Apache-2.0):
+  the launcher Escale is forked from.
+- [Nunti](https://gitlab.com/ondrejfoltyn/nunti) by Ondřej Foltýn (GPL-3.0): the ideas behind
+  the feed and its ranking.
+- [DAVx5](https://github.com/bitfireAT/davx5-ose) and [ICSx5](https://github.com/bitfireAT/icsx5)
+  by bitfire web engineering (GPL-3.0), with dav4jvm, synctools and cert4android: calendar and
+  contact sync and webcal subscriptions.
+- [LocalSend](https://github.com/localsend/localsend) and its
+  [protocol](https://github.com/localsend/protocol) (MIT): nearby file sharing.
+- [Jetpack Compose and Material 3](https://developer.android.com/jetpack/androidx) and
+  [Material Symbols](https://github.com/google/material-design-icons) (Apache-2.0): the
+  interface and the icons.
+
+Escale is not affiliated with any of these projects. It uses none of their names or logos.
