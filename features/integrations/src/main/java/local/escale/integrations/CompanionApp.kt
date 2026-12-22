@@ -7,6 +7,7 @@ enum class CompanionApp(val packageName: String, internal val certificate: Strin
     Coffret("local.coffret.android", "1bec54047a640e79f553c4908170f35b55f94d12a632792a0529b271b40277e3"),
     Contacts("local.contacts.android", "37212ad688e4d3f7c6adcbf38986ad954eac12e0b85745c58ddc15177275daea"),
     Phone("local.phone.android", "11404ee08c9004191a48fbcdff7c491212447671963764bc3ef4b5e5557d6c35"),
+    Messages("local.messages.android", "18ef9885553208fa2ab86093eec95167411d67d7d6ce2fa5256ea38f842019a5"),
     Gallery("local.gallery.android", "b3ba06a39dabe7b6c4bf2b3807afc7d9b42fee6a2a0951fb247e6c7cf0d887bf"),
     Navette("local.navette.android", "08cf75d5cdfb5f98eef702a04716373dfd85795141d21fd5cf54349944d49e8b"),
 }

@@ -7,15 +7,16 @@ apps: [Carnet](https://git.disroot.org/souzaricardo/carnet-android) (notes),
 [Coffret](https://git.disroot.org/souzaricardo/coffret-android) (passwords),
 [Gallery](https://git.disroot.org/souzaricardo/gallery-android) (photos and videos),
 [Contacts](https://git.disroot.org/souzaricardo/contacts-android),
-[Phone](https://git.disroot.org/souzaricardo/phone-android) and
+[Phone](https://git.disroot.org/souzaricardo/phone-android),
+[Messages](https://git.disroot.org/souzaricardo/messages-android) and
 [Navette](https://git.disroot.org/souzaricardo/navette-android) (WebDAV sync). It also builds
 in the things those apps leave to others: a news feed, calendar and contact sync, and LocalSend.
 
 <img src="docs/screenshot.png" alt="Escale: the home screen, and a search with a note and photos" width="620">
 
 **Status: phase 6, the last one planned.** The launcher is forked from Kvaesitso 1.42.2 and rebranded. Navette, Carnet,
-Tirelire, Coffret, Gallery, Contacts and Phone follow its palette and roundness ([the contract](docs/theme-contract.md)) and show up in its
-search and widgets ([integrations](docs/integrations.md)). [LocalSend](docs/localsend.md), the
+Tirelire, Coffret, Gallery, Contacts, Phone and Messages follow its palette and roundness
+([the contract](docs/theme-contract.md)) and show up in its search and widgets ([integrations](docs/integrations.md)). [LocalSend](docs/localsend.md), the
 [feed](docs/feed.md), [calendar and contact sync](docs/dav.md),
 [network shares](docs/shares.md), the [notification light](docs/light.md) and a
 [code scanner](docs/scan.md) are built in.
@@ -54,6 +55,7 @@ search and widgets ([integrations](docs/integrations.md)). [LocalSend](docs/loca
   - Gallery: photos and folders in search, a recent-photos widget.
   - Contacts: its private contacts in search, if you allow it there.
   - Phone: a widget with your favourites and the latest calls.
+  - Messages: a widget with the latest conversations, conversations and messages in search.
 - **One theme for every app.** Escale publishes its palette and a roundness setting, where 0
   means square corners, and the family's apps follow them. Without Escale, they keep the
   device's dynamic colours.
@@ -69,8 +71,8 @@ Each phase ends in a release.
    (`local.escale.android.theme`) with the colour roles and the corner size, plus a
    `local.escale.THEME_CHANGED` broadcast. Each app carries one small client file,
    `EscaleTheme.kt`.
-2. **Integrations.** Carnet, Tirelire, Navette, Coffret, Gallery, Contacts and Phone each expose a small provider. Escale checks
-   each app's signing certificate before trusting it. LocalSend gets its own module and
+2. **Integrations.** Carnet, Tirelire, Navette, Coffret, Gallery, Contacts, Phone and Messages each expose a small
+   provider. Escale checks each app's signing certificate before trusting it. LocalSend gets its own module and
    service.
 3. **Feed.** The left page, its feeds, offline cache, reader and ranking.
 4. **DAV sync.** DAVx5's sync code and ICSx5's subscriptions in one module, using Escale's own

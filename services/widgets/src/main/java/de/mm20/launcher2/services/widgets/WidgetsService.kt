@@ -84,6 +84,7 @@ class WidgetsService(
             CompanionWidget.Kind.Sync -> CompanionApp.Navette
             CompanionWidget.Kind.Photos -> CompanionApp.Gallery
             CompanionWidget.Kind.Calls -> CompanionApp.Phone
+            CompanionWidget.Kind.Messages -> CompanionApp.Messages
         } in installed
     }.map { BuiltInWidgetInfo(type = it.type, label = context.getString(it.label)) }
 

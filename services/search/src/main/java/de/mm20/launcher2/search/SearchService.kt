@@ -25,6 +25,7 @@ import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.supervisorScope
+import local.escale.integrations.Conversation
 import local.escale.integrations.Integrations
 import local.escale.integrations.Note
 import local.escale.integrations.Photos
@@ -71,6 +72,7 @@ internal class SearchServiceImpl(
                         shortcuts = if (filters.shortcuts) it.shortcuts else null,
                         contacts = if (filters.contacts) it.contacts else null,
                         privateContacts = if (filters.contacts) it.privateContacts else null,
+                        messages = if (filters.contacts) it.messages else null,
                         calendars = if (filters.events) it.calendars else null,
                         files = if (filters.files) it.files else null,
                         notes = if (filters.files) it.notes else null,
@@ -180,6 +182,10 @@ internal class SearchServiceImpl(
                 launch {
                     val contacts = if (query.trim().length < 2) emptyList() else integrations.searchPrivateContacts(query)
                     results.update { it.copy(privateContacts = contacts) }
+                }
+                launch {
+                    val messages = if (query.trim().length < 2) emptyList() else integrations.searchMessages(query)
+                    results.update { it.copy(messages = messages) }
                 }
             }
             if (filters.events) {
@@ -349,6 +355,8 @@ data class SearchResults(
     val contacts: List<Contact>? = null,
     /** Contacts that only the app Contacts has; like notes, they cannot be pinned or renamed. */
     val privateContacts: List<PrivateContact>? = null,
+    /** Conversations and messages in Messages; they open there, and cannot be pinned or renamed. */
+    val messages: List<Conversation>? = null,
     val calendars: List<CalendarEvent>? = null,
     val files: List<File>? = null,
     /** Notes in Carnet; they open there, and cannot be pinned or renamed. */

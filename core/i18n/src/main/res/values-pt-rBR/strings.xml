@@ -928,7 +928,7 @@
     <string name="preference_transliteration">Transliteração preferida</string>
     <string name="tag_icon_emoji">Emoji</string>
 
-    <!-- Companion apps: Carnet, Tirelire, Navette, Coffret, Gallery, Contacts and Phone -->
+    <!-- Companion apps: Carnet, Tirelire, Navette, Coffret, Gallery, Contacts, Phone and Messages -->
     <string name="vault_copy_password">Copiar senha</string>
     <string name="vault_copy_user">Copiar nome de usuário</string>
     <string name="vault_copy_code">Copiar código único</string>
@@ -952,6 +952,15 @@
     <string name="calls_incoming">Chamada recebida</string>
     <string name="calls_outgoing">Chamada feita</string>
     <string name="calls_missed">Chamada perdida</string>
+    <string name="widget_name_messages">Mensagens</string>
+    <string name="messages_new">Nova mensagem</string>
+    <string name="messages_none">Nenhuma mensagem ainda</string>
+    <string name="messages_attachment">Anexo</string>
+    <plurals name="messages_unread">
+        <item quantity="one">%1$s · %2$d não lida</item>
+        <item quantity="many">%1$s · %2$d não lidas</item>
+        <item quantity="other">%1$s · %2$d não lidas</item>
+    </plurals>
     <string name="contact_private">Contato privado</string>
     <string name="contact_call">Ligar para %1$s</string>
     <string name="widget_name_sync">Estado da sincronização</string>

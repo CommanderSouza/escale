@@ -47,6 +47,7 @@ import de.mm20.launcher2.ktx.tryStartActivity
 import de.mm20.launcher2.preferences.search.ContactSearchSettings
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.launcher.search.contacts.ContactAvatar
+import de.mm20.launcher2.ui.launcher.search.messages.MessageRow
 import de.mm20.launcher2.ui.launcher.search.notes.NoteRow
 import de.mm20.launcher2.ui.launcher.search.photos.PhotoTile
 import de.mm20.launcher2.ui.theme.transparency.transparency
@@ -70,6 +71,7 @@ fun CompanionWidget(widget: CompanionWidget) {
             CompanionWidget.Kind.Sync -> SyncContent()
             CompanionWidget.Kind.Photos -> PhotosContent()
             CompanionWidget.Kind.Calls -> CallsContent()
+            CompanionWidget.Kind.Messages -> MessagesContent()
         }
     }
 }
@@ -348,6 +350,24 @@ private fun CallRow(call: RecentCall, onClick: () -> Unit) {
             color = if (missed) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
         )
+    }
+}
+
+@Composable
+private fun MessagesContent() {
+    val integrations: Integrations = koinInject()
+    val answer by remember { integrations.recentConversations(4) }.collectAsStateWithLifecycle(null)
+    val unread = (answer as? Answer.Ready)?.value?.unread ?: 0
+    val name = stringResource(R.string.widget_name_messages)
+    Header(if (unread > 0) pluralStringResource(R.plurals.messages_unread, unread, name, unread) else name) {
+        Action(R.drawable.add_24px, stringResource(R.string.messages_new), integrations.newMessage())
+        OpenApp(CompanionApp.Messages)
+    }
+    WhenReady(answer, CompanionApp.Messages) { conversations ->
+        Tile {
+            if (conversations.recent.isEmpty()) Hint(stringResource(R.string.messages_none))
+            for (conversation in conversations.recent) MessageRow(conversation)
+        }
     }
 }
 

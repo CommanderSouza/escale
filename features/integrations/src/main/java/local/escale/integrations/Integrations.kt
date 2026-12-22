@@ -89,6 +89,18 @@ data class Favorite(val name: String, val number: String, val photo: Uri?)
 
 data class Calls(val recent: List<RecentCall>, val favorites: List<Favorite>)
 
+/**
+ * A conversation in Messages with its latest text, or one [message] of it that was searched for (else -1). [photo] is one
+ * of Android's contact pictures, or null.
+ */
+data class Conversation(
+    val id: Long, val message: Long, val title: String, val text: String, val time: Long,
+    val unread: Int, val group: Boolean, val photo: Uri?,
+)
+
+/** The newest conversations, and how many there are with something [unread]. */
+data class Conversations(val recent: List<Conversation>, val unread: Int)
+
 sealed interface CopyResult {
     data object Copied : CopyResult
 
@@ -107,7 +119,7 @@ data class SyncStatus(val online: Boolean, val folders: List<SyncFolder>) {
     val troubled get() = failed.firstOrNull() ?: folders.firstOrNull { it.conflicts > 0 }
 }
 
-/** Notes, the month, sync, the vault, photos, private contacts and calls, from the apps in [CompanionApp]. */
+/** Notes, the month, sync, the vault, photos, private contacts, calls and messages, from the apps in [CompanionApp]. */
 class Integrations(val companions: Companions) {
     /**
      * Follows [app]: asks again when it says something changed, when it is installed or removed, and
@@ -177,6 +189,15 @@ class Integrations(val companions: Companions) {
     fun recentCalls(limit: Int): Flow<Answer<Calls>> =
         follow(CompanionApp.Phone, "recent", extras = Bundle().apply { putInt("limit", limit) }, read = ::readCalls)
 
+    fun recentConversations(limit: Int): Flow<Answer<Conversations>> =
+        follow(CompanionApp.Messages, "recent", extras = Bundle().apply { putInt("limit", limit) }) { Conversations(readConversations(it), it.getInt("unread")) }
+
+    /** Conversations by name or number, then messages by what they say. */
+    suspend fun searchMessages(query: String, limit: Int = 5): List<Conversation> {
+        val found = companions.ask(CompanionApp.Messages, "search", query, Bundle().apply { putInt("limit", limit) })
+        return (answer(found, ::readConversations) as? Answer.Ready)?.value.orEmpty()
+    }
+
     /** The budget of [month] (`YYYY-MM`), or of the current month. */
     fun month(month: String? = null): Flow<Answer<Month>> = follow(CompanionApp.Tirelire, "month", month, read = ::readMonth)
 
@@ -189,6 +210,10 @@ class Integrations(val companions: Companions) {
     fun openNote(note: Note): Intent = companions.intent(CompanionApp.Carnet, "local.carnet.action.OPEN").putExtra("path", note.path)
     fun openVault(entry: VaultEntry): Intent = companions.intent(CompanionApp.Coffret, "local.coffret.action.OPEN").putExtra("id", entry.id)
     fun openPrivateContact(contact: PrivateContact): Intent = companions.intent(CompanionApp.Contacts, "local.contacts.action.OPEN").putExtra("id", contact.id)
+
+    fun openConversation(conversation: Conversation): Intent = companions.intent(CompanionApp.Messages, "local.messages.action.OPEN")
+        .putExtra("id", conversation.id).putExtra("title", conversation.title).putExtra("message", conversation.message)
+    fun newMessage(): Intent = companions.intent(CompanionApp.Messages, "local.messages.action.NEW")
 
     /** Calls [number] at once if [now], for which Escale needs the permission to call, or puts it on the dialpad. */
     fun call(number: String, now: Boolean): Intent = Intent(if (now) Intent.ACTION_CALL else Intent.ACTION_DIAL, Uri.fromParts("tel", number, null))
@@ -253,6 +278,19 @@ class Integrations(val companions: Companions) {
                 Favorite(name, favoriteNumbers[i], photos[i].takeIf { it.isNotEmpty() }?.let(Uri::parse))
             },
         )
+    }
+
+    private fun readConversations(b: Bundle): List<Conversation> {
+        val messages = b.getLongArray("messages")!!
+        val titles = b.getStringArray("titles")!!
+        val texts = b.getStringArray("texts")!!
+        val times = b.getLongArray("times")!!
+        val unread = b.getIntArray("unreadCounts")!!
+        val groups = b.getBooleanArray("groups")!!
+        val photos = b.getStringArray("photos")!!
+        return b.getLongArray("ids")!!.mapIndexed { i, id ->
+            Conversation(id, messages[i], titles[i], texts[i], times[i], unread[i], groups[i], photos[i].takeIf { it.isNotEmpty() }?.let(Uri::parse))
+        }
     }
 
     private fun readPhotos(b: Bundle): Photos {

@@ -54,6 +54,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.koin.core.component.KoinComponent
 import local.escale.integrations.Album
+import local.escale.integrations.Conversation
 import local.escale.integrations.Note
 import local.escale.integrations.Photo
 import local.escale.integrations.PrivateContact
@@ -110,6 +111,7 @@ class SearchVM : ViewModel(), KoinComponent {
     val fileResults = mutableStateListOf<File>()
     val contactResults = mutableStateListOf<Contact>()
     val privateContactResults = mutableStateListOf<PrivateContact>()
+    val messageResults = mutableStateListOf<Conversation>()
     val calendarResults = mutableStateListOf<CalendarEvent>()
     val articleResults = mutableStateListOf<Article>()
     val websiteResults = mutableStateListOf<Website>()
@@ -326,6 +328,7 @@ class SearchVM : ViewModel(), KoinComponent {
                         )
                         noteResults.updateItems(results.notes)
                         privateContactResults.updateItems(results.privateContacts)
+                        messageResults.updateItems(results.messages)
                         photoResults.updateItems(results.photos?.photos)
                         albumResults.updateItems(results.photos?.albums)
                         vaultResults.updateItems(results.vault)
