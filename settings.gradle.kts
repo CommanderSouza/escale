@@ -26,6 +26,7 @@ include(":data:database")
 include(":core:permissions")
 include(":core:shared")
 include(":core:applock")
+include(":core:theme-contract")
 
 include(":data:appshortcuts")
 include(":data:customattrs")

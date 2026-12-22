@@ -8,6 +8,7 @@ import de.mm20.launcher2.database.entities.ColorsEntity
 import de.mm20.launcher2.database.entities.ShapesEntity
 import de.mm20.launcher2.database.entities.TransparenciesEntity
 import de.mm20.launcher2.database.entities.TypographyEntity
+import de.mm20.launcher2.preferences.ui.UiSettings
 import de.mm20.launcher2.serialization.Json
 import de.mm20.launcher2.themes.colors.ColorsRepository
 import de.mm20.launcher2.themes.shapes.ShapesRepository
@@ -22,9 +23,10 @@ import java.io.File
 class ThemeRepository(
     private val context: Context,
     private val database: AppDatabase,
+    uiSettings: UiSettings,
 ) : Backupable {
     val colors = ColorsRepository(context, database)
-    val shapes = ShapesRepository(context, database)
+    val shapes = ShapesRepository(context, database, uiSettings)
     val transparencies = TransparenciesRepository(context, database)
     val typographies = TypographyRepository(context, database)
 

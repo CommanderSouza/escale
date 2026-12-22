@@ -5,6 +5,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -16,7 +17,7 @@ import de.mm20.launcher2.ui.component.preferences.ListPreference
 import de.mm20.launcher2.ui.component.preferences.Preference
 import de.mm20.launcher2.ui.component.preferences.PreferenceCategory
 import de.mm20.launcher2.ui.component.preferences.PreferenceScreen
-import de.mm20.launcher2.ui.locals.LocalBackStack
+import de.mm20.launcher2.ui.component.preferences.SliderPreference
 import de.mm20.launcher2.ui.locals.LocalBackStack
 import de.mm20.launcher2.ui.settings.colorscheme.ColorSchemesSettingsRoute
 import de.mm20.launcher2.ui.settings.shapes.ShapeSchemesSettingsRoute
@@ -34,6 +35,7 @@ fun AppearanceSettingsScreen() {
     val colorThemeName by viewModel.colorThemeName.collectAsStateWithLifecycle(null)
     val typographyThemeName by viewModel.typographyThemeName.collectAsStateWithLifecycle(null)
     val shapeThemeName by viewModel.shapeThemeName.collectAsStateWithLifecycle(null)
+    val roundness by viewModel.roundness.collectAsStateWithLifecycle(null)
     val transparencyThemeName by viewModel.transparencyThemeName.collectAsStateWithLifecycle(null)
     val compatModeColors by viewModel.compatModeColors.collectAsState()
 
@@ -89,6 +91,18 @@ fun AppearanceSettingsScreen() {
                     },
                     icon = R.drawable.crop_square_24px,
                 )
+                roundness?.let { value ->
+                    // The slider keeps its own state, so a new value from elsewhere needs a new slider.
+                    key(value) {
+                        SliderPreference(
+                            title = stringResource(id = R.string.preference_roundness),
+                            icon = R.drawable.rounded_corner_24px,
+                            value = value.coerceIn(0, 24),
+                            max = 24,
+                            onValueChanged = { viewModel.setRoundness(it) },
+                        )
+                    }
+                }
                 Preference(
                     title = stringResource(id = R.string.preference_screen_transparencies),
                     summary = transparencyThemeName,

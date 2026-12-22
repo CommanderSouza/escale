@@ -712,6 +712,7 @@
     <string name="preference_create_shapes">Novo esquema de formas</string>
     <string name="preference_shapes_default">Padrão</string>
     <string name="preference_shapes_extra_round">Extra arrendondado</string>
+    <string name="preference_roundness">Arredondamento</string>
     <string name="preference_screen_shapes">Formas</string>
     <string name="preference_shapes_rect">Retangular</string>
     <string name="preference_shapes_base">Forma base</string>

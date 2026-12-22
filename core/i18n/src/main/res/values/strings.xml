@@ -440,6 +440,7 @@
     <string name="preference_mdy_color_source">Source for dynamic colors</string>
     <string name="preference_mdy_color_source_system">System</string>
     <string name="preference_mdy_color_source_wallpaper">Wallpaper</string>
+    <string name="preference_roundness">Roundness</string>
     <string name="preference_screen_shapes">Shapes</string>
     <string name="preference_create_shapes">New shapes scheme</string>
     <string name="preference_shapes_default">Default</string>

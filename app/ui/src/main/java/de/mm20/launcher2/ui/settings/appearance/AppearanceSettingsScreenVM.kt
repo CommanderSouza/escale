@@ -38,6 +38,18 @@ class AppearanceSettingsScreenVM : ViewModel(), KoinComponent {
     }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
 
+    /** The corner radius in use, also when it comes from another shape scheme. */
+    val roundness = uiSettings.shapesId.flatMapLatest {
+        themeRepository.shapes.getOrDefault(it)
+    }.map {
+        it.baseShape.radii?.firstOrNull() ?: 12
+    }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
+
+    fun setRoundness(roundness: Int) {
+        uiSettings.setRoundness(roundness)
+    }
+
     val typographyThemeName = uiSettings.typographyId.flatMapLatest {
         themeRepository.typographies.getOrDefault(it)
     }.map {

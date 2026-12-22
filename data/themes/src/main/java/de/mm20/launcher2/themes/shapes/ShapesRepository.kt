@@ -2,6 +2,7 @@ package de.mm20.launcher2.themes.shapes
 
 import android.content.Context
 import de.mm20.launcher2.database.AppDatabase
+import de.mm20.launcher2.preferences.ui.UiSettings
 import de.mm20.launcher2.themes.CutShapesId
 import de.mm20.launcher2.themes.DefaultThemeId
 import de.mm20.launcher2.themes.ExtraRoundShapesId
@@ -11,6 +12,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
@@ -20,17 +23,18 @@ import java.util.UUID
 class ShapesRepository(
     private val context: Context,
     private val database: AppDatabase,
+    private val uiSettings: UiSettings,
 ) {
     private val scope = CoroutineScope(Dispatchers.IO + Job())
 
     fun getAll(): Flow<List<Shapes>> {
-        return database.themeDao().getAllShapes().map {
-            getBuiltIn() + it.map { Shapes(it) }
+        return combine(database.themeDao().getAllShapes(), uiSettings.roundness) { shapes, roundness ->
+            getBuiltIn(roundness) + shapes.map { Shapes(it) }
         }
     }
 
     fun get(id: UUID): Flow<Shapes?> {
-        if (id == DefaultThemeId) return flowOf(default)
+        if (id == DefaultThemeId) return uiSettings.roundness.map { default(it) }
         if (id == ExtraRoundShapesId) return flowOf(extraRound)
         if (id == RectShapesId) return flowOf(rect)
         if (id == CutShapesId) return flowOf(cut)
@@ -57,29 +61,29 @@ class ShapesRepository(
     }
 
     fun getOrDefault(id: UUID?): Flow<Shapes> {
-        if (id == null) return flowOf(default)
-        return get(id).map { it ?: default }
+        return combine(get(id ?: DefaultThemeId), uiSettings.roundness) { shapes, roundness ->
+            shapes ?: default(roundness)
+        }.distinctUntilChanged()
     }
 
-    private fun getBuiltIn(): List<Shapes> {
+    private fun getBuiltIn(roundness: Int): List<Shapes> {
         return listOf(
-            default,
+            default(roundness),
             extraRound,
             rect,
             cut,
         )
     }
 
-    private val default: Shapes
-        get() = Shapes(
-            id = DefaultThemeId,
-            builtIn = true,
-            name = context.getString(R.string.preference_shapes_default),
-            baseShape = Shape(
-                corners = CornerStyle.Rounded,
-                radii = intArrayOf(12, 12, 12, 12),
-            )
+    private fun default(roundness: Int) = Shapes(
+        id = DefaultThemeId,
+        builtIn = true,
+        name = context.getString(R.string.preference_shapes_default),
+        baseShape = Shape(
+            corners = CornerStyle.Rounded,
+            radii = intArrayOf(roundness, roundness, roundness, roundness),
         )
+    )
 
     private val cut: Shapes
         get() = Shapes(

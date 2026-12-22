@@ -5,6 +5,6 @@ import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
 val themesModule = module {
-    factory<Backupable>(named<ThemeRepository>()) { ThemeRepository(get(), get()) }
-    factory { ThemeRepository(get(), get()) }
+    factory<Backupable>(named<ThemeRepository>()) { ThemeRepository(get(), get(), get()) }
+    factory { ThemeRepository(get(), get(), get()) }
 }

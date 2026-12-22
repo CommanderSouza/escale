@@ -308,6 +308,18 @@ class UiSettings internal constructor(
         }
     }
 
+    val roundness
+        get() = launcherDataStore.data.map {
+            it.uiRoundness
+        }.distinctUntilChanged()
+
+    /** Sets the corner radius of the default shapes, and switches to them. */
+    fun setRoundness(roundness: Int) {
+        launcherDataStore.update {
+            it.copy(uiRoundness = roundness, uiShapesId = UUID(0L, 0L))
+        }
+    }
+
     val transparenciesId
         get() = launcherDataStore.data.map {
             it.uiTransparenciesId

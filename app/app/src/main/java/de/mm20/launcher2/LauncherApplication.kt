@@ -46,6 +46,9 @@ import kotlinx.coroutines.*
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
 import org.koin.core.context.startKoin
+import local.escale.theme.ThemePublisher
+import local.escale.theme.themeContractModule
+import org.koin.android.ext.android.get
 import org.koin.core.logger.Level
 import kotlin.coroutines.CoroutineContext
 
@@ -87,6 +90,7 @@ class LauncherApplication : Application(), CoroutineScope, ImageLoaderFactory {
                     searchModule,
                     searchActionsModule,
                     themesModule,
+                    themeContractModule,
                     unitConverterModule,
                     weatherModule,
                     websitesModule,
@@ -105,6 +109,8 @@ class LauncherApplication : Application(), CoroutineScope, ImageLoaderFactory {
                 )
             )
         }
+
+        get<ThemePublisher>().start(this)
     }
 
     override fun newImageLoader(): ImageLoader {

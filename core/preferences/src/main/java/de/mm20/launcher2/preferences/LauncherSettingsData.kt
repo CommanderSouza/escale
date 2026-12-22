@@ -18,6 +18,8 @@ data class LauncherSettingsData internal constructor(
     val uiColorsId: UUID = UUID(0L, 0L),
     @Serializable(with = UUIDSerializer::class)
     val uiShapesId: UUID = UUID(0L, 0L),
+    /** Corner radius of the default shapes in dp, 0 for square corners. */
+    val uiRoundness: Int = 12,
     @Serializable(with = UUIDSerializer::class)
     val uiTransparenciesId: UUID = UUID(0L, 0L),
     @Serializable(with = UUIDSerializer::class)

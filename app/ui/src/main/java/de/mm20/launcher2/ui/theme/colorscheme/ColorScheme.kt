@@ -9,23 +9,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
-import androidx.core.content.ContextCompat
 import de.mm20.launcher2.preferences.ui.UiSettings
 import de.mm20.launcher2.themes.colors.CorePalette
 import de.mm20.launcher2.themes.colors.DefaultDarkColorScheme
 import de.mm20.launcher2.themes.colors.DefaultLightColorScheme
 import de.mm20.launcher2.themes.colors.ColorScheme as ThemeColorScheme
 import de.mm20.launcher2.themes.colors.Colors as ThemeColors
+import de.mm20.launcher2.themes.colors.corePaletteOf
 import de.mm20.launcher2.themes.colors.get
 import de.mm20.launcher2.themes.colors.merge
+import de.mm20.launcher2.themes.colors.systemCorePalette
 import de.mm20.launcher2.ui.locals.LocalWallpaperColors
-import dynamiccolor.ColorSpec
-import hct.Hct
 import org.koin.compose.koinInject
-import scheme.SchemeContent
-import scheme.SchemeExpressive
-import scheme.SchemeNeutral
-import scheme.SchemeTonalSpot
 
 @Composable
 fun lightColorSchemeOf(colors: ThemeColors): ColorScheme {
@@ -91,32 +86,10 @@ fun systemCorePalette(dark: Boolean): CorePalette {
     }.collectAsState(false)
 
     if (Build.VERSION.SDK_INT >= 31 && !compatModeColors) {
-        val context = LocalContext.current
-        return CorePalette(
-            primary = ContextCompat.getColor(context, android.R.color.system_accent1_500),
-            secondary = ContextCompat.getColor(context, android.R.color.system_accent2_500),
-            tertiary = ContextCompat.getColor(context, android.R.color.system_accent3_500),
-            neutral = ContextCompat.getColor(context, android.R.color.system_neutral1_500),
-            neutralVariant = ContextCompat.getColor(context, android.R.color.system_neutral2_500),
-            error = 0xFFB3261E.toInt(),
-        )
+        return systemCorePalette(LocalContext.current)
     }
     val wallpaperColors = LocalWallpaperColors.current
-    return remember(wallpaperColors) {
-        val corePalette = SchemeTonalSpot(
-            Hct.fromInt(
-                wallpaperColors.primary.toArgb()),
-            dark,
-            0.0,
-            ColorSpec.SpecVersion.SPEC_2026,
-        )
-        CorePalette(
-            primary = corePalette.primaryPaletteKeyColor,
-            secondary = corePalette.secondaryPaletteKeyColor,
-            tertiary = corePalette.tertiaryPaletteKeyColor,
-            neutral = corePalette.neutralPaletteKeyColor,
-            neutralVariant = corePalette.neutralVariantPaletteKeyColor,
-            error = corePalette.errorPalette.keyColor.toInt(),
-        )
+    return remember(wallpaperColors, dark) {
+        corePaletteOf(wallpaperColors.primary.toArgb(), dark)
     }
 }

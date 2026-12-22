@@ -37,8 +37,8 @@ android {
         applicationId = "local.escale.android"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
     }
 
     signingConfigs {
@@ -116,6 +116,7 @@ dependencies {
     implementation(project(":data:searchable"))
     implementation(project(":data:plugins"))
     implementation(project(":data:themes"))
+    implementation(project(":core:theme-contract"))
     implementation(project(":data:i18n"))
     implementation(project(":data:files"))
     implementation(project(":core:i18n"))
