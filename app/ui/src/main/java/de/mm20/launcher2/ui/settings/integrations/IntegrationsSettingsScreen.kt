@@ -18,6 +18,7 @@ import de.mm20.launcher2.ui.settings.localsend.LocalSendSettingsRoute
 import de.mm20.launcher2.ui.settings.media.MediaIntegrationSettingsRoute
 import de.mm20.launcher2.ui.settings.nextcloud.NextcloudSettingsRoute
 import de.mm20.launcher2.ui.settings.owncloud.OwncloudSettingsRoute
+import de.mm20.launcher2.ui.settings.shares.SharesSettingsRoute
 import de.mm20.launcher2.ui.settings.smartspacer.SmartspacerSettingsRoute
 import de.mm20.launcher2.ui.settings.tasks.TasksIntegrationSettingsRoute
 import de.mm20.launcher2.ui.settings.weather.WeatherIntegrationSettingsRoute
@@ -65,6 +66,13 @@ fun IntegrationsSettingsScreen() {
                     icon = R.drawable.event_24px,
                     onClick = {
                         backStack.add(DavSettingsRoute)
+                    }
+                )
+                Preference(
+                    title = stringResource(R.string.shares_name),
+                    icon = R.drawable.lan_24px,
+                    onClick = {
+                        backStack.add(SharesSettingsRoute)
                     }
                 )
                 Preference(

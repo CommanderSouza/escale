@@ -1334,4 +1334,27 @@
         <item quantity="one">The last day</item>
         <item quantity="other">The last %1$d days</item>
     </plurals>
+    <string name="shares_name">Network shares</string>
+    <string name="shares_add">Add a share</string>
+    <string name="shares_add_summary">A folder on a computer in your network (SMB, Samba, Windows)</string>
+    <string name="shares_help">Your shares show up in the Files app and wherever an app lets you pick or save a file.</string>
+    <string name="shares_address">Address</string>
+    <string name="shares_address_hint">\\\\computer\\folder</string>
+    <string name="shares_user_hint">Leave empty for a share without login</string>
+    <string name="shares_label">Name</string>
+    <string name="shares_login">Change the address or login</string>
+    <string name="shares_read_only">Read-only</string>
+    <string name="shares_read_only_summary">Apps cannot change anything on this share</string>
+    <string name="shares_open">Open in Files</string>
+    <string name="shares_test">Check the connection</string>
+    <string name="shares_checking">Checking…</string>
+    <string name="shares_works">Works</string>
+    <string name="shares_remove">Remove</string>
+    <string name="shares_remove_confirm">%1$s leaves this phone. The files stay where they are.</string>
+    <string name="shares_no_password">The password is missing. Enter it again.</string>
+    <string name="shares_problem_address">Write the address as computer/folder</string>
+    <string name="shares_problem_network">The computer could not be reached</string>
+    <string name="shares_problem_login">The computer refused the user name or password</string>
+    <string name="shares_problem_not_found">There is no such folder</string>
+    <string name="shares_problem_other">The computer answered with an error</string>
 </resources>

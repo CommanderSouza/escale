@@ -79,6 +79,10 @@ import de.mm20.launcher2.ui.settings.dav.DavAccountScreen
 import de.mm20.launcher2.ui.settings.dav.DavSettingsRoute
 import de.mm20.launcher2.ui.settings.dav.DavSettingsScreen
 import de.mm20.launcher2.ui.settings.feed.FeedSettingsRoute
+import de.mm20.launcher2.ui.settings.shares.ShareRoute
+import de.mm20.launcher2.ui.settings.shares.ShareScreen
+import de.mm20.launcher2.ui.settings.shares.SharesSettingsRoute
+import de.mm20.launcher2.ui.settings.shares.SharesSettingsScreen
 import de.mm20.launcher2.ui.settings.feed.FeedSettingsScreen
 import de.mm20.launcher2.ui.settings.feed.SubscriptionRoute
 import de.mm20.launcher2.ui.settings.feed.SubscriptionScreen
@@ -353,6 +357,12 @@ class SettingsActivity : BaseActivity() {
             }
             entry<CalendarSubscriptionRoute> {
                 CalendarSubscriptionScreen(it.id)
+            }
+            entry<SharesSettingsRoute> {
+                SharesSettingsScreen()
+            }
+            entry<ShareRoute> {
+                ShareScreen(it.id)
             }
             entry<FeedSettingsRoute> {
                 FeedSettingsScreen()

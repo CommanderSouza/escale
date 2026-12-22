@@ -34,6 +34,7 @@ import de.mm20.launcher2.data.plugins.dataPluginsModule
 import de.mm20.launcher2.devicepose.devicePoseModule
 import local.escale.dav.davModule
 import local.escale.feed.feedModule
+import local.escale.shares.sharesModule
 import de.mm20.launcher2.plugins.servicesPluginsModule
 import de.mm20.launcher2.preferences.preferencesModule
 import de.mm20.launcher2.profiles.profilesModule
@@ -113,6 +114,7 @@ class LauncherApplication : Application(), CoroutineScope, ImageLoaderFactory {
                     feedModule,
                     integrationsModule,
                     localSendModule,
+                    sharesModule,
                 )
             )
         }

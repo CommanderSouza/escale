@@ -1138,4 +1138,27 @@
         <item quantity="many">Os últimos %1$d dias</item>
         <item quantity="other">Os últimos %1$d dias</item>
     </plurals>
+    <string name="shares_name">Pastas da rede</string>
+    <string name="shares_add">Adicionar uma pasta</string>
+    <string name="shares_add_summary">Uma pasta de um computador da sua rede (SMB, Samba, Windows)</string>
+    <string name="shares_help">As pastas aparecem no app Arquivos e onde um app deixar escolher ou salvar um arquivo.</string>
+    <string name="shares_address">Endereço</string>
+    <string name="shares_address_hint">\\\\computador\\pasta</string>
+    <string name="shares_user_hint">Deixe vazio se a pasta não pede login</string>
+    <string name="shares_label">Nome</string>
+    <string name="shares_login">Mudar o endereço ou o login</string>
+    <string name="shares_read_only">Somente leitura</string>
+    <string name="shares_read_only_summary">Os apps não podem mudar nada nesta pasta</string>
+    <string name="shares_open">Abrir no Arquivos</string>
+    <string name="shares_test">Testar a conexão</string>
+    <string name="shares_checking">Testando…</string>
+    <string name="shares_works">Funciona</string>
+    <string name="shares_remove">Remover</string>
+    <string name="shares_remove_confirm">%1$s sai deste telefone. Os arquivos continuam onde estão.</string>
+    <string name="shares_no_password">Falta a senha. Digite-a de novo.</string>
+    <string name="shares_problem_address">Escreva o endereço como computador/pasta</string>
+    <string name="shares_problem_network">Não foi possível alcançar o computador</string>
+    <string name="shares_problem_login">O computador recusou o usuário ou a senha</string>
+    <string name="shares_problem_not_found">Essa pasta não existe</string>
+    <string name="shares_problem_other">O computador respondeu com um erro</string>
 </resources>
