@@ -55,6 +55,15 @@ class ThemePublisher(
         )
     }.distinctUntilChanged().flowOn(Dispatchers.Default)
 
+    @Volatile private var latest: ThemeSnapshot? = null
+
+    /** The primary colour for the notifications Escale posts; 0, Android's own choice, until the theme is known. */
+    val accent: Int
+        get() {
+            val night = context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+            return latest?.let { if (night) it.dark else it.light }?.get("primary") ?: 0
+        }
+
     private fun paletteOf(colors: Colors, wallpaperOnly: Boolean, dark: Boolean): CorePalette {
         val device = if (Build.VERSION.SDK_INT >= 31 && !wallpaperOnly) systemCorePalette(context)
         else corePaletteOf(wallpaperColor(), dark)
@@ -83,7 +92,7 @@ class ThemePublisher(
             )
         }
         val sent = context.getSharedPreferences("theme_contract", Context.MODE_PRIVATE)
-        theme.debounce(300).onEach {
+        theme.onEach { latest = it }.debounce(300).onEach {
             val hash = it.hashCode()
             if (sent.contains("hash") && sent.getInt("hash", 0) == hash) return@onEach
             for (client in ThemeContract.clientsOf(context.packageName)) {

@@ -6,7 +6,7 @@ import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
 val lightModule = module {
-    single { LightRepository(androidContext()) }
+    single { LightRepository(androidContext(), get()) }
     single { LightNotifications(androidContext(), get()) }
     factory<Backupable>(named<LightRepository>()) { get<LightRepository>() }
 }

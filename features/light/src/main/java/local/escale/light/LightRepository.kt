@@ -19,11 +19,12 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
+import local.escale.theme.ThemePublisher
 import java.io.File
 import java.io.IOException
 
 /** The settings of the notification light. */
-class LightRepository internal constructor(private val context: Context) : Backupable {
+class LightRepository internal constructor(private val context: Context, internal val themes: ThemePublisher) : Backupable {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val json = Json { ignoreUnknownKeys = true; coerceInputValues = true }
     private val file = AtomicFile(File(context.filesDir, "light.json"))
@@ -65,6 +66,7 @@ class LightRepository internal constructor(private val context: Context) : Backu
                 .setSmallIcon(R.drawable.wb_incandescent_24px)
                 .setContentTitle(context.getString(R.string.light_test_title))
                 .setContentText(context.getString(R.string.light_test_text))
+                .setColor(themes.accent)
                 .setAutoCancel(true)
                 .build(),
         )

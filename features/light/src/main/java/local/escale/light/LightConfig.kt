@@ -4,7 +4,8 @@ import kotlinx.serialization.Serializable
 
 enum class Style { RING, RIPPLE, RADAR, DOT, EDGES, CUTOUT }
 enum class Animation { OFF, PULSE, MOTION }
-enum class ColourMode { APP, FIXED }
+/** Colours of the launcher's palette, by their name in Material 3's colour scheme. */
+enum class LightColour(val role: String) { PRIMARY("primary"), SECONDARY("secondary"), TERTIARY("tertiary") }
 enum class LightOff { ON_DISMISS, ON_UNLOCK }
 
 /** ONLY and EXCEPT share the list of chosen apps. */
@@ -35,8 +36,7 @@ data class LightConfig(
     val style: Style = Style.RING,
     val animation: Animation = Animation.MOTION,
     val pulse: Pulse = Pulse(),
-    val colourMode: ColourMode = ColourMode.APP,
-    val fixedColour: Int = Palette.WHITE,
+    val colour: LightColour = LightColour.PRIMARY,
     val lightOff: LightOff = LightOff.ON_DISMISS,
     val ring: RingPlacement? = null,
     // Ripple and Radar keep their own circle, so placing one never moves the others

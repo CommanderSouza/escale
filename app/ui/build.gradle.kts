@@ -153,6 +153,7 @@ dependencies {
     implementation(project(":features:dav"))
     implementation(project(":features:shares"))
     implementation(project(":features:light"))
+    implementation(project(":core:theme-contract"))
     implementation(project(":features:integrations"))
     implementation(project(":features:localsend"))
     implementation(project(":core:devicepose"))

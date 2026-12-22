@@ -19,7 +19,6 @@ import kotlinx.coroutines.launch
 /** Keeps the notifications that light up, from what Escale's notification listener tells. Main thread only. */
 class LightNotifications internal constructor(private val context: Context, private val repository: LightRepository) {
     private val scope: CoroutineScope = MainScope()
-    private val colours = ColourResolver(context)
     private var listener: NotificationListenerService? = null
     private var watching: Job? = null
 
@@ -84,6 +83,6 @@ class LightNotifications internal constructor(private val context: Context, priv
             test = test,
         )
         if (!lights || !test && !passesFilter(sbn.packageName, config)) return null
-        return NotifInfo(sbn.key, sbn.postTime, notification.`when`, colours.colourFor(sbn))
+        return NotifInfo(sbn.key, sbn.postTime, notification.`when`)
     }
 }

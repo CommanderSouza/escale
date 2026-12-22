@@ -47,6 +47,7 @@ import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.component.DefaultToolbarAction
 import de.mm20.launcher2.ui.component.Toolbar
 import de.mm20.launcher2.ui.component.ToolbarAction
+import de.mm20.launcher2.ui.ktx.harmonized
 import de.mm20.launcher2.ui.ktx.toPixels
 import de.mm20.launcher2.ui.launcher.search.common.SearchableItemVM
 import de.mm20.launcher2.ui.launcher.search.listItemViewModel
@@ -80,7 +81,7 @@ fun CalendarItem(
 
     val eventColor = Color(
         TonalPalette
-            .fromInt(calendar.color ?: secondaryColor.toArgb())
+            .fromInt((calendar.color?.harmonized() ?: secondaryColor).toArgb())
             .tone(
                 if (darkMode) 80 else 40
             )

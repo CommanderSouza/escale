@@ -23,6 +23,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
+import org.koin.android.ext.android.get
 import org.koin.android.ext.android.inject
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
@@ -58,7 +59,7 @@ class LocalSendService : Service() {
     override fun onCreate() {
         super.onCreate()
         running = true
-        val notes = Notifications(this)
+        val notes = Notifications(this, get())
         ServiceCompat.startForeground(
             this, Notifications.SERVICE_ID, notes.service(Build.MODEL.orEmpty(), null),
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE else 0,

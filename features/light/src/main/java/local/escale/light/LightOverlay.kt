@@ -5,6 +5,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.graphics.Color
 import android.graphics.PixelFormat
 import android.hardware.display.DisplayManager
 import android.os.BatteryManager
@@ -32,6 +33,7 @@ import local.escale.light.render.lineThickness
 import local.escale.light.render.pulseFor
 import local.escale.light.render.pulseFrameDelay
 import kotlin.random.Random
+import local.escale.theme.ThemeSnapshot
 
 /**
  * Covers the always-on display with black and draws the light on it, in a window that only an accessibility
@@ -48,6 +50,7 @@ class LightOverlay(private val service: AccessibilityService, private val reposi
     private val wake = DozeWake(service)
 
     private var config = repository.config.value
+    private var theme: ThemeSnapshot? = null
     private var watching: Job? = null
     private var view: LightView? = null
     private var lastDisplayState = -1
@@ -178,6 +181,7 @@ class LightOverlay(private val service: AccessibilityService, private val reposi
         lastDisplayState = displays.getDisplay(Display.DEFAULT_DISPLAY)?.state ?: -1
         watching = scope.launch {
             launch { notifications.changes.drop(1).collect { controller.refresh() } }
+            launch { repository.themes.theme.collect { theme = it; controller.refresh() } }
             launch {
                 repository.config.collect {
                     val before = config
@@ -234,7 +238,7 @@ class LightOverlay(private val service: AccessibilityService, private val reposi
             wake.releaseCpu() // a pulse pause may be holding it
             return Light.OFF
         }
-        val colour = notifications.tracker.current(config.lightOff)?.let { displayColour(it.colour, config) }
+        val colour = notifications.tracker.current(config.lightOff)?.let { theme?.dark?.get(config.colour.role) ?: Color.WHITE }
         val alert = notifications.tracker.latestAlert(config.lightOff)
         if (alert != lastAlert) {
             lastAlert = alert

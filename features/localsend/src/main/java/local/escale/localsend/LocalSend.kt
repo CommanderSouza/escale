@@ -36,14 +36,15 @@ import java.io.File
 import java.io.IOException
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.ConcurrentHashMap
+import local.escale.theme.ThemePublisher
 
 /**
  * LocalSend inside Escale: receives files while [LocalSendService] runs, and sends to the devices
  * it has met. The protocol itself is in `core`, which knows nothing of Android.
  */
-class LocalSend(private val context: Context, private val settings: LocalSendSettings) {
+class LocalSend(private val context: Context, private val settings: LocalSendSettings, themes: ThemePublisher) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private val notes = Notifications(context)
+    private val notes = Notifications(context, themes)
     private val downloads = Downloads(context)
 
     // Not in the files that are backed up: a restored phone must not answer to this one's name.

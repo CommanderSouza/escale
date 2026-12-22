@@ -11,20 +11,11 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -33,15 +24,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -57,8 +43,6 @@ import de.mm20.launcher2.permissions.PermissionsManager
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.component.Banner
 import de.mm20.launcher2.ui.component.ShapedLauncherIcon
-import de.mm20.launcher2.ui.component.colorpicker.HctColorPicker
-import de.mm20.launcher2.ui.component.colorpicker.rememberHctColorPickerState
 import de.mm20.launcher2.ui.component.preferences.ListPreference
 import de.mm20.launcher2.ui.component.preferences.MainSwitchPreference
 import de.mm20.launcher2.ui.component.preferences.Preference
@@ -72,17 +56,15 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.Serializable
 import local.escale.light.Animation
-import local.escale.light.ColourMode
 import local.escale.light.FilterMode
+import local.escale.light.LightColour
 import local.escale.light.LightConfig
 import local.escale.light.LightOff
 import local.escale.light.LightRepository
 import local.escale.light.LightScreen
 import local.escale.light.PULSE_PAUSES
 import local.escale.light.PULSE_PERIODS
-import local.escale.light.Palette
 import local.escale.light.Style
-import local.escale.light.visibleOnBlack
 import org.koin.compose.koinInject
 import java.text.NumberFormat
 
@@ -231,7 +213,6 @@ private fun Context.open(vararg intents: Intent) {
 @Composable
 private fun Look(config: LightConfig, repository: LightRepository, hasCutout: Boolean) {
     val context = LocalContext.current
-    var picking by remember { mutableStateOf(false) }
     PreferenceCategory(stringResource(R.string.light_look)) {
         ListPreference(
             title = stringResource(R.string.light_style),
@@ -269,19 +250,10 @@ private fun Look(config: LightConfig, repository: LightRepository, hasCutout: Bo
         )
         ListPreference(
             title = stringResource(R.string.light_colour),
-            items = ColourMode.entries.map { stringResource(if (it == ColourMode.APP) R.string.light_colour_app else R.string.light_colour_fixed) to it },
-            value = config.colourMode,
-            onValueChanged = { mode -> repository.update { it.copy(colourMode = mode) } },
+            items = LightColour.entries.map { stringResource(it.label) to it },
+            value = config.colour,
+            onValueChanged = { colour -> repository.update { it.copy(colour = colour) } },
         )
-        if (config.colourMode == ColourMode.FIXED) Preference(
-            title = stringResource(R.string.light_colour_pick),
-            controls = { Box(Modifier.size(32.dp).background(Color(config.fixedColour), CircleShape)) },
-            onClick = { picking = true },
-        )
-    }
-    if (picking) ColourDialog(config.fixedColour, onDismiss = { picking = false }) { colour ->
-        repository.update { it.copy(fixedColour = colour) }
-        picking = false
     }
 }
 
@@ -299,32 +271,6 @@ private fun Steps(title: String, steps: List<Long>, value: Long, onChange: (Long
 private fun duration(ms: Long) =
     if (ms >= 60_000) stringResource(R.string.light_minutes, (ms / 60_000).toInt())
     else stringResource(R.string.light_seconds, NumberFormat.getInstance().format(ms / 1000.0))
-
-@Composable
-private fun ColourDialog(initial: Int, onDismiss: () -> Unit, onPick: (Int) -> Unit) {
-    var colour by remember { mutableIntStateOf(initial) }
-    var preset by remember { mutableIntStateOf(initial) }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.light_colour)) },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    for (option in Palette.ALL) Box(
-                        Modifier.size(40.dp).clip(CircleShape).background(Color(option))
-                            .then(if (option == colour) Modifier.border(3.dp, MaterialTheme.colorScheme.primary, CircleShape) else Modifier)
-                            .clickable { colour = option; preset = option },
-                    )
-                }
-                // The picker keeps its own state: start it again from a preset
-                key(preset) { HctColorPicker(rememberHctColorPickerState(Color(preset)) { colour = it.toArgb() }, Modifier.fillMaxWidth()) }
-                if (!visibleOnBlack(colour)) Text(stringResource(R.string.light_colour_dark), color = MaterialTheme.colorScheme.error)
-            }
-        },
-        confirmButton = { TextButton({ onPick(colour) }) { Text(stringResource(android.R.string.ok)) } },
-        dismissButton = { TextButton(onDismiss) { Text(stringResource(android.R.string.cancel)) } },
-    )
-}
 
 @Composable
 fun LightAppsScreen() {
@@ -357,6 +303,13 @@ private val FilterMode.label
         FilterMode.ALL -> R.string.light_apps_all
         FilterMode.ONLY -> R.string.light_apps_only
         FilterMode.EXCEPT -> R.string.light_apps_except
+    }
+
+private val LightColour.label
+    get() = when (this) {
+        LightColour.PRIMARY -> R.string.light_colour_primary
+        LightColour.SECONDARY -> R.string.light_colour_secondary
+        LightColour.TERTIARY -> R.string.light_colour_tertiary
     }
 
 private val Style.label

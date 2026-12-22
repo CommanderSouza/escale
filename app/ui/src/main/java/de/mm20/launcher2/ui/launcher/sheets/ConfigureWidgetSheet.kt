@@ -93,7 +93,6 @@ import de.mm20.launcher2.plugin.PluginRepository
 import de.mm20.launcher2.plugin.PluginType
 import de.mm20.launcher2.search.Tag
 import de.mm20.launcher2.search.calendar.CalendarListType
-import de.mm20.launcher2.themes.colors.atTone
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.base.LocalAppWidgetHost
 import de.mm20.launcher2.ui.component.DismissableBottomSheet
@@ -107,6 +106,8 @@ import de.mm20.launcher2.ui.component.preferences.CheckboxPreference
 import de.mm20.launcher2.ui.component.preferences.Preference
 import de.mm20.launcher2.ui.component.preferences.SliderPreference
 import de.mm20.launcher2.ui.component.preferences.SwitchPreference
+import de.mm20.launcher2.ui.ktx.atTone
+import de.mm20.launcher2.ui.ktx.harmonized
 import de.mm20.launcher2.ui.ktx.toDp
 import de.mm20.launcher2.ui.launcher.widgets.external.AppWidgetHost
 import de.mm20.launcher2.ui.locals.LocalDarkTheme
@@ -965,13 +966,9 @@ fun ColumnScope.ConfigureCalendarWidget(
                             },
                             checkboxColors = CheckboxDefaults.colors(
                                 checkedColor = if (calendar.color == 0) MaterialTheme.colorScheme.primary
-                                else Color(
-                                    calendar.color.atTone(if (LocalDarkTheme.current) 80 else 40)
-                                ),
+                                else calendar.color.harmonized().atTone(if (LocalDarkTheme.current) 80 else 40),
                                 checkmarkColor = if (calendar.color == 0) MaterialTheme.colorScheme.onPrimary
-                                else Color(
-                                    calendar.color.atTone(if (LocalDarkTheme.current) 20 else 100)
-                                )
+                                else calendar.color.harmonized().atTone(if (LocalDarkTheme.current) 20 else 100)
                             )
                         )
                     }

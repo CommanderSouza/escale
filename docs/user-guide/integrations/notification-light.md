@@ -1,7 +1,7 @@
 # Notification light
 
-A light on the always-on display when an app has something new, in the colour of that app. It needs
-Android 12 or newer and a phone with an always-on display.
+A light on the always-on display when an app has something new, in a colour of Escale's palette. It
+needs Android 12 or newer and a phone with an always-on display.
 
 Everything is under Settings > Integrations > Notification light.
 
@@ -20,7 +20,8 @@ If Android greys a switch out, open Escale's app info, then the menu > **Allow r
 
 ## Look
 
-Choose a ring, ripples, a radar, a dot, the screen edges or the outline of the camera. **Position and
+Choose a ring, ripples, a radar, a dot, the screen edges or the outline of the camera, and the palette's
+primary, secondary or tertiary colour. **Position and
 size** opens a black screen where you drag and pinch the light into place. No animation is kindest to
 the battery. A pulse with a pause comes next.
 

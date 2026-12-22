@@ -24,6 +24,7 @@ import at.bitfire.synctools.vcard.GroupMethod
 import de.mm20.launcher2.backup.Backupable
 import io.ktor.client.HttpClient
 import io.ktor.http.Url
+import local.escale.theme.ThemePublisher
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -59,10 +60,10 @@ import java.util.UUID
 import java.util.concurrent.TimeUnit
 
 /** The calendar and contact accounts and the subscriptions, and their sync into Android's own storage. */
-class DavRepository internal constructor(private val context: Context) : Backupable {
+class DavRepository internal constructor(private val context: Context, themes: ThemePublisher) : Backupable {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val accounts = Accounts(context)
-    private val notifications = Notifications(context)
+    private val notifications = Notifications(context, themes)
     private val json = Json { ignoreUnknownKeys = true }
     private val file = AtomicFile(File(context.filesDir, "dav.json"))
 

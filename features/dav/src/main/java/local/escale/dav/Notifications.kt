@@ -8,9 +8,10 @@ import android.content.pm.PackageManager
 import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import local.escale.theme.ThemePublisher
 
 /** Tells when an account needs someone. What passes by itself, such as no network, shows only in the settings. */
-internal class Notifications(private val context: Context) {
+internal class Notifications(private val context: Context, private val themes: ThemePublisher) {
     private val manager = NotificationManagerCompat.from(context)
 
     fun show(id: String, name: String, problem: Problem?) {
@@ -26,6 +27,7 @@ internal class Notifications(private val context: Context) {
             id, NOTIFICATION,
             NotificationCompat.Builder(context, CHANNEL)
                 .setSmallIcon(de.mm20.launcher2.base.R.drawable.sync_problem_24px)
+                .setColor(themes.accent)
                 .setContentTitle(name)
                 .setContentText(problem.text(context))
                 .setContentIntent(open)

@@ -17,9 +17,10 @@ import local.escale.localsend.core.SendResult
 import local.escale.localsend.core.oneLine
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicInteger
+import local.escale.theme.ThemePublisher
 
 /** Everything LocalSend shows: the service, the question about an offer, progress and results. */
-internal class Notifications(private val context: Context) {
+internal class Notifications(private val context: Context, private val themes: ThemePublisher) {
     private val manager = NotificationManagerCompat.from(context)
     private val ids = AtomicInteger(FIRST)
     private val sessions = ConcurrentHashMap<String, Int>()
@@ -41,6 +42,7 @@ internal class Notifications(private val context: Context) {
         channels()
         return NotificationCompat.Builder(context, channel)
             .setSmallIcon(R.drawable.devices_24px)
+            .setColor(themes.accent)
             .setContentTitle(title)
             .setContentText(text)
             .setOnlyAlertOnce(true)

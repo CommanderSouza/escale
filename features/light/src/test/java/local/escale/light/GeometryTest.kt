@@ -227,7 +227,7 @@ class PlacementDiffersTest {
     }
 
     @Test fun `colour or animation is not`() {
-        assertEquals(false, base.copy(fixedColour = 0).placementDiffers(base))
+        assertEquals(false, base.copy(colour = LightColour.TERTIARY).placementDiffers(base))
         assertEquals(false, base.copy(animation = local.escale.light.Animation.PULSE).placementDiffers(base))
     }
 }

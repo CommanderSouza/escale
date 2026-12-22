@@ -24,7 +24,7 @@ import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
 val davModule = module {
-    single { DavRepository(androidContext()) }
+    single { DavRepository(androidContext(), get()) }
     factory<de.mm20.launcher2.backup.Backupable>(named<DavRepository>()) { get<DavRepository>() }
 }
 

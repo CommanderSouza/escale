@@ -1192,10 +1192,9 @@
     <string name="light_minutes">%1$d min</string>
     <string name="light_place">Posição e tamanho</string>
     <string name="light_colour">Cor</string>
-    <string name="light_colour_app">A de cada app</string>
-    <string name="light_colour_fixed">Sempre a mesma</string>
-    <string name="light_colour_pick">Escolher a cor</string>
-    <string name="light_colour_dark">Esta cor é difícil de ver na tela sempre ativa</string>
+    <string name="light_colour_primary">Primária</string>
+    <string name="light_colour_secondary">Secundária</string>
+    <string name="light_colour_tertiary">Terciária</string>
     <string name="light_when">Quando</string>
     <string name="light_apps">Apps</string>
     <string name="light_apps_all">Todos os apps</string>

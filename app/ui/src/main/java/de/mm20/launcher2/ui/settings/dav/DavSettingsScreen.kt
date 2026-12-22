@@ -35,6 +35,7 @@ import de.mm20.launcher2.ui.component.preferences.Preference
 import de.mm20.launcher2.ui.component.preferences.PreferenceCategory
 import de.mm20.launcher2.ui.component.preferences.PreferenceScreen
 import de.mm20.launcher2.ui.component.preferences.SwitchPreference
+import de.mm20.launcher2.ui.ktx.harmonized
 import de.mm20.launcher2.ui.locals.LocalBackStack
 import de.mm20.launcher2.ui.settings.feed.Confirm
 import kotlinx.serialization.Serializable
@@ -200,7 +201,7 @@ private fun CollectionPreference(collection: DavCollection, onChange: (Boolean) 
 }
 
 @Composable
-internal fun Dot(color: Int, modifier: Modifier = Modifier) = Box(modifier.size(24.dp).clip(CircleShape).background(Color(color).copy(alpha = 1f)))
+internal fun Dot(color: Int, modifier: Modifier = Modifier) = Box(modifier.size(24.dp).clip(CircleShape).background(color.harmonized()))
 
 /** What an account or subscription is doing, or what went wrong. Null when it never synced. */
 @Composable

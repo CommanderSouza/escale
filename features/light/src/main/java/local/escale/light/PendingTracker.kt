@@ -1,8 +1,6 @@
 package local.escale.light
 
-
-/** [colour] is the resolved app colour, never black. */
-data class NotifInfo(val key: String, val postTime: Long, val whenMillis: Long, val colour: Int)
+data class NotifInfo(val key: String, val postTime: Long, val whenMillis: Long)
 
 /**
  * Pending qualifying notifications. Each key carries an alertAt: when it was first posted, or reposted
@@ -47,7 +45,7 @@ class PendingTracker {
         return shown() != before
     }
 
-    private fun shown() = LightOff.entries.map { current(it)?.colour }
+    private fun shown() = LightOff.entries.map { latestAlert(it) }
 
     private fun entryFor(n: NotifInfo, previous: Entry?): Entry =
         if (previous == null || previous.info.whenMillis != n.whenMillis) Entry(n, n.postTime)

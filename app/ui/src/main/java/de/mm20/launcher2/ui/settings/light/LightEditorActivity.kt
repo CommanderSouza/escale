@@ -25,6 +25,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -46,13 +47,11 @@ import de.mm20.launcher2.ui.base.BaseActivity
 import de.mm20.launcher2.ui.base.ProvideCompositionLocals
 import de.mm20.launcher2.ui.theme.LauncherTheme
 import local.escale.light.Animation
-import local.escale.light.ColourMode
 import local.escale.light.LINE_SCALE_MAX
 import local.escale.light.LINE_SCALE_MIN
 import local.escale.light.LightConfig
 import local.escale.light.LightRepository
 import local.escale.light.LightScreen
-import local.escale.light.Palette
 import local.escale.light.Style
 import local.escale.light.circle
 import local.escale.light.circleLineScale
@@ -60,12 +59,14 @@ import local.escale.light.render.LightView
 import local.escale.light.render.effectiveAnimation
 import local.escale.light.resetPlacement
 import local.escale.light.withCircle
+import local.escale.theme.ThemePublisher
 import org.koin.android.ext.android.inject
 
 /** Places the light on a black screen, drawn just as on the always-on display. */
 @RequiresApi(31)
 class LightEditorActivity : BaseActivity() {
     private val repository: LightRepository by inject()
+    private val themes: ThemePublisher by inject()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -81,7 +82,8 @@ class LightEditorActivity : BaseActivity() {
                 LauncherTheme {
                     // Only the position and size are changed here, and only on "Done"
                     var config by remember { mutableStateOf(screen.placed(repository.config.value)) }
-                    Editor(screen, config, { config = it }, onCancel = ::finish) {
+                    val theme by themes.theme.collectAsState(null)
+                    Editor(screen, config, theme?.dark?.get(config.colour.role), { config = it }, onCancel = ::finish) {
                         repository.update { config }
                         finish()
                     }
@@ -93,7 +95,7 @@ class LightEditorActivity : BaseActivity() {
 
 @RequiresApi(31)
 @Composable
-private fun Editor(screen: LightScreen, config: LightConfig, onChange: (LightConfig) -> Unit, onCancel: () -> Unit, onDone: () -> Unit) {
+private fun Editor(screen: LightScreen, config: LightConfig, colour: Int?, onChange: (LightConfig) -> Unit, onCancel: () -> Unit, onDone: () -> Unit) {
     var view by remember { mutableStateOf<LightView?>(null) }
     var top by remember { mutableStateOf(false) }
     val current by rememberUpdatedState(config)
@@ -101,7 +103,7 @@ private fun Editor(screen: LightScreen, config: LightConfig, onChange: (LightCon
     Box(Modifier.fillMaxSize()) {
         AndroidView(
             factory = { LightView(it).also { made -> view = made } },
-            update = { it.state = screen.state(config, if (config.colourMode == ColourMode.FIXED) config.fixedColour else Palette.WHITE) },
+            update = { it.state = screen.state(config, colour) },
             modifier = Modifier.fillMaxSize().pointerInput(Unit) {
                 detectTransformGestures { _, pan, zoom, _ ->
                     var changed = current

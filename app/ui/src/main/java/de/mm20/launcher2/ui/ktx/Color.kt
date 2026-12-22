@@ -1,7 +1,10 @@
 package de.mm20.launcher2.ui.ktx
 
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import blend.Blend
 import hct.Hct
 import kotlin.math.atan2
 import kotlin.math.roundToInt
@@ -39,3 +42,7 @@ val Color.hue: Float
     }
 
 fun android.graphics.Color.toComposeColor() = Color(this.toArgb())
+
+/** A colour that means something (a calendar's), its hue moved towards the palette so it fits the rest. */
+@Composable
+fun Int.harmonized(): Color = Color(Blend.harmonize(this or 0xFF000000.toInt(), MaterialTheme.colorScheme.primary.toArgb()))
