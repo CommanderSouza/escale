@@ -136,6 +136,7 @@ dav4jvm = { group = "com.github.bitfireAT", name = "dav4jvm", version = "6.0.1" 
 ical4j = { group = "org.mnode.ical4j", name = "ical4j", version = "4.5.1" }
 ezvcard = { group = "com.googlecode.ez-vcard", name = "ez-vcard", version = "0.12.2" }
 smbj = { group = "com.hierynomus", name = "smbj", version = "0.15.0" }
+pgpainless = { group = "org.pgpainless", name = "pgpainless-core", version = "2.0.5" }
 slf4j-jdk = { group = "org.slf4j", name = "slf4j-jdk14", version = "2.0.20" }
 spotbugs-annotations = { group = "com.github.spotbugs", name = "spotbugs-annotations", version = "4.10.5" }
 

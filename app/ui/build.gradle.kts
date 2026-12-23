@@ -159,6 +159,7 @@ dependencies {
     implementation(project(":features:shares"))
     implementation(project(":features:light"))
     implementation(project(":features:shizuku"))
+    implementation(project(":features:openpgp"))
     implementation(project(":features:scan"))
     implementation(project(":core:theme-contract"))
     implementation(project(":features:integrations"))

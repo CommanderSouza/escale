@@ -165,6 +165,55 @@
             </intent-filter>
         </activity>
 
+        <!-- OpenPGP: what an app that uses the keys needs to ask. Only started through Escale's own service -->
+        <activity
+            android:name=".openpgp.PromptActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/DialogTheme">
+            <intent-filter>
+                <action android:name="local.escale.openpgp.ASK" />
+                <action android:name="local.escale.openpgp.KEY" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="escale-openpgp" />
+            </intent-filter>
+        </activity>
+
+        <!-- Encrypted files and keys, and "encrypt" when something is shared. On with OpenPGP -->
+        <activity
+            android:name=".openpgp.FilesActivity"
+            android:enabled="false"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:icon="@drawable/key_24px"
+            android:label="@string/openpgp_name"
+            android:taskAffinity="${applicationId}.openpgp"
+            android:theme="@style/DialogTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/pgp-encrypted" />
+                <data android:mimeType="application/pgp-keys" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" android:host="*" android:mimeType="*/*" />
+                <data android:pathPattern=".*\\.asc" />
+                <data android:pathPattern=".*\\..*\\.asc" />
+                <data android:pathPattern=".*\\.gpg" />
+                <data android:pathPattern=".*\\..*\\.gpg" />
+                <data android:pathPattern=".*\\.pgp" />
+                <data android:pathPattern=".*\\..*\\.pgp" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity>
+
         <service
             android:name=".scan.ScanTile"
             android:exported="true"

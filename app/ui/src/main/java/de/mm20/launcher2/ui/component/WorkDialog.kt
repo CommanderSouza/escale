@@ -37,7 +37,7 @@ import kotlinx.coroutines.launch
  * With an [address] in the local network it asks first for access to that, which Android 17 guards.
  */
 @Composable
-internal fun WorkDialog(title: String, ready: Boolean, address: String, onDismiss: () -> Unit, work: suspend () -> String?, fields: @Composable (enabled: Boolean) -> Unit) {
+internal fun WorkDialog(title: String, ready: Boolean, address: String? = null, onDismiss: () -> Unit, work: suspend () -> String?, fields: @Composable (enabled: Boolean) -> Unit) {
     val scope = rememberCoroutineScope()
     var working by remember { mutableStateOf(false) }
     var problem by remember { mutableStateOf<String?>(null) }
@@ -66,7 +66,7 @@ internal fun WorkDialog(title: String, ready: Boolean, address: String, onDismis
         },
         confirmButton = {
             TextButton(enabled = ready && !working, onClick = {
-                if (Build.VERSION.SDK_INT >= 37 && isLocal(address) && context.checkSelfPermission(Manifest.permission.ACCESS_LOCAL_NETWORK) != PackageManager.PERMISSION_GRANTED)
+                if (Build.VERSION.SDK_INT >= 37 && address != null && isLocal(address) && context.checkSelfPermission(Manifest.permission.ACCESS_LOCAL_NETWORK) != PackageManager.PERMISSION_GRANTED)
                     ask.launch(Manifest.permission.ACCESS_LOCAL_NETWORK)
                 else start()
             }) { Text(stringResource(android.R.string.ok)) }

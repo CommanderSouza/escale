@@ -22,6 +22,7 @@ import de.mm20.launcher2.ui.settings.nextcloud.NextcloudSettingsRoute
 import de.mm20.launcher2.ui.settings.owncloud.OwncloudSettingsRoute
 import de.mm20.launcher2.ui.settings.scan.ScanSettingsRoute
 import de.mm20.launcher2.ui.settings.shares.SharesSettingsRoute
+import de.mm20.launcher2.ui.settings.openpgp.OpenPgpSettingsRoute
 import de.mm20.launcher2.ui.settings.shizuku.ShizukuSettingsRoute
 import de.mm20.launcher2.ui.settings.smartspacer.SmartspacerSettingsRoute
 import de.mm20.launcher2.ui.settings.tasks.TasksIntegrationSettingsRoute
@@ -105,6 +106,13 @@ fun IntegrationsSettingsScreen() {
                     icon = R.drawable.wb_incandescent_24px,
                     onClick = {
                         backStack.add(LightSettingsRoute)
+                    }
+                )
+                Preference(
+                    title = stringResource(R.string.openpgp_name),
+                    icon = R.drawable.key_24px,
+                    onClick = {
+                        backStack.add(OpenPgpSettingsRoute)
                     }
                 )
                 Preference(

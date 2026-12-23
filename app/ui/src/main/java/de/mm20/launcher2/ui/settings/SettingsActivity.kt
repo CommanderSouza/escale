@@ -110,6 +110,10 @@ import de.mm20.launcher2.ui.settings.assistant.AssistantSettingsScreen
 import de.mm20.launcher2.ui.settings.light.LightAppsRoute
 import de.mm20.launcher2.ui.settings.light.LightAppsScreen
 import de.mm20.launcher2.ui.settings.light.LightSettingsRoute
+import de.mm20.launcher2.ui.settings.openpgp.OpenPgpKeyRoute
+import de.mm20.launcher2.ui.settings.openpgp.OpenPgpKeyScreen
+import de.mm20.launcher2.ui.settings.openpgp.OpenPgpSettingsRoute
+import de.mm20.launcher2.ui.settings.openpgp.OpenPgpSettingsScreen
 import de.mm20.launcher2.ui.settings.shizuku.ShizukuSettingsRoute
 import de.mm20.launcher2.ui.settings.shizuku.ShizukuSettingsScreen
 import de.mm20.launcher2.ui.settings.light.LightSettingsScreen
@@ -375,6 +379,12 @@ class SettingsActivity : BaseActivity() {
             entry<AssistantSettingsRoute> {
                 AssistantSettingsScreen()
             }
+            entry<OpenPgpSettingsRoute> {
+                OpenPgpSettingsScreen()
+            }
+            entry<OpenPgpKeyRoute> {
+                OpenPgpKeyScreen(it.fingerprint)
+            }
             entry<ShizukuSettingsRoute> {
                 ShizukuSettingsScreen()
             }
@@ -477,6 +487,8 @@ class SettingsActivity : BaseActivity() {
             ROUTE_WEATHER_INTEGRATION -> WeatherIntegrationSettingsRoute
             ROUTE_MEDIA_INTEGRATION -> MediaIntegrationSettingsRoute
             ROUTE_LOCALSEND -> LocalSendSettingsRoute
+            ROUTE_OPENPGP -> OpenPgpSettingsRoute
+            ROUTE_OPENPGP_KEY -> OpenPgpKeyRoute(intent.getStringExtra(EXTRA_KEY).orEmpty())
             ROUTE_FEED -> FeedSettingsRoute
             ROUTE_SUBSCRIPTIONS -> SubscriptionsRoute
             ROUTE_SEARCH_ACTIONS -> SearchActionsSettingsRoute
@@ -493,6 +505,9 @@ class SettingsActivity : BaseActivity() {
         const val EXTRA_ROUTE = "de.mm20.launcher2.settings.ROUTE"
         const val ROUTE_WEATHER_INTEGRATION = "settings/integrations/weather"
         const val ROUTE_MEDIA_INTEGRATION = "settings/integrations/media"
+        const val ROUTE_OPENPGP = "settings/integrations/openpgp"
+        const val ROUTE_OPENPGP_KEY = "settings/integrations/openpgp/key"
+        const val EXTRA_KEY = "key"
         const val ROUTE_FEED = "settings/integrations/feed"
         const val ROUTE_SUBSCRIPTIONS = "settings/integrations/feed/subscriptions"
         const val ROUTE_LOCALSEND = "settings/integrations/localsend"

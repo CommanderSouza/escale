@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+
+    <application>
+        <!-- Off until OpenPGP is turned on. Each app that calls it is approved by the user first. -->
+        <service
+            android:name=".OpenPgpService"
+            android:enabled="false"
+            android:exported="true"
+            android:label="Escale">
+            <intent-filter>
+                <action android:name="org.openintents.openpgp.IOpenPgpService2" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

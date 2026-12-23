@@ -43,6 +43,9 @@ Tirelire, Coffret, Gallery, Contacts, Phone and Messages follow its palette and 
   ([how](docs/user-guide/integrations/codes.md)).
 - **Shizuku, if you use it.** Escale gives itself the permissions it needs, freezes apps, and sets or
   repairs the app behind the power button ([how](docs/user-guide/integrations/shizuku.md)).
+- **OpenPGP, if you turn it on.** Escale keeps your keys, and mail apps such as K-9 Mail use them to
+  encrypt, sign and decrypt. It opens and makes encrypted files too
+  ([how](docs/user-guide/integrations/openpgp.md)).
 - **A notification light.** A ring, a dot or another shape on the always-on display, in the colour
   of the app that has something new.
 - **LocalSend built in.** A Kotlin implementation of the
@@ -85,7 +88,8 @@ Each phase ends in a release.
    [AODLed](https://github.com/7Ds7/AODLed).
 
 New work lives in its own modules (`core/theme-contract`, `features/integrations`,
-`features/localsend`, `features/feed`, `features/dav`, `features/shares`, `features/light`, `features/shizuku`). Escale goes its own way from
+`features/localsend`, `features/feed`, `features/dav`, `features/shares`, `features/light`, `features/shizuku`,
+`features/openpgp`). Escale goes its own way from
 Kvaesitso and picks up upstream fixes from new releases.
 
 ## Build
@@ -129,6 +133,10 @@ Thanks to these open source projects:
   (Apache-2.0): reading and making codes.
 - [Shizuku](https://github.com/RikkaApps/Shizuku) and its
   [API](https://github.com/RikkaApps/Shizuku-API) (MIT) by RikkaApps: the Shizuku integration.
+- [PGPainless](https://github.com/pgpainless/pgpainless) (Apache-2.0): OpenPGP.
+- [OpenKeychain](https://github.com/open-keychain/open-keychain) and its
+  [API](https://github.com/open-keychain/openpgp-api) (Apache-2.0), in the version of
+  [K-9 Mail](https://github.com/thunderbird/thunderbird-android) (Apache-2.0): how other apps use the keys.
 - [smbj](https://github.com/hierynomus/smbj) (Apache-2.0),
   [Bouncy Castle](https://www.bouncycastle.org) and
   [MBassador](https://github.com/bennidi/mbassador) (MIT): the SMB client.

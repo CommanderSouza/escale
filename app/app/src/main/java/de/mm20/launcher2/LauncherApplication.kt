@@ -35,6 +35,7 @@ import de.mm20.launcher2.devicepose.devicePoseModule
 import local.escale.dav.davModule
 import local.escale.feed.feedModule
 import local.escale.light.lightModule
+import local.escale.openpgp.openPgpModule
 import local.escale.shizuku.shizukuModule
 import local.escale.shares.sharesModule
 import de.mm20.launcher2.plugins.servicesPluginsModule
@@ -119,6 +120,7 @@ class LauncherApplication : Application(), CoroutineScope, ImageLoaderFactory {
                     localSendModule,
                     sharesModule,
                     lightModule,
+                    openPgpModule,
                     shizukuModule,
                     scanModule,
                 )
