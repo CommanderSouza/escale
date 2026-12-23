@@ -262,29 +262,6 @@
     <string name="edit_favorites_dialog_tags">Etiketler</string>
     <string name="edit_favorites_dialog_tag_section_empty">Sabitlenmiş etiketler burada görünecek</string>
     <string name="edit_favorites_dialog_new_tag">Etiket oluştur</string>
-    <!-- Nextcloud login flow, URL-->
-    <string name="nextcloud_server_url">Nextcloud sunucu URL\'si</string>
-    <!-- Nextcloud/Owncloud login flow, empty URL-->
-    <!-- Nextcloud login flow, error invalid URL-->
-    <string name="nextcloud_server_invalid_url">Bu URL geçerli bir Nextcloud kurulumuna işaret etmiyor</string>
-    <!-- Owncloud login flow, UR-->
-    <string name="owncloud_server_url">Owncloud sunucu URL\'si</string>
-    <!-- Owncloud login flow, error invalid URL-->
-    <string name="owncloud_server_invalid_url">Bu URL geçerli bir Owncloud kurulumuna işaret etmiyor</string>
-    <!-- Owncloud login flow, password-->
-    <string name="owncloud_password">Parola</string>
-    <!-- Owncloud login flow, user name-->
-    <string name="owncloud_username">Kullanıcı adı</string>
-    <!-- Owncloud login flow -->
-    <string name="owncloud_login_2fa_hint">İki faktörlü kimlik doğrulama etkinse, burada bir uygulama parolası kullanmalısınız.</string>
-    <!-- Owncloud login flow, login failed -->
-    <string name="owncloud_login_failed">Giriş başarısız: kullanıcı adı veya parola yanlış.</string>
-    <!-- Owncloud login flow, error: username empty -->
-    <!-- Owncloud login flow, error: password empty -->
-    <!-- Nextcloud/Owncloud login flow, continue button -->
-    <string name="login_flow_continue">Devam</string>
-    <!-- Nextcloud/Owncloud login flow, login button -->
-    <string name="login_flow_login">Giriş yap</string>
     <string name="disclaimer">Sorumluluk Reddi</string>
     <!-- Info and disclaimer for currency conversions. %1$s: formatted date of last currency data update  -->
     <string name="disclaimer_currency_converter">Döviz kurları Avrupa Merkez Bankası tarafından günde bir kez yayınlandığı gibidir. Tüm bilgiler herhangi bir garanti olmaksızın \"olduğu gibi\" sağlanır. Bu bilgiler için hiçbir sorumluluk kabul edilmez.
@@ -522,7 +499,6 @@
     <string name="preference_hide_status_bar">Durum çubuğunu gizle</string>
     <string name="preference_hide_nav_bar">Gezinme çubuğunu gizle</string>
     <string name="preference_screen_integrations_summary">Bağlı hesapları ve hizmetleri yönet</string>
-    <string name="preference_signin_user">%1$s olarak oturum açıldı</string>
     <string name="preference_signout">Oturumu kapat</string>
     <string name="preference_summary_not_logged_in">Oturum açmadınız</string>
     <string name="preference_icon_shape_pentagon">Beşgen</string>
@@ -545,12 +521,6 @@
     <string name="preference_shortcut_badges_summary">Bir kısayolun hangi uygulamaya ait olduğunu gösteren bir rozet göster</string>
     <string name="preference_plugin_badges">Eklenti rozetleri</string>
     <string name="preference_plugin_badges_summary">Bir arama sonucunun hangi eklenti tarafından oluşturulduğunu belirt</string>
-    <string name="preference_nextcloud_signin">Nextcloud\'a giriş yap</string>
-    <string name="preference_nextcloud_signin_summary">Nextcloud sunucunuzda arama yapmak için giriş yapın</string>
-    <string name="preference_nextcloud">Nextcloud</string>
-    <string name="preference_owncloud">Owncloud</string>
-    <string name="preference_owncloud_signin">Owncloud\'a giriş yap</string>
-    <string name="preference_owncloud_signin_summary">Owncloud sunucunuzda arama yapmak için giriş yapın</string>
     <string name="preference_enforce_icon_shape">Şekli zorla</string>
     <string name="preference_enforce_icon_shape_summary">Normalde desteklemeyecek olanlar da dahil olmak üzere tüm simgelere şekil uygula</string>
     <string name="preference_category_license">Lisans</string>
@@ -635,9 +605,7 @@
     <string name="preference_search_locations_summary">Yerel bölgedeki dükkanları ve diğer yerleri ara</string>
     <string name="preference_search_localfiles">Yerel dosyalar</string>
     <string name="preference_search_localfiles_summary">Bu cihazda depolanan belgeleri, fotoğrafları ve diğer dosyaları ara</string>
-    <string name="preference_search_nextcloud">Nextcloud</string>
     <string name="preference_search_cloud_summary">%1$s\'in dosyalarında ara</string>
-    <string name="preference_search_owncloud">Owncloud</string>
     <string name="preference_calendar_calendars">Takvimler</string>
     <string name="preference_calendar_hide_completed">Tamamlanan görevleri gizle</string>
     <string name="preference_screen_buildinfo">Yapı bilgisi</string>
@@ -683,10 +651,6 @@
     <string name="preference_launch_breezyweather_app">Breezy Weather\'ı aç</string>
     <string name="preference_contacts_call_on_tap">Aramak için dokun</string>
     <string name="preference_contacts_call_on_tap_summary">Bir telefon numarasına dokunduğunuzda onay vermeden bir arama başlatın</string>
-    <!-- Used in an info banner if a specific feature requires a Nextcloud account -->
-    <string name="no_account_nextcloud">Henüz bir Nextcloud hesabı bağlamadınız</string>
-    <!-- Used in an info banner if a specific feature requires an Owncloud account -->
-    <string name="no_account_owncloud">Henüz bir Owncloud hesabı bağlamadınız</string>
     <!-- Used in an info banner if a specific feature requires a Google account -->
     <!-- Used in info banners that indicate that an account is required to enable a certain feature -->
     <string name="connect_account">Hesabı bağla</string>

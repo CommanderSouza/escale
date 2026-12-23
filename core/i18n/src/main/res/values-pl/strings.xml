@@ -65,13 +65,6 @@
     <string name="menu_item_edit_favs">Edytuj ulubione</string>
     <string name="edit_favorites_dialog_pinned_unsorted">Przypięte - sortowane automatycznie</string>
     <string name="edit_favorites_dialog_pinned_sorted">Przypięte - sortowane manualnie</string>
-    <string name="owncloud_password">Hasło</string>
-    <string name="owncloud_username">Nazwa użytkownika</string>
-    <string name="nextcloud_server_invalid_url">Adres URL nie wskazuje na żadną właściwą instalacje Nextcloud</string>
-    <string name="owncloud_server_url">Adres URL serwera Owncloud</string>
-    <string name="owncloud_server_invalid_url">Adres URL nie wskazuje na żadną właściwą instalacje Owncloud</string>
-    <string name="login_flow_continue">Kontynuuj</string>
-    <string name="login_flow_login">Zaloguj się</string>
     <string name="disclaimer">Ostrzeżenie</string>
     <string name="show_all">Pokaż wszystkie</string>
     <string name="date_today">Dzisiaj</string>
@@ -145,17 +138,12 @@
     <string name="preference_icon_pack">Paczka ikon</string>
     <string name="preference_icon_pack_summary_empty">Brak zainstalowanych paczek ikon</string>
     <string name="preference_category_system_bars">Paski systemowe</string>
-    <string name="preference_signin_user">Zalogowany jako %1$s</string>
     <string name="preference_summary_not_logged_in">Nie jesteś zalogowany</string>
     <string name="preference_icon_shape_pentagon">Pięciokąt</string>
     <string name="preference_category_wallpaper">Tapeta</string>
     <string name="preference_dim_wallpaper">Przyciemniona tapeta</string>
     <string name="preference_dim_wallpaper_summary">W ciemnych motywach, przyciemnij tapetę</string>
     <string name="preference_wallpaper_summary">Wybierz tapetę</string>
-    <string name="preference_nextcloud_signin">Zaloguj się do Nextcloud</string>
-    <string name="preference_owncloud">Owncloud</string>
-    <string name="preference_owncloud_signin">Zaloguj się do Owncloud</string>
-    <string name="preference_owncloud_signin_summary">Zaloguj się, aby móc przeszukiwać twój serwer Owncloud</string>
     <string name="preference_about_license">Ta aplikacja jest wolnym oprogramowaniem.</string>
     <string name="preference_category_grid">Siatka</string>
     <string name="preference_grid_icon_size">Rozmiar ikon</string>
@@ -185,8 +173,6 @@
     <string name="preference_search_websites">Strony internetowe</string>
     <string name="preference_search_localfiles">Lokalne pliki</string>
     <string name="preference_search_wikipedia_summary">Przeszukaj wolną encyklopedię</string>
-    <string name="preference_search_owncloud">Owncloud</string>
-    <string name="preference_search_nextcloud">Nextcloud</string>
     <string name="preference_search_cloud_summary">Szukaj plików użytkownika %1$s</string>
     <string name="preference_calendar_calendars">Kalendarze</string>
     <string name="preference_search_bar_style">Styl</string>
@@ -215,7 +201,6 @@
     <string name="file_meta_app_pkgname">Nazwa pakietu: %1$s</string>
     <string name="preference_search_localfiles_summary">Szukaj dokumentów, zdjęć oraz innych plików na twoim urządzeniu</string>
     <string name="default_websearch_2_name">YouTube</string>
-    <string name="preference_nextcloud">Nextcloud</string>
     <string name="preference_category_license">Licencja</string>
     <string name="default_websearch_3_url">https://play.google.com/store/search\?q=${1}</string>
     <string name="preference_about_license_summary">Licencjonowana pod GNU General Public License 3.0</string>
@@ -225,10 +210,8 @@
     <string name="edit_favorites_dialog_unpinned">Nie przypięte - często używane</string>
     <string name="preference_clockwidget_favorites_part_summary">Pokaż pierwszy rząd przypiętych rzeczy</string>
     <string name="weather_condition_snowandthunder">Śnieg z piorunami</string>
-    <string name="owncloud_login_2fa_hint">Jeśli posiadasz uwierzytelnianie dwuskładowe, musisz podać hasło aplikacji tutaj.</string>
     <string name="preference_clockwidget_music_part">Media</string>
     <string name="weather_condition_lightrainandthunder">Lekki deszcz z piorunami</string>
-    <string name="owncloud_login_failed">Logowanie nie powiodło się: nieprawidłowa nazwa użytkownika lub hasło.</string>
     <string name="preference_clockwidget_battery_part">Bateria</string>
     <string name="weather_condition_sleetandthunder">Śnieg z deszczem i piorunami</string>
     <string name="calendar_event_allday">cały dzień</string>
@@ -238,11 +221,8 @@
     <string name="weather_condition_heavysnowandthunder">Ciężki śnieg z piorunami</string>
     <string name="websearch_dialog_replace_icon">Zastąp ikonkę</string>
     <string name="weather_condition_snowshowersandthunder">Przelotne opady śniegu z piorunami</string>
-    <string name="no_account_nextcloud">Konto Nextcloud nie zostało jeszcze połączone</string>
-    <string name="no_account_owncloud">Konto Owncloud nie zostało jeszcze połączone</string>
     <string name="shortcut_summary">Z %1$s</string>
     <string name="weather_no_data">Brak dostępnych informacji o pogodzie.</string>
-    <string name="nextcloud_server_url">Adres URL serwera Nextcloud</string>
     <string name="weather_widget_set_location">Ustaw lokalizację</string>
     <string name="grant_permission">Przyznaj</string>
     <string name="disclaimer_currency_converter">Kurs walut, taki jak udostępniany codziennie przez Centralny Bank Europejski. Wszystkie informacje są dostarczane \"takie jakie są\" bez jakiejkolwiek gwarancji. Nie ponosimy odpowiedzialności za podane informacje.
@@ -256,7 +236,6 @@
     <string name="preference_imperial_units_summary">Użyj stopni Fahrenheit\'a oraz mil na godzinę</string>
     <string name="preference_category_searchbar">Pasek wyszukiwania</string>
     <string name="preference_screen_integrations_summary">Zarządzaj połączonymi kontami i usługami</string>
-    <string name="preference_nextcloud_signin_summary">Zaloguj się, aby móc przeszukiwać twój serwer Nextcloud</string>
     <string name="preference_search_currencyconverter_summary">Cyklicznie pobieraj kurs walut do konwersji walut</string>
     <string name="preference_search_websites_summary">Pokazuj podgląd strony internetowej gdy wyszukiwaną frazą jest adres URL</string>
     <string name="preference_wikipedia_customurl">Adres URL Wikipedii</string>

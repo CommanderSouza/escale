@@ -90,15 +90,8 @@
     <string name="edit_favorites_dialog_tags">Etiketak</string>
     <string name="edit_favorites_dialog_tag_section_empty">Ainguratutako etiketak hemen agertuko dira</string>
     <string name="edit_favorites_dialog_new_tag">Etiketa sortu</string>
-    <string name="nextcloud_server_url">Nextcloud zerbitzariaren URLa</string>
-    <string name="nextcloud_server_invalid_url">URL hau ez da onartutako Nextcloud inztalazio batena</string>
-    <string name="owncloud_server_url">Owncloud zerbitzariaren URLa</string>
-    <string name="owncloud_username">Erabiltzaile-izena</string>
     <string name="menu_item_edit_favs">Gogokoak editatu</string>
     <string name="edit_favorites_dialog_pinned_unsorted">Ainguratuak – automatikoki ordenatuak</string>
-    <string name="owncloud_server_invalid_url">URL hau ez da onartutako Owncloud inztalazio batena</string>
-    <string name="owncloud_password">Pasahitza</string>
-    <string name="owncloud_login_2fa_hint">Faktore bikoitzeko autentifikazioa gaitua baduzi, aplikazio-pasahitza hemen erabili behar duzu.</string>
     <string name="menu_app_info">Aplikazioaren informazioa</string>
     <string name="menu_share_store_link">%1$s esteka</string>
     <string name="wikipedia_source">Wikipediatik</string>
@@ -108,14 +101,11 @@
     <string name="widget_name_notes">Oharrak</string>
     <string name="notes_widget_export_filename">Oharra_%1$s</string>
     <string name="websearch_dialog_query_encoding_url">Ehuneko-kodeketa</string>
-    <string name="login_flow_continue">Jarraitu</string>
     <string name="date_today">Gaur</string>
     <string name="date_tomorrow">Bihar</string>
     <string name="calendar_widget_no_events">Ez dago gertaerarik gaur</string>
     <string name="calendar_widget_next_events">Hurrengo gertaera</string>
     <string name="calendar_widget_pinned_events">Hurrengoak</string>
-    <string name="owncloud_login_failed">Saio-hasteak huts egin du: erabiltzaile-izen edo pasahitz okerra.</string>
-    <string name="login_flow_login">Saioa hasi</string>
     <string name="show_all">Guztia erakutsi</string>
     <string name="music_widget_default_title">%1$s multimedia erreproduzitzen ari da</string>
     <string name="music_widget_no_data">Oraindik ez da multimediarik erreproduzitu</string>
@@ -222,11 +212,6 @@
     <string name="preference_cloud_badges">Hodei-biribiltxoak</string>
     <string name="preference_cloud_badges_summary">Hodeian gordetako fitxategietan biribiltxoa erakutsi</string>
     <string name="preference_shortcut_badges">Lasterbide-biribiltxoak</string>
-    <string name="preference_nextcloud_signin">Nextcloud-en izena eman</string>
-    <string name="preference_nextcloud_signin_summary">Nextcloud-en bilatzeko izena eman</string>
-    <string name="preference_nextcloud">Nextcloud</string>
-    <string name="preference_owncloud">Owncloud</string>
-    <string name="preference_owncloud_signin">Owncloud-en izena eman</string>
     <string name="preference_enforce_icon_shape">Forma behartu</string>
     <string name="preference_category_license">Lizentzia</string>
     <string name="preference_about_license_summary">GNU General Public License 3.0 lizentziapean</string>
@@ -274,7 +259,6 @@
         <item quantity="other">Azken egunetako %1$d ekitaldi martxan</item>
     </plurals>
     <string name="preference_category_debug">Arazketa</string>
-    <string name="preference_owncloud_signin_summary">Owncloud-en bilatzeko izena eman</string>
     <string name="weather_widget_set_location">Kokapena zehaztu</string>
     <plurals name="debug_cleanup_database_result">
         <item quantity="one">Sarrera %1$d ezabatu da</item>
@@ -315,7 +299,6 @@
     <string name="preference_debug_reinstall_iconpacks_summary">Garbitu eta berreraiki ikono paketearen cachea</string>
     <string name="preference_themed_icons_summary">Kolore ikonoak aplikazioaren kolore-eskemarekin</string>
     <string name="preference_force_themed_icons_summary">Aplikatu aplikazioaren kolore-eskema ikono guztiei, onartzen ez direnei barne (ez da gomendatzen)</string>
-    <string name="preference_signin_user">%1$s gisa saioa hasita</string>
     <string name="preference_blur_wallpaper_unsupported">Gailu honetan ez da onartzen</string>
     <string name="preference_enforce_icon_shape_summary">Aplikatu forma ikono guztiei, normalean onartzen ez dutenei barne</string>
     <string name="preference_category_media_apps">Multimedia-aplikazioak</string>
@@ -333,8 +316,6 @@
     <string name="preference_search_currencyconverter">Moneta bihurgailua</string>
     <string name="preference_search_localfiles">Fitxategi lokalak</string>
     <string name="preference_search_localfiles_summary">Bilatu gailu honetan gordetako dokumentuak, argazkiak eta bestelako fitxategiak</string>
-    <string name="preference_search_nextcloud">Nextcloud</string>
-    <string name="preference_search_owncloud">Owncloud</string>
     <string name="preference_calendar_calendars">Egutegiak</string>
     <string name="preference_screen_buildinfo">Konpilazioaren informazioa</string>
     <string name="preference_screen_buildinfo_summary">Aplikazio honen konpilazioari buruzko informazio gehiago</string>
@@ -363,8 +344,6 @@
     <string name="preference_screen_icons_summary">Saretaren tamaina, ikonoak, biribiltxoak</string>
     <string name="preference_weather_integration">Eguraldia</string>
     <string name="preference_media_integration">Multimedia kontrola</string>
-    <string name="no_account_nextcloud">Oraindik ez duzu Nextcloud konturik konektatu</string>
-    <string name="no_account_owncloud">Oraindik ez duzu Owncloud konturik konektatu</string>
     <string name="battery_part_charging">Kargatzen</string>
     <plurals name="battery_part_remaining_charge_time">
         <item quantity="one">Kargatua minutu %1$sean</item>

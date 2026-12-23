@@ -59,9 +59,6 @@
     <string name="widget_name_calendar">Calendar</string>
     <string name="widget_name_music">Muzică</string>
     <string name="widget_action_remove">Eliminați</string>
-    <string name="owncloud_username">Nume utilizator</string>
-    <string name="login_flow_continue">Continuați</string>
-    <string name="login_flow_login">Autentificare</string>
     <string name="date_today">Astăzi</string>
     <string name="date_tomorrow">Mâine</string>
     <string name="menu_share">Distribuie</string>
@@ -75,7 +72,6 @@
     <string name="wind_north">Nord</string>
     <string name="close">Închide</string>
     <string name="wind_north_north_east">Nord, nord-est</string>
-    <string name="owncloud_password">Parolă</string>
     <string name="wind_west">Vest</string>
     <string name="calendar_widget_next_events">Următorul eveniment</string>
     <string name="wind_north_north_west">Nord nord-vest</string>
@@ -97,12 +93,6 @@
     <string name="edit_favorites_dialog_unpinned">Nefixate - frecvent utilizate</string>
     <string name="edit_favorites_dialog_pinned_unsorted">Fixate – sortate automat</string>
     <string name="edit_favorites_dialog_pinned_sorted">Fixate - sortate manual</string>
-    <string name="nextcloud_server_url">Adresa URL a serverului Nextcloud</string>
-    <string name="nextcloud_server_invalid_url">Această adresă URL nu indică spre o instalare Nextcloud validă</string>
-    <string name="owncloud_server_url">Adresa URL a serverului Owncloud</string>
-    <string name="owncloud_server_invalid_url">Această adresă URL nu indică spre o instalare Owncloud validă</string>
-    <string name="owncloud_login_2fa_hint">Dacă aveți activată autentificarea cu doi factori, trebuie să utilizați o parolă de aplicație aici.</string>
-    <string name="owncloud_login_failed">Autentificarea nu a reușit: nume de utilizator sau parolă incorectă.</string>
     <string name="disclaimer">Atenționare</string>
     <string name="show_all">Afișați toate</string>
     <string name="calendar_widget_pinned_events">Viitoare</string>
@@ -204,7 +194,6 @@
     <string name="preference_category_system_bars">Bare de sistem</string>
     <string name="preference_hide_status_bar">Ascunde bara de stare</string>
     <string name="preference_hide_nav_bar">Ascunde bara de navigare</string>
-    <string name="preference_signin_user">Conectat ca %1$s</string>
     <string name="preference_summary_not_logged_in">În prezent, nu sunteți conectat</string>
     <string name="preference_icon_shape_pentagon">Pentagon</string>
     <string name="preference_category_wallpaper">Fundal</string>
@@ -218,11 +207,6 @@
     <string name="preference_dim_wallpaper">Întunecă imaginea de fundal</string>
     <string name="preference_notification_badges">Insigne de notificare</string>
     <string name="preference_suspended_badges_summary">Afișează o insignă pentru aplicațiile suspendate</string>
-    <string name="preference_nextcloud_signin">Conectează-te la Nextcloud</string>
-    <string name="preference_nextcloud">Nextcloud</string>
-    <string name="preference_owncloud">Owncloud</string>
-    <string name="preference_owncloud_signin">Conectează-te la Owncloud</string>
-    <string name="preference_owncloud_signin_summary">Conectează-te pentru a căuta în serverul tău Owncloud</string>
     <string name="preference_category_license">Licență</string>
     <string name="preference_about_license">Această aplicație este un software gratuit.</string>
     <string name="preference_category_grid">Grilă</string>
@@ -260,9 +244,7 @@
     <string name="preference_search_websites">Site-uri web</string>
     <string name="preference_search_websites_summary">Afișează previzualizarea unui site web dacă interogarea de căutare este o adresă URL</string>
     <string name="preference_search_localfiles_summary">Căutați documente, fotografii și alte fișiere stocate pe acest dispozitiv</string>
-    <string name="preference_search_nextcloud">Nextcloud</string>
     <string name="preference_search_cloud_summary">Căutați fișiere %1$s</string>
-    <string name="preference_search_owncloud">Owncloud</string>
     <string name="preference_calendar_calendars">Calendare</string>
     <string name="preference_screen_buildinfo">Informații subversiune</string>
     <string name="preference_screen_buildinfo_summary">Mai multe informații despre această subversiune a aplicației</string>
@@ -273,7 +255,6 @@
     <string name="preference_hidden_items">Rezultate de căutare ascunse</string>
     <string name="preference_hidden_items_summary">Gestionarea aplicațiilor ascunse și a rezultatelor căutării</string>
     <string name="preference_wikipedia_customurl">Url-ul Wikipedia</string>
-    <string name="no_account_owncloud">Nu ați conectat încă un cont Owncloud</string>
     <string name="connect_account">Conectați contul</string>
     <string name="battery_part_charging">Încărcare</string>
     <plurals name="battery_part_remaining_charge_time">
@@ -308,13 +289,11 @@
     <string name="weather_condition_clearsky">Cer senin</string>
     <string name="missing_permission_calendar_search">Acorda permisiunea de calendar pentru a căuta în calendarul tău.</string>
     <string name="weather_condition_sleetandthunder">Lapoviță și tunete</string>
-    <string name="preference_nextcloud_signin_summary">Conectează-te pentru a căuta în serverul tău Nextcloud</string>
     <string name="preference_about_license_summary">Licențiat sub Licența Publică Generală GNU 3.0</string>
     <string name="preference_search_files_summary">Căutați fișiere locale și cloud</string>
     <string name="preference_search_contacts_summary">Caută contactele de pe acest dispozitiv</string>
     <string name="preference_clockwidget_date_part">Dată</string>
     <string name="preference_search_unitconverter_summary">Utilizare: 1.5 kg sau 4 cm &gt;&gt; in</string>
-    <string name="no_account_nextcloud">Nu ai conectat încă un cont Nextcloud</string>
     <string name="preference_clockwidget_music_part_summary">Afișează controale media atunci când există o sesiune media activă</string>
     <string name="preference_search_wikipedia">Wikipedia</string>
     <string name="preference_screen_search_summary">Configurarea căutării</string>

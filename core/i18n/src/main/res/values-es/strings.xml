@@ -7,7 +7,6 @@
     <string name="wind_west_north_west">Oesnoroeste</string>
     <string name="wikipedia_url">https://es.wikipedia.org</string>
     <string name="file_meta_app_pkgname">Nombre del paquete: %1$s</string>
-    <string name="owncloud_password">Contraseña</string>
     <string name="menu_share">Compartir</string>
     <string name="menu_uninstall">Desinstalar</string>
     <string name="menu_back">Atrás</string>
@@ -75,9 +74,6 @@
     <string name="turn_off">Desactivar</string>
     <string name="widget_action_remove">Eliminar</string>
     <string name="menu_item_edit_favs">Editar favoritos</string>
-    <string name="owncloud_username">Nombre de usuario</string>
-    <string name="login_flow_continue">Continuar</string>
-    <string name="login_flow_login">Iniciar sesión</string>
     <string name="show_all">Mostrar todo</string>
     <string name="date_today">Hoy</string>
     <string name="date_tomorrow">Mañana</string>
@@ -87,7 +83,6 @@
     <string name="weather_condition_snow">Nieve</string>
     <string name="alert_delete_directory">El directorio %1$s y todo su contenido serán borrados permanentemente. ¿Continuar\?</string>
     <string name="default_websearch_3_name">Google Play</string>
-    <string name="owncloud_login_failed">Inicio de sesión fallido: nombre de usuario o contraseña incorrectos.</string>
     <string name="missing_permission_auto_location">Se requiere acceso a la ubicación para determinar la ubicación automáticamente</string>
     <string name="missing_permission_calendar_widget">Se requiere el permiso de calendario para mostrar las próximas citas y eventos aquí</string>
     <string name="grant_permission">Otorgar</string>
@@ -95,8 +90,6 @@
     <string name="provider_openweathermap">OpenWeatherMap</string>
     <string name="preference_cards_summary">Personalizar la apariencia de la tarjeta</string>
     <string name="alert_delete_file">El archivo %1$s se eliminará de forma permanente. ¿Continuar\?</string>
-    <string name="nextcloud_server_url">URL del servidor Nextcloud</string>
-    <string name="owncloud_server_url">URL del servidor Owncloud</string>
     <string name="music_widget_default_title">%1$s está reproduciendo música</string>
     <string name="music_widget_no_data">Aún no se ha reproducido música</string>
     <string name="weather_condition_unknown">Desconocido</string>
@@ -168,9 +161,6 @@
     <string name="edit_favorites_dialog_unpinned">No anclado – se usa con frecuencia</string>
     <string name="edit_favorites_dialog_pinned_sorted">Anclado – ordenado manualmente</string>
     <string name="edit_favorites_dialog_pinned_unsorted">Anclado – ordenado automáticamente</string>
-    <string name="nextcloud_server_invalid_url">Esta URL no apunta a una instalación válida de Nextcloud</string>
-    <string name="owncloud_server_invalid_url">Esta URL no apunta a una instalación válida de Owncloud</string>
-    <string name="owncloud_login_2fa_hint">Si tiene habilitada la autenticación de dos factores, debe usar una contraseña de aplicación aquí.</string>
     <string name="disclaimer">Descargo de responsabilidad</string>
     <string name="weather_condition_sleet">Aguanieve</string>
     <string name="weather_condition_rain">Lluvia</string>
@@ -198,7 +188,6 @@
     <string name="battery_part_charging">Cargando</string>
     <string name="preference_icon_pack">Paquete de iconos</string>
     <string name="preference_category_badges">Insignias</string>
-    <string name="preference_nextcloud_signin">Iniciar sesión en NextCloud</string>
     <string name="preference_logs_summary">Visualizar y exportar registros de aplicación</string>
     <string name="preference_search_files_summary">Buscar archivos locales y archivos en la nube</string>
     <string name="preference_search_calendar">Calendario</string>
@@ -206,9 +195,6 @@
     <string name="search_action_alarm">Crear alarma</string>
     <string name="create_search_action_type_web">Buscar en internet</string>
     <string name="search_action_app">Aplicación</string>
-    <string name="preference_owncloud">Owncloud</string>
-    <string name="preference_owncloud_signin">Iniciar sesión en Owncloud</string>
-    <string name="preference_owncloud_signin_summary">Inicia sesión para buscar en tu servidor de Owncloud</string>
     <string name="preference_enforce_icon_shape">Forzar forma</string>
     <string name="preference_themed_icons_summary">Iconos con esquema de color de la aplicación</string>
     <string name="preference_category_system_bars">Barras de sistema</string>
@@ -234,7 +220,6 @@
     <string name="preference_icon_pack_summary_empty">No hay ningún paquete de iconos instalado</string>
     <string name="preference_hide_status_bar">Ocultar barra de estado</string>
     <string name="preference_hide_nav_bar">Ocultar barra de navegación</string>
-    <string name="preference_signin_user">Has iniciado sesión como %1$s</string>
     <string name="preference_summary_not_logged_in">No has iniciado sesión</string>
     <string name="preference_category_wallpaper">Fondo de pantalla</string>
     <string name="preference_notification_badges_summary">Mostrar una insignia en aplicaciones con notificaciones no leídas</string>
@@ -288,7 +273,6 @@
     <string name="preference_search_websites_summary">Mostrar vista previa de la página web si la consulta de búsqueda es una URL</string>
     <string name="preference_search_localfiles">Archivos locales</string>
     <string name="preference_search_cloud_summary">Buscar archivos de %1$s</string>
-    <string name="preference_search_owncloud">Owncloud</string>
     <string name="preference_calendar_calendars">Calendarios</string>
     <string name="preference_screen_buildinfo">Información de versión de aplicación</string>
     <string name="preference_search_bar_style">Estilo</string>
@@ -296,7 +280,6 @@
     <string name="preference_search_bar_color">Color</string>
     <string name="preference_hidden_items">Resultados de búsqueda excluidos</string>
     <string name="preference_wikipedia_customurl">URL de Wikipedia</string>
-    <string name="no_account_nextcloud">Aún no has vinculado ninguna cuenta de Nextcloud</string>
     <string name="connect_account">Vincular cuenta</string>
     <string name="backup_complete">La copia de seguridad ha sido completada.</string>
     <string name="restore_invalid_file">El archivo seleccionado no es una copia de seguridad. ¿Confirmas que has seleccionado el archivo correcto\?</string>
@@ -337,9 +320,6 @@
     <string name="preference_cloud_badges_summary">Mostrar insignia para archivos almacenados en la nube</string>
     <string name="preference_search_bar_auto_focus_summary">Mostrar el teclado automáticamente al abrir la lista de aplicaciones</string>
     <string name="preference_hidden_items_summary">Administrar aplicaciones y resultados de búsqueda excluidos</string>
-    <string name="preference_nextcloud">NextCloud</string>
-    <string name="preference_nextcloud_signin_summary">Inicia sesión para buscar en tu servidor de NextCloud</string>
-    <string name="no_account_owncloud">Aún no has vinculado ninguna cuenta de Owncloud</string>
     <string name="preference_about_license">Esta aplicación es software libre.</string>
     <string name="preference_screen_debug_summary">Herramientas de solución de problemas</string>
     <string name="preference_clockwidget_layout_vertical">Por defecto</string>
@@ -391,7 +371,6 @@
     <string name="search_action_message">Mensaje</string>
     <string name="search_action_email">Correo</string>
     <string name="preference_search_localfiles_summary">Buscar documentos, imágenes y otros archivos almacenados en este dispositivo</string>
-    <string name="preference_search_nextcloud">Nextcloud</string>
     <string name="preference_layout_fixed_search_bar">Barra de búsqueda fija</string>
     <string name="preference_layout_fixed_search_bar_summary">No desplazar la barra de búsqueda fuera de vista</string>
     <string name="preference_screen_buildinfo_summary">Más información sobre esta versión de aplicación</string>

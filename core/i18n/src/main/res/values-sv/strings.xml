@@ -83,13 +83,6 @@
     <string name="close">Stäng</string>
     <string name="turn_off">Stäng av</string>
     <string name="file_type_compressed">Komprimerad fil</string>
-    <string name="nextcloud_server_url">Nextcloud-server-URL</string>
-    <string name="owncloud_server_url">Owncloud-server-URL</string>
-    <string name="owncloud_password">Lösenord</string>
-    <string name="owncloud_username">Användarnamn</string>
-    <string name="owncloud_login_2fa_hint">Om du har aktiverat tvåstegsautentisering måste du använda ett applösenord här.</string>
-    <string name="login_flow_continue">Fortsätt</string>
-    <string name="login_flow_login">Logga in</string>
     <string name="disclaimer">Disclaimer</string>
     <string name="show_all">Visa alla</string>
     <string name="date_today">Idag</string>
@@ -205,7 +198,6 @@
     <string name="preference_hide_status_bar">Göm statusfält</string>
     <string name="preference_hide_nav_bar">Göm navigationsfält</string>
     <string name="preference_screen_integrations_summary">Hantera anslutna konton och tjänster</string>
-    <string name="preference_signin_user">Inloggad som %1$s</string>
     <string name="preference_icon_shape_pentagon">Pentagon</string>
     <string name="preference_category_wallpaper">Bakgrund</string>
     <string name="preference_dim_wallpaper">Dämpa bakgrund</string>
@@ -219,11 +211,6 @@
     <string name="preference_cloud_badges">Molnprickar</string>
     <string name="preference_shortcut_badges">Genvägsprickar</string>
     <string name="preference_shortcut_badges_summary">Prick som visar vilken app en genväg hör till</string>
-    <string name="preference_nextcloud_signin">Logga in på Nextcloud</string>
-    <string name="preference_nextcloud_signin_summary">Logga in för att söka i din Nextcloud-server</string>
-    <string name="preference_nextcloud">Nextcloud</string>
-    <string name="preference_owncloud">Owncloud</string>
-    <string name="preference_owncloud_signin">Logga in på Owncloud</string>
     <string name="preference_category_license">Licens</string>
     <string name="preference_about_license">Denna app är fri programvara.</string>
     <string name="preference_about_license_summary">Licensierad under GNU General Public License 3.0</string>
@@ -260,10 +247,7 @@
     <string name="preference_search_websites">Hemsidor</string>
     <string name="preference_search_websites_summary">Förhandsvisa hemsida om söktermen är en URL</string>
     <string name="preference_search_localfiles">Lokala filer</string>
-    <string name="preference_search_nextcloud">Nextcloud</string>
     <string name="preference_search_cloud_summary">Sök bland %1$ss filer</string>
-    <string name="preference_search_owncloud">Owncloud</string>
-    <string name="nextcloud_server_invalid_url">Denna URL hänvisar inte till en giltig Nextcloud-installation</string>
     <string name="preference_cloud_badges_summary">Visa en prick på filer som lagras i molnet</string>
     <string name="preference_search_localfiles_summary">Sök dokument, foton och andra filer lagrade på denna enhet</string>
     <string name="preference_calendar_calendars">Kalendrar</string>
@@ -274,20 +258,15 @@
     <string name="preference_search_bar_auto_focus">Visa tangentbord</string>
     <string name="preference_search_bar_auto_focus_summary">Visa automatiskt tangentbordet när sökfältet öppnas</string>
     <string name="preference_wikipedia_customurl">Wikipedia-länk</string>
-    <string name="no_account_nextcloud">Du har inte anslutit ett Nextcloud-konto ännu</string>
-    <string name="no_account_owncloud">Du har inte anslutit ett Owncloud-konto ännu</string>
     <string name="connect_account">Anslut konto</string>
     <string name="battery_part_charging">Laddar</string>
     <plurals name="battery_part_remaining_charge_time">
         <item quantity="one">%1$s minut till fullt</item>
         <item quantity="other">%1$s minuter till fullt</item>
     </plurals>
-    <string name="owncloud_server_invalid_url">Denna URL hänvisar inte till en giltig Owncloud-installation</string>
     <string name="missing_permission_music_widget">Notifikationsåtkomst krävs för att styra uppspelning av media</string>
-    <string name="preference_owncloud_signin_summary">Logga in för att söka i din Owncloud-server</string>
     <string name="menu_share">Dela</string>
     <string name="default_websearch_2_name">YouTube</string>
-    <string name="owncloud_login_failed">Inloggning misslyckades: fel användarnamn eller lösenord.</string>
     <string name="missing_permission_file_search_settings_android10">Filhanteringsåtkomst krävs för att söka bland lokala filer</string>
     <string name="preference_screen_debug_summary">Felsökningsverktyg</string>
     <string name="menu_share_store_link">%1$s-länk</string>

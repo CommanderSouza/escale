@@ -4,7 +4,6 @@
     <string name="file_type_image">Obrázek</string>
     <string name="edit_favorites_dialog_unpinned">Není připnuto – často používáno</string>
     <string name="file_type_launcherbackup">Záloha %1$s</string>
-    <string name="owncloud_server_invalid_url">Tato adresa URL neodkazuje na platnou instalaci Owncloud</string>
     <string name="alert_delete_directory">Adresář %1$s a jeho obsah bude nenávratně smazán. Pokračovat\?</string>
     <string name="default_websearch_3_url">https://play.google.com/store/search\?q=${1}</string>
     <string name="disclaimer_currency_converter">Směnné kurzy tak, jak jsou zveřejňovány jednou denně Evropskou centrální bankou. Veškeré informace jsou poskytovány „tak, jak jsou“, bez jakékoliv záruky. Za tyto informace nepřebíráme žádnou odpovědnost.
@@ -35,7 +34,6 @@
     <string name="preference_summary_not_logged_in">Nejste přihlášeni</string>
     <string name="preference_blur_wallpaper_unsupported">Není podporováno na tomto zařízení</string>
     <string name="preference_suspended_badges_summary">Zobrazit puntík u pozastavených aplikací</string>
-    <string name="preference_owncloud_signin_summary">Přihlaste se pro prohledání vašeho Owncloud serveru</string>
     <string name="preference_about_license_summary">Licencováno pod GNU General Public License 3.0</string>
     <string name="preference_screen_debug_summary">Nástroje pro řešení potíží</string>
     <string name="preference_clockwidget_date_part_summary">Zobrazit aktuální datum</string>
@@ -139,15 +137,6 @@
     <string name="menu_item_edit_favs">Upravit oblíbené</string>
     <string name="edit_favorites_dialog_pinned_unsorted">Připnuto – automaticky seřazeno</string>
     <string name="edit_favorites_dialog_pinned_sorted">Připnuto – ručně seřazeno</string>
-    <string name="nextcloud_server_url">URL serveru Nextcloud</string>
-    <string name="nextcloud_server_invalid_url">Tato adresa URL neodkazuje na platnou instalaci Nextcloud</string>
-    <string name="owncloud_server_url">URL serveru Owncloud</string>
-    <string name="owncloud_password">Heslo</string>
-    <string name="owncloud_username">Uživatelské jméno</string>
-    <string name="owncloud_login_2fa_hint">Pokud máte povolené dvoufaktorové ověřování, musíte sem zadat aplikační heslo.</string>
-    <string name="owncloud_login_failed">Přihlášení selhalo: nesprávné uživatelské jméno nebo heslo.</string>
-    <string name="login_flow_continue">Pokračovat</string>
-    <string name="login_flow_login">Přihlásit se</string>
     <string name="disclaimer">Odmítnutí odpovědnosti</string>
     <string name="show_all">Zobrazit vše</string>
     <string name="date_today">Dnes</string>
@@ -256,7 +245,6 @@
     <string name="preference_hide_status_bar">Skrýt stavovou lištu</string>
     <string name="preference_hide_nav_bar">Skrýt navigační lištu</string>
     <string name="preference_screen_integrations_summary">Spravovat připojené účty a služby</string>
-    <string name="preference_signin_user">Přihlášen jako %1$s</string>
     <string name="preference_icon_shape_pentagon">Pentagon</string>
     <string name="preference_category_wallpaper">Pozadí</string>
     <string name="preference_dim_wallpaper">Ztmavit pozadí</string>
@@ -272,11 +260,6 @@
     <string name="preference_cloud_badges">Ikony cloudu</string>
     <string name="preference_shortcut_badges">Ikony záložek</string>
     <string name="preference_shortcut_badges_summary">Zobrazit ikonu značící aplikaci, ke které patří záložka</string>
-    <string name="preference_nextcloud_signin">Přihlásit se k Nextcloudu</string>
-    <string name="preference_nextcloud_signin_summary">Přihlaste se pro prohledání vašeho Nextcloud serveru</string>
-    <string name="preference_nextcloud">Nextcloud</string>
-    <string name="preference_owncloud">Owncloud</string>
-    <string name="preference_owncloud_signin">Přihlásit se k Owncloudu</string>
     <string name="preference_enforce_icon_shape">Vynutit tvar</string>
     <string name="preference_enforce_icon_shape_summary">Použít tvar na všechny ikony včetně těch, které by to normálně nepodporovaly</string>
     <string name="preference_category_license">Licence</string>
@@ -324,9 +307,7 @@
     <string name="preference_search_websites">Weby</string>
     <string name="preference_search_websites_summary">Zobrazit náhled webu, když je vyhledávací dotaz URL</string>
     <string name="preference_search_localfiles">Místní soubory</string>
-    <string name="preference_search_nextcloud">Nextcloud</string>
     <string name="preference_search_cloud_summary">Prohledávat soubory uživatele %1$s</string>
-    <string name="preference_search_owncloud">Owncloud</string>
     <string name="preference_calendar_calendars">Kalendáře</string>
     <string name="preference_screen_buildinfo">Informace o sestavení</string>
     <string name="preference_screen_buildinfo_summary">Více informací o tomto sestavení této aplikace</string>
@@ -337,8 +318,6 @@
     <string name="preference_hidden_items">Vyloučené výsledky vyhledávání</string>
     <string name="preference_hidden_items_summary">Spravovat vyloučené aplikace a výsledky vyhledávání</string>
     <string name="preference_wikipedia_customurl">URL Wikipedie</string>
-    <string name="no_account_nextcloud">Zatím jste nepřipojili svůj účet Nextcloud</string>
-    <string name="no_account_owncloud">Zatím jste nepřipojili svůj účet Owncloud</string>
     <string name="connect_account">Připojit účet</string>
     <string name="battery_part_charging">Nabíjení</string>
     <string name="backup_complete">Záloha byla dokončena.</string>
@@ -943,8 +922,6 @@
     <string name="preference_currencies">Měna</string>
     <string name="preference_add_currency">Přidat měnu</string>
     <string name="favorites_skip_rows">Přeskočit řádky</string>
-    <string name="action_fix">Opravit</string>
-    <string name="missing_permission_local_network">Aplikace %1$s nemá povoleno hledat zařízení v místní síti.</string>
     <string name="preference_measurement_system_metric_scientific">Metrické (vědecké)</string>
     <string name="file_meta_date">Datum: %1$s</string>
     <string name="menu_app_lock">Zámek aplikace</string>

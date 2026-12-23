@@ -5,19 +5,15 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.NavKey
-import de.mm20.launcher2.accounts.AccountType
 import de.mm20.launcher2.crashreporter.CrashReporter
 import de.mm20.launcher2.ktx.isAtLeastApiLevel
 import de.mm20.launcher2.ktx.sendWithBackgroundPermission
@@ -27,6 +23,8 @@ import de.mm20.launcher2.ui.component.preferences.GuardedPreference
 import de.mm20.launcher2.ui.component.preferences.PreferenceCategory
 import de.mm20.launcher2.ui.component.preferences.PreferenceScreen
 import de.mm20.launcher2.ui.component.preferences.SwitchPreference
+import de.mm20.launcher2.ui.locals.LocalBackStack
+import de.mm20.launcher2.ui.settings.webdav.WebDavSettingsRoute
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -36,12 +34,7 @@ data object FileSearchSettingsRoute: NavKey
 fun FileSearchSettingsScreen() {
     val viewModel: FileSearchSettingsScreenVM = viewModel()
     val context = LocalContext.current
-    val lifecycleOwner = LocalLifecycleOwner.current
-    LaunchedEffect(null) {
-        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-            viewModel.onResume()
-        }
-    }
+    val backStack = LocalBackStack.current
 
     val plugins by viewModel.availablePlugins.collectAsStateWithLifecycle(
         emptyList(),
@@ -49,7 +42,7 @@ fun FileSearchSettingsScreen() {
     )
     val enabledPlugins by viewModel.enabledPlugins.collectAsStateWithLifecycle(null)
 
-    val loading by viewModel.loading
+    val loading by viewModel.loading.collectAsState(true)
     PreferenceScreen(title = stringResource(R.string.preference_search_files)) {
         if (loading == true) {
             item {
@@ -83,51 +76,27 @@ fun FileSearchSettingsScreen() {
                     )
                 }
 
-                val nextcloud by viewModel.nextcloud.collectAsState()
-                val nextcloudAccount by viewModel.nextcloudAccount
+                val webDavFiles by viewModel.webDavFiles.collectAsState()
+                val webDavAccount by viewModel.webDavAccount.collectAsState()
                 GuardedPreference(
-                    locked = nextcloudAccount == null,
+                    locked = webDavAccount == null,
                     onUnlock = {
-                        viewModel.login(context as AppCompatActivity, AccountType.Nextcloud)
+                        backStack.add(WebDavSettingsRoute)
                     },
                     icon = R.drawable.account_box_24px,
-                    description = stringResource(R.string.no_account_nextcloud),
+                    description = stringResource(R.string.webdav_no_account),
                     unlockLabel = stringResource(R.string.connect_account),
                 ) {
                     SwitchPreference(
-                        title = stringResource(R.string.preference_search_nextcloud),
-                        summary = nextcloudAccount?.let {
-                            stringResource(R.string.preference_search_cloud_summary, it.userName)
+                        title = stringResource(R.string.webdav_name),
+                        summary = webDavAccount?.let {
+                            stringResource(R.string.preference_search_cloud_summary, it.user)
                         } ?: stringResource(R.string.preference_summary_not_logged_in),
-                        value = nextcloud == true && nextcloudAccount != null,
+                        value = webDavFiles == true && webDavAccount != null,
                         onValueChanged = {
-                            viewModel.setNextcloud(it)
+                            viewModel.setWebDavFiles(it)
                         },
-                        enabled = nextcloudAccount != null
-                    )
-                }
-
-                val owncloud by viewModel.owncloud.collectAsState()
-                val owncloudAccount by viewModel.owncloudAccount
-                GuardedPreference(
-                    locked = owncloudAccount == null,
-                    onUnlock = {
-                        viewModel.login(context as AppCompatActivity, AccountType.Owncloud)
-                    },
-                    icon = R.drawable.account_box_24px,
-                    description = stringResource(R.string.no_account_owncloud),
-                    unlockLabel = stringResource(R.string.connect_account),
-                ) {
-                    SwitchPreference(
-                        title = stringResource(R.string.preference_search_owncloud),
-                        summary = owncloudAccount?.let {
-                            stringResource(R.string.preference_search_cloud_summary, it.userName)
-                        } ?: stringResource(R.string.preference_summary_not_logged_in),
-                        value = owncloud == true && owncloudAccount != null,
-                        onValueChanged = {
-                            viewModel.setOwncloud(it)
-                        },
-                        enabled = owncloudAccount != null
+                        enabled = webDavAccount != null
                     )
                 }
 

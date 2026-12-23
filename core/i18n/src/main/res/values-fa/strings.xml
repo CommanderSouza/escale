@@ -105,13 +105,6 @@
     <string name="edit_favorites_dialog_pinned_sorted">سنجاق شده - ترتیب دستی</string>
     <string name="edit_favorites_dialog_empty_section">موارد را به اینجا بکشید</string>
     <string name="edit_favorites_dialog_new_tag">ایجاد برچسب…</string>
-    <string name="nextcloud_server_url">نشانی کارساز Nextcloud</string>
-    <string name="nextcloud_server_invalid_url">این نشانی به یه کارساز معتبر اشاره نمیکند</string>
-    <string name="owncloud_server_url">نشانی کارساز Owncloud</string>
-    <string name="owncloud_password">گذرواژه</string>
-    <string name="owncloud_username">نام کاربری</string>
-    <string name="owncloud_login_failed">ورود ناموفق: نام کاربری یا گذرواژه نادرست.</string>
-    <string name="login_flow_continue">ادامه</string>
     <string name="disclaimer">بیانیه انکار</string>
     <string name="show_all">نمایش همه</string>
     <string name="date_today">امروز</string>
@@ -145,7 +138,6 @@
     <string name="edit">ویرایش</string>
     <string name="turn_off">خاموش کردن</string>
     <string name="wind_east_south_east">شرق جنوب شرقی</string>
-    <string name="login_flow_login">ورود</string>
     <string name="weather_location_search_no_result">مکان یافت نشد.</string>
     <string name="missing_permission_calendar_search_settings">دسترسی تقویم برای جستجو در تقویم لازم است</string>
     <string name="missing_permission_appshortcuts_search_settings">%1$s برای جستجوی در میانبرهای برنامه لازم است به عنوان برنامه خانه انتخاب شود</string>
@@ -159,8 +151,6 @@
     </plurals>
     <string name="file_meta_album">آلبوم: %1$s</string>
     <string name="edit_favorites_dialog_tag_section_empty">برچسب‌های سنجاق شده اینجا نمایش داده می‌شوند</string>
-    <string name="owncloud_server_invalid_url">نشانی به یک کارساز معتبر اشاره نمیکند</string>
-    <string name="owncloud_login_2fa_hint">اگر ورود دو مرحله ای را روشن کرده‌اید باید از app password بهره ببرید.</string>
     <string name="calendar_widget_next_events">فعالیت بعدی</string>
     <string name="missing_permission_auto_location">دسترسی به مکان‌یاب برای یافتن خودکار مکان شما لازم است</string>
     <string name="wind_west_north_west">غرب شمال غربی</string>
@@ -189,7 +179,6 @@
     <string name="preference_icon_shape_teardrop">قطره اشک</string>
     <string name="preference_icon_shape_pebble">سنگریزه</string>
     <string name="preference_dim_wallpaper_summary">در پوسته‌های تیره، پس‌زمینه را تیره کنید</string>
-    <string name="preference_owncloud_signin_summary">ورود به Owncloud برای جستجوی کارساز خود</string>
     <string name="preference_clockwidget_layout_vertical">پیش‌گزیده</string>
     <string name="create_search_action_pick_app">انتخاب یک برنامه برای جستجو:</string>
     <string name="create_search_action_website_url">نشانی وبگاه را وارد کنید:</string>
@@ -278,7 +267,6 @@
     <string name="preference_crash_reporter">گزارش‌دهنده خرابی</string>
     <string name="preference_search_files_summary">جستجوی پرونده‌های محلی و ابری</string>
     <string name="preference_search_contacts">مخاطبین</string>
-    <string name="preference_search_owncloud">اون‌کلود</string>
     <string name="preference_widgets_edit_button_summary">نمایش دکمه‌ای برای افزودن، پاک‌کردن و بازچینی ابزارک‌ها</string>
     <string name="preference_contacts_call_on_tap">تماس با لمس</string>
     <string name="search_action_timer">شروع زمان‌سنج</string>
@@ -434,7 +422,6 @@
     <string name="preference_cards_summary">سفارشی‌سازی ظاهر کارت‌ها</string>
     <string name="preference_cards_corner_radius">شعاع گوشه</string>
     <string name="preference_cards_shape_rounded">گرد</string>
-    <string name="preference_signin_user">به عنوان %1$s وارد شده‌اید</string>
     <string name="preference_signout">خروج</string>
     <string name="preference_screen_integrations_summary">مدیریت حساب‌ها و خدمات متصل‌شده</string>
     <string name="preference_icon_shape_pentagon">پنج‌ضلعی</string>
@@ -452,8 +439,6 @@
     <string name="preference_shortcut_badges_summary">نمایش نشان برای میانبرها</string>
     <string name="preference_plugin_badges">نشان‌های افزونه</string>
     <string name="preference_plugin_badges_summary">نشان دادن اینکه یک نتیجه جستجو توسط کدام افزونه ایجاد شده است</string>
-    <string name="preference_nextcloud_signin">ورود به نکست‌کلود</string>
-    <string name="preference_nextcloud_signin_summary">ورود برای جستجو در سرور نکست‌کلود خود</string>
     <string name="preference_screen_debug">اشکال‌زدایی</string>
     <string name="preference_screen_debug_summary">ابزارهای عیب‌یابی</string>
     <string name="preference_category_widgets">ابزارک‌ها</string>
@@ -609,9 +594,6 @@
     <string name="preference_themed_icons_summary">رنگ‌آمیزی نمادها با طرح رنگی برنامه</string>
     <string name="preference_category_system_bars">نوارهای سامانه</string>
     <string name="preference_status_bar_icons">نمادهای نوار وضعیت</string>
-    <string name="preference_owncloud">اون‌کلود (Owncloud)</string>
-    <string name="preference_owncloud_signin">ورود به Owncloud</string>
-    <string name="preference_nextcloud">نکست‌کلود (Nextcloud)</string>
     <string name="preference_clockwidget_layout_horizontal">فشرده</string>
     <string name="preference_clock_widget_show_seconds">نمایش ثانیه‌ها</string>
     <string name="preference_clockwidget_date_part">تاریخ</string>
@@ -625,9 +607,7 @@
     <string name="preference_search_wikipedia">ویکی‌پدیا</string>
     <string name="preference_search_calculator_summary">محاسبه عبارات ریاضی</string>
     <string name="preference_search_unitconverter">تبدیل واحد</string>
-    <string name="preference_search_nextcloud">نکست‌کلود</string>
     <string name="preference_edit_button">گزینه ویرایش</string>
-    <string name="no_account_nextcloud">هنوز حساب نکست‌کلود را متصل نکرده‌اید</string>
     <string name="preference_search_result_ordering_weight_factor_high">متغیر</string>
     <string name="poi_category_synagogue">کنیسه</string>
     <plurals name="tag_selected_items">
@@ -689,7 +669,6 @@
     <string name="preference_weather_integration">آب و هوا</string>
     <string name="preference_media_integration">هدایت رسانه</string>
     <string name="connect_account">اتصال حساب</string>
-    <string name="no_account_owncloud">هنوز حساب اون‌کلود را متصل نکرده‌اید</string>
     <string name="battery_part_charging">در حال شارژ</string>
     <string name="favorites_empty_tag">هیچ موردی با این برچسب نیست</string>
     <string name="favorites_empty">موارد سنجاق شده و بیشتر استفاده شده اینجا نمایش داده خواهند شد</string>

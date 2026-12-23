@@ -77,13 +77,6 @@
     <string name="widget_action_remove">Verwijderen</string>
     <string name="menu_item_edit_favs">Favorieten bewerken</string>
     <string name="edit_favorites_dialog_pinned_unsorted">Vastgezet - automatisch gesorteerd</string>
-    <string name="nextcloud_server_url">URL van Nextcloud server</string>
-    <string name="nextcloud_server_invalid_url">Deze URL verwijst niet naar een geldige Nextcloud installatie</string>
-    <string name="owncloud_server_invalid_url">Deze URL verwijst niet naar een geldige Owncloud installatie</string>
-    <string name="owncloud_password">Wachtwoord</string>
-    <string name="owncloud_username">Gebruikersnaam</string>
-    <string name="owncloud_login_failed">Fout bij inloggen: ongeldige gebruikersnaam of wachtwoord.</string>
-    <string name="login_flow_continue">Doorgaan</string>
     <string name="disclaimer">Disclaimer</string>
     <string name="menu_share">Delen</string>
     <string name="menu_share_apk_file">Installatiebestand</string>
@@ -103,9 +96,6 @@
     <string name="edit_favorites_dialog_unpinned">Niet vastgezet - regelmatig gebruikt</string>
     <string name="file_type_drawing">Tekening</string>
     <string name="edit_favorites_dialog_pinned_sorted">Vastgezet - manueel gesorteerd</string>
-    <string name="owncloud_server_url">URL van Owncloud server</string>
-    <string name="owncloud_login_2fa_hint">Als meerfactorauthenticatie ingeschakeld is, moet je hier een applicatiewachtwoord gebruiken.</string>
-    <string name="login_flow_login">Inloggen</string>
     <string name="show_all">Alles tonen</string>
     <string name="date_today">Vandaag</string>
     <string name="date_tomorrow">Morgen</string>
@@ -256,7 +246,6 @@
     <string name="preference_icon_pack_summary_empty">Geen pictogrammenpakketten geïnstalleerd</string>
     <string name="preference_hide_nav_bar">Navigatiebalk verbergen</string>
     <string name="preference_screen_integrations_summary">Verbonden accounts en diensten beheren</string>
-    <string name="preference_signin_user">Ingelogd als %1$s</string>
     <string name="preference_dim_wallpaper">Achtergrond dimmen</string>
     <string name="preference_dim_wallpaper_summary">Dim de achtergrond bij donkere thema\'s</string>
     <string name="preference_blur_wallpaper">Achtergrond vervagen</string>
@@ -272,12 +261,6 @@
     <string name="preference_cloud_badges_summary">Toon een badge voor bestanden in de cloud</string>
     <string name="preference_shortcut_badges">Snelkoppelingbadges</string>
     <string name="preference_shortcut_badges_summary">Toon een badge om te tonen tot welke applicatie een snelkoppeling behoort</string>
-    <string name="preference_nextcloud_signin">Inloggen bij Nextcloud</string>
-    <string name="preference_nextcloud_signin_summary">Log in om jouw Nextcloudserver te doorzoeken</string>
-    <string name="preference_nextcloud">Nextcloud</string>
-    <string name="preference_owncloud">Owncloud</string>
-    <string name="preference_owncloud_signin">Inloggen bij Owncloud</string>
-    <string name="preference_owncloud_signin_summary">Log in om jouw Owncloudserver te doorzoeken</string>
     <string name="preference_enforce_icon_shape">Vorm forceren</string>
     <string name="preference_enforce_icon_shape_summary">Pas de vorm toe op alle pictogrammen, ook deze die het normaal niet ondersteunen</string>
     <string name="preference_about_license_summary">Deze software valt onder de GNU General Public License 3.0</string>
@@ -339,7 +322,6 @@
     <string name="preference_search_websites">Websites</string>
     <string name="preference_search_websites_summary">Voorbeeld van een website tonen als de zoekterm een URL is</string>
     <string name="preference_search_calculator">Rekenmachine</string>
-    <string name="preference_search_nextcloud">Nextcloud</string>
     <string name="preference_search_currencyconverter_summary">Periodiek wisselkoersen downloaden om munteenheden te converteren</string>
     <string name="preference_search_wikipedia">Wikipedia</string>
     <string name="preference_screen_buildinfo">Buildinformatie</string>
@@ -350,7 +332,6 @@
     <string name="preference_hidden_items">Uitgesloten zoekresultaten</string>
     <string name="preference_hidden_items_summary">Uitgesloten applicaties en zoekresultaten beheren</string>
     <string name="preference_wikipedia_customurl">Wikipedia URL</string>
-    <string name="no_account_nextcloud">Je bent nog niet ingelogd bij Nextcloud</string>
     <string name="preference_widgets_edit_button_summary">Knop tonen om widgets toe te voegen, te verwijderen of te verplaatsen</string>
     <string name="connect_account">Account verbinden</string>
     <string name="restore_different_minor_version">De back-up is gemaakt met een andere versie van %1$s. Bepaalde gegevens kunnen mogelijk niet correct teruggezet worden.</string>
@@ -366,7 +347,6 @@
     <string name="preference_search_localfiles">Lokale bestanden</string>
     <string name="preference_search_localfiles_summary">Documenten, foto\'s en andere bestanden op dit apparaat doorzoeken</string>
     <string name="preference_search_cloud_summary">Bestanden van %1$s doorzoeken</string>
-    <string name="preference_search_owncloud">Owncloud</string>
     <string name="preference_search_bar_auto_focus_summary">Altijd het toetsenbord tonen wanneer applicatielijst geopend wordt</string>
     <string name="apps_profile_main">Persoonlijk</string>
     <string name="preference_calendar_calendars">Kalenders</string>
@@ -376,7 +356,6 @@
         <item quantity="one">Volledig opgeladen binnen %1$s minuut</item>
         <item quantity="other">Volledig opgeladen binnen %1$s minuten</item>
     </plurals>
-    <string name="no_account_owncloud">Je bent nog niet ingelogd bij Owncloud</string>
     <string name="backup_complete">De back-up is afgerond.</string>
     <string name="restore_invalid_file">Het geselecteerde bestand wordt niet herkend als een back-up. Ben je zeker dat je het juiste bestand heb gekozen\?</string>
     <string name="icon_picker_search_icon">Pictogrammenpaketten doorzoeken</string>
@@ -932,7 +911,5 @@
     <string name="search_action_private_space_lock">Privégedeelte sluiten</string>
     <string name="search_action_private_space_unlock">Privégedeelte openen</string>
     <string name="favorites_skip_rows">Rijen overslaan</string>
-    <string name="action_fix">Herstellen</string>
-    <string name="missing_permission_local_network">%1$s heeft momenteel geen toestemming om apparaten op het lokale netwerk te zoeken.</string>
     <string name="preference_measurement_system_metric_scientific">Metrisch (wetenschappelijk)</string>
 </resources>

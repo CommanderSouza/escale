@@ -78,9 +78,6 @@
     <string name="menu_item_edit_favs">Editar favoritos</string>
     <string name="edit_favorites_dialog_pinned_unsorted">Fixado - organizado automaticamente</string>
     <string name="edit_favorites_dialog_pinned_sorted">Fixado - organizado manualmente</string>
-    <string name="owncloud_server_url">URL do servidor Owncloud</string>
-    <string name="owncloud_password">Senha</string>
-    <string name="owncloud_username">Usuário</string>
     <string name="menu_share_store_link">%1$s link</string>
     <string name="menu_share_apk_file">Arquivo APK</string>
     <string name="menu_uninstall">Desinstalar</string>
@@ -94,9 +91,6 @@
     <string name="alert_delete_directory">O diretório %1$s e todo seu conteúdo será deletado permanentemente. Proceder?</string>
     <string name="websearch_dialog_url_error">O atributo \'${1}\' está faltando na URL</string>
     <string name="edit_favorites_dialog_unpinned">Não fixado - frequentemente usado</string>
-    <string name="nextcloud_server_url">URL de servidor Nextcloud</string>
-    <string name="nextcloud_server_invalid_url">Esta URL não aponta para uma instalação válida do Nextcloud</string>
-    <string name="owncloud_server_invalid_url">Esta URL não aponta para uma instalação válida do Owncloud</string>
     <string name="default_websearch_3_url">https://play.google.com/store/search\?q=${1}</string>
     <string name="show_all">Mostrar todos</string>
     <string name="weather_condition_unknown">Desconhecido</string>
@@ -105,13 +99,9 @@
     <string name="preference_category_licenses">Licenças open-source</string>
     <string name="preference_category_debug">Depuração</string>
     <string name="preference_imperial_units">Unidades imperiais</string>
-    <string name="owncloud_login_2fa_hint">Se a autenticação de dois fatores estiver ativada, deverá usar uma senha de aplicativo aqui.</string>
     <string name="disclaimer_currency_converter">Taxas de câmbio atualizadas conforme são publicadas pelo Banco Central Europeu. Todas as informações são fornecidas \"como estão\", sem qualquer tipo de garantia. Nenhuma responsabilidade é assumida por estas informações.\n \nÚltima atualização: %1$s</string>
     <string name="weather_condition_snow">Neve</string>
     <string name="weather_widget_set_location">Definir localização</string>
-    <string name="owncloud_login_failed">Falha no login: nome de usuário ou senha incorretos.</string>
-    <string name="login_flow_continue">Continuar</string>
-    <string name="login_flow_login">Conectar</string>
     <string name="disclaimer">Isenção de responsabilidade</string>
     <string name="date_today">Hoje</string>
     <string name="date_tomorrow">Amanhã</string>
@@ -153,9 +143,7 @@
     <string name="weather_condition_heavyrainandthunder">Chuva intensa e trovões</string>
     <string name="weather_condition_wind">Vento</string>
     <string name="weather_condition_snowshowers">Neve pouco intensa</string>
-    <string name="preference_search_nextcloud">Nextcloud</string>
     <string name="missing_permission_music_widget">O acesso às notificações é necessário para controlar a reprodução de mídia</string>
-    <string name="preference_search_owncloud">Owncloud</string>
     <string name="weather_no_data">Não há dados meteorológicos disponíveis.</string>
     <string name="missing_permission_contact_search_settings">O acesso aos contatos é necessário para pesquisar contatos</string>
     <string name="preference_search_bar_style">Estilo</string>
@@ -187,7 +175,6 @@
     <string name="grant_permission">Conceder</string>
     <string name="preference_colors_bw">Preto e Branco</string>
     <string name="preference_dim_wallpaper_summary">Escurece o papel de parede em temas escuros</string>
-    <string name="preference_owncloud_signin">Entrar com Owncloud</string>
     <string name="weather_condition_heavysnowandthunder">Neve intensa e trovões</string>
     <string name="weather_condition_rainshowers">Chuva leve</string>
     <string name="calendar_event_allday">todo o dia</string>
@@ -241,14 +228,8 @@
     <string name="preference_hide_status_bar">Ocultar a barra de status</string>
     <string name="preference_hide_nav_bar">Ocultar a barra de navegação</string>
     <string name="preference_screen_integrations_summary">Gerenciar as contas e serviços conectados</string>
-    <string name="preference_signin_user">Sessão iniciada como %1$s</string>
     <string name="preference_summary_not_logged_in">Não há sessão iniciada</string>
     <string name="preference_icon_shape_pentagon">Pentágono</string>
-    <string name="preference_nextcloud_signin">Entrar com Nextcloud</string>
-    <string name="preference_nextcloud_signin_summary">Entrar para pesquisar no seu servidor Nextcloud</string>
-    <string name="preference_nextcloud">Nextcloud</string>
-    <string name="preference_owncloud">Owncloud</string>
-    <string name="preference_owncloud_signin_summary">Entrar para pesquisar no seu servidor Owncloud</string>
     <string name="preference_category_license">Licença</string>
     <string name="preference_about_license">Este aplicativo é um software livre.</string>
     <string name="preference_about_license_summary">Licenciado sob a GNU General Public License 3.0</string>
@@ -406,8 +387,6 @@
     <string name="preference_favorites_edit_button_summary">Mostra um botão para reorganizar os favoritos</string>
     <string name="preference_widgets_edit_button_summary">Mostra um botão para adicionar, remover e reorganizar widgets</string>
     <string name="preference_wikipedia_customurl">URL da Wikipédia</string>
-    <string name="no_account_nextcloud">Você ainda não conectou uma conta Nextcloud</string>
-    <string name="no_account_owncloud">Você ainda não conectou uma conta Owncloud</string>
     <string name="connect_account">Conectar conta</string>
     <string name="backup_complete">O backup foi concluído.</string>
     <string name="restore_invalid_file">O arquivo selecionado não parece ser um backup. Tem certeza de que selecionou o arquivo correto\?</string>
@@ -1458,4 +1437,28 @@
     <string name="scan_warn_shortener">Link curto: o destino só aparece depois de aberto</string>
     <string name="scan_warn_insecure">A conexão não é criptografada</string>
     <string name="scan_warn_damaged">Os dígitos de verificação não conferem: o código está danificado ou foi alterado. Não pague com ele.</string>
+    <!-- WebDAV: the folder that file search looks in -->
+    <string name="webdav_name">WebDAV</string>
+    <string name="webdav_summary">Pesquise os arquivos de uma pasta num servidor WebDAV, como Nextcloud, ownCloud ou copyparty. Servidores que não pesquisam ganham um índice de nomes, renovado a cada 6 horas.</string>
+    <string name="webdav_signed_in">Conectado como %1$s em %2$s</string>
+    <string name="webdav_url">Endereço da pasta</string>
+    <string name="webdav_url_placeholder">https://cloud.example.org/remote.php/dav/files/usuario/</string>
+    <string name="webdav_url_hint">No Nextcloud: https://servidor/remote.php/dav/files/USUARIO/</string>
+    <string name="webdav_user">Usuário</string>
+    <string name="webdav_password">Senha</string>
+    <string name="webdav_password_hint">No Nextcloud, use uma senha de app (Configurações → Segurança)</string>
+    <string name="webdav_check_save">Verificar e salvar</string>
+    <string name="webdav_saved">Salvo. A pesquisa de arquivos agora inclui esta pasta.</string>
+    <string name="webdav_no_account">Adicione primeiro uma pasta WebDAV</string>
+    <string name="webdav_error_url">Digite um endereço que comece com https:// ou http://</string>
+    <string name="webdav_error_unauthorized">O servidor recusou o usuário ou a senha (401)</string>
+    <string name="webdav_error_not_found">Não há nada neste endereço (404)</string>
+    <string name="webdav_error_not_folder">Este endereço é um arquivo, não uma pasta</string>
+    <string name="webdav_error_not_webdav">O servidor não responde WebDAV neste endereço</string>
+    <string name="webdav_error_tls">A conexão segura falhou: %1$s</string>
+    <string name="webdav_error_unreachable">Não foi possível acessar o servidor: %1$s</string>
+    <string name="webdav_error_other">O servidor respondeu com o erro %1$d</string>
+    <string name="webdav_downloading">Baixando…</string>
+    <string name="webdav_download_failed">Não foi possível baixar o arquivo: %1$s</string>
+    <string name="webdav_no_app">Nenhum app abre %1$s</string>
 </resources>

@@ -136,16 +136,6 @@
     <string name="edit_favorites_dialog_tags">תגיות</string>
     <string name="edit_favorites_dialog_tag_section_empty">תגיות נעוצות יוצגו כאן</string>
     <string name="edit_favorites_dialog_new_tag">יצירת תגית</string>
-    <string name="nextcloud_server_url">כתובת URL שרת Nextcloud</string>
-    <string name="nextcloud_server_invalid_url">כתובת URL זו לא מצביעה על התקנה תקינה של Nextcloud</string>
-    <string name="owncloud_server_url">כתובת URL שרת Owncloud</string>
-    <string name="owncloud_server_invalid_url">כתובת URL זו לא מצביעה על התקנה תקינה של Owncloud</string>
-    <string name="owncloud_password">סיסמה</string>
-    <string name="owncloud_username">שם המשתמש</string>
-    <string name="owncloud_login_2fa_hint">אם הפעלת אימות דו-שלבי, עליך להשתמש בסיסמה של היישום כאן.</string>
-    <string name="owncloud_login_failed">הכניסה נכשלה: שם המשתמש או הסיסמה שגויים.</string>
-    <string name="login_flow_continue">המשך</string>
-    <string name="login_flow_login">כניסה</string>
     <string name="disclaimer">הצהרת אחריות</string>
     <string name="show_all">הצגת הכל</string>
     <string name="date_today">היום</string>
@@ -323,10 +313,6 @@
     <string name="preference_shortcut_badges_summary">הצגת תג המציין לאיזה יישום שייך קיצור הדרך</string>
     <string name="preference_plugin_badges">תגי תוספים</string>
     <string name="preference_plugin_badges_summary">חיווי התוסף ששימש ליצירת תוצאת החיפוש</string>
-    <string name="preference_nextcloud_signin">התחברות ל-Nextcloud</string>
-    <string name="preference_nextcloud_signin_summary">התחברות כדי לחפש את שרת ה-Nextcloud שלך</string>
-    <string name="preference_nextcloud">Nextcloud</string>
-    <string name="preference_owncloud">Owncloud</string>
     <string name="preference_suspended_badges">יישומים מושעים</string>
     <string name="preference_cloud_badges">תגי ענן</string>
     <string name="preference_cloud_badges_summary">הצגת תג עבור קבצים ששמורים בענן</string>
@@ -388,9 +374,7 @@
     <string name="preference_search_locations_summary">חיפוש באזור המקומי חנויות ומקומות אחרים</string>
     <string name="preference_search_locations_radius">רדיוס החיפוש</string>
     <string name="preference_search_localfiles">קבצים מקומיים</string>
-    <string name="preference_search_nextcloud">Nextcloud</string>
     <string name="preference_search_websites_summary">הצגת תצוגה מקדימה של אתר אינטרנט אם שאילתת החיפוש היא כתובת URL</string>
-    <string name="preference_search_owncloud">Owncloud</string>
     <string name="preference_calendar_hide_completed">הסתרת משימות שהושלמו</string>
     <string name="preference_screen_buildinfo">מידע על בניית התוכנה</string>
     <string name="preference_calendar_calendars">לוחות שנה</string>
@@ -425,9 +409,7 @@
     <string name="preference_launch_tasks_app">פתיחת היישום Tasks</string>
     <string name="preference_breezyweather_integration">Breezy Weather</string>
     <string name="preference_breezyweather_integration_description">יישומון Breezy Weather הינו יישומון מזג אוויר חופשי בקוד פתוח. אם מותקן, %1$s יכול להשתמש ב-Breezy Weather כמקור נתונים לנתוני מזג אוויר.</string>
-    <string name="no_account_owncloud">טרם חיברת חשבון Owncloud</string>
     <string name="battery_part_charging">טעינה</string>
-    <string name="no_account_nextcloud">טרם חיברת חשבון Nextcloud</string>
     <string name="restore_invalid_file">נראה שהקובץ שנבחר אינו גיבוי. האם בחרת את הקובץ הנכון?</string>
     <plurals name="battery_part_remaining_charge_time">
         <item quantity="one">מלאה בעוד %1$s דקה</item>
@@ -474,8 +456,6 @@
     <string name="preference_notification_badges">תגי התראה</string>
     <string name="preference_notification_badges_summary">הצגת תג עבור יישומים עם התראות שלא נקראו</string>
     <string name="preference_suspended_badges_summary">הצגת תג עבור יישומים מושעים</string>
-    <string name="preference_owncloud_signin">התחברות ל-Owncloud</string>
-    <string name="preference_owncloud_signin_summary">התחברות כדי לחפש את שרת ה-Owncloud שלך</string>
     <string name="preference_enforce_icon_shape">אכיפת צורה</string>
     <string name="preference_grid_list_style">הצג יישומים ברשימה</string>
     <string name="preference_grid_list_icons">הצגת סמלי היישומים ברשימה</string>
@@ -514,7 +494,6 @@
     <string name="preference_compact_tags_summary">הסתרת תוויות או סמלים של תגיות כדי לצמצם את השטח שממלאות התגיות</string>
     <string name="connect_account">חיבור חשבון</string>
     <string name="missing_permission_calendar_widget">דרושה הרשאה ללוח השנה כדי להציג כאן אירועים קרובים</string>
-    <string name="preference_signin_user">מחובר בתור %1$s</string>
     <string name="missing_permission_appshortcuts_create">הגדרת %1$s כיישום הבית המוגדר כברירת מחדל כדי ליצור קיצורי דרך.</string>
     <string name="restore_meta">נוצר ב-%1$s ב-%2$s באמצעות %3$s.</string>
     <string name="favorites_empty_tag">אין פריטים עם תגית זו</string>
@@ -940,8 +919,6 @@
     <string name="search_action_private_space_unlock">פתיחת הנעילה של המרחב הפרטי</string>
     <string name="preference_currencies">סוג המטבע</string>
     <string name="preference_add_currency">הוספת סוג מטבע</string>
-    <string name="action_fix">תיקון</string>
-    <string name="missing_permission_local_network">%1$s איננו מורשה כרגע למצוא התקנים ברשת המקומית.</string>
     <string name="favorites_skip_rows">דילוג על שורות</string>
     <string name="preference_measurement_system_metric_scientific">מידות מטריות (מדעיות)</string>
     <string name="file_meta_date">תאריך: %1$s</string>

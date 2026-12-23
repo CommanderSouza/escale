@@ -76,11 +76,6 @@
     <string name="edit_favorites_dialog_tags">แท็ก</string>
     <string name="edit_favorites_dialog_new_tag">สร้างแท็ก</string>
     <string name="edit_favorites_dialog_empty_section">ลากรายการต่างๆมาที่นี่</string>
-    <string name="nextcloud_server_invalid_url">ลิงก์นี้ไม่ได้ชี้ไปที่เซิร์ฟเวอร์ Nextcloud ที่ถูกต้อง</string>
-    <string name="owncloud_server_url">ลิงก์เซิร์ฟเวอร์ Owncloud</string>
-    <string name="owncloud_username">ชื่อผู้ใช้</string>
-    <string name="owncloud_login_failed">การลงชื่อเข้าใช้ไม่สำเร็จ เพราะชื่อผู้ใช้หรือรหัสผ่านผิด</string>
-    <string name="login_flow_continue">ไปต่อ</string>
     <string name="disclaimer">ข้อจำกัดความรับผิดชอบ</string>
     <string name="show_all">แสดงทั้งหมด</string>
     <string name="date_today">วันนี้</string>
@@ -169,7 +164,6 @@
     <string name="preference_icon_shape_pentagon">ห้าเหลี่ยม</string>
     <string name="preference_hide_status_bar">ซ่อนแถบสถานะ</string>
     <string name="preference_hide_nav_bar">ซ่อนแถบนำทาง</string>
-    <string name="preference_signin_user">ลงชื่อเข้าใช้เป็น %1$s</string>
     <string name="preference_summary_not_logged_in">คุณยังไม่ได้ลงชื่อเข้าใช้</string>
     <string name="preference_category_wallpaper">ภาพพื้นหลัง</string>
     <string name="preference_blur_wallpaper_summary">ใช้เอฟเฟกต์ทำให้ภาพพื้นหลังดูมัว</string>
@@ -181,10 +175,6 @@
     <string name="preference_suspended_badges">แอปที่ถูกพักการใช้งาน</string>
     <string name="preference_cloud_badges">ป้ายคลาวด์</string>
     <string name="preference_cloud_badges_summary">แสดงป้ายบนไอคอนของไฟล์ที่เก็บไว้บนคลาวด์</string>
-    <string name="preference_nextcloud_signin">ลงชื่อเข้าใช้ Nextcloud</string>
-    <string name="preference_nextcloud_signin_summary">ลงชื่อเข้าใช้เพื่อค้นหาในเซิร์ฟเวอร์ Nextcloud</string>
-    <string name="preference_nextcloud">Nextcloud</string>
-    <string name="preference_owncloud">Owncloud</string>
     <string name="preference_category_license">ใบอนุญาต</string>
     <string name="preference_about_license">แอปนี้เป็นซอฟต์แวร์เสรี</string>
     <string name="preference_about_license_summary">ได้รับการอนุญาตให้ใช้ภายใต้สัญญาอนุญาตสาธารณะทั่วไปของกนู 3.0</string>
@@ -227,7 +217,6 @@
     <string name="preference_search_websites">เว็บไซต์</string>
     <string name="preference_search_localfiles">ไฟล์บนเครื่อง</string>
     <string name="preference_search_cloud_summary">ค้นหาไฟล์ของ %1$s</string>
-    <string name="preference_search_owncloud">Owncloud</string>
     <string name="preference_calendar_calendars">ปฏิทิน</string>
     <string name="preference_screen_buildinfo">ข้อมูลบิลด์</string>
     <string name="preference_search_bar_style">รูปแบบ</string>
@@ -244,7 +233,6 @@
     <string name="preference_category_favorites_frequently_used">ใช้บ่อย</string>
     <string name="preference_favorites_frequently_used_summary">แสดงสิ่งที่ถูกใช้บ่อยๆในรายการโปรด</string>
     <string name="preference_edit_button">แก้ไขปุ่ม</string>
-    <string name="no_account_nextcloud">คุณยังไม่ได้เชื่อมต่อกับบัญชี Nextcloud</string>
     <string name="connect_account">เชื่อมต่อบัญชี</string>
     <string name="battery_part_charging">กำลังชาร์จ</string>
     <plurals name="battery_part_remaining_charge_time">
@@ -392,24 +380,19 @@
     <string name="edit_favorites_dialog_tag_section_empty">แท็กที่ถูกปักหมุดจะถูกแสดงที่นี่</string>
     <string name="calendar_widget_no_events">วันนี้ไม่มีกิจกรรมใดๆ</string>
     <string name="preference_category_licenses">ใบอนุญาตโอเพ่นซอร์ส</string>
-    <string name="nextcloud_server_url">ลิงก์เซิร์ฟเวอร์ Nextcloud</string>
     <plurals name="calendar_widget_running_events">
         <item quantity="other">+อีก %1$d กิจกรรมที่ยังไม่สิ้นสุดจากวันก่อนๆ</item>
     </plurals>
     <string name="preference_screen_about_summary">ข้อมูลแอปและใบอนุญาต</string>
     <string name="calendar_event_allday">ทั้งวัน</string>
     <string name="provider_openweathermap">OpenWeatherMap</string>
-    <string name="owncloud_server_invalid_url">ลิงก์นี้ไม่ได้ชี้ไปที่เซิร์ฟเวอร์ Owncloud ที่ถูกต้อง</string>
     <string name="music_widget_default_title">%1$s กำลังเล่นสื่อ</string>
     <string name="preference_automatic_location_summary">ใช้บริการตำแหน่งเพื่อกำหนดตำแหน่งอัตโนมัติ</string>
-    <string name="owncloud_password">รหัสผ่าน</string>
     <string name="weather_condition_sleetshowers">ฝนน้ำแข็งตกบางแห่ง</string>
     <string name="preference_imperial_units_summary">ใช้องศาฟาเรนไฮต์และไมล์ต่อชั่วโมง</string>
-    <string name="owncloud_login_2fa_hint">ถ้าคุณได้เปิดใช้งานการยืนยันตัวตนโดยใช้หลายปัจจัย คุณต้องใส่รหัสผ่านแอปที่นี่</string>
     <string name="weather_condition_heavysleet">ฝนน้ำแข็งตกหนัก</string>
     <string name="widget_config_weather_compact">โหมดกะทัดรัด</string>
     <string name="weather_condition_heavyrain">ฝนตกหนัก</string>
-    <string name="login_flow_login">ลงชื่อเข้าใช้</string>
     <string name="preference_debug_dump_heap">สแนปช็อตเมมโมรี่</string>
     <string name="weather_condition_lightrainshowers">ฝนตกเล็กน้อยบางแห่ง</string>
     <string name="preference_debug_dump_heap_summary">จับสแนปช็อตเพื่อวิเคราะห์การใช้งานเมมโมรี่ แอปจะค้างจนกว่ากระบวนการนี้จะสิ้นสุด</string>
@@ -435,9 +418,7 @@
     <string name="preference_shortcut_badges_summary">แสดงป้ายบนไอคอนของทางลัดให้เห็นว่ามาจากแอปใด</string>
     <string name="weather_condition_lightssleetshowersandthunder">ฝนน้ำแข็งตกเล็กน้อยบางแห่งและมีท้องฟ้าคำราม</string>
     <string name="weather_condition_rainshowersandthunder">ฝนตกบางแห่งและมีท้องฟ้าคำราม</string>
-    <string name="preference_owncloud_signin">ลงชื่อเข้าใช้ Owncloud</string>
     <string name="weather_condition_sleetshowersandthunder">ฝนน้ำแข็งตกบางแห่งและมีท้องฟ้าคำราม</string>
-    <string name="preference_owncloud_signin_summary">ลงชื่อเข้าใช้เพื่อค้นหาบนเซิร์ฟเวอร์ Owncloud</string>
     <string name="weather_condition_lightsleet">ฝนน้ำแข็งตกเล็กน้อย</string>
     <string name="weather_condition_heavysleetandthunder">ฝนน้ำแข็งตกหนักและมีท้องฟ้าคำราม</string>
     <string name="preference_screen_weatherwidget">สภาพอากาศ</string>
@@ -478,9 +459,7 @@
     <string name="preference_theme">ธีม</string>
     <string name="preference_search_localfiles_summary">ค้นหาเอกสาร รูปภาพและไฟล์อื่นๆที่เก็บบนอุปกรณ์นี้</string>
     <string name="preference_theme_light">สว่าง</string>
-    <string name="no_account_owncloud">คุณยังไม่ได้เชื่อมต่อกับบัญชี Owncloud</string>
     <string name="preference_colors_bw">ขาว-ดำ</string>
-    <string name="preference_search_nextcloud">Nextcloud</string>
     <string name="backup_complete">การสำรองข้อมูลเสร็จสิ้น</string>
     <string name="preference_screen_buildinfo_summary">ข้อมูลเพิ่มเติมเกี่ยวกับบิลด์นี้ของแอป</string>
     <string name="restore_invalid_file">ไฟล์ที่ถูกเลือกไม่ใช่ไฟล์ข้อมูลสำรอง คุณแน่ใจหรือไม่ว่าคุณเลือกถูกไฟล์\?</string>

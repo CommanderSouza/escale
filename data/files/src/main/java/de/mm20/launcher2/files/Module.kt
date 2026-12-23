@@ -1,9 +1,8 @@
 package de.mm20.launcher2.files
 
 import de.mm20.launcher2.files.providers.LocalFile
-import de.mm20.launcher2.files.providers.NextcloudFile
-import de.mm20.launcher2.files.providers.OwncloudFile
 import de.mm20.launcher2.files.providers.PluginFile
+import de.mm20.launcher2.files.providers.WebDavFile
 import de.mm20.launcher2.search.File
 import de.mm20.launcher2.search.SearchableDeserializer
 import de.mm20.launcher2.search.SearchableRepository
@@ -16,12 +15,12 @@ val filesModule = module {
         FileRepository(
             androidContext(),
             get(),
-            get()
+            get(),
+            get(),
         )
     }
     factory<SearchableDeserializer>(named(LocalFile.Domain)) { LocalFileDeserializer(androidContext()) }
-    factory<SearchableDeserializer>(named(OwncloudFile.Domain)) { OwncloudFileDeserializer() }
-    factory<SearchableDeserializer>(named(NextcloudFile.Domain)) { NextcloudFileDeserializer() }
+    factory<SearchableDeserializer>(named(WebDavFile.Domain)) { WebDavFileDeserializer() }
     factory<SearchableDeserializer>(named(PluginFile.Domain)) {
         PluginFileDeserializer(
             androidContext(),

@@ -111,14 +111,6 @@
     <string name="widget_action_remove">Прыбраць</string>
     <string name="menu_item_edit_favs">Рэдагаваць абраныя</string>
     <string name="edit_favorites_dialog_unpinned">Не замацаваныя, але выкарыстоўваюцца часта</string>
-    <string name="nextcloud_server_invalid_url">Гэты URL-адрас не вядзе на Nextcloud</string>
-    <string name="owncloud_server_invalid_url">Гэты URL-адрас не вядзе на Owncloud</string>
-    <string name="owncloud_server_url">URL-адрас сервера Owncloud</string>
-    <string name="owncloud_password">Пароль</string>
-    <string name="owncloud_username">Імя карыстальніка</string>
-    <string name="owncloud_login_2fa_hint">Калі ў вас уключана праверка сапраўднасці, вы павінны ўвесці пароль тут.</string>
-    <string name="owncloud_login_failed">Не ўдалося ўвайсці: няверныя імя карыстальніка ці пароль.</string>
-    <string name="login_flow_continue">Працягнуць</string>
     <string name="websearch_dialog_query_encoding_none">Няма</string>
     <string name="menu_edit_widgets">Рэдагаваць віджэты</string>
     <string name="widget_name_weather">Надвор\'е</string>
@@ -140,8 +132,6 @@
     <string name="edit_favorites_dialog_tags">Цэтлікі</string>
     <string name="edit_favorites_dialog_tag_section_empty">Замацаваныя цэтлікі з\'явяцца тут</string>
     <string name="edit_favorites_dialog_new_tag">Стварыць цэтлік</string>
-    <string name="nextcloud_server_url">URL-адрас сервера Nextcloud</string>
-    <string name="login_flow_login">Увайсці</string>
     <string name="disclaimer_currency_converter">Курсы валют абнаўляюцца штодзень Еўрапейскім цэнтральным банкам. Уся інфармацыя дана «як ёсць», без аніякай гарантыі. На гэту інфармацыю не мяркуецца адказнасці. \n \nАпошняе абнаўленне: %1$s</string>
     <string name="date_tomorrow">Заўтра</string>
     <string name="calendar_widget_pinned_events">Будучыя</string>
@@ -314,13 +304,11 @@
     <string name="preference_category_animations">Анімацыі</string>
     <string name="preference_charging_animation_summary">Прайграваць анімацыю бурбалак, калі прылада зараджаецца</string>
     <string name="preference_charging_animation">Анімацыя зарадкі</string>
-    <string name="preference_owncloud_signin_summary">Увайдзіце, каб выконваць пошук праз ваш сервер Owncloud</string>
     <string name="preference_enforce_icon_shape">Прымусовая форма</string>
     <string name="preference_status_bar_icons">Значкі сістэмнай панэлі</string>
     <string name="preference_nav_bar_icons">Значкі панэлі навігацыі</string>
     <string name="preference_hide_nav_bar">Схаваць панэль навігацыі</string>
     <string name="preference_screen_integrations_summary">Кіраванне злучанымі уліковымі запісамі і сэрвісамі</string>
-    <string name="preference_signin_user">Увайшлі як %1$s</string>
     <string name="preference_signout">Выйсці</string>
     <string name="preference_summary_not_logged_in">Няма злучанага ўліковага запісу</string>
     <string name="preference_icon_shape_pentagon">Пяцівугольнік</string>
@@ -339,8 +327,6 @@
     <string name="preference_suspended_badges">Выключаныя праграмы</string>
     <string name="preference_shortcut_badges_summary">Адлюстроўваць адзнаку, якая паказвае, якой праграме належыць ярлык</string>
     <string name="preference_plugin_badges_summary">Адлюстроўваць, якой убудовай быў створаны пошукавы вынік</string>
-    <string name="preference_nextcloud_signin">Увайсці ў Nextcloud</string>
-    <string name="preference_nextcloud_signin_summary">Увайдзіце, каб выконваць пошук праз ваш сервер Nextcloud</string>
     <string name="preference_screen_debug">Адладка</string>
     <string name="preference_screen_debug_summary">Інструменты для ўстранення праблем</string>
     <string name="widget_use_theme_colors">Выкарыстоўваць колер тэмы</string>
@@ -350,11 +336,8 @@
     <string name="preference_shortcut_badges">Адзнакі ярлыкоў</string>
     <string name="preference_plugin_badges">Адзнакі пашырэнняў</string>
     <string name="preference_cloud_badges">Воблачныя адзнакі</string>
-    <string name="preference_owncloud">Owncloud</string>
-    <string name="preference_owncloud_signin">Увайсці ў Owncloud</string>
     <string name="preference_enforce_icon_shape_summary">Прымяніць формы да ўсіх значкоў, нават тых, якія гэта не падтрымліваюць</string>
     <string name="preference_about_license">Гэта праграма — вольнае праграмнае забеспячэнне.</string>
-    <string name="preference_nextcloud">Nextcloud</string>
     <string name="preference_grid_column_count">Колькасць слупкоў</string>
     <string name="preference_grid_labels">Паказваць подпісы</string>
     <string name="preference_about_license_summary">Пад ліцэнзіяй GNU General Public License 3.0</string>
@@ -416,7 +399,6 @@
     <string name="preference_search_locations">Месцы</string>
     <string name="preference_search_locations_radius">Радыус пошука</string>
     <string name="preference_search_websites_summary">Паказваць перадпрагляд вэб-сайта, калі ў поле пошуку ўводзіцца URL-адрас</string>
-    <string name="preference_search_owncloud">Owncloud</string>
     <string name="preference_calendar_calendars">Календары</string>
     <string name="preference_search_cloud_summary">Шукаць файлы %1$s</string>
     <string name="preference_search_bar_launch_on_enter">Запускаць пры пацвярджэнні</string>
@@ -428,7 +410,6 @@
     <string name="preference_search_bar_auto_focus_summary">Аўтаматычна паказваць клавіятуру пры адкрыцці меню праграм</string>
     <string name="preference_search_locations_summary">Шукаць крамы і іншыя месцы паблізу</string>
     <string name="preference_search_localfiles_summary">Шукаць дакументы, фота і іншыя файлы з гэтай прылады</string>
-    <string name="preference_search_nextcloud">Nextcloud</string>
     <string name="preference_search_bar_launch_on_enter_summary">Запускаць вылучаную прапанову або хуткае дзеянне пры націсканні кнопкі «Увод»</string>
     <string name="preference_search_localfiles">Файлы на прыладзе</string>
     <string name="preference_screen_buildinfo">Інфармацыя аб зборцы</string>
@@ -451,12 +432,10 @@
     <string name="preference_weather_integration">Надвор\'е</string>
     <string name="preference_screen_homescreen_summary">Гадзіннік, поле пошуку, шпалеры, сістэмныя панэлі</string>
     <string name="preference_media_integration">Кіраванне медыя</string>
-    <string name="no_account_nextcloud">Вы яшчэ не далучылі ўліковы запіс Nextcloud</string>
     <string name="preference_edit_favorites_summary">Змяненне парадку замацаваных ярлыкоў</string>
     <string name="connect_account">Далучыць уліковы запіс</string>
     <string name="battery_part_charging">Зараджаецца</string>
     <string name="preference_favorites_frequently_used_summary">Паказваць нядаўна выкарыстаныя ярлыкі ў панэлі абранага</string>
-    <string name="no_account_owncloud">Вы яшчэ не далучылі ўліковы запіс Owncloud</string>
     <string name="backup_complete">Рэзервовае капіяванне скончана.</string>
     <string name="restore_invalid_file">Здаецца, выбраны файл не з\'яўляецца рэзервовай копіяй. Вы ўпэўнены, што выбралі правільны файл?</string>
     <string name="preference_favorites_edit_button_summary">Паказваць кнопку рэдагавання абраных</string>
@@ -951,9 +930,7 @@
     <string name="search_action_private_space_unlock">Разблакіраваць прыватную прастору</string>
     <string name="preference_currencies">Валюта</string>
     <string name="preference_add_currency">Дадаць валюту</string>
-    <string name="action_fix">Выправіць</string>
     <string name="file_meta_date">Дата: %1$s</string>
-    <string name="missing_permission_local_network">У %1$s пакуль што няма дазволу на знаходжанне прылад у лакальнай сетцы.</string>
     <string name="favorites_skip_rows">Прапусціць радкі</string>
     <string name="preference_measurement_system_metric_scientific">Метрычная (навуковая)</string>
 </resources>

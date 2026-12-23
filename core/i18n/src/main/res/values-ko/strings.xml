@@ -71,10 +71,6 @@
     <string name="turn_off">끄기</string>
     <string name="widget_action_remove">제거</string>
     <string name="edit_favorites_dialog_new_tag">태그 만들기…</string>
-    <string name="nextcloud_server_url">Nextcloud 서버 URL</string>
-    <string name="owncloud_password">비밀번호</string>
-    <string name="owncloud_username">사용자 이름</string>
-    <string name="login_flow_login">로그인</string>
     <string name="weather_widget_set_location">위치 지정</string>
     <string name="weather_location_search_no_result">위치를 찾을 수 없습니다.</string>
     <string name="menu_share">공유</string>
@@ -107,8 +103,6 @@
     <string name="menu_item_edit_favs">즐겨찾기 편집</string>
     <string name="edit_favorites_dialog_tags">태그</string>
     <string name="edit_favorites_dialog_tag_section_empty">고정한 태그가 여기에 나타납니다.</string>
-    <string name="owncloud_server_url">Owncloud 서버 URL</string>
-    <string name="login_flow_continue">계속</string>
     <string name="date_today">오늘</string>
     <string name="date_tomorrow">내일</string>
     <string name="calendar_widget_next_events">다음 일정</string>
@@ -131,8 +125,6 @@
     <string name="notes_widget_action_dismiss">취소</string>
     <string name="notes_widget_dismissed">메모를 취소했습니다.</string>
     <string name="widget_action_replace">교체</string>
-    <string name="preference_nextcloud">Nextcloud</string>
-    <string name="preference_owncloud">Owncloud</string>
     <string name="edit_favorites_dialog_pinned_unsorted">고정됨 – 자동 정렬됨</string>
     <string name="edit_favorites_dialog_empty_section">여기에 항목 끌어다 놓기</string>
     <string name="show_all">모두 표시</string>
@@ -218,10 +210,6 @@
     <string name="tag_name">태그 이름</string>
     <string name="preference_screen_gestures">제스처</string>
     <string name="gesture_action_notifications">알림 서랍 열기</string>
-    <string name="preference_owncloud_signin">Owncloud에 로그인</string>
-    <string name="nextcloud_server_invalid_url">이 URL에는 Nextcloud가 설치되어 있지 않습니다.</string>
-    <string name="owncloud_server_invalid_url">이 URL에는 Owncloud가 설치되어 있지 않습니다.</string>
-    <string name="preference_owncloud_signin_summary">로그인하여 Owncloud 항목 검색</string>
     <string name="disclaimer">면책 조항</string>
     <string name="preference_screen_debug_summary">문제 해결 도구</string>
     <string name="calendar_widget_no_events">오늘 일정 없음</string>
@@ -229,13 +217,11 @@
     <string name="weather_condition_rainshowers">소나기</string>
     <string name="weather_condition_wind">바람</string>
     <string name="preference_summary_not_logged_in">로그인하지 않음</string>
-    <string name="preference_signin_user">%1$s 사용자로 로그인됨</string>
     <string name="missing_permission_appshortcuts_create">바로 가기를 만들기 위해서는 %1$s 앱을 기본 홈 앱으로 지정해야 합니다.</string>
     <string name="preference_theme_light">밝은 테마</string>
     <string name="preference_theme_dark">어두운 테마</string>
     <string name="preference_theme">테마</string>
     <string name="preference_screen_colors">색상 구성</string>
-    <string name="preference_nextcloud_signin">Nextcloud에 로그인</string>
     <string name="preference_weather_provider">공급자</string>
     <string name="preference_search_calculator_summary">수학 식 계산</string>
     <string name="preference_cards_stroke_width">획 너비</string>
@@ -258,7 +244,6 @@
     <string name="preference_search_unitconverter">단위 변환</string>
     <string name="preference_search_localfiles">로컬 파일</string>
     <string name="preference_calendar_calendars">캘린더</string>
-    <string name="no_account_nextcloud">아직 Nextcloud 계정을 연결하지 않았습니다.</string>
     <plurals name="battery_part_remaining_charge_time">
         <item quantity="other">%1$s분 뒤 충전 완료</item>
     </plurals>
@@ -290,7 +275,6 @@
     <string name="preference_screen_appearance_summary">앱 생김새 사용자 정의</string>
     <string name="preference_screen_about_summary">앱 및 라이선스 정보</string>
     <string name="preference_screen_icons">격자 및 아이콘</string>
-    <string name="no_account_owncloud">아직 Owncloud 계정을 연결하지 않았습니다.</string>
     <string name="favorites">즐겨찾기</string>
     <string name="frequently_used_show_in_favorites">즐겨찾기에 표시</string>
     <string name="frequently_used_rows">줄 수</string>
@@ -298,7 +282,6 @@
     <string name="search_action_open_url">웹사이트 보기</string>
     <string name="preference_crash_reporter">충돌 보고 도구</string>
     <string name="preference_search_calculator">계산기</string>
-    <string name="preference_search_nextcloud">Nextcloud</string>
     <string name="preference_search_cloud_summary">%1$s의 파일 검색</string>
     <string name="preference_screen_buildinfo">빌드 정보</string>
     <string name="preference_screen_buildinfo_summary">이 빌드에 대한 추가 정보</string>
@@ -321,7 +304,6 @@
     <string name="preference_colors_default">기본</string>
     <string name="preference_colors_bw">흑백</string>
     <string name="missing_permission_calendar_search_settings">캘린더를 검색하기 위해 캘린더 권한이 필요합니다.</string>
-    <string name="preference_nextcloud_signin_summary">로그인하여 Nextcloud 항목 검색</string>
     <string name="preference_about_license">이 앱은 자유 소프트웨어입니다.</string>
     <string name="preference_about_license_summary">GNU 일반 공중 사용 허가서(GPL) 3.0을 따름</string>
     <string name="preference_clock_widget_fill_height">화면 높이 맞춤</string>
@@ -333,7 +315,6 @@
     <string name="preference_wallpaper_summary">배경화면 선택</string>
     <string name="gesture_action_recents">최근 앱 화면 열기</string>
     <string name="widget_config_weather_integration_settings">날씨 통합 설정</string>
-    <string name="owncloud_login_failed">로그인 실패: 사용자 이름 또는 비밀번호가 잘못되었습니다.</string>
     <string name="disclaimer_currency_converter">European Central Bank(유럽중앙은행)에서 하루에 한 번 게시하는 환율입니다. 모든 정보는 어떠한 종류나 성격의 보증도 제공하지 않고 \"있는 그대로\" 제공합니다. 이 정보에 대해서는 어떠한 책임도 지지 않습니다.
 \n
 \n마지막 업데이트: %1$s</string>
@@ -342,7 +323,6 @@
     <string name="calendar_widget_pinned_events">다가올 일정</string>
     <string name="weather_condition_heavyrain">많은 비</string>
     <string name="weather_condition_lightrain">비 조금</string>
-    <string name="preference_search_owncloud">Owncloud</string>
     <string name="weather_condition_cloudy">흐림</string>
     <string name="preference_screen_tags_summary">태그 및 태그한 항목 관리</string>
     <string name="missing_permission_auto_location">자동으로 위치를 찾기 위해 위치 권한이 필요합니다.</string>
@@ -361,7 +341,6 @@
     <string name="preference_layout_open_search">검색 / 앱 서랍</string>
     <string name="preference_themed_icons_summary">애플리케이션의 색 구성에 따라 아이콘 색상 바꾸기</string>
     <string name="gesture_action_none">없음</string>
-    <string name="owncloud_login_2fa_hint">2단계 인증을 사용하고 있는 경우 앱 비밀번호를 사용해야 합니다.</string>
     <string name="music_widget_default_title">%1$s 앱에서 미디어 재생 중</string>
     <string name="preference_layout_fixed_search_bar">검색 표시줄 고정</string>
     <string name="search_bar_position_top">위쪽</string>

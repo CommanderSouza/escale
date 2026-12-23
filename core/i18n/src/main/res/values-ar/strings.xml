@@ -118,10 +118,6 @@
     <string name="theme_color_scheme_custom_color">مخصص</string>
     <string name="menu_item_edit_favs">تعديل المفضلة</string>
     <string name="edit_favorites_dialog_tags">علامات</string>
-    <string name="owncloud_password">كلمة المرور</string>
-    <string name="owncloud_username">اسم المستخدم</string>
-    <string name="owncloud_login_2fa_hint">إذا قمت بتمكين المصادقة الثنائية، فيجب عليك استخدام كلمة مرور التطبيق هنا.</string>
-    <string name="owncloud_login_failed">فشل تسجيل الدخول: اسم المستخدم أو كلمة المرور غير صحيحة.</string>
     <string name="date_tomorrow">غدا</string>
     <string name="calendar_widget_pinned_events">القادمة</string>
     <string name="calendar_widget_next_events">الحدث القادم</string>
@@ -138,15 +134,9 @@
     <string name="edit_favorites_dialog_pinned_sorted">مثبت - يتم فرزه يدويا</string>
     <string name="edit_favorites_dialog_unpinned">غير مثبت - يستخدم بشكل متكرر</string>
     <string name="edit_favorites_dialog_empty_section">اسحب العناصر الى هنا</string>
-    <string name="nextcloud_server_url">عنوان URL لخادم Nextcloud</string>
     <string name="edit_favorites_dialog_tag_section_empty">ستظهر العلامات المثبتة هنا</string>
     <string name="edit_favorites_dialog_new_tag">إنشاء علامة</string>
-    <string name="owncloud_server_invalid_url">لا يشير عنوان URL هذا إلى تثبيت Owncloud صالح</string>
-    <string name="nextcloud_server_invalid_url">لا يشير عنوان URL هذا إلى تثبيت Nextcloud صالح</string>
-    <string name="owncloud_server_url">عنوان URL لخادم Owncloud</string>
-    <string name="login_flow_login">تسجيل الدخول</string>
     <string name="date_today">اليوم</string>
-    <string name="login_flow_continue">متابعة</string>
     <string name="disclaimer">اخلاء المسؤولية</string>
     <string name="show_all">عرض الكل</string>
     <string name="calendar_widget_no_events">لا توجد أحداث اليوم</string>
@@ -327,8 +317,6 @@
     <string name="preference_dim_wallpaper">تعتيم خلفية الشاشة</string>
     <string name="preference_blur_wallpaper_summary">استخدم تأثير تشويش على خلفية الشاشة</string>
     <string name="preference_cloud_badges">شارات السحابة</string>
-    <string name="preference_nextcloud_signin">تسجيل الدخول إلى Nextcloud</string>
-    <string name="preference_owncloud_signin_summary">سجّل الدخول للبحث في خادم Owncloud الخاص بك</string>
     <string name="preference_enforce_icon_shape_summary">تطبيق الشكل على جميع الرموز بما في ذلك تلك التي لا تدعمها عادةً</string>
     <string name="preference_about_license">هذا التطبيق برنامج مجاني.</string>
     <string name="preference_about_license_summary">مرخص بموجب ترخيص جنو العمومي العام 3.0</string>
@@ -390,7 +378,6 @@
     <string name="preference_clockwidget_alarm_part">التنبيهات</string>
     <string name="preference_screen_search">البحث</string>
     <string name="preference_search_currencyconverter_summary">تنزيل أسعار الصرف بشكل دوري لتحويل العملات</string>
-    <string name="preference_search_nextcloud">نكست كلاود Nextcloud</string>
     <string name="preference_icon_shape_triangle">مثلث رولو</string>
     <string name="preference_category_searchbar">شريط البحث</string>
     <string name="preference_screen_integrations">التكاملات</string>
@@ -403,11 +390,9 @@
     <string name="preference_hide_status_bar">إخفاء شريط الحالة</string>
     <string name="preference_hide_nav_bar">إخفاء شريط التنقل</string>
     <string name="preference_screen_integrations_summary">إدارة الحسابات والخدمات المتصلة</string>
-    <string name="preference_signin_user">تم تسجيل الدخول باسم %1$s</string>
     <string name="preference_notification_badges_summary">إظهار شارة للتطبيقات التي تحتوي على إشعارات غير مقراءة</string>
     <string name="preference_shortcut_badges">شارات الاختصارات</string>
     <string name="preference_shortcut_badges_summary">إظهار شارة تشير إلى التطبيق الذي ينتمي إليه الاختصار</string>
-    <string name="preference_owncloud_signin">تسجيل الدخول إلى Owncloud</string>
     <string name="preference_category_license">الترخيص</string>
     <string name="preference_category_grid">الشبكة</string>
     <string name="preference_grid_labels">إظهار التسميات</string>
@@ -434,8 +419,6 @@
     <string name="preference_screen_icons">الشبكة والأيقونات</string>
     <string name="preference_clock_widget_fill_height">ملء ارتفاع الشاشة</string>
     <string name="preference_screen_icons_summary">حجم الشبكة، والأيقونات، والشارات</string>
-    <string name="no_account_nextcloud">لم تقم بتوصيل حساب Nextcloud حتى الآن</string>
-    <string name="no_account_owncloud">لم تقم بتوصيل حساب Owncloud حتى الآن</string>
     <string name="connect_account">توصيل الحساب</string>
     <string name="battery_part_charging">جاري الشحن</string>
     <string name="backup_complete">اكتمل النسخ الاحتياطي.</string>
@@ -584,9 +567,6 @@
     <string name="preference_blur_wallpaper">تشويش خلفية الشاشة</string>
     <string name="preference_wallpaper_summary">اختر خلفية</string>
     <string name="preference_notification_badges">شارات الإشعارات</string>
-    <string name="preference_nextcloud_signin_summary">سجّل الدخول للبحث في خادم Nextcloud الخاص بك</string>
-    <string name="preference_nextcloud">Nextcloud</string>
-    <string name="preference_owncloud">Owncloud</string>
     <string name="preference_clock_widget_alignment_top">أعلى</string>
     <string name="preference_clock_widget_alignment_center">وسط</string>
     <string name="preference_clock_widget_alignment_bottom">أسفل</string>
@@ -604,7 +584,6 @@
     <string name="preference_search_locations">الأماكن</string>
     <string name="preference_search_cloud_summary">البحث في ملفات %1$s</string>
     <string name="preference_screen_buildinfo">معلومات الإصدار</string>
-    <string name="preference_search_owncloud">أون كلاود Owncloud</string>
     <string name="preference_search_bar_style_summary">تخصيص مظهر شريط البحث</string>
     <string name="preference_search_bar_color">اللون</string>
     <string name="preference_search_bar_auto_focus">فتح لوحة المفاتيح</string>

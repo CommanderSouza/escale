@@ -36,34 +36,21 @@ class FileSearchSettings internal constructor(
         }
     }
 
-    val nextcloudFiles
-        get() = launcherDataStore.data.map { it.fileSearchProviders.contains("nextcloud") }
+    val webDavFiles
+        get() = launcherDataStore.data.map { it.fileSearchProviders.contains(WebDavKey) }
 
-    fun setNextcloudFiles(nextcloudFiles: Boolean) {
+    fun setWebDavFiles(webDavFiles: Boolean) {
         launcherDataStore.update {
-            if (nextcloudFiles) {
-                it.copy(fileSearchProviders = it.fileSearchProviders + "nextcloud")
+            if (webDavFiles) {
+                it.copy(fileSearchProviders = it.fileSearchProviders + WebDavKey)
             } else {
-                it.copy(fileSearchProviders = it.fileSearchProviders - "nextcloud")
-            }
-        }
-    }
-
-    val owncloudFiles
-        get() = launcherDataStore.data.map { it.fileSearchProviders.contains("owncloud") }
-
-    fun setOwncloudFiles(owncloudFiles: Boolean) {
-        launcherDataStore.update {
-            if (owncloudFiles) {
-                it.copy(fileSearchProviders = it.fileSearchProviders + "owncloud")
-            } else {
-                it.copy(fileSearchProviders = it.fileSearchProviders - "owncloud")
+                it.copy(fileSearchProviders = it.fileSearchProviders - WebDavKey)
             }
         }
     }
 
     val enabledPlugins: Flow<Set<String>>
-        get() = launcherDataStore.data.map { it.fileSearchProviders - "local" - "gdrive" - "nextcloud" - "owncloud" }
+        get() = launcherDataStore.data.map { it.fileSearchProviders - "local" - "gdrive" - WebDavKey }
 
     fun setPluginEnabled(authority: String, enabled: Boolean) {
         launcherDataStore.update {
@@ -73,5 +60,9 @@ class FileSearchSettings internal constructor(
                 it.copy(fileSearchProviders = it.fileSearchProviders - authority)
             }
         }
+    }
+
+    companion object {
+        const val WebDavKey = "webdav"
     }
 }

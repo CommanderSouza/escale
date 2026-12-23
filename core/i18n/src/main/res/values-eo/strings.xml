@@ -31,7 +31,6 @@
     <string name="save">Konservi</string>
     <string name="skip">Transsalti</string>
     <string name="edit_favorites_dialog_tags">Tagoj</string>
-    <string name="owncloud_password">Pasvorto</string>
     <string name="date_tomorrow">Morgaŭo</string>
     <string name="weather_condition_unknown">Nekonata</string>
 </resources>

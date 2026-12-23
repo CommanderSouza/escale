@@ -96,10 +96,6 @@
     <string name="save">Mentés</string>
     <string name="edit_favorites_dialog_unpinned">Nincs kitűzve - gyakran használt</string>
     <string name="edit_favorites_dialog_pinned_unsorted">Kitűzött - automatikusan rendezett</string>
-    <string name="owncloud_server_invalid_url">Ez a webcím nem egy érvényes Owncloud telepítésre mutat</string>
-    <string name="owncloud_password">Jelszó</string>
-    <string name="login_flow_continue">Folytatás</string>
-    <string name="login_flow_login">Bejelentkezés</string>
     <string name="calendar_widget_no_events">Ma nincsenek események</string>
     <string name="date_tomorrow">Holnap</string>
     <string name="calendar_event_allday">Egész nap</string>
@@ -108,12 +104,7 @@
     <string name="widget_name_notes">Jegyzet</string>
     <string name="edit_favorites_dialog_pinned_sorted">Kitűzött - kézzel rendezett</string>
     <string name="edit_favorites_dialog_new_tag">Címke készítése</string>
-    <string name="nextcloud_server_url">Nextcloud kiszolgáló webcíme</string>
     <string name="edit_favorites_dialog_tag_section_empty">A kitűzött címkék itt fognak megjelenni</string>
-    <string name="owncloud_username">Felhasználónév</string>
-    <string name="owncloud_login_2fa_hint">Ha engedélyezte a kétfaktoros hitelesítést, akkor itt egy alkalmazásjelszót kell használnia.</string>
-    <string name="owncloud_login_failed">Skertelen bejelentkezés: helytelen felhasználónév vagy jelszó.</string>
-    <string name="owncloud_server_url">Owncloud kiszolgáló webcíme</string>
     <string name="calendar_widget_pinned_events">Közelgő</string>
     <string name="calendar_widget_next_events">Következő esemény</string>
     <string name="show_all">Összes megjelenítése</string>
@@ -127,7 +118,6 @@
     <string name="notes_widget_export_filename">Jegyzet_%1$s</string>
     <string name="notes_widget_action_dismiss">Elvetés</string>
     <string name="notes_widget_dismissed">Jegyzet elvetve</string>
-    <string name="nextcloud_server_invalid_url">Ez a webcím nem egy érvényes Nextcloud telepítésre mutat</string>
     <string name="widget_name_unknown">Érvénytelen alkalmazásmodulokhoz használt címke</string>
     <string name="widget_action_replace">Csere</string>
     <string name="disclaimer">Jogi nyilatkozat</string>
@@ -285,7 +275,6 @@
     <string name="preference_system_bar_icons_light">Világos</string>
     <string name="preference_system_bar_icons_dark">Sötét</string>
     <string name="preference_hide_status_bar">Állapotsor elrejtése</string>
-    <string name="preference_signin_user">Bejelentkezve %1$s néven</string>
     <string name="preference_summary_not_logged_in">Ön nincs bejelentkezve</string>
     <string name="preference_icon_shape_pentagon">Ötszög</string>
     <string name="preference_category_wallpaper">Háttérkép</string>
@@ -359,7 +348,6 @@
     <string name="preference_shortcut_badges_summary">Egy jelvény megjelenítése, amely azt jelzi, hogy egy parancsikon melyik alkalmazáshoz tartozik</string>
     <string name="app_widget_loading_failed">Az alkalmazásmodult nem sikerült betölteni</string>
     <string name="preference_screen_search">Keresés</string>
-    <string name="preference_nextcloud_signin_summary">A Nextcloud kiszolgálón való kereséshez be kell jelentkezni</string>
     <string name="preference_screen_debug_summary">Hibaelhárítási eszközök</string>
     <string name="preference_category_widgets">Modulok</string>
     <string name="preference_clockwidget_music_part_summary">Médiavezérlők megjelenítése, ha aktív médiamunkamenet van</string>
@@ -386,7 +374,6 @@
     </plurals>
     <string name="open_search_swipe_left">Balra húzás</string>
     <string name="preference_search_contacts_summary">Keresés a névjegyek között</string>
-    <string name="no_account_owncloud">Még nem kapcsolódik egyetlen Owncloud fiókhoz sem</string>
     <string name="backup_complete">A biztonsági mentés befejeződött.</string>
     <string name="search_action_message">Üzenet</string>
     <string name="preference_calendar_calendars">Naptárak</string>
@@ -456,12 +443,7 @@
     <string name="preference_suspended_badges">Felfüggesztett alkalmazások</string>
     <string name="preference_cloud_badges">Felhőjelvények</string>
     <string name="preference_cloud_badges_summary">Felhőben tárolt fájlok jelvényeinek megjelenítése</string>
-    <string name="preference_nextcloud_signin">Bejelentkezés a Nextcloudba</string>
-    <string name="preference_nextcloud">Nextcloud</string>
     <string name="preference_category_badges">Jelvények</string>
-    <string name="preference_owncloud">Owncloud</string>
-    <string name="preference_owncloud_signin">Bejelentkezés az Owncloudba</string>
-    <string name="preference_owncloud_signin_summary">Az Owncloud kiszolgálón való kereséshez be kell jelentkezni</string>
     <string name="preference_enforce_icon_shape_summary">Alakzat használata az összes ikonra, beleértve azokat is, amelyek általában nem támogatnák</string>
     <string name="preference_category_license">Licence</string>
     <string name="preference_about_license">Ez az alkalmazás egy szabad szoftver.</string>
@@ -506,8 +488,6 @@
     <string name="preference_search_wikipedia_summary">Keresés a Wikipédián</string>
     <string name="preference_search_localfiles">Helyi fájlok</string>
     <string name="preference_search_localfiles_summary">Dokumentumok, fényképek és egyéb, ezen az eszközön tárolt fájlok keresése ezen az eszközön</string>
-    <string name="preference_search_nextcloud">Nextcloud</string>
-    <string name="preference_search_owncloud">Owncloud</string>
     <string name="preference_search_bar_style">Stílus</string>
     <string name="preference_search_bar_style_summary">Keresősáv megjelenésének testreszabása</string>
     <string name="preference_search_bar_color">Szín</string>
@@ -518,7 +498,6 @@
     <string name="preference_screen_homescreen_summary">Óra, keresősáv, háttérkép, rendszersávok</string>
     <string name="preference_weather_integration">Időjárás</string>
     <string name="preference_media_integration">Médiavezérlés</string>
-    <string name="no_account_nextcloud">Még nem kapcsolódik egyetlen Nextcloud fiókhoz sem</string>
     <string name="restore_invalid_file">A kiválasztott fájl nem tűnik biztonsági mentésnek. Biztosan a megfelelő fájlt választotta ki?</string>
     <string name="restore_incompatible_file">Ez a biztonsági mentés a(z) %1$s egy másik verziójával készült, és ezzel a verzióval nem állítható vissza.</string>
     <string name="restore_complete">A biztonsági mentés visszaállítása megtörtént.</string>
@@ -931,8 +910,6 @@
     <string name="search_action_private_space_unlock">Privát tér feloldása</string>
     <string name="favorites_skip_rows">Sorok kihagyása</string>
     <string name="preference_measurement_system_metric_scientific">Metrikus (tudományos)</string>
-    <string name="action_fix">Javítás</string>
-    <string name="missing_permission_local_network">A(z) %1$s jelenleg nem kereshet eszközöket a helyi hálózaton.</string>
     <string name="file_meta_date">Dátum: %1$s</string>
     <string name="menu_app_lock">Alkalmazászár</string>
     <string name="menu_remove_app_lock">Alkalmazászár eltávolítása</string>

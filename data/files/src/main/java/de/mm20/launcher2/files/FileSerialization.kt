@@ -5,10 +5,9 @@ import android.net.Uri
 import android.provider.MediaStore
 import androidx.core.database.getStringOrNull
 import de.mm20.launcher2.files.providers.LocalFile
-import de.mm20.launcher2.files.providers.NextcloudFile
-import de.mm20.launcher2.files.providers.OwncloudFile
 import de.mm20.launcher2.files.providers.PluginFile
 import de.mm20.launcher2.files.providers.PluginFileProvider
+import de.mm20.launcher2.files.providers.WebDavFile
 import de.mm20.launcher2.ktx.jsonObjectOf
 import de.mm20.launcher2.permissions.PermissionGroup
 import de.mm20.launcher2.permissions.PermissionsManager
@@ -106,91 +105,33 @@ internal class LocalFileDeserializer(
     }
 }
 
-internal class NextcloudFileSerializer : SearchableSerializer {
+internal class WebDavFileSerializer : SearchableSerializer {
     override fun serialize(searchable: SavableSearchable): String {
-        searchable as NextcloudFile
+        searchable as WebDavFile
         return jsonObjectOf(
-            "id" to searchable.fileId,
+            "url" to searchable.url,
             "label" to searchable.label,
             "path" to searchable.path,
             "mimeType" to searchable.mimeType,
             "size" to searchable.size,
             "isDirectory" to searchable.isDirectory,
-            "server" to searchable.server,
-            "owner" to searchable.owner,
         ).toString()
     }
 
     override val typePrefix: String
-        get() = "nextcloud"
+        get() = WebDavFile.Domain
 }
 
-internal class NextcloudFileDeserializer : SearchableDeserializer {
-    override suspend fun deserialize(serialized: String): SavableSearchable {
+internal class WebDavFileDeserializer : SearchableDeserializer {
+    override suspend fun deserialize(serialized: String): SavableSearchable? {
         val json = JSONObject(serialized)
-        val id = json.getLong("id")
-        val label = json.getString("label")
-        val path = json.getString("path")
-        val mimeType = json.getString("mimeType")
-        val size = json.getLong("size")
-        val isDirectory = json.getBoolean("isDirectory")
-        val server = json.getString("server")
-        val owner = json.optString("owner").takeIf { it.isNotEmpty() }
-
-        return NextcloudFile(
-            fileId = id,
-            label = label,
-            path = path,
-            mimeType = mimeType,
-            size = size,
-            isDirectory = isDirectory,
-            server = server,
-            owner = owner,
-
-        )
-    }
-}
-
-internal class OwncloudFileSerializer : SearchableSerializer {
-    override fun serialize(searchable: SavableSearchable): String {
-        searchable as OwncloudFile
-        return jsonObjectOf(
-            "id" to searchable.fileId,
-            "label" to searchable.label,
-            "path" to searchable.path,
-            "mimeType" to searchable.mimeType,
-            "size" to searchable.size,
-            "isDirectory" to searchable.isDirectory,
-            "server" to searchable.server,
-            "owner" to searchable.owner,
-        ).toString()
-    }
-
-    override val typePrefix: String
-        get() = "owncloud"
-}
-
-internal class OwncloudFileDeserializer : SearchableDeserializer {
-    override suspend fun deserialize(serialized: String): SavableSearchable {
-        val json = JSONObject(serialized)
-        val id = json.getLong("id")
-        val label = json.getString("label")
-        val path = json.getString("path")
-        val mimeType = json.getString("mimeType")
-        val size = json.getLong("size")
-        val isDirectory = json.getBoolean("isDirectory")
-        val server = json.getString("server")
-        val owner = json.optString("owner").takeIf { it.isNotEmpty() }
-
-        return OwncloudFile(
-            fileId = id,
-            label = label,
-            path = path,
-            mimeType = mimeType,
-            size = size,
-            isDirectory = isDirectory,
-            server = server,
-            owner = owner,
+        return WebDavFile(
+            url = json.optString("url").takeIf { it.isNotEmpty() } ?: return null,
+            label = json.optString("label"),
+            path = json.optString("path").takeIf { it.isNotEmpty() },
+            mimeType = json.optString("mimeType", "application/octet-stream"),
+            size = json.optLong("size"),
+            isDirectory = json.optBoolean("isDirectory"),
         )
     }
 }

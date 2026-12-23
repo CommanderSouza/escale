@@ -119,6 +119,19 @@
             android:taskAffinity="${applicationId}.settings"
             android:theme="@style/Theme.AppCompat.NoActionBar" />
 
+        <!-- Downloads a file found in the WebDAV account and opens it; only Escale starts it -->
+        <activity
+            android:name=".webdav.WebDavOpenActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity="${applicationId}.webdav"
+            android:theme="@style/DialogTheme">
+            <intent-filter>
+                <action android:name="local.escale.action.OPEN_WEBDAV" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
         <activity
             android:name=".localsend.ShareActivity"
             android:excludeFromRecents="true"

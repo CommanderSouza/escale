@@ -26,7 +26,6 @@
     <string name="action_clear">Limpar</string>
     <string name="action_install">Instalar</string>
     <string name="action_quit">Saír</string>
-    <string name="action_fix">Arranxar</string>
     <string name="menu_delete">Eliminar</string>
     <string name="menu_remove">Sacar</string>
     <string name="menu_contacts_open_externally">Abrir na aplicación de contactos</string>
@@ -140,16 +139,6 @@
     <string name="edit_favorites_dialog_tags">Etiquetas</string>
     <string name="edit_favorites_dialog_tag_section_empty">As etiquetas fixadas aparecerán aquí</string>
     <string name="edit_favorites_dialog_new_tag">Crear etiqueta</string>
-    <string name="nextcloud_server_url">URL do servidor Nextcloud</string>
-    <string name="nextcloud_server_invalid_url">Esta URL non apunta a unha instalación válida de Nextcloud</string>
-    <string name="owncloud_server_url">URL do servidor Owncloud</string>
-    <string name="owncloud_server_invalid_url">Esta URL non apunta a unha instalación válida de Owncloud</string>
-    <string name="owncloud_password">Contrasinal</string>
-    <string name="owncloud_username">Nome de usuario</string>
-    <string name="owncloud_login_2fa_hint">Se tes activada a autenticación de dous factores, tes que usar un contrasinal de aplicación aquí.</string>
-    <string name="owncloud_login_failed">Erro ao iniciar sesión: nome de usuario ou contrasinal incorrectos.</string>
-    <string name="login_flow_continue">Proseguir</string>
-    <string name="login_flow_login">Iniciar sesión</string>
     <string name="disclaimer">Aviso legal</string>
     <string name="disclaimer_currency_converter">Tipos de cambio publicados unha vez ao día polo Banco Central Europeo. Toda a información facilítase \"tal cal\", sen ningún tipo de garantía. Non se asume ningunha responsabilidade respecto a esta información.\n\nÚltima actualización: %1$s</string>
     <string name="show_all">Amosar todo</string>
@@ -243,7 +232,6 @@
     <string name="missing_permission_contact_search">Requírese o permiso de contactos para buscar nos teus contactos</string>
     <string name="missing_permission_appshortcuts_search">Establece %1$s como a aplicación de inicio predeterminada a busca de atallos de aplicacións.</string>
     <string name="missing_permission_appshortcuts_create">Establece %1$s como a aplicación de inicio predeterminada para crear atallos.</string>
-    <string name="missing_permission_local_network">Actualmente non se lle permite a %1$s atopar dispositivos na rede local.</string>
     <string name="grant_permission">Outorgar</string>
     <string name="preference_screen_appearance">Aparencia</string>
     <string name="preference_theme">Tema</string>
@@ -352,7 +340,6 @@
     <string name="preference_hide_status_bar">Agochar a barra de estado</string>
     <string name="preference_hide_nav_bar">Agochar a barra de navegación</string>
     <string name="preference_screen_integrations_summary">Xestionar contas e servizos conectados</string>
-    <string name="preference_signin_user">Iniciaches sesión como %1$s</string>
     <string name="preference_signout">Pechar sesión</string>
     <string name="preference_summary_not_logged_in">Non iniciaches sesión</string>
     <string name="preference_icon_shape_pentagon">Pentágono</string>
@@ -375,12 +362,6 @@
     <string name="preference_shortcut_badges_summary">Amosa un distintivo que indica a que aplicación pertence un atallo</string>
     <string name="preference_plugin_badges">Indicadores de complementos</string>
     <string name="preference_plugin_badges_summary">Indica que complemento xerou un resultado de busca</string>
-    <string name="preference_nextcloud_signin">Iniciar sesión en Nextcloud</string>
-    <string name="preference_nextcloud_signin_summary">Inicia sesión para buscar no teu servidor Nextcloud</string>
-    <string name="preference_nextcloud">Nextcloud</string>
-    <string name="preference_owncloud">Owncloud</string>
-    <string name="preference_owncloud_signin">Iniciar sesión en Owncloud</string>
-    <string name="preference_owncloud_signin_summary">Inicia sesión para buscar no teu servidor Owncloud</string>
     <string name="preference_enforce_icon_shape">Forzar a forma</string>
     <string name="preference_enforce_icon_shape_summary">Aplicar a forma a todas as iconas, tamén naquelas que normalmente non a admitirían</string>
     <string name="preference_category_license">Licenza</string>
@@ -476,9 +457,7 @@
     <string name="preference_search_locations_summary">Busca tendas e outros lugares na zona</string>
     <string name="preference_search_localfiles">Ficheiros locais</string>
     <string name="preference_search_localfiles_summary">Buscar documentos, fotos e outros ficheiros almacenados neste dispositivo</string>
-    <string name="preference_search_nextcloud">Nextcloud</string>
     <string name="preference_search_cloud_summary">Buscar nos ficheiros de %1$s</string>
-    <string name="preference_search_owncloud">Owncloud</string>
     <string name="preference_calendar_calendars">Calendarios</string>
     <string name="preference_calendar_hide_completed">Agochar as tarefas completadas</string>
     <string name="preference_screen_buildinfo">Información da compilación</string>
@@ -532,8 +511,6 @@
     <string name="preference_feed_enable_summary">Esvara o dedo cara á dereita na pantalla de inicio para abrir o provedor</string>
     <string name="preference_contacts_call_on_tap">Preme para chamar</string>
     <string name="preference_contacts_call_on_tap_summary">Iniciar unha chamada sen confirmación ao premer nun número de teléfono</string>
-    <string name="no_account_nextcloud">Aínda non conectaches unha conta de Nextcloud</string>
-    <string name="no_account_owncloud">Aínda non conectaches unha conta de Owncloud</string>
     <string name="connect_account">Conectar conta</string>
     <string name="battery_part_charging">Cargando</string>
     <plurals name="battery_part_remaining_charge_time">

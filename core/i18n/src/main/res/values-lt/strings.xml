@@ -81,12 +81,6 @@
     <string name="edit_favorites_dialog_tags">Žymos</string>
     <string name="edit_favorites_dialog_tag_section_empty">Prisegtos žymos bus čia</string>
     <string name="edit_favorites_dialog_new_tag">Sukurti žymą…</string>
-    <string name="nextcloud_server_invalid_url">Šis URL ne rodo į veikiančia Nextcloud instaliacija</string>
-    <string name="owncloud_server_url">Owncloud serverio URL</string>
-    <string name="owncloud_password">Slaptažodis</string>
-    <string name="owncloud_username">Vartotojas</string>
-    <string name="login_flow_continue">Tęsti</string>
-    <string name="login_flow_login">Prisijungti</string>
     <string name="show_all">Rodyti visus</string>
     <string name="date_today">Šiandien</string>
     <string name="date_tomorrow">Rytoj</string>
@@ -191,7 +185,6 @@
     <string name="preference_nav_bar_icons">Navigacinio lauko ikonos</string>
     <string name="preference_hide_nav_bar">Slėpti navigacinę juosta</string>
     <string name="preference_screen_integrations_summary">Tvarkyti prijungtas paskyras ir paslaugas</string>
-    <string name="preference_signin_user">Prisijungta kaip %1$s</string>
     <string name="preference_icon_shape_pentagon">Penkiakampis</string>
     <string name="preference_category_wallpaper">Fonas</string>
     <string name="preference_dim_wallpaper_summary">Tamsiuose temose ,patamsinti foną</string>
@@ -205,11 +198,6 @@
     <string name="preference_suspended_badges">Sustabdytos programos</string>
     <string name="preference_shortcut_badges">Nuorodų ženkleliai</string>
     <string name="preference_shortcut_badges_summary">Rodyti ženklelį kuris rodo kuriai programai priklauso ženkleliai</string>
-    <string name="preference_nextcloud_signin">Prisijungti su Nextcloud</string>
-    <string name="preference_nextcloud">Nextcloud</string>
-    <string name="preference_owncloud">Owncloud</string>
-    <string name="preference_owncloud_signin">Prisijunkite su Owncloud</string>
-    <string name="preference_owncloud_signin_summary">Prisijunkite ,kad ieškoti Owncloud serverį</string>
     <string name="preference_category_license">Licensija</string>
     <string name="preference_about_license">Ši programa yra laisva programa.</string>
     <string name="preference_about_license_summary">Licensuota pagal GNU General Public License 3.0</string>
@@ -264,16 +252,12 @@
     <string name="app_info_version">Versija %1$s</string>
     <string name="wind_north">Šiaurės</string>
     <string name="wind_north_north_east">Šiaurės šiaurės vakarų</string>
-    <string name="owncloud_server_invalid_url">Šis URL ne rodo į veikiančia Owncloud instaliacija</string>
     <string name="wind_east_north_east">Rytų šiaurės rytų</string>
-    <string name="owncloud_login_2fa_hint">Jei turite dviejų faktorių authentikaciją ,čia turite naudoti programėlės slaptažodį.</string>
     <string name="wind_south_south_east">Pietų pietryčių</string>
-    <string name="owncloud_login_failed">Prisijungimas nepavyko: netinkamas vartotojas ar slaptažodis.</string>
     <string name="wikipedia_url">https://lt.wikipedia.org</string>
     <string name="edit_favorites_dialog_empty_section">Tempti daiktus čia</string>
     <string name="disclaimer">Atsisakymas</string>
     <string name="file_meta_artist">Artistas: %1$s</string>
-    <string name="nextcloud_server_url">Nextcloud serverio URL</string>
     <string name="file_meta_year">Metai: %1$s</string>
     <string name="file_meta_path">Failas ,aplankas: %1$s</string>
     <string name="file_meta_type">Tipas: %1$s</string>
@@ -356,7 +340,6 @@
     <string name="preference_blur_wallpaper_radius">Suliejimo spindulys</string>
     <string name="preference_cloud_badges">Debesų ženkeliai</string>
     <string name="preference_cloud_badges_summary">Rodyti ženklelį failam kurie yra debesyje</string>
-    <string name="preference_nextcloud_signin_summary">Prisijunkite ,kad ieškoti Nextcloud serverį</string>
     <string name="preference_enforce_icon_shape">Priversti formą</string>
     <string name="preference_enforce_icon_shape_summary">Nustatyti formą visom ikonom įskaitant tas kurios įprastai nepalaikytų</string>
     <string name="preference_screen_debug">Taisymas (Debug)</string>
@@ -391,9 +374,7 @@
     <string name="preference_search_websites">Puslapiai</string>
     <string name="preference_search_websites_summary">Rodyti peržiūra puslapio jei paieškos terminas yra URL</string>
     <string name="preference_search_localfiles">Vietiniai failai</string>
-    <string name="preference_search_nextcloud">Nextcloud</string>
     <string name="preference_search_cloud_summary">Ieškoti %1$s failus</string>
-    <string name="preference_search_owncloud">Owncloud</string>
     <string name="preference_calendar_calendars">Kalendoriai</string>
     <string name="preference_screen_buildinfo">Build informacija</string>
     <string name="preference_search_bar_style">Stilius</string>
@@ -482,8 +463,6 @@
     <string name="preference_screen_icons">Išdėstymas ir ikonos</string>
     <string name="preference_screen_icons_summary">Išdėstymas ,ikonų dydis , ikonų paketai , ženkleliai</string>
     <string name="preference_media_integration">Medijos kontrolė</string>
-    <string name="no_account_nextcloud">Jūs dar neprijungėte Nextcloud paskyros</string>
-    <string name="no_account_owncloud">Jūs dar neprijungėtė Owncloud paskyros</string>
     <string name="connect_account">Prijungti paskyra</string>
     <string name="battery_part_charging">Įkraunama</string>
     <string name="backup_complete">Išsaugojimas baigtas.</string>

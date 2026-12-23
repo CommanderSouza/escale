@@ -99,15 +99,6 @@
     <string name="edit_favorites_dialog_tags">Etiquetes</string>
     <string name="edit_favorites_dialog_tag_section_empty">Les etiquetes fixades apareixeràn aquí</string>
     <string name="edit_favorites_dialog_new_tag">Crea una etiqueta</string>
-    <string name="nextcloud_server_url">URL del servidor Nextcloud</string>
-    <string name="owncloud_server_url">URL del servidor Owncloud</string>
-    <string name="owncloud_server_invalid_url">Aquesta URL no apunta a cap punt d\'instal·lació Owncloud vàlid</string>
-    <string name="owncloud_password">Contrasenya</string>
-    <string name="owncloud_username">Usuari</string>
-    <string name="owncloud_login_2fa_hint">Si utilitzes identificació en 2 passos llavors has d\'utilitzar un aplicació de contrasenyes aquí.</string>
-    <string name="owncloud_login_failed">Inici de sessió fallit: usuari o contrasenya erronis.</string>
-    <string name="login_flow_continue">Continua</string>
-    <string name="login_flow_login">Inici de sessió</string>
     <string name="disclaimer">Exempció de responsabilitat</string>
     <string name="show_all">Mostra-ho tot</string>
     <string name="date_today">Avui</string>
@@ -233,7 +224,6 @@
     <string name="preference_hide_status_bar">Amaga la barra d\'estat</string>
     <string name="preference_hide_nav_bar">Amaga la barra de navegació</string>
     <string name="preference_screen_integrations_summary">Gestioneu els comptes i serveis connectats</string>
-    <string name="preference_signin_user">S\'ha iniciat la sessió com a %1$s</string>
     <string name="preference_summary_not_logged_in">No has iniciat la sessió</string>
     <string name="preference_icon_shape_pentagon">Pentàgon</string>
     <string name="preference_category_wallpaper">Fons de pantalla</string>
@@ -249,10 +239,6 @@
     <string name="preference_cloud_badges_summary">Mostra una insígnia pels fitxers emmagatzemats al núvol</string>
     <string name="preference_shortcut_badges">Insígnies de les dreceres</string>
     <string name="preference_shortcut_badges_summary">Mostra una insígnia que indiqui a quina aplicació pertany una drecera</string>
-    <string name="preference_nextcloud_signin">Inicieu la sessió a Nextcloud</string>
-    <string name="preference_nextcloud_signin_summary">Inicieu la sessió per cercar al vostre servidor Nextcloud</string>
-    <string name="preference_owncloud">Owncloud</string>
-    <string name="preference_owncloud_signin_summary">Inicieu la sessió per cercar al vostre servidor Owncloud</string>
     <string name="preference_enforce_icon_shape">Forçar forma</string>
     <string name="preference_category_license">Llicència</string>
     <string name="preference_about_license">Aquesta aplicació és de programari lliure.</string>
@@ -312,9 +298,7 @@
     <string name="preference_search_websites_summary">Mostra una vista prèvia d\'un lloc web si la cerca és una URL</string>
     <string name="preference_search_localfiles">Fitxers locals</string>
     <string name="preference_search_localfiles_summary">Cerca documents, fotos i altres fitxers emmagatzemats en aquest dispositiu</string>
-    <string name="preference_search_nextcloud">Nextcloud</string>
     <string name="preference_search_cloud_summary">Cerca als fitxers de %1$s</string>
-    <string name="preference_search_owncloud">Owncloud</string>
     <string name="preference_calendar_calendars">Calendaris</string>
     <string name="preference_screen_buildinfo">Informació de la compilació</string>
     <string name="preference_screen_buildinfo_summary">Més informació sobre aquesta compilació</string>
@@ -341,7 +325,6 @@
     <string name="preference_screen_icons_summary">Quadrícula, mida d\'icones, paquets d\'icones, insígnies</string>
     <string name="preference_weather_integration">El temps</string>
     <string name="preference_media_integration">Controls multimèdia</string>
-    <string name="no_account_nextcloud">Encara no has connectat cap compte de Nextcloud</string>
     <string name="backup_complete">La còpia de seguretat s\'ha completat.</string>
     <string name="restore_invalid_file">El fitxer seleccionat no sembla ser una còpia de seguretat. Esteu segur que heu seleccionat el fitxer correcte\?</string>
     <string name="restore_incompatible_file">Aquesta còpia de seguretat s\'ha creat amb una versió diferent de %1$s i no es pot restaurar amb aquesta versió.</string>
@@ -446,9 +429,7 @@
     <string name="menu_share">Comparteix</string>
     <string name="wikipedia_url">https://ca.wikipedia.org/</string>
     <string name="file_meta_title">Títol: %1$s</string>
-    <string name="nextcloud_server_invalid_url">Aquesta URL no apunta a cap punt d\'instal·lació Nextcloud vàlid</string>
     <string name="provider_metno">MET Noruega</string>
-    <string name="no_account_owncloud">Encara no has connectat cap compte d\'Owncloud</string>
     <string name="connect_account">Connecta el compte</string>
     <string name="file_meta_artist">Artista: %1$s</string>
     <string name="provider_openweathermap">OpenWeatherMap</string>
@@ -514,9 +495,7 @@
     <string name="grant_permission">Concedeix</string>
     <string name="preference_notification_badges_summary">Mostra una insígnia per a aplicacions amb notificacions no llegides</string>
     <string name="widget_config_weather_integration_settings">Configuració del giny del temps</string>
-    <string name="preference_nextcloud">Nextcloud</string>
     <string name="note_widget_file_write_error_description">No s\'ha pogut escriure la nota al fitxer enllaçat. S\'ha desat una còpia a l\'emmagatzematge intern del llançador</string>
-    <string name="preference_owncloud_signin">Inicieu la sessió a Owncloud</string>
     <string name="preference_category_links">Enllaços</string>
     <string name="preference_enforce_icon_shape_summary">Apliqueu la forma a totes les icones, incloses les que normalment no l\'admeten</string>
     <string name="preference_category_licenses">Llicències de codi obert</string>

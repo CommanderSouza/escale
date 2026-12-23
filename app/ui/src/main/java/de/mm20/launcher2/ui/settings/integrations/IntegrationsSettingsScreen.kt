@@ -18,8 +18,6 @@ import de.mm20.launcher2.ui.settings.assistant.AssistantSettingsRoute
 import de.mm20.launcher2.ui.settings.light.LightSettingsRoute
 import de.mm20.launcher2.ui.settings.localsend.LocalSendSettingsRoute
 import de.mm20.launcher2.ui.settings.media.MediaIntegrationSettingsRoute
-import de.mm20.launcher2.ui.settings.nextcloud.NextcloudSettingsRoute
-import de.mm20.launcher2.ui.settings.owncloud.OwncloudSettingsRoute
 import de.mm20.launcher2.ui.settings.scan.ScanSettingsRoute
 import de.mm20.launcher2.ui.settings.shares.SharesSettingsRoute
 import de.mm20.launcher2.ui.settings.openpgp.OpenPgpSettingsRoute
@@ -27,6 +25,7 @@ import de.mm20.launcher2.ui.settings.shizuku.ShizukuSettingsRoute
 import de.mm20.launcher2.ui.settings.smartspacer.SmartspacerSettingsRoute
 import de.mm20.launcher2.ui.settings.tasks.TasksIntegrationSettingsRoute
 import de.mm20.launcher2.ui.settings.weather.WeatherIntegrationSettingsRoute
+import de.mm20.launcher2.ui.settings.webdav.WebDavSettingsRoute
 import de.mm20.launcher2.ui.settings.wikipedia.WikipediaSettingsRoute
 import kotlinx.serialization.Serializable
 
@@ -127,17 +126,10 @@ fun IntegrationsSettingsScreen() {
         item {
             PreferenceCategory {
                 Preference(
-                    title = stringResource(R.string.preference_nextcloud),
-                    icon = R.drawable.nextcloud,
+                    title = stringResource(R.string.webdav_name),
+                    icon = R.drawable.cloud_24px,
                     onClick = {
-                        backStack.add(NextcloudSettingsRoute)
-                    }
-                )
-                Preference(
-                    title = stringResource(R.string.preference_owncloud),
-                    icon = R.drawable.owncloud,
-                    onClick = {
-                        backStack.add(OwncloudSettingsRoute)
+                        backStack.add(WebDavSettingsRoute)
                     }
                 )
                 Preference(

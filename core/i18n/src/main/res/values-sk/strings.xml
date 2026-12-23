@@ -28,7 +28,6 @@
     <string name="action_clear">Vymazať</string>
     <string name="action_install">Inštalovať</string>
     <string name="action_quit">Ukončiť</string>
-    <string name="action_fix">Opraviť</string>
     <string name="menu_delete">Odstrániť</string>
     <string name="menu_remove">Odstrániť</string>
     <string name="menu_contacts_open_externally">Otvoriť v kontaktoch</string>

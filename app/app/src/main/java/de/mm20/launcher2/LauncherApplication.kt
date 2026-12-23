@@ -4,7 +4,6 @@ import android.app.Application
 import coil.ImageLoader
 import coil.ImageLoaderFactory
 import coil.decode.SvgDecoder
-import de.mm20.launcher2.accounts.accountsModule
 import de.mm20.launcher2.applications.applicationsModule
 import de.mm20.launcher2.appshortcuts.appShortcutsModule
 import de.mm20.launcher2.applock.appLockModule
@@ -32,6 +31,7 @@ import de.mm20.launcher2.locations.locationsModule
 import de.mm20.launcher2.permissions.permissionsModule
 import de.mm20.launcher2.data.plugins.dataPluginsModule
 import de.mm20.launcher2.devicepose.devicePoseModule
+import de.mm20.launcher2.webdav.webDavModule
 import local.escale.dav.davModule
 import local.escale.feed.feedModule
 import local.escale.light.lightModule
@@ -76,7 +76,6 @@ class LauncherApplication : Application(), CoroutineScope, ImageLoaderFactory {
             androidContext(this@LauncherApplication)
             modules(
                 listOf(
-                    accountsModule,
                     applicationsModule,
                     appShortcutsModule,
                     appLockModule,
@@ -115,6 +114,7 @@ class LauncherApplication : Application(), CoroutineScope, ImageLoaderFactory {
                     profilesModule,
                     i18nDataModule,
                     davModule,
+                    webDavModule,
                     feedModule,
                     integrationsModule,
                     localSendModule,

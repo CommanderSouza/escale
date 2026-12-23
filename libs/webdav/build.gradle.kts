@@ -43,11 +43,10 @@ android {
 dependencies {
     implementation(libs.bundles.kotlin)
     implementation(libs.androidx.core)
-    implementation(libs.androidx.appcompat)
 
     implementation(libs.bundles.ktor)
+    implementation(libs.androidx.securitycrypto)
+    implementation(libs.koin.android)
 
-    implementation(project(":core:crashreporter"))
-    implementation(project(":core:ktx"))
-
+    testImplementation(libs.junit)
 }

@@ -77,14 +77,6 @@
     <string name="widget_action_remove">Убрать</string>
     <string name="edit_favorites_dialog_unpinned">Не закреплены — часто используемые</string>
     <string name="edit_favorites_dialog_pinned_sorted">Закреплены — ручная сортировка</string>
-    <string name="nextcloud_server_url">Адрес сервера Nextcloud</string>
-    <string name="nextcloud_server_invalid_url">Этот URL-адрес не указывает на работоспособную установку Nextcloud</string>
-    <string name="owncloud_server_url">Адрес сервера Owncloud</string>
-    <string name="owncloud_password">Пароль</string>
-    <string name="owncloud_username">Имя пользователя</string>
-    <string name="owncloud_login_2fa_hint">Если у вас включена двухфакторная аутентификация, вы должны использовать здесь пароль приложения.</string>
-    <string name="login_flow_continue">Далее</string>
-    <string name="login_flow_login">Войти</string>
     <string name="disclaimer">Отказ от ответственности</string>
     <string name="show_all">Показать все</string>
     <string name="date_today">Сегодня</string>
@@ -181,8 +173,6 @@
     <string name="default_websearch_2_url">https://www.youtube.com/results\?search_query=${1}</string>
     <string name="menu_item_edit_favs">Редактировать избранное</string>
     <string name="edit_favorites_dialog_pinned_unsorted">Закреплены — автосортировка</string>
-    <string name="owncloud_server_invalid_url">Этот URL-адрес не указывает на работоспособную установку Owncloud</string>
-    <string name="owncloud_login_failed">Ошибка входа: неверное имя пользователя или пароль.</string>
     <string name="disclaimer_currency_converter">Обменные курсы публикуются один раз в день Европейским центральным банком. Вся информация предоставляется «как есть», без каких-либо гарантий. Мы не несём никакой ответственности за эту информацию.
 \n
 \nПоследнее обновление: %1$s</string>
@@ -248,7 +238,6 @@
     <string name="preference_dim_wallpaper">Затемнять обои</string>
     <string name="preference_dim_wallpaper_summary">Затемнять обои в тёмных темах</string>
     <string name="preference_wallpaper_summary">Выберите обои</string>
-    <string name="preference_nextcloud">Nextcloud</string>
     <string name="preference_category_license">Лицензия</string>
     <string name="preference_category_grid">Сетка</string>
     <string name="preference_grid_column_count">Количество столбцов</string>
@@ -300,7 +289,6 @@
     <string name="preference_font">Шрифт</string>
     <string name="preference_status_bar_icons">Цвет значков строки состояния</string>
     <string name="preference_system_bar_icons_dark">Тёмный</string>
-    <string name="preference_signin_user">Вы вошли как %1$s</string>
     <string name="preference_system_bar_icons_light">Светлый</string>
     <string name="preference_icon_shape_pentagon">Пятиугольник</string>
     <string name="connect_account">Подключить учётную запись</string>
@@ -378,11 +366,6 @@
     <string name="gesture_action_recents">Обзор недавних приложений</string>
     <string name="gesture_failed_message">Вы выполнили жест «%1$s». В данный момент он настроен на запуск действия «%2$s». Однако оно не может быть выполнено по следующей причине:</string>
     <string name="create_search_action_pick_app">Выберите приложение для поиска:</string>
-    <string name="preference_nextcloud_signin">Войти в Nextcloud</string>
-    <string name="preference_owncloud">Owncloud</string>
-    <string name="preference_nextcloud_signin_summary">Войдите для поиска на сервере Nextcloud</string>
-    <string name="preference_owncloud_signin">Войти в Owncloud</string>
-    <string name="preference_owncloud_signin_summary">Войдите для поиска на сервере Owncloud</string>
     <string name="preference_clockwidget_favorites_part">Док</string>
     <string name="preference_screen_backup">Резервирование и восстановление</string>
     <string name="preference_screen_backup_summary">Экспортировать и импортировать данные лаунчера</string>
@@ -395,12 +378,10 @@
     <string name="preference_logs_summary">Просмотр и экспорт журналов приложения</string>
     <string name="preference_search_favorites">Избранные</string>
     <string name="preference_search_favorites_summary">Закрепленные и часто используемые элементы над сеткой приложений</string>
-    <string name="preference_search_nextcloud">Nextcloud</string>
     <string name="preference_search_bar_style_summary">Настроить внешний вид строки поиска</string>
     <string name="preference_search_bar_color">Цвет</string>
     <string name="preference_favorites_edit_button_summary">Показывать кнопку для изменения порядка избранного</string>
     <string name="preference_widgets_edit_button_summary">Показывать кнопку для добавления, удаления и изменения порядка виджетов</string>
-    <string name="no_account_nextcloud">Вы ещё не подключили учётную запись Nextcloud</string>
     <string name="restore_meta">Создано %1$s на %2$s в %3$s.</string>
     <string name="backup_complete">Резервная копия создана.</string>
     <string name="restore_invalid_file">Не похоже, что выбранный файл является резервной копией. Вы уверены, что выбрали верный файл?</string>
@@ -413,7 +394,6 @@
     <string name="preference_category_favorites_frequently_used">Часто используемые</string>
     <string name="preference_favorites_frequently_used_summary">Показывать часто используемые в избранном</string>
     <string name="preference_edit_button">Кнопка для редактирования</string>
-    <string name="no_account_owncloud">Вы ещё не подключили учётную запись Owncloud</string>
     <string name="restore_complete">Резервная копия восстановлена.</string>
     <string name="favorites">Избранные</string>
     <string name="favorites_empty">Закрепленные и часто используемые элементы отображаются здесь</string>
@@ -460,7 +440,6 @@
     <string name="widget_config_appwidget_background">Фон карточки</string>
     <string name="preference_shortcut_badges">Значки ярлыков</string>
     <string name="preference_cloud_badges">Облачные значки</string>
-    <string name="preference_search_owncloud">Owncloud</string>
     <string name="preference_search_cloud_summary">Искать файлы %1$s</string>
     <string name="preference_screen_homescreen">Главный экран</string>
     <string name="preference_screen_icons">Сетка и иконки</string>
@@ -912,8 +891,6 @@
     <string name="preference_screen_locale_summary">Язык, единицы измерения, формат времени</string>
     <string name="preference_language">Язык</string>
     <string name="preference_value_system_default">Системные умолчания</string>
-    <string name="action_fix">Починить</string>
-    <string name="missing_permission_local_network">%1$s в настоящее время не разрешено находить устройства в локальной сети.</string>
     <string name="preference_clockwidget_dock_rows">Строки дока</string>
     <string name="preference_currency_settings">Настройки валюты</string>
     <string name="preference_smartspacer_integration">Smartspacer</string>

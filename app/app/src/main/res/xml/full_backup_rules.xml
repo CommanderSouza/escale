@@ -3,6 +3,5 @@
     <include domain="file" path="./datastore/"/>
     <include domain="database" path="."/>
     <include domain="sharedpref" path="."/>
-    <exclude domain="sharedpref" path="nextcloud.xml" />
-    <exclude domain="sharedpref" path="owncloud.xml" />
+    <exclude domain="sharedpref" path="webdav.xml" />
 </full-backup-content>

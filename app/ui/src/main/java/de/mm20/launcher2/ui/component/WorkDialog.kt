@@ -89,7 +89,7 @@ internal fun WorkField(value: String, onChange: (String) -> Unit, label: Int, en
     )
 
 /** Whether an address is an IP address or a name that only a home network knows. */
-private fun isLocal(address: String): Boolean {
+internal fun isLocal(address: String): Boolean {
     val host = address.replace('\\', '/').substringAfter("://").trimStart('/').substringBefore('/').substringAfterLast('@').lowercase()
     val name = host.substringBefore(':')
     return host.startsWith('[') || '.' !in name || name.all { it.isDigit() || it == '.' } || listOf(".local", ".lan", ".home", ".internal", ".home.arpa").any { name.endsWith(it) }

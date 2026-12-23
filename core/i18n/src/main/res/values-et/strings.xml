@@ -84,9 +84,6 @@
     <string name="widget_action_replace">Asenda</string>
     <string name="menu_item_edit_favs">Muuda lemmikuid</string>
     <string name="edit_favorites_dialog_new_tag">Loo silt…</string>
-    <string name="nextcloud_server_url">Nextcloud serveri URL</string>
-    <string name="owncloud_username">Kasutajanimi</string>
-    <string name="login_flow_login">Logi sisse</string>
     <string name="disclaimer">Lahtiütlus</string>
     <string name="date_tomorrow">Homme</string>
     <string name="calendar_widget_pinned_events">Tulemas</string>
@@ -233,7 +230,6 @@
     <string name="preference_search_websites">Veebisaidid</string>
     <string name="preference_search_locations">Asukohad</string>
     <string name="preference_search_locations_radius">Otsingu raadius</string>
-    <string name="preference_search_nextcloud">Nextcloud</string>
     <string name="preference_search_localfiles">Kohalikud failid</string>
     <string name="preference_search_bar_style">Stiil</string>
     <string name="preference_calendar_calendars">Kalendrid</string>
@@ -455,7 +451,6 @@
     <string name="preference_screen_typography">Tüpograafia</string>
     <string name="widget_config_weather_compact">Kompaktne režiim</string>
     <string name="preference_screen_plugins_summary">Halda paigaldatud pluginaid</string>
-    <string name="preference_nextcloud">Nextcloud</string>
     <string name="preference_grid_list_style_summary">Näita rakendusi võrgustiku asemel nimekirjana</string>
     <string name="preference_screen_clockwidget">Kell</string>
     <string name="preference_search_calendar_summary">Otsi tulevasi kokkuleppeid ja sündmusi</string>
@@ -478,7 +473,6 @@
     <string name="file_type_music">Muusikafail</string>
     <string name="file_type_text">Tekstifail</string>
     <string name="wind_south">Lõuna</string>
-    <string name="owncloud_password">Parool</string>
     <string name="weather_condition_lightrain">Kerge vihm</string>
     <string name="weather_condition_clearsky">Selge taevas</string>
     <string name="widget_config_calendar_missing_calendars_hint">Ei leidnud oma kalendreid?</string>
@@ -494,7 +488,6 @@
     <string name="preference_category_links">Lingid</string>
     <string name="preference_location">Asukoht</string>
     <string name="weather_no_data">Ilma info pole saadaval.</string>
-    <string name="login_flow_continue">Jätka</string>
     <string name="preference_category_location">Asukoht</string>
     <string name="preference_system_bar_icons_auto">Automaatne</string>
     <string name="preference_screen_clockwidget_summary">Seadista kella stiili ja komponente</string>
@@ -502,7 +495,6 @@
     <string name="preference_debug_reinstall_iconpacks">Paigalda ikoonipaketid uuesti</string>
     <string name="preference_icon_shape">Kujund</string>
     <string name="preference_hide_status_bar">Peida staatuseriba</string>
-    <string name="preference_owncloud">Owncloud</string>
     <string name="preference_clock_widget_fill_height">Täida ekraani kõrgus</string>
     <string name="preference_search_files">Failid</string>
     <string name="preference_clockwidget_date_part_summary">Näita tänast kuupäeva</string>
@@ -510,7 +502,6 @@
     <string name="preference_weather_integration">Ilm</string>
     <string name="preference_layout_fixed_search_bar">Fikseeritud otsinguriba</string>
     <string name="preference_search_result_ordering_weight_factor_default">Tasakaalus</string>
-    <string name="preference_search_owncloud">Owncloud</string>
     <string name="preference_search_files_summary">Otsi kohalikest- ja pilvefailidest</string>
     <string name="preference_contacts_call_on_tap">Helistamiseks vajuta</string>
     <string name="frequently_used_rows">Ridade arv</string>

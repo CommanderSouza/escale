@@ -118,6 +118,7 @@ dependencies {
 
     implementation(project(":core:base"))
     implementation(project(":core:i18n"))
+    implementation(project(":libs:webdav"))
     implementation(project(":core:compat"))
     implementation(project(":core:ktx"))
     implementation(project(":core:profiles"))
@@ -145,9 +146,6 @@ dependencies {
     implementation(project(":core:permissions"))
     implementation(project(":data:websites"))
     implementation(project(":data:unitconverter"))
-    implementation(project(":libs:nextcloud"))
-    implementation(project(":libs:owncloud"))
-    implementation(project(":services:accounts"))
     implementation(project(":services:plugins"))
     implementation(project(":services:backup"))
     implementation(project(":data:search-actions"))

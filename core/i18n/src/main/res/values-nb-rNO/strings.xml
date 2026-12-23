@@ -105,14 +105,6 @@
     <string name="edit_favorites_dialog_tag_section_empty">Festede merkelapper dukker opp her</string>
     <string name="edit_favorites_dialog_new_tag">Opprett merkelapp…</string>
     <string name="notes_widget_dismissed">Notat avvist</string>
-    <string name="nextcloud_server_invalid_url">Denne URLen peker ikke til en gyldig Nextcloud-installasjon</string>
-    <string name="owncloud_server_url">Owncloud-server-URL</string>
-    <string name="owncloud_server_invalid_url">Denne URLen peker ikke til en gyldig Owncloud-installasjon</string>
-    <string name="owncloud_password">Passord</string>
-    <string name="owncloud_username">Brukernavn</string>
-    <string name="owncloud_login_failed">Innlogging feilet: feil brukernavn eller passord.</string>
-    <string name="login_flow_continue">Fortsett</string>
-    <string name="login_flow_login">Logg inn</string>
     <string name="disclaimer">Ansvarsfraskrivelse</string>
     <string name="show_all">Vis alle</string>
     <string name="date_today">I dag</string>
@@ -190,7 +182,6 @@
     <string name="missing_permission_calendar_search_settings">Kalendertilgang kreves for å søke i kalender</string>
     <string name="provider_openweathermap">OpenWeatherMap</string>
     <string name="alert_delete_directory">Katalogen %1$s og all dens innhold vil bli slettet permanent. Vil du fortsette?</string>
-    <string name="owncloud_login_2fa_hint">Dersom du har tofaktor-autentisering akrivert, må du bruke et app-passord her.</string>
     <string name="disclaimer_currency_converter">Valutakurser publiseres en gang om dagen av den europeiske sentralbanken. All informasjon gis «som den er» uten noen form for garanti. Vi fraskriver oss alt ansvar for denne informasjonen.
 \n
 \nSist oppdatert: %1$s</string>
@@ -204,7 +195,6 @@
     <string name="menu_delete">Slett</string>
     <string name="wind_west_south_west">Vest-sør-vest</string>
     <string name="edit_favorites_dialog_unpinned">Ikke festet – ofte brukt</string>
-    <string name="nextcloud_server_url">Nextcloud-server-URL</string>
     <string name="preference_clockwidget_layout_vertical">Standard</string>
     <string name="preference_clockwidget_favorites_part_summary">Vis den første raden med festede enheter</string>
     <string name="missing_permission_calendar_widget_settings">Denne widgeten krever kalendertilgang</string>
@@ -280,8 +270,6 @@
     <string name="preference_dim_wallpaper">Demp bakgrunn</string>
     <string name="preference_blur_wallpaper_unsupported">Støttes ikke på denne enheten</string>
     <string name="preference_wallpaper_summary">Velg en bakgrunn</string>
-    <string name="preference_nextcloud">Nextcloud</string>
-    <string name="preference_owncloud">Owncloud</string>
     <string name="preference_enforce_icon_shape">Tving form</string>
     <string name="preference_category_license">Lisens</string>
     <string name="preference_about_license">Denne appen er fri programvare.</string>
@@ -299,9 +287,7 @@
     <string name="preference_clockwidget_date_part_summary">Vis dagens dato</string>
     <string name="preference_search_favorites">Favoritter</string>
     <string name="preference_search_files">Filer</string>
-    <string name="preference_search_nextcloud">Nextcloud</string>
     <string name="preference_search_cloud_summary">Søk i %1$s sine filer</string>
-    <string name="preference_search_owncloud">Owncloud</string>
     <string name="preference_calendar_calendars">Kalendere</string>
     <string name="preference_screen_buildinfo">Bygg-informasjon</string>
     <string name="preference_screen_buildinfo_summary">Mer informasjon on dette bygget av denne appen</string>
@@ -309,7 +295,6 @@
     <string name="preference_favorites_edit_button_summary">Vis en knapp for å omrokkere favorittene</string>
     <string name="preference_weather_integration">Vær</string>
     <string name="preference_media_integration">Mediakontroll</string>
-    <string name="no_account_owncloud">Du har ikke koblet til en Owncloud-konto ennå</string>
     <string name="connect_account">Koble til konto</string>
     <string name="battery_part_charging">Lader</string>
     <plurals name="battery_part_remaining_charge_time">
@@ -361,7 +346,6 @@
     <string name="note_widget_conflict_keep_selected">Behold valgt</string>
     <string name="preference_screen_plugins">Programtillegg</string>
     <string name="preference_screen_homescreen">Hjemskjerm</string>
-    <string name="no_account_nextcloud">Du har ikke koblet til en Nextcloud-konto ennå</string>
     <string name="search_action_contact">Ny kontakt</string>
     <string name="create_search_action_website_url">Skriv inn nettsidens adresse:</string>
     <string name="tag_exists_message">En merkelapp med dette navnet eksisterer allerede. Om du fortsetter vil merkelappene flettes sammen</string>
@@ -422,7 +406,6 @@
     <string name="weather_condition_heavysnowshowers">Kraftige snøbyger</string>
     <string name="missing_permission_auto_location">Lokasjonstilgang kreves for å automatisk kunne fastslå lokasjon</string>
     <string name="widget_use_theme_colors">Bruk temafarge</string>
-    <string name="preference_signin_user">Innlogget som %1$s</string>
     <string name="preference_summary_not_logged_in">Du er ikke pålogget</string>
     <string name="preference_signout">Logg ut</string>
     <string name="preference_search_contacts">Kontakter</string>
@@ -440,7 +423,6 @@
     <string name="theme_color_scheme_autogenerate">Fra primærfarge</string>
     <string name="app_label_locked_profile">Låst</string>
     <string name="preference_search_favorites_summary">Vis festede og ofte brukte oppføringer over app-rutenettet</string>
-    <string name="preference_nextcloud_signin_summary">Logg inn for å søke på din Nextcloud-tjener</string>
     <string name="customize_item_label">Etikett</string>
     <string name="poi_category_burger_restaurant">Burgerrestaurant</string>
     <string name="poi_category_volleyball">Volleyballbane</string>
@@ -580,9 +562,6 @@
     <string name="search_filter_apps">Apper</string>
     <string name="confirmation_delete_color_scheme">Er du sikker på at du vil slette fargeskjemaet %1$s?</string>
     <string name="profile_work_profile_state_locked">Jobb-apper er satt på pause.</string>
-    <string name="preference_nextcloud_signin">Logg inn på Nextcloud</string>
-    <string name="preference_owncloud_signin">Logg inn på Owncloud</string>
-    <string name="preference_owncloud_signin_summary">Logg inn for å søke på din Owncloud-tjener</string>
     <string name="preference_notification_badges_summary">Vis en prikk for applikasjoner med uleste varsler</string>
     <string name="preference_screen_search_summary">Søk, etiketter, skjulte oppføringer</string>
     <string name="preference_search_calendar_summary">Søk i kommende avtaler og hendelser</string>

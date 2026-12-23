@@ -85,8 +85,6 @@
     <string name="edit_favorites_dialog_tags">Etiquetas</string>
     <string name="edit_favorites_dialog_tag_section_empty">As etiquetas afixadas aparecem aqui</string>
     <string name="edit_favorites_dialog_new_tag">Criar etiqueta</string>
-    <string name="owncloud_server_url">URL do servidor Owncloud</string>
-    <string name="owncloud_username">Nome de utilizador</string>
     <string name="wallpaper">Papel de parede</string>
     <string name="wind_south">Sul</string>
     <string name="wikipedia_source">De Wikipedia</string>
@@ -118,17 +116,11 @@
     <string name="file_type_document">Documento</string>
     <string name="default_websearch_2_name">YouTube</string>
     <string name="notes_widget_action_new">Nova nota</string>
-    <string name="owncloud_server_invalid_url">Este URL aponta para uma instalação Owncloud inválida</string>
     <string name="alert_delete_shortcut">O atalho %1$s será eliminado permanentemente. Continuar?</string>
     <string name="notes_widget_action_save">Guardar</string>
-    <string name="nextcloud_server_url">URL do servidor Nextcloud</string>
     <string name="websearch_dialog_query_encoding_form">application/x-www-form-urlencoded</string>
-    <string name="owncloud_password">Palavra-passe</string>
     <string name="edit_favorites_dialog_unpinned">Não afixados - usados frequentemente</string>
     <string name="edit_favorites_dialog_pinned_sorted">Afixados - ordenados manualmente</string>
-    <string name="nextcloud_server_invalid_url">Este URL aponta para uma instalação Nextcloud inválida</string>
-    <string name="owncloud_login_failed">Falha ao iniciar: nome de utilizador ou palavra-passe inválida.</string>
-    <string name="login_flow_continue">Continuar</string>
     <string name="disclaimer">Aviso</string>
     <string name="show_all">Mostrar tudo</string>
     <string name="date_today">Hoje</string>
@@ -160,7 +152,6 @@
     <string name="missing_permission_contact_search_settings">Requer acesso aos contactos para poder pesquisar</string>
     <string name="missing_permission_calendar_search_settings">Requer acesso ao calendário para o pesquisar</string>
     <string name="widget_config_calendar_missing_calendars_hint">Não encontra os seus calendários?</string>
-    <string name="owncloud_login_2fa_hint">Se tiver a autenticação 2 fatores ativada, tem que utilizar aqui uma palavra-passe.</string>
     <string name="disclaimer_currency_converter">As taxas de câmbio são publicadas diariamente pelo Banco Central Europeu. Todas as informações são dadas \"as is\" e sem qualquer garantia. Não assumimos a responsabilidade pela veracidade da informação.
 \n
 \nAtualizadas em: %1$s</string>
@@ -175,7 +166,6 @@
     </plurals>
     <string name="weather_condition_lightrainandthunder">Chuva ligeira e trovoada</string>
     <string name="weather_condition_heavysnowandthunder">Neve intensa e trovoada</string>
-    <string name="login_flow_login">Iniciar sessão</string>
     <string name="weather_condition_lightsnowandthunder">Neve ligeira e trovoada</string>
     <string name="weather_condition_clearsky">Céu limpo</string>
     <string name="weather_widget_set_location">Definir localização</string>
@@ -266,7 +256,6 @@
     <string name="preference_hide_status_bar">Ocultar barra de estado</string>
     <string name="preference_hide_nav_bar">Ocultar barra de navegação</string>
     <string name="preference_screen_integrations_summary">Gerir contas e serviços conectados</string>
-    <string name="preference_signin_user">Sessão iniciada como %1$s</string>
     <string name="preference_summary_not_logged_in">Não tem sessão iniciada</string>
     <string name="preference_icon_shape_pentagon">Pentágono</string>
     <string name="preference_category_wallpaper">Papel de parede</string>
@@ -312,7 +301,6 @@
     <string name="preference_clockwidget_battery_part">Bateria</string>
     <string name="preference_logs">Registos</string>
     <string name="preference_suspended_badges_summary">Mostra um indicador nas aplicações suspensas</string>
-    <string name="preference_owncloud_signin_summary">Inicie sessão para pesquisar no servidor Owncloud</string>
     <string name="missing_permission_appshortcuts_create">Defina %1$s como a aplicação padrão para criar atalhos.</string>
     <string name="missing_permission_appshortcuts_search_settings">Tem que definir %1$s como a aplicação padrão para pesquisar por atalhos de aplicações</string>
     <string name="preference_location_managed">Gerido pelo plugin</string>
@@ -327,9 +315,6 @@
     <string name="missing_permission_appshortcuts_search">Defina %1$s como a aplicação padrão para pesquisar atalhos de aplicações.</string>
     <string name="preference_notification_badges_summary">Mostra um indicador nas aplicações com notificações por ler</string>
     <string name="preference_suspended_badges">Aplicações suspensas</string>
-    <string name="preference_nextcloud">Nextcloud</string>
-    <string name="preference_owncloud">Owncloud</string>
-    <string name="preference_owncloud_signin">Iniciar sessão em Owncloud</string>
     <string name="preference_enforce_icon_shape">Impor forma</string>
     <string name="preference_enforce_icon_shape_summary">Aplicar forma a todos os ícones, incluindo aqueles que, normalmente, não permitem formas</string>
     <string name="preference_category_license">Licença</string>
@@ -406,12 +391,10 @@
     <string name="preference_icon_shape_pebble">Pedra</string>
     <string name="preference_use_system_default">Predefinição do sistema</string>
     <string name="plugin_weather_provider_enable">Definir como serviço de meteorologia</string>
-    <string name="preference_nextcloud_signin_summary">Inicie sessão para pesquisar no servidor Nextcloud</string>
     <string name="widget_config_appwidget_resize">Redimensionar</string>
     <string name="preference_search_websites_summary">Pré-visualização de sites se o termo de pesquisa for um URL</string>
     <string name="preference_search_localfiles">Ficheiros locais</string>
     <string name="preference_search_cloud_summary">Pesquisar ficheiros de %1$s</string>
-    <string name="preference_search_owncloud">Owncloud</string>
     <string name="preference_weather_integration">Meteorologia</string>
     <string name="preference_search_bar_launch_on_enter">Abrir ao entrar</string>
     <string name="preference_search_bar_auto_focus_summary">Mostrar teclado ao abrir o menu de aplicações</string>
@@ -477,7 +460,6 @@
     <string name="preference_search_result_ordering_weight_factor_high">Variável</string>
     <string name="plugin_type_locationsearch">Pesquisa em locais</string>
     <string name="plugin_type_calendar">Calendário</string>
-    <string name="preference_nextcloud_signin">Iniciar sessão em Nextcloud</string>
     <string name="preference_search_favorites_summary">Mostrar itens afixados e frequentes por cima da grelha de aplicações</string>
     <string name="preference_search_files">Ficheiros</string>
     <string name="preference_cloud_badges">Indicadores de cloud</string>
@@ -509,7 +491,6 @@
     <string name="preference_search_locations_radius">Raio de pesquisa</string>
     <string name="preference_search_locations_summary">Pesquisar lojas e outros locais na área</string>
     <string name="preference_search_localfiles_summary">Pesquisar documentos, fotos e outros ficheiros guardados no dispositivo</string>
-    <string name="preference_search_nextcloud">Nextcloud</string>
     <string name="preference_calendar_hide_completed">Ocultar tarefas terminadas</string>
     <string name="preference_screen_buildinfo_summary">Mais informações acerca desta versão</string>
     <string name="preference_search_bar_style">Estilo</string>
@@ -524,8 +505,6 @@
     <string name="preference_screen_icons">Grelha e ícones</string>
     <string name="preference_screen_icons_summary">Grelha, ícones e indicadores</string>
     <string name="preference_media_integration">Controlo multimédia</string>
-    <string name="no_account_nextcloud">Ainda não está conectado a uma conta Nextcloud</string>
-    <string name="no_account_owncloud">Ainda não está conectado a uma conta Owncloud</string>
     <plurals name="battery_part_remaining_charge_time">
         <item quantity="one">Totalmente carregado dentro de %1$s minuto</item>
         <item quantity="many">Totalmente carregado dentro de %1$s minutos</item>

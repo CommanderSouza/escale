@@ -136,15 +136,6 @@
     <string name="edit_favorites_dialog_tags">標籤</string>
     <string name="edit_favorites_dialog_tag_section_empty">被釘選的標籤將出現在這裡</string>
     <string name="edit_favorites_dialog_new_tag">建立標籤</string>
-    <string name="nextcloud_server_url">Nextcloud 伺服器 URL</string>
-    <string name="nextcloud_server_invalid_url">此 URL 不能指向一個有效的 Nextcloud 安裝器</string>
-    <string name="owncloud_server_url">Owncloud 伺服器 URL</string>
-    <string name="owncloud_server_invalid_url">此 URL 不能指向一個有效的 Owncloud 安裝器</string>
-    <string name="owncloud_password">密碼</string>
-    <string name="owncloud_username">使用者名稱</string>
-    <string name="owncloud_login_2fa_hint">若您開啟了兩步驟驗證，您必須在此使用一個應用密碼。</string>
-    <string name="owncloud_login_failed">登入失敗：不正確的使用者名稱或者密碼。</string>
-    <string name="login_flow_continue">繼續</string>
     <string name="disclaimer">宣告</string>
     <string name="disclaimer_currency_converter">歐洲中央銀行每日公佈一次的匯率。所有資訊均按「原樣」提供，不提供任何保證。對於這些資訊，我們不承擔任何責任。 \n \n最後更新：%1$s</string>
     <string name="date_today">今日</string>
@@ -282,7 +273,6 @@
     <string name="preference_hide_status_bar">隱藏狀態列</string>
     <string name="preference_hide_nav_bar">隱藏導覽列</string>
     <string name="preference_screen_integrations_summary">管理已連線的帳戶與服務</string>
-    <string name="preference_signin_user">以 %1$s 身份登入</string>
     <string name="preference_summary_not_logged_in">您尚未登入</string>
     <string name="preference_icon_shape_pentagon">五角形</string>
     <string name="preference_dim_wallpaper">調暗桌布</string>
@@ -294,12 +284,6 @@
     <string name="preference_category_badges">標記</string>
     <string name="preference_notification_badges">通知標記</string>
     <string name="preference_notification_badges_summary">為帶有未讀通知的應用程式顯示標記</string>
-    <string name="preference_nextcloud_signin">登入到 Nextcloud</string>
-    <string name="preference_nextcloud_signin_summary">登入以查詢您的 Nextcloud 服務</string>
-    <string name="preference_nextcloud">Nextcloud</string>
-    <string name="preference_owncloud">Owncloud</string>
-    <string name="preference_owncloud_signin">登入到 Owncloud</string>
-    <string name="preference_owncloud_signin_summary">登入以查詢您的 Owncloud 服務</string>
     <string name="preference_enforce_icon_shape">強制設定形狀</string>
     <string name="preference_enforce_icon_shape_summary">給所有包括正常情況下不支援調整形狀的圖示設定形狀</string>
     <string name="preference_category_license">許可證</string>
@@ -358,16 +342,13 @@
     <string name="preference_search_websites_summary">如果搜尋查詢是 URL，則顯示網站的預覽</string>
     <string name="preference_search_localfiles">本機檔案</string>
     <string name="preference_search_localfiles_summary">搜尋儲存在此裝置上的文件、照片與其它檔案</string>
-    <string name="preference_search_nextcloud">Nextcloud</string>
     <string name="preference_search_cloud_summary">搜尋%1$s的檔案</string>
-    <string name="preference_search_owncloud">Owncloud</string>
     <string name="preference_calendar_calendars">日曆</string>
     <string name="preference_screen_buildinfo_summary">有關此版本應用程式的更多資訊</string>
     <string name="preference_search_bar_style">風格</string>
     <string name="preference_search_bar_style_summary">自訂搜尋欄外觀</string>
     <string name="preference_search_bar_color">顏色</string>
     <string name="preference_search_bar_auto_focus">開啟鍵盤</string>
-    <string name="no_account_owncloud">您尚未連線 Owncloud 帳戶</string>
     <string name="preference_search_bar_auto_focus_summary">開啟應用程式抽屜時自動顯示鍵盤</string>
     <string name="preference_hidden_items">已排除的搜尋結果</string>
     <string name="preference_hidden_items_summary">管理已排除的應用程式與搜尋結果</string>
@@ -380,7 +361,6 @@
     <string name="preference_edit_button">編輯按鈕</string>
     <string name="preference_favorites_edit_button_summary">顯示一個按鈕以重新排列我的最愛</string>
     <string name="preference_widgets_edit_button_summary">顯示一個按鈕以新增、移除與重新排列小工具</string>
-    <string name="no_account_nextcloud">您尚未連線 Nextcloud 帳戶</string>
     <string name="connect_account">連線帳戶</string>
     <string name="battery_part_charging">充電中</string>
     <string name="backup_complete">備份已完成。</string>
@@ -445,7 +425,6 @@
     <string name="preference_screen_gestures_summary">手勢與動作</string>
     <string name="preference_gesture_swipe_down">向下滑動</string>
     <string name="preference_gesture_swipe_left">向左滑動</string>
-    <string name="login_flow_login">登入</string>
     <plurals name="calendar_widget_running_events">
         <item quantity="other">過去 %1$d 天以來進行中的事件</item>
     </plurals>
@@ -914,9 +893,7 @@
     <string name="preference_add_currency">新增貨幣</string>
     <string name="menu_app_lock">鎖定應用程式</string>
     <string name="menu_remove_app_lock">解除鎖定應用程式</string>
-    <string name="action_fix">修復</string>
     <string name="file_meta_date">日期：%1$s</string>
-    <string name="missing_permission_local_network">尚未允許 %1$s 在區域網路上尋找裝置。</string>
     <string name="favorites_skip_rows">跳過行數</string>
     <string name="preference_measurement_system_metric_scientific">公制（科學記號）</string>
 </resources>

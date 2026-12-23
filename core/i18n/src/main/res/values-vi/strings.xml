@@ -42,7 +42,6 @@
     <string name="notes_widget_action_new">Ghi chú mới</string>
     <string name="notes_widget_export_filename">Lưu ý_%1$s</string>
     <string name="edit_favorites_dialog_empty_section">Kéo các mục vào đây</string>
-    <string name="login_flow_continue">Tiếp tục</string>
     <string name="calendar_event_allday">Cả ngày</string>
     <string name="music_widget_default_title">%1$s đang phát phương tiện</string>
     <string name="weather_condition_heavyrainshowers">Mưa rào</string>
@@ -62,7 +61,6 @@
     <string name="preference_clockwidget_date_part_summary">Hiển thị ngày hiện tại</string>
     <string name="preference_clockwidget_favorites_part">Dock</string>
     <string name="preference_search_cloud_summary">Tìm kiếm tệp tin của %1$s\\</string>
-    <string name="preference_search_owncloud">Owncloud</string>
     <string name="preference_weather_integration">Thời tiết</string>
     <string name="preference_media_integration">Kiểm soát phương tiện</string>
     <plurals name="battery_part_remaining_charge_time">
@@ -198,15 +196,6 @@
     <string name="edit_favorites_dialog_tags">Thẻ</string>
     <string name="edit_favorites_dialog_tag_section_empty">Thẻ được ghim sẽ xuất hiện ở đây</string>
     <string name="edit_favorites_dialog_new_tag">Tạo thẻ</string>
-    <string name="nextcloud_server_url">URL máy chủ Nextcloud</string>
-    <string name="nextcloud_server_invalid_url">URL này không trỏ đến cài đặt Nextcloud hợp lệ</string>
-    <string name="owncloud_server_url">URL máy chủ Owncloud</string>
-    <string name="owncloud_server_invalid_url">URL này không trỏ tới cài đặt Owncloud hợp lệ</string>
-    <string name="owncloud_password">Mật khẩu</string>
-    <string name="owncloud_username">Tên người dùng</string>
-    <string name="owncloud_login_2fa_hint">Nếu bạn đã bật xác thực hai yếu tố, bạn phải sử dụng mật khẩu ứng dụng tại đây.</string>
-    <string name="owncloud_login_failed">Đăng nhập thất bại: tên người dùng hoặc mật khẩu không chính xác.</string>
-    <string name="login_flow_login">Đăng nhập</string>
     <string name="disclaimer">Tuyên bố miễn trừ trách nhiệm</string>
     <string name="disclaimer_currency_converter">Tỷ giá hối đoái được Ngân hàng Trung ương Châu Âu công bố một lần mỗi ngày. Tất cả thông tin được cung cấp \"nguyên trạng\" mà không có bất kỳ hình thức đảm bảo nào. Không có trách nhiệm pháp lý nào được giả định đối với những thông tin này.
 \n
@@ -347,7 +336,6 @@
     <string name="preference_hide_status_bar">Ẩn thanh trạng thái</string>
     <string name="preference_hide_nav_bar">Ẩn thanh điều hướng</string>
     <string name="preference_screen_integrations_summary">Quản lý các tài khoản và dịch vụ được kết nối</string>
-    <string name="preference_signin_user">Đã đăng nhập với tên %1$s</string>
     <string name="preference_summary_not_logged_in">Bạn hiện chưa đăng nhập</string>
     <string name="preference_icon_shape_pentagon">Ngũ giác</string>
     <string name="preference_category_wallpaper">Hình nền</string>
@@ -369,12 +357,6 @@
     <string name="preference_shortcut_badges_summary">Hiển thị dấu hiệu cho biết lối tắt thuộc về ứng dụng nào</string>
     <string name="preference_plugin_badges">Dấu hiệu plugin</string>
     <string name="preference_plugin_badges_summary">Cho biết kết quả tìm kiếm được tạo bằng plugin nào</string>
-    <string name="preference_nextcloud_signin">Đăng nhập vào Nextcloud</string>
-    <string name="preference_nextcloud_signin_summary">Đăng nhập để tìm kiếm máy chủ Nextcloud của bạn</string>
-    <string name="preference_nextcloud">Nextcloud</string>
-    <string name="preference_owncloud">Owncloud</string>
-    <string name="preference_owncloud_signin">Đăng nhập vào Owncloud</string>
-    <string name="preference_owncloud_signin_summary">Đăng nhập để tìm kiếm máy chủ Owncloud của bạn</string>
     <string name="preference_enforce_icon_shape">Hình dạng lực</string>
     <string name="preference_enforce_icon_shape_summary">Áp dụng hình dạng cho tất cả các biểu tượng, kể cả những biểu tượng thường không hỗ trợ nó</string>
     <string name="preference_category_license">Giấy phép</string>
@@ -445,7 +427,6 @@
     <string name="preference_search_locations_summary">Tìm kiếm các cửa hàng và địa điểm khác trong khu vực địa phương</string>
     <string name="preference_search_localfiles">Tệp cục bộ</string>
     <string name="preference_search_localfiles_summary">Tìm kiếm tài liệu, ảnh và các tệp khác được lưu trữ trên thiết bị này</string>
-    <string name="preference_search_nextcloud">Nextcloud</string>
     <string name="preference_calendar_calendars">Lịch</string>
     <string name="preference_screen_buildinfo">Xây dựng thông tin</string>
     <string name="preference_screen_buildinfo_summary">Thông tin thêm về bản dựng của ứng dụng này</string>
@@ -473,8 +454,6 @@
     <string name="preference_screen_homescreen_summary">Đồng hồ, thanh tìm kiếm, hình nền, thanh hệ thống</string>
     <string name="preference_screen_icons">Lưới &amp; biểu tượng</string>
     <string name="preference_screen_icons_summary">Lưới, kích thước biểu tượng, gói biểu tượng, dấu hiệu</string>
-    <string name="no_account_nextcloud">Bạn chưa kết nối tài khoản Nextcloud</string>
-    <string name="no_account_owncloud">Bạn chưa kết nối tài khoản Owncloud</string>
     <string name="connect_account">Kết nối tài khoản</string>
     <string name="battery_part_charging">Sạc</string>
     <string name="backup_complete">Việc sao lưu đã hoàn tất.</string>
@@ -737,7 +716,6 @@
     <string name="action_clear">Xóa</string>
     <string name="action_install">Cài đặt</string>
     <string name="action_quit">Thoát</string>
-    <string name="action_fix">Sửa</string>
     <string name="uv_index">UV %1$d</string>
     <string name="file_meta_date">Ngày: %1$s</string>
     <string name="widget_name_apps">Ứng dụng</string>

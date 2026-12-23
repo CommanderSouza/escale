@@ -41,7 +41,6 @@
     <string name="action_clear">Clear</string>
     <string name="action_install">Install</string>
     <string name="action_quit">Quit</string>
-    <string name="action_fix">Fix</string>
     <!-- Delete something (a file or a web search shortcut) -->
     <string name="menu_delete">Delete</string>
     <string name="menu_remove">Remove</string>
@@ -268,29 +267,6 @@
     <string name="edit_favorites_dialog_tags">Tags</string>
     <string name="edit_favorites_dialog_tag_section_empty">Pinned tags will appear here</string>
     <string name="edit_favorites_dialog_new_tag">Create tag</string>
-    <!-- Nextcloud login flow, URL-->
-    <string name="nextcloud_server_url">Nextcloud server URL</string>
-    <!-- Nextcloud/Owncloud login flow, empty URL-->
-    <!-- Nextcloud login flow, error invalid URL-->
-    <string name="nextcloud_server_invalid_url">This URL does not point to a valid Nextcloud installation</string>
-    <!-- Owncloud login flow, UR-->
-    <string name="owncloud_server_url">Owncloud server URL</string>
-    <!-- Owncloud login flow, error invalid URL-->
-    <string name="owncloud_server_invalid_url">This URL does not point to a valid Owncloud installation</string>
-    <!-- Owncloud login flow, password-->
-    <string name="owncloud_password">Password</string>
-    <!-- Owncloud login flow, user name-->
-    <string name="owncloud_username">User name</string>
-    <!-- Owncloud login flow -->
-    <string name="owncloud_login_2fa_hint">If you have two factor authentication enabled, you must use an app password here.</string>
-    <!-- Owncloud login flow, login failed -->
-    <string name="owncloud_login_failed">Login failed: incorrect username or password.</string>
-    <!-- Owncloud login flow, error: username empty -->
-    <!-- Owncloud login flow, error: password empty -->
-    <!-- Nextcloud/Owncloud login flow, continue button -->
-    <string name="login_flow_continue">Continue</string>
-    <!-- Nextcloud/Owncloud login flow, login button -->
-    <string name="login_flow_login">Log in</string>
     <string name="disclaimer">Disclaimer</string>
     <!-- Info and disclaimer for currency conversions. %1$s: formatted date of last currency data update  -->
     <string name="disclaimer_currency_converter">Exchange rates as published once per day by the European Central Bank. All information is provided \"as is\" without any kind of guarantee. No liability is assumed for these information.
@@ -423,7 +399,6 @@
     <string name="missing_permission_appshortcuts_search">Set %1$s as default home app to search app shortcuts.</string>
     <!-- Missing permission app shortcuts permission, used when creating a shortcut in the edit favorites sheet -->
     <string name="missing_permission_appshortcuts_create">Set %1$s as default home app to create shortcuts.</string>
-    <string name="missing_permission_local_network">%1$s is currently not allowed to find devices on the local network.</string>
     <!-- Grant a permission, shown in permission banners -->
     <string name="grant_permission">Grant</string>
     <!-- Appearance preference title -->
@@ -537,7 +512,6 @@
     <string name="preference_hide_status_bar">Hide status bar</string>
     <string name="preference_hide_nav_bar">Hide navigation bar</string>
     <string name="preference_screen_integrations_summary">Manage connected accounts and services</string>
-    <string name="preference_signin_user">Signed in as %1$s</string>
     <string name="preference_signout">Sign out</string>
     <string name="preference_summary_not_logged_in">You are not logged in</string>
     <string name="preference_icon_shape_pentagon">Pentagon</string>
@@ -560,12 +534,6 @@
     <string name="preference_shortcut_badges_summary">Show a badge which indicates to which app a shortcut belongs</string>
     <string name="preference_plugin_badges">Plugin badges</string>
     <string name="preference_plugin_badges_summary">Indicate by which plugin a search result was created</string>
-    <string name="preference_nextcloud_signin">Sign in to Nextcloud</string>
-    <string name="preference_nextcloud_signin_summary">Sign in to search your Nextcloud server</string>
-    <string name="preference_nextcloud">Nextcloud</string>
-    <string name="preference_owncloud">Owncloud</string>
-    <string name="preference_owncloud_signin">Sign in to Owncloud</string>
-    <string name="preference_owncloud_signin_summary">Sign in to search your Owncloud server</string>
     <string name="preference_enforce_icon_shape">Enforce shape</string>
     <string name="preference_enforce_icon_shape_summary">Apply shape to all icons including those that would normally not support it</string>
     <string name="preference_category_license">License</string>
@@ -661,9 +629,7 @@
     <string name="preference_search_locations_summary">Search the local area for shops and other places</string>
     <string name="preference_search_localfiles">Local files</string>
     <string name="preference_search_localfiles_summary">Search documents, photos and other files stored on this device</string>
-    <string name="preference_search_nextcloud">Nextcloud</string>
     <string name="preference_search_cloud_summary">Search %1$s\'s files</string>
-    <string name="preference_search_owncloud">Owncloud</string>
     <string name="preference_calendar_calendars">Calendars</string>
     <string name="preference_calendar_hide_completed">Hide completed tasks</string>
     <string name="preference_screen_buildinfo">Build information</string>
@@ -718,10 +684,6 @@
     <string name="preference_feed_enable_summary">Swipe right on the home screen to open the feed</string>
     <string name="preference_contacts_call_on_tap">Tap to call</string>
     <string name="preference_contacts_call_on_tap_summary">Start a call without confirmation when tapping a phone number</string>
-    <!-- Used in an info banner if a specific feature requires a Nextcloud account -->
-    <string name="no_account_nextcloud">You haven\'t connected a Nextcloud account yet</string>
-    <!-- Used in an info banner if a specific feature requires an Owncloud account -->
-    <string name="no_account_owncloud">You haven\'t connected an Owncloud account yet</string>
     <!-- Used in an info banner if a specific feature requires a Google account -->
     <!-- Used in info banners that indicate that an account is required to enable a certain feature -->
     <string name="connect_account">Connect account</string>
@@ -1653,4 +1615,28 @@
     <string name="scan_warn_shortener">A short link: where it leads only shows once it is open</string>
     <string name="scan_warn_insecure">The connection is not encrypted</string>
     <string name="scan_warn_damaged">The check digits are wrong: the code is damaged or was changed. Do not pay with it.</string>
+    <!-- WebDAV: the folder that file search looks in -->
+    <string name="webdav_name">WebDAV</string>
+    <string name="webdav_summary">Search the files in a folder on a WebDAV server, such as Nextcloud, ownCloud or copyparty. Servers that cannot search get an index of names, renewed every 6 hours.</string>
+    <string name="webdav_signed_in">Signed in as %1$s at %2$s</string>
+    <string name="webdav_url">Folder address</string>
+    <string name="webdav_url_placeholder">https://cloud.example.org/remote.php/dav/files/user/</string>
+    <string name="webdav_url_hint">For Nextcloud: https://server/remote.php/dav/files/USER/</string>
+    <string name="webdav_user">User name</string>
+    <string name="webdav_password">Password</string>
+    <string name="webdav_password_hint">For Nextcloud, use an app password (Settings → Security)</string>
+    <string name="webdav_check_save">Check and save</string>
+    <string name="webdav_saved">Saved. File search now looks in this folder.</string>
+    <string name="webdav_no_account">Add a WebDAV folder first</string>
+    <string name="webdav_error_url">Enter an address that starts with https:// or http://</string>
+    <string name="webdav_error_unauthorized">The server refused the user name or password (401)</string>
+    <string name="webdav_error_not_found">There is nothing at this address (404)</string>
+    <string name="webdav_error_not_folder">This address is a file, not a folder</string>
+    <string name="webdav_error_not_webdav">The server does not answer WebDAV at this address</string>
+    <string name="webdav_error_tls">The secure connection failed: %1$s</string>
+    <string name="webdav_error_unreachable">Could not reach the server: %1$s</string>
+    <string name="webdav_error_other">The server answered with error %1$d</string>
+    <string name="webdav_downloading">Downloading…</string>
+    <string name="webdav_download_failed">Could not download the file: %1$s</string>
+    <string name="webdav_no_app">No app can open %1$s</string>
 </resources>
