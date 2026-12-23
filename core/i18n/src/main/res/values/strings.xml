@@ -1616,6 +1616,11 @@
     <string name="scan_warn_insecure">The connection is not encrypted</string>
     <string name="scan_warn_damaged">The check digits are wrong: the code is damaged or was changed. Do not pay with it.</string>
     <!-- WebDAV: the folder that file search looks in -->
+    <string name="integrations_category_sync">Sync and sharing</string>
+    <string name="integrations_category_organizer">Calendar, contacts and tasks</string>
+    <string name="integrations_category_home">Home screen</string>
+    <string name="integrations_category_search">Search and tools</string>
+    <string name="integrations_category_system">Security and system</string>
     <string name="webdav_name">WebDAV</string>
     <string name="webdav_summary">Search the files in a folder on a WebDAV server, such as Nextcloud, ownCloud or copyparty. Servers that cannot search get an index of names, renewed every 6 hours.</string>
     <string name="webdav_signed_in">Signed in as %1$s at %2$s</string>

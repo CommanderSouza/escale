@@ -1438,6 +1438,11 @@
     <string name="scan_warn_insecure">A conexão não é criptografada</string>
     <string name="scan_warn_damaged">Os dígitos de verificação não conferem: o código está danificado ou foi alterado. Não pague com ele.</string>
     <!-- WebDAV: the folder that file search looks in -->
+    <string name="integrations_category_sync">Sincronização e compartilhamento</string>
+    <string name="integrations_category_organizer">Agenda, contatos e tarefas</string>
+    <string name="integrations_category_home">Tela inicial</string>
+    <string name="integrations_category_search">Pesquisa e ferramentas</string>
+    <string name="integrations_category_system">Segurança e sistema</string>
     <string name="webdav_name">WebDAV</string>
     <string name="webdav_summary">Pesquise os arquivos de uma pasta num servidor WebDAV, como Nextcloud, ownCloud ou copyparty. Servidores que não pesquisam ganham um índice de nomes, renovado a cada 6 horas.</string>
     <string name="webdav_signed_in">Conectado como %1$s em %2$s</string>

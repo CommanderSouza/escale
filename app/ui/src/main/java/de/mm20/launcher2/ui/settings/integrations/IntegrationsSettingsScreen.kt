@@ -40,12 +40,69 @@ fun IntegrationsSettingsScreen() {
 
     PreferenceScreen(title = stringResource(R.string.preference_screen_integrations)) {
         item {
-            PreferenceCategory {
+            PreferenceCategory(title = stringResource(R.string.integrations_category_sync)) {
+                Preference(
+                    title = stringResource(R.string.webdav_name),
+                    icon = R.drawable.cloud_24px,
+                    onClick = {
+                        backStack.add(WebDavSettingsRoute)
+                    }
+                )
+                Preference(
+                    title = stringResource(R.string.sync_name),
+                    icon = R.drawable.sync_24px,
+                    onClick = {
+                        backStack.add(FolderSyncSettingsRoute)
+                    }
+                )
+                Preference(
+                    title = stringResource(R.string.shares_name),
+                    icon = R.drawable.lan_24px,
+                    onClick = {
+                        backStack.add(SharesSettingsRoute)
+                    }
+                )
+                Preference(
+                    title = stringResource(R.string.localsend_name),
+                    icon = R.drawable.devices_24px,
+                    onClick = {
+                        backStack.add(LocalSendSettingsRoute)
+                    }
+                )
+            }
+        }
+        item {
+            PreferenceCategory(title = stringResource(R.string.integrations_category_organizer)) {
+                Preference(
+                    title = stringResource(R.string.dav_name),
+                    icon = R.drawable.event_24px,
+                    onClick = {
+                        backStack.add(DavSettingsRoute)
+                    }
+                )
+                Preference(
+                    title = stringResource(R.string.preference_tasks_integration),
+                    icon = R.drawable.check_24px_sharp,
+                    onClick = {
+                        backStack.add(TasksIntegrationSettingsRoute)
+                    }
+                )
+            }
+        }
+        item {
+            PreferenceCategory(title = stringResource(R.string.integrations_category_home)) {
                 Preference(
                     title = stringResource(R.string.preference_weather_integration),
                     icon = R.drawable.light_mode_24px,
                     onClick = {
                         backStack.add(WeatherIntegrationSettingsRoute)
+                    }
+                )
+                Preference(
+                    title = stringResource(R.string.preference_breezyweather_integration),
+                    icon = R.drawable.breezy_weather,
+                    onClick = {
+                        backStack.add(BreezyWeatherSettingsRoute)
                     }
                 )
                 Preference(
@@ -62,50 +119,22 @@ fun IntegrationsSettingsScreen() {
                         backStack.add(FeedSettingsRoute)
                     }
                 )
-                Preference(
-                    title = stringResource(R.string.preference_search_wikipedia),
-                    icon = R.drawable.wikipedia,
+                if (isAtLeastApiLevel(29) && FeatureFlags.smartspacerIntegration) Preference(
+                    title = stringResource(R.string.preference_smartspacer_integration),
+                    icon = R.drawable.smartspacer,
                     onClick = {
-                        backStack.add(WikipediaSettingsRoute)
+                        backStack.add(SmartspacerSettingsRoute)
                     }
                 )
             }
         }
         item {
-            PreferenceCategory {
+            PreferenceCategory(title = stringResource(R.string.integrations_category_search)) {
                 Preference(
-                    title = stringResource(R.string.dav_name),
-                    icon = R.drawable.event_24px,
+                    title = stringResource(R.string.preference_search_wikipedia),
+                    icon = R.drawable.wikipedia,
                     onClick = {
-                        backStack.add(DavSettingsRoute)
-                    }
-                )
-                Preference(
-                    title = stringResource(R.string.shares_name),
-                    icon = R.drawable.lan_24px,
-                    onClick = {
-                        backStack.add(SharesSettingsRoute)
-                    }
-                )
-                Preference(
-                    title = stringResource(R.string.webdav_name),
-                    icon = R.drawable.cloud_24px,
-                    onClick = {
-                        backStack.add(WebDavSettingsRoute)
-                    }
-                )
-                Preference(
-                    title = stringResource(R.string.sync_name),
-                    icon = R.drawable.sync_24px,
-                    onClick = {
-                        backStack.add(FolderSyncSettingsRoute)
-                    }
-                )
-                Preference(
-                    title = stringResource(R.string.localsend_name),
-                    icon = R.drawable.devices_24px,
-                    onClick = {
-                        backStack.add(LocalSendSettingsRoute)
+                        backStack.add(WikipediaSettingsRoute)
                     }
                 )
                 Preference(
@@ -122,6 +151,10 @@ fun IntegrationsSettingsScreen() {
                         backStack.add(AssistantSettingsRoute)
                     }
                 )
+            }
+        }
+        item {
+            PreferenceCategory(title = stringResource(R.string.integrations_category_system)) {
                 if (isAtLeastApiLevel(31)) Preference(
                     title = stringResource(R.string.light_name),
                     icon = R.drawable.wb_incandescent_24px,
@@ -143,35 +176,6 @@ fun IntegrationsSettingsScreen() {
                         backStack.add(ShizukuSettingsRoute)
                     }
                 )
-            }
-        }
-        item {
-            PreferenceCategory {
-                Preference(
-                    title = stringResource(R.string.preference_tasks_integration),
-                    icon = R.drawable.check_24px_sharp,
-                    onClick = {
-                        backStack.add(TasksIntegrationSettingsRoute)
-                    }
-                )
-                Preference(
-                    title = stringResource(R.string.preference_breezyweather_integration),
-                    icon = R.drawable.breezy_weather,
-                    onClick = {
-                        backStack.add(BreezyWeatherSettingsRoute)
-                    }
-                )
-                if (isAtLeastApiLevel(29)) {
-                    if (FeatureFlags.smartspacerIntegration) {
-                        Preference(
-                            title = stringResource(R.string.preference_smartspacer_integration),
-                            icon = R.drawable.smartspacer,
-                            onClick = {
-                                backStack.add(SmartspacerSettingsRoute)
-                            }
-                        )
-                    }
-                }
             }
         }
     }
