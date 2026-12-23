@@ -16,8 +16,11 @@ You can also choose the assistant directly in Android and leave Escale out. An a
 over the screen only does so that way; through Escale its app opens.
 
 If an assistant chosen directly in Android stops answering the button, Android has lost half of the
-setting, as can happen when the assistant is updated. Choose **None** as the digital assistant, then
-the app again. With Escale in between this does not happen.
+setting, as can happen when the assistant is updated. Escale's Assistant page then says so. Choose
+**None** as the digital assistant, then the app again. With Escale in between this does not happen.
+
+With [Shizuku](shizuku.md) running, **Android's digital assistant** is chosen right on Escale's page,
+and choosing the app once repairs the setting.
 
 ## Search bar
 

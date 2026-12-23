@@ -41,6 +41,8 @@ Tirelire, Coffret, Gallery, Contacts, Phone and Messages follow its palette and 
 - **Codes, scanned and made.** QR codes and barcodes from the camera or a picture, with what to do
   next: join the Wi-Fi, save the contact, check where a link leads, pay a Pix
   ([how](docs/user-guide/integrations/codes.md)).
+- **Shizuku, if you use it.** Escale gives itself the permissions it needs, freezes apps, and sets or
+  repairs the app behind the power button ([how](docs/user-guide/integrations/shizuku.md)).
 - **A notification light.** A ring, a dot or another shape on the always-on display, in the colour
   of the app that has something new.
 - **LocalSend built in.** A Kotlin implementation of the
@@ -83,7 +85,7 @@ Each phase ends in a release.
    [AODLed](https://github.com/7Ds7/AODLed).
 
 New work lives in its own modules (`core/theme-contract`, `features/integrations`,
-`features/localsend`, `features/feed`, `features/dav`, `features/shares`, `features/light`). Escale goes its own way from
+`features/localsend`, `features/feed`, `features/dav`, `features/shares`, `features/light`, `features/shizuku`). Escale goes its own way from
 Kvaesitso and picks up upstream fixes from new releases.
 
 ## Build
@@ -125,6 +127,8 @@ Thanks to these open source projects:
   scanner, and its checks for misleading web addresses.
 - [zxing-cpp](https://github.com/zxing-cpp/zxing-cpp) and [ZXing](https://github.com/zxing/zxing)
   (Apache-2.0): reading and making codes.
+- [Shizuku](https://github.com/RikkaApps/Shizuku) and its
+  [API](https://github.com/RikkaApps/Shizuku-API) (MIT) by RikkaApps: the Shizuku integration.
 - [smbj](https://github.com/hierynomus/smbj) (Apache-2.0),
   [Bouncy Castle](https://www.bouncycastle.org) and
   [MBassador](https://github.com/bennidi/mbassador) (MIT): the SMB client.

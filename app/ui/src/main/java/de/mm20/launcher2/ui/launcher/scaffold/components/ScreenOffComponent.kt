@@ -19,8 +19,6 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import de.mm20.launcher2.globalactions.GlobalActionsService
-import de.mm20.launcher2.permissions.PermissionGroup
-import de.mm20.launcher2.permissions.PermissionsManager
 import de.mm20.launcher2.preferences.GestureAction
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.sheets.LocalBottomSheetManager
@@ -31,7 +29,6 @@ import kotlin.time.Duration.Companion.milliseconds
 
 internal object ScreenOffComponent : ScaffoldComponent(), KoinComponent {
 
-    private val permissionsManager: PermissionsManager by inject()
     private val globalActionService: GlobalActionsService by inject()
 
     override val showSearchBar: Boolean = false
@@ -51,7 +48,7 @@ internal object ScreenOffComponent : ScaffoldComponent(), KoinComponent {
             val bottomSheetManager = LocalBottomSheetManager.current
             SideEffect(Unit) {
                 val gesture = state.currentGesture ?: return@SideEffect
-                if (!permissionsManager.checkPermissionOnce(PermissionGroup.Accessibility)) {
+                if (!globalActionService.canLockScreen) {
                     bottomSheetManager.showFailedGestureSheet(
                         gesture = gesture,
                         action = GestureAction.ScreenLock,
@@ -96,14 +93,14 @@ internal object ScreenOffComponent : ScaffoldComponent(), KoinComponent {
 
     override fun onPreActivate(state: LauncherScaffoldState) {
         super.onPreActivate(state)
-        if (permissionsManager.checkPermissionOnce(PermissionGroup.Accessibility)) {
+        if (globalActionService.canLockScreen) {
             globalActionService.lockScreen()
         }
     }
 
     override suspend fun onActivate(state: LauncherScaffoldState) {
         super.onActivate(state)
-        if (!permissionsManager.checkPermissionOnce(PermissionGroup.Accessibility)) {
+        if (!globalActionService.canLockScreen) {
             state.navigateBack(true)
         } else {
             delay(500.milliseconds)

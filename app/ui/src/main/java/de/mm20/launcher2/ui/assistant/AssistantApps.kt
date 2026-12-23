@@ -12,20 +12,20 @@ import de.mm20.launcher2.searchactions.actions.SearchActionIcon
 import de.mm20.launcher2.searchactions.builders.CustomIntentActionBuilder
 import de.mm20.launcher2.searchactions.builders.SearchActionBuilder
 
-/** An installed assistant, such as Claude. [ask] is where it takes a text, null if nowhere. */
-data class AssistantApp(val packageName: String, val label: String, val ask: Intent?)
+/** An installed assistant, such as Claude. [ask] is where it takes a text, null if nowhere; [isAssistant] if Android can use it as one. */
+data class AssistantApp(val packageName: String, val label: String, val ask: Intent?, val isAssistant: Boolean)
 
 /** Claude Duet need not offer itself as Android's assistant, but it is one. */
 private const val ANTHROPIC = "com.anthropic."
 
 fun assistantApps(context: Context): List<AssistantApp> {
     val packages = context.packageManager
-    val names = packages.queryIntentActivities(Intent(Intent.ACTION_ASSIST), 0).map { it.activityInfo.packageName } +
-        packages.queryIntentServices(Intent(VoiceInteractionService.SERVICE_INTERFACE), 0).map { it.serviceInfo.packageName } +
-        packages.getInstalledPackages(0).map { it.packageName }.filter { it.startsWith(ANTHROPIC) }
+    val assistants = packages.queryIntentActivities(Intent(Intent.ACTION_ASSIST), 0).map { it.activityInfo.packageName } +
+        services(packages).map { it.serviceInfo.packageName }
+    val names = assistants + packages.getInstalledPackages(0).map { it.packageName }.filter { it.startsWith(ANTHROPIC) }
     return names.distinct()
         .filter { it != context.packageName && packages.getLaunchIntentForPackage(it) != null }
-        .map { AssistantApp(it, labelOf(context, it), askIntent(packages, it)) }
+        .map { AssistantApp(it, labelOf(context, it), askIntent(packages, it), it in assistants) }
         .sortedBy { it.label.lowercase() }
 }
 
@@ -45,6 +45,20 @@ fun systemAssistant(context: Context): String? {
     }
     return ComponentName.unflattenFromString(name.orEmpty())?.let { labelOf(context, it.packageName) }.orEmpty()
 }
+
+/**
+ * Whether Android has lost half of the setting, so that the power button does nothing: an assistant that is a voice service is
+ * chosen, but Android no longer knows that service.
+ */
+fun assistantLost(context: Context): Boolean = try {
+    val chosen = ComponentName.unflattenFromString(Settings.Secure.getString(context.contentResolver, "assistant").orEmpty())
+    chosen != null && Settings.Secure.getString(context.contentResolver, "voice_interaction_service").isNullOrEmpty() &&
+        services(context.packageManager).any { ComponentName(it.serviceInfo.packageName, it.serviceInfo.name) == chosen }
+} catch (_: SecurityException) {
+    false
+}
+
+private fun services(packages: PackageManager) = packages.queryIntentServices(Intent(VoiceInteractionService.SERVICE_INTERFACE), 0)
 
 /** The quick action under the search bar that hands what was typed to this app. */
 fun AssistantApp.askAction(label: String): SearchActionBuilder? = ask?.let {

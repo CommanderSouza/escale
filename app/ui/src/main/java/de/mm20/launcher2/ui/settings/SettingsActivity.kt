@@ -110,6 +110,8 @@ import de.mm20.launcher2.ui.settings.assistant.AssistantSettingsScreen
 import de.mm20.launcher2.ui.settings.light.LightAppsRoute
 import de.mm20.launcher2.ui.settings.light.LightAppsScreen
 import de.mm20.launcher2.ui.settings.light.LightSettingsRoute
+import de.mm20.launcher2.ui.settings.shizuku.ShizukuSettingsRoute
+import de.mm20.launcher2.ui.settings.shizuku.ShizukuSettingsScreen
 import de.mm20.launcher2.ui.settings.light.LightSettingsScreen
 import de.mm20.launcher2.ui.settings.locale.CalendarSettingsRoute
 import de.mm20.launcher2.ui.settings.locale.CalendarSettingsScreen
@@ -372,6 +374,9 @@ class SettingsActivity : BaseActivity() {
             }
             entry<AssistantSettingsRoute> {
                 AssistantSettingsScreen()
+            }
+            entry<ShizukuSettingsRoute> {
+                ShizukuSettingsScreen()
             }
             entry<LightSettingsRoute> {
                 if (Build.VERSION.SDK_INT >= 31) LightSettingsScreen()

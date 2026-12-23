@@ -24,7 +24,10 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import org.koin.core.component.KoinComponent
+import org.koin.core.component.get
 import org.koin.core.component.inject
+import local.escale.shizuku.ShizukuAccess
+import local.escale.shizuku.ShizukuState
 
 internal class GestureSettingsScreenVM : ViewModel(), KoinComponent {
     private val gestureSettings: GestureSettings by inject()
@@ -33,6 +36,9 @@ internal class GestureSettingsScreenVM : ViewModel(), KoinComponent {
     private val searchableRepository: SavableSearchableRepository by inject()
     private val iconService: IconService by inject()
     private val widgetRepository: WidgetRepository by inject()
+
+    /** Shizuku can lock the screen without the accessibility service. */
+    val shizuku = get<ShizukuAccess>().state.map { it == ShizukuState.Ready }
 
     val hasPermission = permissionsManager.hasPermission(PermissionGroup.Accessibility)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)

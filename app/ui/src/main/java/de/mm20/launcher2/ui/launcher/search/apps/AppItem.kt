@@ -1,5 +1,9 @@
 package de.mm20.launcher2.ui.launcher.search.apps
 
+import android.widget.Toast
+import local.escale.shizuku.ShizukuAccess
+import local.escale.shizuku.ShizukuState
+import org.koin.compose.koinInject
 import android.app.PendingIntent
 import android.content.Intent
 import androidx.compose.animation.AnimatedContent
@@ -499,6 +503,24 @@ fun AppItem(
                                 }
                             )
                         }
+                    }
+
+                    val shizuku: ShizukuAccess = koinInject()
+                    val shizukuState by shizuku.state.collectAsStateWithLifecycle()
+                    if (shizukuState == ShizukuState.Ready && remember(app) { shizuku.mayFreeze(app.componentName.packageName, app.user) }) {
+                        toolbarActions.add(
+                            DefaultToolbarAction(
+                                label = stringResource(R.string.shizuku_freeze),
+                                icon = R.drawable.ac_unit_24px,
+                            ) {
+                                // Not in this item's scope: the app leaves the list, and its item with it
+                                shizuku.freeze(app.componentName.packageName) { error ->
+                                    val text = error ?: context.getString(R.string.shizuku_frozen_now, app.label)
+                                    Toast.makeText(context, text, Toast.LENGTH_LONG).show()
+                                }
+                                onBack()
+                            }
+                        )
                     }
 
                     if (app.canUninstall) {

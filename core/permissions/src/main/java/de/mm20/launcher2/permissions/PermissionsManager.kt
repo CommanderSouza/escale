@@ -312,6 +312,13 @@ internal class PermissionsManagerImpl(
     }
 
     override fun onResume() {
+        // Also those Android asks for in a dialog: they can be granted elsewhere, by Shizuku or in Android's settings
+        calendarPermissionState.value = checkPermissionOnce(PermissionGroup.Calendar)
+        tasksPermissionState.value = checkPermissionOnce(PermissionGroup.Tasks)
+        locationPermissionState.value = checkPermissionOnce(PermissionGroup.Location)
+        contactsPermissionState.value = checkPermissionOnce(PermissionGroup.Contacts)
+        callPermissionState.value = checkPermissionOnce(PermissionGroup.Call)
+        localNetworkPermissionState.value = checkPermissionOnce(PermissionGroup.LocalNetwork)
         externalStoragePermissionState.value = checkPermissionOnce(PermissionGroup.ExternalStorage)
         appShortcutsPermissionState.value = checkPermissionOnce(PermissionGroup.AppShortcuts)
         manageProfilesPermissionState.value = checkPermissionOnce(PermissionGroup.ManageProfiles)

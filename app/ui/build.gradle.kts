@@ -158,6 +158,7 @@ dependencies {
     implementation(project(":features:dav"))
     implementation(project(":features:shares"))
     implementation(project(":features:light"))
+    implementation(project(":features:shizuku"))
     implementation(project(":features:scan"))
     implementation(project(":core:theme-contract"))
     implementation(project(":features:integrations"))

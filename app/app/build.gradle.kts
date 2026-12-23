@@ -37,8 +37,8 @@ android {
         applicationId = "local.escale.android"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 14
-        versionName = "0.13.0"
+        versionCode = 15
+        versionName = "0.14.0"
     }
 
     signingConfigs {
@@ -149,6 +149,7 @@ dependencies {
     implementation(project(":features:dav"))
     implementation(project(":features:shares"))
     implementation(project(":features:light"))
+    implementation(project(":features:shizuku"))
     implementation(project(":features:scan"))
     implementation(project(":features:integrations"))
     implementation(project(":features:localsend"))

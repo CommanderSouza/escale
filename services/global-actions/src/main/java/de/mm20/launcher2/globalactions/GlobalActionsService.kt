@@ -2,8 +2,13 @@ package de.mm20.launcher2.globalactions
 
 import android.accessibilityservice.AccessibilityService
 import android.content.Context
+import local.escale.shizuku.ShizukuAccess
+import local.escale.shizuku.ShizukuState
 
-class GlobalActionsService(private val context: Context) {
+class GlobalActionsService(private val context: Context, private val shizuku: ShizukuAccess) {
+    /** Whether the accessibility service or Shizuku can lock the screen. */
+    val canLockScreen get() = LauncherAccessibilityService.getInstance() != null || shizuku.state.value == ShizukuState.Ready
+
     fun openNotificationDrawer() {
         try {
             expandNotificationPanel()
@@ -14,6 +19,7 @@ class GlobalActionsService(private val context: Context) {
 
     fun lockScreen() {
         LauncherAccessibilityService.getInstance()?.performGlobalAction(AccessibilityService.GLOBAL_ACTION_LOCK_SCREEN)
+            ?: shizuku.lockScreen()
     }
 
     fun openQuickSettings() {
