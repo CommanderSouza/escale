@@ -34,6 +34,9 @@ class WebDav(private val context: Context) {
     private val _account = MutableStateFlow<WebDavAccount?>(null)
     /** Null when there is no account, or until it is read. */
     val account: StateFlow<WebDavAccount?> = _account.asStateFlow()
+    private val _showInFiles = MutableStateFlow(false)
+    /** Whether the folder shows in Android's Files app and file pickers, through the shares provider. */
+    val showInFiles: StateFlow<Boolean> = _showInFiles.asStateFlow()
     private val _loaded = MutableStateFlow(false)
     val loaded: StateFlow<Boolean> = _loaded.asStateFlow()
 
@@ -78,6 +81,7 @@ class WebDav(private val context: Context) {
         val url = prefs.getString(KEY_URL, null)
         val user = prefs.getString(KEY_USER, null)
         val password = prefs.getString(KEY_PASSWORD, null)
+        _showInFiles.value = prefs.getBoolean(KEY_FILES, true)
         if (url != null && user != null && password != null) WebDavAccount(url, user, password) else null
     } catch (e: Exception) {
         Log.w(TAG, "Could not read the WebDAV login", e)
@@ -95,6 +99,8 @@ class WebDav(private val context: Context) {
         val result = check(url, user, password)
         if (result != CheckResult.Ok) return result
         val account = WebDavAccount(WebDavApi.normalizeUrl(url)!!, user, password)
+        // On by default for a new account; a changed login keeps the choice.
+        val files = _account.value == null || _showInFiles.value
         withContext(Dispatchers.IO) {
             mutex.withLock {
                 forgetIndex()
@@ -103,8 +109,10 @@ class WebDav(private val context: Context) {
                     putString(KEY_URL, account.url)
                     putString(KEY_USER, account.user)
                     putString(KEY_PASSWORD, account.password)
+                    putBoolean(KEY_FILES, files)
                 }
             }
+            _showInFiles.value = files
             _account.value = account
         }
         // Find out now how the server searches, so that the first search does not wait for it.
@@ -112,7 +120,25 @@ class WebDav(private val context: Context) {
         return result
     }
 
+    fun setShowInFiles(show: Boolean) {
+        _showInFiles.value = show
+        scope.launch { mutex.withLock { prefs().edit(commit = true) { putBoolean(KEY_FILES, show) } } }
+    }
+
+    /** The path of [url] inside the account folder when the folder shows in Files, else null. */
+    fun documentPath(url: String): String? {
+        val account = _account.value ?: return null
+        if (!_showInFiles.value) return null
+        return DavPath.relative(account.url, url)
+    }
+
+    /** Waits until the login is read; then [account] is current. */
+    suspend fun awaitLoaded() {
+        _loaded.first { it }
+    }
+
     fun signOut() {
+        _showInFiles.value = false
         _account.value = null
         scope.launch {
             mutex.withLock {
@@ -221,11 +247,15 @@ class WebDav(private val context: Context) {
         const val EXTRA_URL = "url"
         const val EXTRA_NAME = "name"
         const val EXTRA_TYPE = "type"
+
+        /** The root of the WebDAV folder in the shares provider: document ids are `webdav/<path>`. */
+        const val DOCUMENT_ROOT = "webdav"
         const val FILE = "webdav"
         private const val KEY_URL = "url"
         private const val KEY_USER = "user"
         private const val KEY_PASSWORD = "password"
         private const val KEY_MODE = "mode"
+        private const val KEY_FILES = "files"
         private const val MODE_INDEX = "index"
         private const val INDEX_DIR = "webdav-index"
         const val INDEX_AGE = 6 * 60 * 60 * 1000L

@@ -1461,4 +1461,9 @@
     <string name="webdav_downloading">Baixando…</string>
     <string name="webdav_download_failed">Não foi possível baixar o arquivo: %1$s</string>
     <string name="webdav_no_app">Nenhum app abre %1$s</string>
+    <string name="webdav_show_in_files">Mostrar em Arquivos</string>
+    <string name="webdav_show_in_files_summary">A pasta aparece no app Arquivos e onde um app abre ou salva um arquivo. Arquivos abertos pela pesquisa salvam as alterações de volta no servidor.</string>
+    <string name="webdav_channel">Salvamentos WebDAV</string>
+    <string name="webdav_save_failed">Não foi possível salvar %1$s no servidor</string>
+    <string name="webdav_save_full">O servidor está sem espaço</string>
 </resources>

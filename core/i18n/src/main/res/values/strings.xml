@@ -1639,4 +1639,9 @@
     <string name="webdav_downloading">Downloading…</string>
     <string name="webdav_download_failed">Could not download the file: %1$s</string>
     <string name="webdav_no_app">No app can open %1$s</string>
+    <string name="webdav_show_in_files">Show in Files</string>
+    <string name="webdav_show_in_files_summary">The folder appears in the Files app and wherever an app opens or saves a file. Files opened from search save their changes back to the server.</string>
+    <string name="webdav_channel">WebDAV saves</string>
+    <string name="webdav_save_failed">Could not save %1$s to the server</string>
+    <string name="webdav_save_full">The server has no space left</string>
 </resources>

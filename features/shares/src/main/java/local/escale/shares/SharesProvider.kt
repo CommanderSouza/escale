@@ -20,6 +20,8 @@ import android.provider.DocumentsContract.Document
 import android.provider.DocumentsContract.Root
 import android.provider.DocumentsProvider
 import android.webkit.MimeTypeMap
+import de.mm20.launcher2.webdav.DavEntry
+import de.mm20.launcher2.webdav.WebDav
 import androidx.core.content.getSystemService
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
@@ -44,10 +46,20 @@ class SharesProvider : DocumentsProvider(), KoinComponent {
             .add(Root.COLUMN_SUMMARY, share.address.host)
             .add(Root.COLUMN_ICON, de.mm20.launcher2.base.R.mipmap.ic_launcher)
             .add(Root.COLUMN_FLAGS, Root.FLAG_SUPPORTS_IS_CHILD or if (share.readOnly) 0 else Root.FLAG_SUPPORTS_CREATE)
+        repository.webdav.account()?.let { account ->
+            newRow()
+                .add(Root.COLUMN_ROOT_ID, WebDav.DOCUMENT_ROOT)
+                .add(Root.COLUMN_DOCUMENT_ID, "${WebDav.DOCUMENT_ROOT}/")
+                .add(Root.COLUMN_TITLE, repository.webdav.title(account))
+                .add(Root.COLUMN_SUMMARY, account.user)
+                .add(Root.COLUMN_ICON, de.mm20.launcher2.base.R.drawable.cloud_24px)
+                .add(Root.COLUMN_FLAGS, Root.FLAG_SUPPORTS_IS_CHILD or Root.FLAG_SUPPORTS_CREATE)
+        }
     }
 
     override fun queryDocument(documentId: String, projection: Array<out String>?): Cursor {
         val at = path(documentId)
+        if (at.dav) return MatrixCursor(projection ?: DOCUMENT).apply { add(davRow(at.path, repository.webdav.entry(at.path))) }
         // The top folder is known without asking, so that a share that is off still has a name.
         val entry = if (at.path.isEmpty()) Smb.Entry("", true, 0, 0) else smb(at) { it.entry(at.path) }
         return MatrixCursor(projection ?: DOCUMENT).apply { add(at, entry) }
@@ -60,7 +72,10 @@ class SharesProvider : DocumentsProvider(), KoinComponent {
             override fun getExtras(): Bundle = Bundle().apply { problem?.let { putString(DocumentsContract.EXTRA_ERROR, it) } }
         }
         try {
-            for (entry in smb(at) { it.list(at.path) }) cursor.add(at.child(entry.name), entry)
+            if (at.dav) for ((path, entry) in repository.webdav.list(at.path)) cursor.add(davRow(path, entry))
+            else for (entry in smb(at) { it.list(at.path) }) cursor.add(at.child(entry.name), entry)
+        } catch (e: FileNotFoundException) {
+            cursor.problem = e.message
         } catch (e: IOException) {
             cursor.problem = (e.cause as? ProblemException)?.problem.let { it ?: Problem.Other }.text(context!!)
         }
@@ -70,6 +85,7 @@ class SharesProvider : DocumentsProvider(), KoinComponent {
 
     override fun getDocumentType(documentId: String): String {
         val at = path(documentId)
+        if (at.dav) return davRow(at.path, repository.webdav.entry(at.path)).type
         return if (at.path.isEmpty()) Document.MIME_TYPE_DIR else type(smb(at) { it.entry(at.path) })
     }
 
@@ -82,6 +98,7 @@ class SharesProvider : DocumentsProvider(), KoinComponent {
         // Such a descriptor would start at the beginning, and overwrite it.
         if ('a' in mode) throw UnsupportedOperationException("Cannot append")
         if (write) writable(at)
+        if (at.dav) return repository.webdav.open(at, mode, signal)
         return smb(at) { smb ->
             // Apps that open a file with "w" count on it being empty, and cannot shorten it themselves.
             val file = smb.open(at.path, write, truncate = mode == "w" || 't' in mode)
@@ -102,6 +119,7 @@ class SharesProvider : DocumentsProvider(), KoinComponent {
     /** The small picture inside a photo, or a small copy of a picture that is not too large to fetch. */
     override fun openDocumentThumbnail(documentId: String, sizeHint: Point, signal: CancellationSignal?): AssetFileDescriptor {
         val at = path(documentId)
+        if (at.dav) throw FileNotFoundException("No thumbnail")
         val picture = smb(at) { smb ->
             val file = smb.open(at.path, write = false, truncate = false)
             try {
@@ -150,6 +168,12 @@ class SharesProvider : DocumentsProvider(), KoinComponent {
             val ending = MimeTypeMap.getSingleton().getExtensionFromMimeType(mimeType)
             if (folder || ending == null || type(name) == mimeType) name else "$name.$ending"
         }
+        if (parent.dav) {
+            val at = parent.child(DocumentPath.freeName(wanted, folder) { repository.webdav.exists(parent.child(it).path) })
+            repository.webdav.create(at.path, folder)
+            changed(parent)
+            return at.toString()
+        }
         return smb(parent) { smb ->
             val at = parent.child(DocumentPath.freeName(wanted, folder) { smb.exists(parent.child(it).path) })
             if (folder) smb.createFolder(at.path) else smb.createFile(at.path)
@@ -161,7 +185,8 @@ class SharesProvider : DocumentsProvider(), KoinComponent {
     override fun deleteDocument(documentId: String) {
         val at = path(documentId).also { writable(it) }
         if (at.path.isEmpty()) throw FileNotFoundException("A share cannot be deleted")
-        smb(at) { it.delete(at.path, it.entry(at.path).folder) }
+        if (at.dav) repository.webdav.delete(at.path)
+        else smb(at) { it.delete(at.path, it.entry(at.path).folder) }
         revokeDocumentPermission(documentId)
         changed(at.parent)
     }
@@ -181,7 +206,8 @@ class SharesProvider : DocumentsProvider(), KoinComponent {
     private fun move(from: DocumentPath, to: DocumentPath): String {
         // Android copies between shares by itself when this fails.
         if (from.path.isEmpty() || from.share != to.share) throw FileNotFoundException("Not in the same share")
-        smb(from) { it.rename(from.path, to.path) }
+        if (from.dav) repository.webdav.transfer(from.path, to.path, copy = false)
+        else smb(from) { it.rename(from.path, to.path) }
         changed(from.parent)
         changed(to.parent)
         return to.toString()
@@ -191,6 +217,12 @@ class SharesProvider : DocumentsProvider(), KoinComponent {
         val from = path(sourceDocumentId)
         val parent = path(targetParentDocumentId).also { writable(it) }
         if (from.share != parent.share) throw FileNotFoundException("Not in the same share")
+        if (from.dav) {
+            val to = parent.child(DocumentPath.freeName(from.name, folder = false) { repository.webdav.exists(parent.child(it).path) })
+            repository.webdav.transfer(from.path, to.path, copy = true)
+            changed(parent)
+            return to.toString()
+        }
         return smb(from) { smb ->
             val to = parent.child(DocumentPath.freeName(from.name, folder = false) { smb.exists(parent.child(it).path) })
             smb.copy(from.path, to.path)
@@ -220,12 +252,32 @@ class SharesProvider : DocumentsProvider(), KoinComponent {
             .add(Document.COLUMN_FLAGS, flags)
     }
 
+    private fun MatrixCursor.add(row: DocumentRow) {
+        newRow()
+            .add(Document.COLUMN_DOCUMENT_ID, row.id)
+            .add(Document.COLUMN_DISPLAY_NAME, row.name)
+            .add(Document.COLUMN_MIME_TYPE, row.type)
+            .add(Document.COLUMN_SIZE, row.size)
+            .add(Document.COLUMN_LAST_MODIFIED, row.modified)
+            .add(Document.COLUMN_FLAGS, row.flags)
+    }
+
+    private fun davRow(path: String, entry: DavEntry): DocumentRow {
+        val title = repository.webdav.account()?.let { repository.webdav.title(it) } ?: entry.name
+        return WebDavRows.row(path, entry, title, ::type)
+    }
+
+    private val DocumentPath.dav get() = share == WebDav.DOCUMENT_ROOT
+
     private fun type(entry: Smb.Entry) = if (entry.folder) Document.MIME_TYPE_DIR else type(entry.name)
     private fun type(name: String) = MimeTypeMap.getSingleton().getMimeTypeFromExtension(name.substringAfterLast('.', "").lowercase()) ?: "application/octet-stream"
 
-    private fun path(documentId: String) = DocumentPath.parse(documentId)?.takeIf { repository.share(it.share) != null } ?: throw FileNotFoundException(documentId)
+    private fun path(documentId: String) = DocumentPath.parse(documentId)
+        ?.takeIf { if (it.dav) repository.webdav.account() != null else repository.share(it.share) != null }
+        ?: throw FileNotFoundException(documentId)
 
     private fun writable(at: DocumentPath) {
+        if (at.dav) return
         if (repository.share(at.share)?.readOnly != false) throw UnsupportedOperationException("The share is read-only")
     }
 
@@ -236,7 +288,7 @@ class SharesProvider : DocumentsProvider(), KoinComponent {
         throw FileNotFoundException(e.problem.text(context!!)).initCause(e)
     }
 
-    private fun changed(folder: DocumentPath) = context!!.contentResolver.notifyChange(childrenUri(folder), null)
+    private fun changed(folder: DocumentPath) = repository.changed(folder)
     private fun childrenUri(folder: DocumentPath): Uri = DocumentsContract.buildChildDocumentsUri(repository.authority, folder.toString())
 
     private companion object {

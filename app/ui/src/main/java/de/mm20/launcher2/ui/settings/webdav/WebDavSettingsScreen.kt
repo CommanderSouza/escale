@@ -38,6 +38,7 @@ import de.mm20.launcher2.ui.component.WorkField
 import de.mm20.launcher2.ui.component.isLocal
 import de.mm20.launcher2.ui.component.preferences.PreferenceCategory
 import de.mm20.launcher2.ui.component.preferences.PreferenceScreen
+import de.mm20.launcher2.ui.component.preferences.SwitchPreference
 import de.mm20.launcher2.webdav.CheckResult
 import de.mm20.launcher2.webdav.WebDav
 import kotlinx.coroutines.launch
@@ -58,6 +59,7 @@ fun WebDavSettingsScreen() {
     val scope = rememberCoroutineScope()
     val loaded by webDav.loaded.collectAsStateWithLifecycle()
     val account by webDav.account.collectAsStateWithLifecycle()
+    val showInFiles by webDav.showInFiles.collectAsStateWithLifecycle()
 
     var url by rememberSaveable { mutableStateOf("") }
     var user by rememberSaveable { mutableStateOf("") }
@@ -138,6 +140,17 @@ fun WebDavSettingsScreen() {
                         ) { Text(stringResource(R.string.preference_signout)) }
                     }
                 }
+            }
+        }
+        if (account != null) item {
+            PreferenceCategory {
+                SwitchPreference(
+                    title = stringResource(R.string.webdav_show_in_files),
+                    summary = stringResource(R.string.webdav_show_in_files_summary),
+                    icon = R.drawable.folder_24px,
+                    value = showInFiles,
+                    onValueChanged = { webDav.setShowInFiles(it) },
+                )
             }
         }
     }

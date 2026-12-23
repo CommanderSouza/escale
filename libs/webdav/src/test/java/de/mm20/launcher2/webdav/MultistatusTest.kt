@@ -213,4 +213,19 @@ class MultistatusTest {
             dir.deleteRecursively()
         }
     }
+
+    @Test
+    fun destinations() {
+        val base = "https://cloud.example.org/remote.php/dav/files/alice/"
+        assertEquals(base, DavPath.child(base, ""))
+        assertEquals("${base}Docs/Relat%C3%B3rio%20final.odt", DavPath.child(base, "Docs/Relatório final.odt"))
+        assertEquals("${base}a%2Bb%20%26%20c%3F/", DavPath.child(base, "a+b & c?", folder = true))
+        assertEquals("Docs/Relatório final.odt", DavPath.relative(base, "/remote.php/dav/files/alice/Docs/Relat%C3%B3rio%20final.odt"))
+        assertEquals("", DavPath.relative(base, base))
+        assertNull(DavPath.relative(base, "https://cloud.example.org/remote.php/dav/files/alicex/a"))
+        assertEquals(
+            mapOf("Destination" to "${base}New%20name.txt", "Overwrite" to "F"),
+            WebDavApi.transferHeaders(DavPath.child(base, "New name.txt")),
+        )
+    }
 }

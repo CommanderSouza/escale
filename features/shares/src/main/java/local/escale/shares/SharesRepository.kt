@@ -5,21 +5,25 @@ import android.provider.DocumentsContract
 import android.util.AtomicFile
 import android.util.Log
 import de.mm20.launcher2.backup.Backupable
+import de.mm20.launcher2.webdav.WebDav
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
+import local.escale.theme.ThemePublisher
 import java.io.File
 import java.io.IOException
 import java.util.UUID
 
 /** The network shares, and the connections to them. */
-class SharesRepository internal constructor(private val context: Context) : Backupable {
+class SharesRepository internal constructor(private val context: Context, webDav: WebDav, themes: ThemePublisher) : Backupable {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val json = Json { ignoreUnknownKeys = true }
     private val file = AtomicFile(File(context.filesDir, "shares.json"))
@@ -30,6 +34,21 @@ class SharesRepository internal constructor(private val context: Context) : Back
     val shares: StateFlow<List<Share>> = _shares.asStateFlow()
 
     internal val authority = context.packageName + ".shares"
+
+    /** The WebDAV folder of file search, as one more root. */
+    internal val webdav = WebDavDocuments(context, webDav, themes, scope) { changed(it) }
+
+    init {
+        // The root comes and goes with the account and its "Show in Files" switch.
+        scope.launch {
+            combine(webDav.account, webDav.showInFiles, webDav.loaded) { account, show, loaded -> Triple(account?.url, show, loaded) }
+                .distinctUntilChanged()
+                .collect { context.contentResolver.notifyChange(DocumentsContract.buildRootsUri(authority), null) }
+        }
+    }
+
+    internal fun changed(folder: DocumentPath) =
+        context.contentResolver.notifyChange(DocumentsContract.buildChildDocumentsUri(authority, folder.toString()), null)
 
     internal fun share(id: String): Share? = shares.value.find { it.id == id }
 

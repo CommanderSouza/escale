@@ -142,6 +142,30 @@ object DavPath {
         else base.substringBefore('?').substringBeforeLast('/') + "/" + href
     }
 
+    /** The address of [path] (decoded, parts split by slashes) inside the folder [base], which ends with a slash. */
+    fun child(base: String, path: String, folder: Boolean = false): String {
+        if (path.isEmpty()) return base
+        return base + path.split('/').joinToString("/") { encodeSegment(it) } + if (folder) "/" else ""
+    }
+
+    /** The decoded path of [hrefOrUrl] inside the folder [base], without slashes around it; null when it is not inside. */
+    fun relative(base: String, hrefOrUrl: String): String? {
+        val root = comparable(base)
+        val path = comparable(hrefOrUrl)
+        if (path == root) return ""
+        if (!path.startsWith("$root/")) return null
+        return path.substring(root.length + 1)
+    }
+
+    /** Percent-encodes everything but letters, digits and `-._~`, as UTF-8. */
+    fun encodeSegment(segment: String): String = buildString {
+        for (byte in segment.toByteArray(Charsets.UTF_8)) {
+            val c = byte.toInt() and 0xff
+            if (c in 'a'.code..'z'.code || c in 'A'.code..'Z'.code || c in '0'.code..'9'.code || c.toChar() in "-._~") append(c.toChar())
+            else append('%').append("0123456789ABCDEF"[c shr 4]).append("0123456789ABCDEF"[c and 15])
+        }
+    }
+
     /** Scheme, host and port, such as `https://cloud.example.org:8443`. */
     fun origin(url: String): String {
         val scheme = url.substringBefore("://")

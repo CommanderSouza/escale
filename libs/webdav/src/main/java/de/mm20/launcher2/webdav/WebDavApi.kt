@@ -16,7 +16,10 @@ import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpMethod
 import io.ktor.http.URLParserException
+import io.ktor.http.content.OutgoingContent
 import io.ktor.http.content.TextContent
+import io.ktor.utils.io.ByteWriteChannel
+import io.ktor.utils.io.writeFully
 import io.ktor.http.withCharset
 import io.ktor.utils.io.jvm.javaio.toInputStream
 import kotlinx.coroutines.ensureActive
@@ -254,6 +257,54 @@ object WebDavApi {
         }
     }
 
+    /** The file or folder at [url], or null when there is none. */
+    suspend fun entry(client: HttpClient, account: WebDavAccount, url: String): DavEntry? =
+        send(client, account, "PROPFIND", url, depth = "0", body = PROPFIND) { response, at ->
+            when (val status = response.status.value) {
+                207 -> Multistatus.parse(response.bodyAsChannel().toInputStream()).firstOrNull()
+                    ?.let { it.copy(href = DavPath.resolve(at, it.href)) }
+                404, 410 -> null
+                else -> throw HttpStatusException(status)
+            }
+        }
+
+    /** Uploads [file], or an empty file when it is null. With [create], never replaces one that is there. */
+    suspend fun put(client: HttpClient, account: WebDavAccount, url: String, file: File?, create: Boolean = false) {
+        val content = object : OutgoingContent.WriteChannelContent() {
+            override val contentLength = file?.length() ?: 0L
+            override val contentType = ContentType.Application.OctetStream
+            override suspend fun writeTo(channel: ByteWriteChannel) {
+                if (file == null) return
+                file.inputStream().use { input ->
+                    val buffer = ByteArray(64 * 1024)
+                    while (true) {
+                        val count = input.read(buffer)
+                        if (count < 0) break
+                        channel.writeFully(buffer, 0, count)
+                    }
+                }
+            }
+        }
+        val headers = if (create) mapOf("If-None-Match" to "*") else emptyMap()
+        expect(send(client, account, "PUT", url, depth = null, body = null, upload = content, headers = headers) { r, _ -> r.status.value })
+    }
+
+    suspend fun createFolder(client: HttpClient, account: WebDavAccount, url: String) =
+        expect(send(client, account, "MKCOL", url, depth = null, body = null) { r, _ -> r.status.value })
+
+    suspend fun delete(client: HttpClient, account: WebDavAccount, url: String) =
+        expect(send(client, account, "DELETE", url, depth = null, body = null) { r, _ -> r.status.value })
+
+    /** MOVE or COPY on the server. Never replaces what is at [to]. */
+    suspend fun transfer(client: HttpClient, account: WebDavAccount, from: String, to: String, copy: Boolean) =
+        expect(send(client, account, if (copy) "COPY" else "MOVE", from, depth = if (copy) "infinity" else null, body = null, headers = transferHeaders(to)) { r, _ -> r.status.value })
+
+    fun transferHeaders(to: String) = mapOf("Destination" to to, "Overwrite" to "F")
+
+    private fun expect(status: Int) {
+        if (status !in 200..299) throw HttpStatusException(status)
+    }
+
     /** Sends a request, following redirects. The login is only sent to the account's own server. */
     private suspend fun <T> send(
         client: HttpClient,
@@ -262,6 +313,8 @@ object WebDavApi {
         url: String,
         depth: String?,
         body: String?,
+        upload: OutgoingContent? = null,
+        headers: Map<String, String> = emptyMap(),
         block: suspend (HttpResponse, String) -> T,
     ): T {
         var current = url
@@ -271,7 +324,9 @@ object WebDavApi {
                 url(current)
                 if (DavPath.origin(current) == DavPath.origin(account.url)) basicAuth(account.user, account.password)
                 if (depth != null) header("Depth", depth)
+                for ((name, value) in headers) header(name, value)
                 if (body != null) setBody(TextContent(body, ContentType.Text.Xml.withCharset(Charsets.UTF_8)))
+                else if (upload != null) setBody(upload)
             }
             val next = statement.execute { response ->
                 val location = response.headers[HttpHeaders.Location]

@@ -6,6 +6,6 @@ import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
 val sharesModule = module {
-    single { SharesRepository(androidContext()) }
+    single { SharesRepository(androidContext(), get(), get()) }
     factory<Backupable>(named<SharesRepository>()) { get<SharesRepository>() }
 }

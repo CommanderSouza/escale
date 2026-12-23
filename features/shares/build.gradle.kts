@@ -39,6 +39,8 @@ dependencies {
 
     implementation(project(":core:base"))
     implementation(project(":core:i18n"))
+    implementation(project(":core:theme-contract"))
+    implementation(project(":libs:webdav"))
 
     testImplementation(libs.junit)
 }

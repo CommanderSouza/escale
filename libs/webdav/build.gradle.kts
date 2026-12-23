@@ -45,6 +45,8 @@ dependencies {
     implementation(libs.androidx.core)
 
     implementation(libs.bundles.ktor)
+    // The client is part of the API: other modules pass it back in.
+    api(libs.ktor.client.core)
     implementation(libs.androidx.securitycrypto)
     implementation(libs.koin.android)
 
