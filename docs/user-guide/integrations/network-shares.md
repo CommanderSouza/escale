@@ -5,6 +5,9 @@ Android's Files app. They also show up wherever an app lets you pick or save a f
 
 Everything is under Settings > Integrations > Network shares.
 
+The WebDAV folder of file search shows up there too, named after its server, when "Show in
+Files" is on in its settings ([WebDAV](webdav.md)).
+
 ## Add a share
 
 **Add a share** asks for the address, such as `\\192.168.1.10\Public` or `smb://nas/Photos/2026`,

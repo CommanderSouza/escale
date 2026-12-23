@@ -21,6 +21,14 @@ the user: [the guide](user-guide/integrations/network-shares.md).
 - **Storage:** `shares.json` in the app's private files, with the passwords encrypted by a key in the
   Android Keystore. Backups hold the shares without passwords.
 
+- **WebDAV** (`WebDavDocuments.kt`): the WebDAV folder of file search (`libs/webdav`, one login
+  for both) is one more root, with the id `webdav`, while its "Show in Files" switch is on. Listing
+  is a PROPFIND with depth 1; create is PUT with `If-None-Match: *` or MKCOL; delete, rename, move
+  and copy are DELETE, MOVE and COPY with `Overwrite: F`. A file opened for reading is fetched
+  whole into the cache, as apps expect to seek; one opened for writing is uploaded with PUT when the
+  app closes it, unless it did not change. A failed upload is logged and shown as a notification.
+  Search results open through this root, so editors save back to the server.
+
 Left out of CIFS Documents Provider: SMB 1, FTP, SFTP, sending files from other apps, and Kerberos.
 
 Tests: `./gradlew :features:shares:testDebugUnitTest`. For the rest, a private `smbd` on a high port

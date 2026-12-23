@@ -23,6 +23,11 @@ secure connection that failed. When it works, file search starts looking in the 
 
 **Sign out** forgets the address and the login.
 
+**Show in Files**, on once the folder is saved, puts the folder in Android's Files app and in every
+app's file picker, named after the server. Apps can open, save, create, rename, move and delete
+files there. A file is fetched whole when an app opens it, and goes back to the server when the app
+closes it; if that fails, Escale shows a notification.
+
 The login is kept encrypted on the phone. Backups and moving to a new phone leave it out; add it
 again afterwards.
 
@@ -41,6 +46,9 @@ Search ignores case and accents: `relatorio` finds `Relatório.pdf`.
 
 ## Opening a result
 
-- A **file** is downloaded into Escale's cache and opened with an app that can show it. Downloads
-  are cleared after a day. If no app on the phone can open that kind of file, Escale says so.
-- A **folder** opens in the browser, which asks for the login itself.
+- With **Show in Files** on, a file opens in an app that can show it, and the changes the app
+  saves go back to the server. A folder opens in the Files app.
+- With it off, a file is downloaded into Escale's cache and opened from there, so changes stay on
+  the phone. Downloads are cleared after a day. A folder opens in the browser, which asks for the
+  login itself.
+- If no app on the phone can open that kind of file, Escale says so.
