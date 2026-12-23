@@ -162,5 +162,6 @@ dependencies {
     implementation(project(":core:theme-contract"))
     implementation(project(":features:integrations"))
     implementation(project(":features:localsend"))
+    implementation(project(":features:sync"))
     implementation(project(":core:devicepose"))
 }

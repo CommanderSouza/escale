@@ -28,19 +28,21 @@ import local.escale.integrations.Answer
 import local.escale.integrations.CompanionApp
 import local.escale.integrations.Integrations
 import local.escale.integrations.RelaisFolder
-import local.escale.integrations.SyncStatus
+import local.escale.sync.FolderSync
+import local.escale.sync.FolderSyncScreens
+import local.escale.sync.SyncStatus
 
 /**
- * Under the clock while one of Navette's folders failed or has conflicts to settle, or one of Relais's
+ * Under the clock while a synced folder failed or has conflicts to settle, or one of Relais's
  * folders failed; a tap opens it.
  */
-class SyncPartProvider(private val integrations: Integrations) : PartProvider {
+class SyncPartProvider(private val integrations: Integrations, private val folderSync: FolderSync) : PartProvider {
     private val status = mutableStateOf<SyncStatus?>(null)
     private val relaisFolder = mutableStateOf<RelaisFolder?>(null)
 
     override fun getRanking(context: Context): Flow<Int> =
-        combine(integrations.syncStatus(), integrations.relaisStatus()) { navette, relais ->
-            status.value = (navette as? Answer.Ready)?.value
+        combine(folderSync.overview(), integrations.relaisStatus()) { folders, relais ->
+            status.value = folders
             relaisFolder.value = (relais as? Answer.Ready)?.value?.failed?.firstOrNull()
             if (status.value?.troubled != null || relaisFolder.value != null) 40 else 0
         }.onStart { emit(0) } // the other parts are not shown until each has answered
@@ -56,7 +58,7 @@ class SyncPartProvider(private val integrations: Integrations) : PartProvider {
             return
         }
         TextButton(
-            onClick = { context.tryStartActivity(integrations.openFolder(folder)) },
+            onClick = { context.tryStartActivity(FolderSyncScreens.intent(context, folder.name)) },
             colors = ButtonDefaults.textButtonColors(contentColor = LocalContentColor.current),
         ) {
             Icon(

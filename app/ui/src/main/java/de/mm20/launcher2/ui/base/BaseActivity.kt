@@ -3,11 +3,13 @@ package de.mm20.launcher2.ui.base
 import androidx.appcompat.app.AppCompatActivity
 import de.mm20.launcher2.permissions.PermissionsManager
 import local.escale.localsend.LocalSend
+import local.escale.sync.FolderSync
 import org.koin.android.ext.android.inject
 
 abstract class BaseActivity : AppCompatActivity() {
     private val permissionsManager: PermissionsManager by inject()
     private val localSend: LocalSend by inject()
+    private val folderSync: FolderSync by inject()
 
     override fun onRequestPermissionsResult(
         requestCode: Int,
@@ -22,5 +24,6 @@ abstract class BaseActivity : AppCompatActivity() {
         super.onResume()
         permissionsManager.onResume()
         localSend.ensureRunning()
+        folderSync.ensureRunning()
     }
 }

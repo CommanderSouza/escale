@@ -81,6 +81,15 @@ import de.mm20.launcher2.ui.settings.dav.DavSettingsRoute
 import de.mm20.launcher2.ui.settings.dav.DavSettingsScreen
 import de.mm20.launcher2.ui.settings.feed.FeedSettingsRoute
 import de.mm20.launcher2.ui.settings.shares.ShareRoute
+import de.mm20.launcher2.ui.settings.sync.FolderSyncSettingsRoute
+import de.mm20.launcher2.ui.settings.sync.FolderSyncSettingsScreen
+import de.mm20.launcher2.ui.settings.sync.SyncJournalRoute
+import de.mm20.launcher2.ui.settings.sync.SyncJournalScreen
+import de.mm20.launcher2.ui.settings.sync.SyncPairEditRoute
+import de.mm20.launcher2.ui.settings.sync.SyncPairEditScreen
+import de.mm20.launcher2.ui.settings.sync.SyncPairRoute
+import de.mm20.launcher2.ui.settings.sync.SyncPairScreen
+import local.escale.sync.FolderSyncScreens
 import de.mm20.launcher2.ui.settings.shares.ShareScreen
 import de.mm20.launcher2.ui.settings.shares.SharesSettingsRoute
 import de.mm20.launcher2.ui.settings.shares.SharesSettingsScreen
@@ -389,6 +398,18 @@ class SettingsActivity : BaseActivity() {
             entry<LightAppsRoute> {
                 LightAppsScreen()
             }
+            entry<FolderSyncSettingsRoute> {
+                FolderSyncSettingsScreen()
+            }
+            entry<SyncPairRoute> {
+                SyncPairScreen(it.name)
+            }
+            entry<SyncPairEditRoute> {
+                SyncPairEditScreen(it.name)
+            }
+            entry<SyncJournalRoute> {
+                SyncJournalScreen(it.pair)
+            }
             entry<SharesSettingsRoute> {
                 SharesSettingsScreen()
             }
@@ -482,6 +503,8 @@ class SettingsActivity : BaseActivity() {
             ROUTE_WEATHER_INTEGRATION -> WeatherIntegrationSettingsRoute
             ROUTE_MEDIA_INTEGRATION -> MediaIntegrationSettingsRoute
             ROUTE_LOCALSEND -> LocalSendSettingsRoute
+            ROUTE_FOLDER_SYNC -> FolderSyncSettingsRoute
+            ROUTE_SYNC_PAIR -> SyncPairRoute(intent.getStringExtra(EXTRA_KEY).orEmpty())
             ROUTE_OPENPGP -> OpenPgpSettingsRoute
             ROUTE_OPENPGP_KEY -> OpenPgpKeyRoute(intent.getStringExtra(EXTRA_KEY).orEmpty())
             ROUTE_FEED -> FeedSettingsRoute
@@ -506,6 +529,8 @@ class SettingsActivity : BaseActivity() {
         const val ROUTE_FEED = "settings/integrations/feed"
         const val ROUTE_SUBSCRIPTIONS = "settings/integrations/feed/subscriptions"
         const val ROUTE_LOCALSEND = "settings/integrations/localsend"
+        const val ROUTE_FOLDER_SYNC = FolderSyncScreens.ROUTE
+        const val ROUTE_SYNC_PAIR = FolderSyncScreens.ROUTE_PAIR
         const val ROUTE_SEARCH_ACTIONS = "settings/search/searchactions"
         const val ROUTE_HIDDEN_ITEMS = "settings/search/hiddenitems"
         const val ROUTE_CRASH_REPORT = "settings/debug/crashreport"

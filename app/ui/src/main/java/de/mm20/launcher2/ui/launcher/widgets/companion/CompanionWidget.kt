@@ -53,6 +53,9 @@ import de.mm20.launcher2.ui.launcher.search.notes.NoteRow
 import de.mm20.launcher2.ui.launcher.search.photos.PhotoTile
 import de.mm20.launcher2.ui.theme.transparency.transparency
 import de.mm20.launcher2.widgets.CompanionWidget
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import local.escale.integrations.Answer
 import local.escale.integrations.CompanionApp
@@ -61,8 +64,11 @@ import local.escale.integrations.RecentCall
 import local.escale.integrations.RelaisDevice
 import local.escale.integrations.RelaisFolder
 import local.escale.integrations.RelaisStatus
-import local.escale.integrations.SyncFolder
-import local.escale.integrations.SyncStatus
+import local.escale.sync.FolderSync
+import local.escale.sync.FolderSyncScreens
+import local.escale.sync.PairStatus
+import local.escale.sync.SyncFolder
+import local.escale.sync.SyncStatus
 import org.koin.compose.koinInject
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
@@ -85,7 +91,11 @@ fun CompanionWidget(widget: CompanionWidget) {
 @Composable
 private fun NotesContent() {
     val integrations: Integrations = koinInject()
-    val notes by remember { integrations.recentNotes(5) }.collectAsStateWithLifecycle(null)
+    val folderSync: FolderSync = koinInject()
+    // Carnet hears only of its own edits; a folder sync may bring others.
+    val notes by remember {
+        integrations.recentNotes(5, also = folderSync.overview().map { it.lastSync }.distinctUntilChanged().drop(1))
+    }.collectAsStateWithLifecycle(null)
     Header(stringResource(R.string.widget_name_recent_notes)) {
         Action(R.drawable.add_24px, stringResource(R.string.notes_quick_note), integrations.quickNote())
         OpenApp(CompanionApp.Carnet)
@@ -181,23 +191,24 @@ private fun Amount(
     }
 }
 
-/** Navette's folders and Relais's Syncthing, each under its own name when both are installed. */
+/** Escale's own folder sync and Relais's Syncthing, each under its own name when Relais is installed. */
 @Composable
 private fun SyncContent() {
+    val folderSync: FolderSync = koinInject()
     val integrations: Integrations = koinInject()
-    val navette by remember { integrations.syncStatus() }.collectAsStateWithLifecycle(null)
+    val folders by remember { folderSync.overview() }.collectAsStateWithLifecycle(null)
     val relais by remember { integrations.relaisStatus() }.collectAsStateWithLifecycle(null)
     val withRelais = relais != null && relais != Answer.Missing
-    // Navette's hint that it is missing stays when there is nothing else to show.
-    val withNavette = navette != Answer.Missing || !withRelais
-    val both = withNavette && withRelais
+    // Folder sync's hint to set it up stays when there is nothing else to show.
+    val withFolders = folders?.folders?.isNotEmpty() == true || !withRelais
+    val both = withFolders && withRelais
     Header(stringResource(R.string.widget_name_sync)) {
-        if (!both && withNavette) NavetteActions(navette)
+        if (!both && withFolders) FolderSyncActions(folders)
         if (!both && withRelais) RelaisActions(relais)
     }
-    if (withNavette) {
-        if (both) SubHeader(CompanionApp.Navette.name) { NavetteActions(navette) }
-        NavetteSync(navette)
+    if (withFolders) {
+        if (both) SubHeader(stringResource(R.string.sync_name)) { FolderSyncActions(folders) }
+        FolderSyncList(folders)
     }
     if (withRelais) {
         if (both) SubHeader(CompanionApp.Relais.name) { RelaisActions(relais) }
@@ -206,32 +217,30 @@ private fun SyncContent() {
 }
 
 @Composable
-private fun NavetteActions(status: Answer<SyncStatus>?) {
-    val integrations: Integrations = koinInject()
+private fun FolderSyncActions(status: SyncStatus?) {
+    val folderSync: FolderSync = koinInject()
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val ready = (status as? Answer.Ready)?.value
     IconButton(
-        enabled = ready != null && !ready.busy && ready.online,
-        onClick = {
-            scope.launch {
-                // The system may not let Navette start its service from here; opened, it syncs too.
-                if (!integrations.syncNow()) context.tryStartActivity(integrations.open(CompanionApp.Navette))
-            }
-        },
+        enabled = status != null && status.account && status.folders.isNotEmpty() && !status.busy && status.online,
+        onClick = { folderSync.syncAll() },
     ) { Icon(painterResource(R.drawable.sync_24px), stringResource(R.string.sync_now)) }
-    OpenApp(CompanionApp.Navette)
+    IconButton(onClick = { context.tryStartActivity(FolderSyncScreens.intent(context)) }) {
+        Icon(painterResource(R.drawable.settings_24px), stringResource(R.string.sync_name))
+    }
 }
 
 @Composable
-private fun NavetteSync(status: Answer<SyncStatus>?) {
-    val integrations: Integrations = koinInject()
+private fun FolderSyncList(status: SyncStatus?) {
     val context = LocalContext.current
-    WhenReady(status, CompanionApp.Navette) { sync ->
-        Tile {
-            if (sync.folders.isEmpty()) Hint(stringResource(R.string.sync_no_folders))
-            for (folder in sync.folders) FolderRow(folder, sync.online) { context.tryStartActivity(integrations.openFolder(folder)) }
+    status ?: return
+    if (!status.account || status.folders.isEmpty()) {
+        Tile(onClick = { context.tryStartActivity(FolderSyncScreens.intent(context)) }) {
+            Hint(stringResource(if (!status.account) R.string.sync_account_missing else R.string.sync_no_folders))
         }
+        return
+    }
+    Tile {
+        for (folder in status.folders) FolderRow(folder, status.online) { context.tryStartActivity(FolderSyncScreens.intent(context, folder.name)) }
     }
 }
 
@@ -380,7 +389,7 @@ private fun FolderRow(folder: SyncFolder, online: Boolean, onClick: () -> Unit) 
                 )
             }
         }
-        if (folder.state == SyncFolder.State.Syncing && folder.total > 0) LinearProgressIndicator(
+        if (folder.state == PairStatus.State.Syncing && folder.total > 0) LinearProgressIndicator(
             progress = { folder.done.toFloat() / folder.total },
             modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
         )
@@ -389,13 +398,13 @@ private fun FolderRow(folder: SyncFolder, online: Boolean, onClick: () -> Unit) 
 
 @Composable
 private fun folderState(folder: SyncFolder, online: Boolean): String = when {
-    folder.state == SyncFolder.State.Paused -> stringResource(R.string.sync_paused)
-    folder.state == SyncFolder.State.Listing -> stringResource(R.string.sync_checking)
-    folder.state == SyncFolder.State.Syncing -> stringResource(R.string.sync_progress, folder.done, folder.total)
-    folder.state == SyncFolder.State.Stopped -> stringResource(R.string.sync_stopped)
-    folder.state == SyncFolder.State.Error -> folder.error
+    folder.state == PairStatus.State.Paused -> stringResource(R.string.sync_paused)
+    folder.state == PairStatus.State.Listing -> stringResource(R.string.sync_checking)
+    folder.state == PairStatus.State.Syncing -> stringResource(R.string.sync_progress, folder.done, folder.total)
+    folder.state == PairStatus.State.Stopped -> stringResource(R.string.sync_stopped)
+    folder.state == PairStatus.State.Error -> folder.error
     folder.conflicts > 0 -> pluralStringResource(R.plurals.sync_conflicts, folder.conflicts, folder.conflicts)
-    !online || folder.state == SyncFolder.State.Offline -> stringResource(R.string.sync_offline)
+    !online || folder.state == PairStatus.State.Offline -> stringResource(R.string.sync_offline)
     folder.lastSync == 0L -> stringResource(R.string.sync_up_to_date)
     System.currentTimeMillis() - folder.lastSync < DateUtils.MINUTE_IN_MILLIS -> stringResource(R.string.sync_just_now)
     else -> stringResource(R.string.sync_up_to_date_since, DateUtils.getRelativeTimeSpanString(folder.lastSync).toString())

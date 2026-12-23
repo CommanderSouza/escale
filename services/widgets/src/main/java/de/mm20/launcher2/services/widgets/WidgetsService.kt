@@ -76,12 +76,12 @@ class WidgetsService(
         )
     }
 
-    /** Widgets of the companion apps that are installed. */
+    /** Widgets of the companion apps that are installed; the sync widget always, for Escale's own folder sync. */
     private fun getCompanionWidgets(installed: Set<CompanionApp>) = CompanionWidget.Kind.entries.filter {
-        when (it) {
+        it == CompanionWidget.Kind.Sync || when (it) {
             CompanionWidget.Kind.Notes -> setOf(CompanionApp.Carnet)
             CompanionWidget.Kind.Month -> setOf(CompanionApp.Tirelire)
-            CompanionWidget.Kind.Sync -> setOf(CompanionApp.Navette, CompanionApp.Relais)
+            CompanionWidget.Kind.Sync -> setOf(CompanionApp.Relais)
             CompanionWidget.Kind.Photos -> setOf(CompanionApp.Gallery)
             CompanionWidget.Kind.Calls -> setOf(CompanionApp.Phone)
             CompanionWidget.Kind.Messages -> setOf(CompanionApp.Messages)

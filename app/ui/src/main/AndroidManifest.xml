@@ -148,6 +148,23 @@
             </intent-filter>
         </activity>
 
+        <!-- Upload to cloud: shared files go to a folder of the WebDAV account -->
+        <activity
+            android:name=".sync.CloudShareActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:icon="@drawable/cloud_upload_24px"
+            android:label="@string/upload_name"
+            android:taskAffinity="${applicationId}.upload"
+            android:theme="@style/DialogTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity>
+
         <!-- Codes: scanned, read from a shared picture, made from shared text, or scanned for another app -->
         <activity
             android:name=".scan.ScanActivity"

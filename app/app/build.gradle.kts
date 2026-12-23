@@ -152,6 +152,7 @@ dependencies {
     implementation(project(":features:scan"))
     implementation(project(":features:integrations"))
     implementation(project(":features:localsend"))
+    implementation(project(":features:sync"))
 
     // Uncomment this if you want annoying notifications in your debug builds
     //debugImplementation(libs.leakcanary)

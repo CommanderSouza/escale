@@ -25,6 +25,7 @@ import de.mm20.launcher2.ui.settings.shizuku.ShizukuSettingsRoute
 import de.mm20.launcher2.ui.settings.smartspacer.SmartspacerSettingsRoute
 import de.mm20.launcher2.ui.settings.tasks.TasksIntegrationSettingsRoute
 import de.mm20.launcher2.ui.settings.weather.WeatherIntegrationSettingsRoute
+import de.mm20.launcher2.ui.settings.sync.FolderSyncSettingsRoute
 import de.mm20.launcher2.ui.settings.webdav.WebDavSettingsRoute
 import de.mm20.launcher2.ui.settings.wikipedia.WikipediaSettingsRoute
 import kotlinx.serialization.Serializable
@@ -91,6 +92,13 @@ fun IntegrationsSettingsScreen() {
                     icon = R.drawable.cloud_24px,
                     onClick = {
                         backStack.add(WebDavSettingsRoute)
+                    }
+                )
+                Preference(
+                    title = stringResource(R.string.sync_name),
+                    icon = R.drawable.sync_24px,
+                    onClick = {
+                        backStack.add(FolderSyncSettingsRoute)
                     }
                 )
                 Preference(

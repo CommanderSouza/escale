@@ -24,12 +24,14 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import local.escale.integrations.Integrations
+import local.escale.sync.FolderSync
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 
 class ClockWidgetVM : ViewModel(), KoinComponent {
     private val settings: ClockWidgetSettings by inject()
     private val integrations: Integrations by inject()
+    private val folderSync: FolderSync by inject()
 
     private val partProviders = settings.parts.combine(settings.useSmartspacer) { p, s ->
         p to s
@@ -43,7 +45,7 @@ class ClockWidgetVM : ViewModel(), KoinComponent {
         if (parts.music) providers += MusicPartProvider()
         providers += BatteryPartProvider(parts.battery)
         if (parts.alarm) providers += AlarmPartProvider()
-        providers += SyncPartProvider(integrations)
+        providers += SyncPartProvider(integrations, folderSync)
         providers
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(), emptyList())
 
