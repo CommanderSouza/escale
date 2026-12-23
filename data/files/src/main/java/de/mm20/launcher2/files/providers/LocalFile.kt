@@ -198,9 +198,13 @@ internal data class LocalFile(
                 context.applicationContext.packageName + ".fileprovider", JavaIOFile(path)
             )
         }
+        // Write too, so that an editor can save the file it was opened with
         return Intent(Intent.ACTION_VIEW)
             .setDataAndType(uri, mimeType)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            .addFlags(
+                Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION or
+                    Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+            )
     }
 
     override fun launch(context: Context, options: Bundle?): Boolean {
