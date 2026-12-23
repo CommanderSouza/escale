@@ -38,6 +38,8 @@ Tirelire, Coffret, Gallery, Contacts, Phone, Messages and Courrier follow its pa
   Android's own calendar and contacts.
 - **Network shares built in.** Folders on a computer in your network (SMB) appear in the Files app
   and wherever an app opens or saves a file.
+- **Files on a WebDAV server in search.** One folder on Nextcloud, ownCloud, copyparty or any other
+  WebDAV server; a tap downloads and opens a file ([how](docs/user-guide/integrations/webdav.md)).
 - **Claude, or another assistant.** Holding the power button opens it, and the search bar can hand it
   what you typed ([how](docs/user-guide/integrations/assistant.md)).
 - **Codes, scanned and made.** QR codes and barcodes from the camera or a picture, with what to do
