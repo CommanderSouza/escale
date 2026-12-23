@@ -26,6 +26,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.supervisorScope
 import local.escale.integrations.Conversation
+import local.escale.integrations.Mail
 import local.escale.integrations.Integrations
 import local.escale.integrations.Note
 import local.escale.integrations.Photos
@@ -73,6 +74,7 @@ internal class SearchServiceImpl(
                         contacts = if (filters.contacts) it.contacts else null,
                         privateContacts = if (filters.contacts) it.privateContacts else null,
                         messages = if (filters.contacts) it.messages else null,
+                        mail = if (filters.contacts) it.mail else null,
                         calendars = if (filters.events) it.calendars else null,
                         files = if (filters.files) it.files else null,
                         notes = if (filters.files) it.notes else null,
@@ -186,6 +188,10 @@ internal class SearchServiceImpl(
                 launch {
                     val messages = if (query.trim().length < 2) emptyList() else integrations.searchMessages(query)
                     results.update { it.copy(messages = messages) }
+                }
+                launch {
+                    val mail = if (query.trim().length < 2) emptyList() else integrations.searchMail(query)
+                    results.update { it.copy(mail = mail) }
                 }
             }
             if (filters.events) {
@@ -357,6 +363,8 @@ data class SearchResults(
     val privateContacts: List<PrivateContact>? = null,
     /** Conversations and messages in Messages; they open there, and cannot be pinned or renamed. */
     val messages: List<Conversation>? = null,
+    /** Mail in Courrier, on the same terms. */
+    val mail: List<Mail>? = null,
     val calendars: List<CalendarEvent>? = null,
     val files: List<File>? = null,
     /** Notes in Carnet; they open there, and cannot be pinned or renamed. */

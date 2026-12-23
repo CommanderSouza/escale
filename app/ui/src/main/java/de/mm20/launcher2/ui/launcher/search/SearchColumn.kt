@@ -52,6 +52,7 @@ import de.mm20.launcher2.ui.launcher.search.favorites.SearchFavorites
 import de.mm20.launcher2.ui.launcher.search.favorites.SearchFavoritesVM
 import de.mm20.launcher2.ui.launcher.search.files.FileResults
 import de.mm20.launcher2.ui.launcher.search.filters.SearchFilters
+import de.mm20.launcher2.ui.launcher.search.mail.MailResults
 import de.mm20.launcher2.ui.launcher.search.messages.MessageResults
 import de.mm20.launcher2.ui.launcher.search.notes.NoteResults
 import de.mm20.launcher2.ui.launcher.search.photos.PhotoResults
@@ -103,6 +104,7 @@ fun SearchColumn(
     val contacts = viewModel.contactResults
     val privateContacts = viewModel.privateContactResults
     val messages = viewModel.messageResults
+    val mail = viewModel.mailResults
     val files = viewModel.fileResults
     val events = viewModel.calendarResults
     val unitConverter = viewModel.unitConverterResults
@@ -361,6 +363,11 @@ fun SearchColumn(
 
                     MessageResults(
                         messages = messages,
+                        reverse = reverse,
+                    )
+
+                    MailResults(
+                        mail = mail,
                         reverse = reverse,
                     )
 

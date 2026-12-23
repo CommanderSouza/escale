@@ -101,6 +101,15 @@ data class Conversation(
 /** The newest conversations, and how many there are with something [unread]. */
 data class Conversations(val recent: List<Conversation>, val unread: Int)
 
+/** A mail in Courrier; [id] opens it there, [color] is its account's. */
+data class Mail(
+    val id: String, val account: String, val color: Int, val sender: String, val subject: String, val preview: String,
+    val time: Long, val unread: Boolean,
+)
+
+/** Mail of the unified inbox, unread first, and how many in it are [unread]. */
+data class Mails(val recent: List<Mail>, val unread: Int)
+
 sealed interface CopyResult {
     data object Copied : CopyResult
 
@@ -119,7 +128,7 @@ data class SyncStatus(val online: Boolean, val folders: List<SyncFolder>) {
     val troubled get() = failed.firstOrNull() ?: folders.firstOrNull { it.conflicts > 0 }
 }
 
-/** Notes, the month, sync, the vault, photos, private contacts, calls and messages, from the apps in [CompanionApp]. */
+/** Notes, the month, sync, the vault, photos, private contacts, calls, messages and mail, from the apps in [CompanionApp]. */
 class Integrations(val companions: Companions) {
     /**
      * Follows [app]: asks again when it says something changed, when it is installed or removed, and
@@ -198,6 +207,15 @@ class Integrations(val companions: Companions) {
         return (answer(found, ::readConversations) as? Answer.Ready)?.value.orEmpty()
     }
 
+    fun recentMail(limit: Int): Flow<Answer<Mails>> =
+        follow(CompanionApp.Courrier, "recent", extras = Bundle().apply { putInt("limit", limit) }) { Mails(readMail(it), it.getInt("unread")) }
+
+    /** Mail whose senders, recipients, subject or preview hold every word, newest first. */
+    suspend fun searchMail(query: String, limit: Int = 5): List<Mail> {
+        val found = companions.ask(CompanionApp.Courrier, "search", query, Bundle().apply { putInt("limit", limit) })
+        return (answer(found, ::readMail) as? Answer.Ready)?.value.orEmpty()
+    }
+
     /** The budget of [month] (`YYYY-MM`), or of the current month. */
     fun month(month: String? = null): Flow<Answer<Month>> = follow(CompanionApp.Tirelire, "month", month, read = ::readMonth)
 
@@ -214,6 +232,8 @@ class Integrations(val companions: Companions) {
     fun openConversation(conversation: Conversation): Intent = companions.intent(CompanionApp.Messages, "local.messages.action.OPEN")
         .putExtra("id", conversation.id).putExtra("title", conversation.title).putExtra("message", conversation.message)
     fun newMessage(): Intent = companions.intent(CompanionApp.Messages, "local.messages.action.NEW")
+    fun openMail(mail: Mail): Intent = companions.intent(CompanionApp.Courrier, "local.courrier.action.OPEN").putExtra("id", mail.id)
+    fun newMail(): Intent = companions.intent(CompanionApp.Courrier, "local.courrier.action.COMPOSE")
 
     /** Calls [number] at once if [now], for which Escale needs the permission to call, or puts it on the dialpad. */
     fun call(number: String, now: Boolean): Intent = Intent(if (now) Intent.ACTION_CALL else Intent.ACTION_DIAL, Uri.fromParts("tel", number, null))
@@ -290,6 +310,19 @@ class Integrations(val companions: Companions) {
         val photos = b.getStringArray("photos")!!
         return b.getLongArray("ids")!!.mapIndexed { i, id ->
             Conversation(id, messages[i], titles[i], texts[i], times[i], unread[i], groups[i], photos[i].takeIf { it.isNotEmpty() }?.let(Uri::parse))
+        }
+    }
+
+    private fun readMail(b: Bundle): List<Mail> {
+        val accounts = b.getStringArray("accounts")!!
+        val colors = b.getIntArray("colors")!!
+        val senders = b.getStringArray("senders")!!
+        val subjects = b.getStringArray("subjects")!!
+        val previews = b.getStringArray("previews")!!
+        val times = b.getLongArray("times")!!
+        val unread = b.getBooleanArray("unreadFlags")!!
+        return b.getStringArray("ids")!!.mapIndexed { i, id ->
+            Mail(id, accounts[i], colors[i], senders[i], subjects[i], previews[i], times[i], unread[i])
         }
     }
 

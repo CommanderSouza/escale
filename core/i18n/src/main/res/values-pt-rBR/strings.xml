@@ -928,7 +928,7 @@
     <string name="preference_transliteration">Transliteração preferida</string>
     <string name="tag_icon_emoji">Emoji</string>
 
-    <!-- Companion apps: Carnet, Tirelire, Navette, Coffret, Gallery, Contacts, Phone and Messages -->
+    <!-- Companion apps: Carnet, Tirelire, Navette, Coffret, Gallery, Contacts, Phone, Messages and Courrier -->
     <string name="vault_copy_password">Copiar senha</string>
     <string name="vault_copy_user">Copiar nome de usuário</string>
     <string name="vault_copy_code">Copiar código único</string>
@@ -960,6 +960,15 @@
         <item quantity="one">%1$s · %2$d não lida</item>
         <item quantity="many">%1$s · %2$d não lidas</item>
         <item quantity="other">%1$s · %2$d não lidas</item>
+    </plurals>
+    <string name="widget_name_mail">E-mail</string>
+    <string name="mail_new">Novo e-mail</string>
+    <string name="mail_none">Nenhum e-mail ainda</string>
+    <string name="mail_no_subject">Sem assunto</string>
+    <plurals name="mail_unread">
+        <item quantity="one">%1$s · %2$d não lido</item>
+        <item quantity="many">%1$s · %2$d não lidos</item>
+        <item quantity="other">%1$s · %2$d não lidos</item>
     </plurals>
     <string name="contact_private">Contato privado</string>
     <string name="contact_call">Ligar para %1$s</string>

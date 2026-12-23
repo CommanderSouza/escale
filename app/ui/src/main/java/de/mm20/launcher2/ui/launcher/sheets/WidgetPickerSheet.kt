@@ -401,6 +401,7 @@ fun WidgetPickerSheet(
                                             CompanionWidget.Kind.Photos.type -> R.drawable.photo_library_24px
                                             CompanionWidget.Kind.Calls.type -> R.drawable.call_24px
                                             CompanionWidget.Kind.Messages.type -> R.drawable.sms_24px
+                                            CompanionWidget.Kind.Mail.type -> R.drawable.mail_24px
                                             else -> R.drawable.widgets_24px
                                         }
                                     ),

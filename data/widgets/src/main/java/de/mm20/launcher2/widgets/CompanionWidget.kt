@@ -17,7 +17,8 @@ data class CompanionWidget(
         Sync("escale-sync", R.string.widget_name_sync),
         Photos("escale-photos", R.string.widget_name_recent_photos),
         Calls("escale-calls", R.string.widget_name_calls),
-        Messages("escale-messages", R.string.widget_name_messages);
+        Messages("escale-messages", R.string.widget_name_messages),
+        Mail("escale-mail", R.string.widget_name_mail);
 
         companion object {
             fun of(type: String) = entries.firstOrNull { it.type == type }

@@ -1130,7 +1130,7 @@
     <string name="hold_to_close">Hold to close</string>
     <string name="release_to_close">Release to close</string>
 
-    <!-- Companion apps: Carnet, Tirelire, Navette, Coffret, Gallery, Contacts, Phone and Messages -->
+    <!-- Companion apps: Carnet, Tirelire, Navette, Coffret, Gallery, Contacts, Phone, Messages and Courrier -->
     <string name="vault_copy_password">Copy password</string>
     <string name="vault_copy_user">Copy user name</string>
     <string name="vault_copy_code">Copy one-time code</string>
@@ -1158,6 +1158,14 @@
     <string name="messages_none">No messages yet</string>
     <string name="messages_attachment">Attachment</string>
     <plurals name="messages_unread">
+        <item quantity="one">%1$s · %2$d unread</item>
+        <item quantity="other">%1$s · %2$d unread</item>
+    </plurals>
+    <string name="widget_name_mail">Mail</string>
+    <string name="mail_new">New mail</string>
+    <string name="mail_none">No mail yet</string>
+    <string name="mail_no_subject">No subject</string>
+    <plurals name="mail_unread">
         <item quantity="one">%1$s · %2$d unread</item>
         <item quantity="other">%1$s · %2$d unread</item>
     </plurals>
