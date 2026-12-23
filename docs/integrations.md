@@ -1,7 +1,7 @@
 # Integrations
 
 How Escale shows notes from Carnet, the month from Tirelire, sync from Navette, photos from Gallery, private
-contacts from Contacts, calls from Phone and messages from Messages, and copies from the vault in Coffret.
+contacts from Contacts, calls from Phone, messages from Messages and mail from Courrier, and copies from the vault in Coffret.
 
 ## Trust
 
@@ -33,6 +33,8 @@ opened first (no storage access, no account).
 | Phone | `recent` | `limit` | `numbers` (empty when hidden), `names`, `times` (ms), `types` (Android's `CallLog.Calls` numbers) and `counts` (calls in a row with one number), newest first; and `favoriteNames`, `favoriteNumbers`, `favoritePhotos` (Android's contact pictures, or empty) |
 | Messages | `recent` | `limit` | `ids`, `titles`, `texts` (empty for an attachment alone), `times` (ms), `unreadCounts`, `groups` (true for one), `photos` (Android's contact pictures, or empty) and `messages` (always -1), newest first; and `unread`, the number of conversations with something unread |
 | Messages | `search` | the words; `limit` | the same without `unread`: conversations by name or number first, then messages by what they say, with their id in `messages` |
+| Courrier | `recent` | `limit` | `ids` (K-9's message references), `accounts` (names), `colors` (the account's, ARGB), `senders`, `subjects`, `previews`, `times` (ms) and `unreadFlags`, from the unified inbox, unread first and then newest; and `unread`, the unread count there |
+| Courrier | `search` | the words; `limit` | the same without `unread`: mail in every folder whose senders, recipients, subject or preview hold every word, newest first |
 | Navette | `status` | | `online`, and per folder `names`, `states`, `errors`, `lastSync` (ms), `done`, `total`, `conflicts` |
 | Navette | `sync` | | `started`: false when Navette has to be opened |
 
@@ -49,11 +51,13 @@ permission when "call on tap" is on.
 Messages shares what its own list shows: nothing archived, blocked or in the recycle bin. It is not `ready` until it is the
 default SMS app, nor while the whole app has a lock.
 
+Courrier is not `ready` until it has an account. It searches only what it has downloaded, not the server.
+
 An app says its data changed with `notifyChange` on `content://<package>.escale`; Escale asks again. New photos are seen
 in Android's own media store, as Gallery need not be running then.
 
 ## Screens
 
 Explicit intents to `<package>.MainActivity`: `local.carnet.action.OPEN` (extra `path`),
-`local.carnet.action.CAPTURE`, `local.coffret.action.OPEN` (extra `id`), `local.gallery.action.OPEN` (extra `path`, a file or a folder), `local.contacts.action.OPEN` (extra `id`), `local.messages.action.OPEN` (extras `id` and `message`, longs, and `title`), `local.messages.action.NEW`, `local.tirelire.action.ADD`, `local.tirelire.action.MONTH`,
+`local.carnet.action.CAPTURE`, `local.coffret.action.OPEN` (extra `id`), `local.gallery.action.OPEN` (extra `path`, a file or a folder), `local.contacts.action.OPEN` (extra `id`), `local.messages.action.OPEN` (extras `id` and `message`, longs, and `title`), `local.messages.action.NEW`, `local.courrier.action.OPEN` (extra `id`, a message reference), `local.courrier.action.COMPOSE`, `local.tirelire.action.ADD`, `local.tirelire.action.MONTH`,
 `local.navette.action.PAIR` (extra `name`).
