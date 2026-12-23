@@ -48,7 +48,7 @@ import org.koin.compose.koinInject
 @Serializable
 data object ShizukuSettingsRoute : NavKey
 
-private const val HELP = "https://git.disroot.org/souzaricardo/escale/src/branch/main/docs/user-guide/integrations/shizuku.md"
+private const val HELP = "https://github.com/CommanderSouza/escale/blob/main/docs/user-guide/integrations/shizuku.md"
 private const val WEBSITE = "https://shizuku.rikka.app/"
 
 /** Something Escale can be allowed to do, and how the helper allows it. */

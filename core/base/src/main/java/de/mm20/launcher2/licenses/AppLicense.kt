@@ -11,7 +11,7 @@ object AppLicense {
             copyrightNote = "Copyright (C) 2026 Ricardo Souza\nBased on Kvaesitso, copyright (C) 2021–2026 MM2-0 and the Kvaesitso contributors",
             licenseName = R.string.gpl3_name,
             licenseText = R.raw.license_gpl_3,
-            url = "https://git.disroot.org/souzaricardo/escale"
+            url = "https://github.com/CommanderSouza/escale"
         )
     }
 }

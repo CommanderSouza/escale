@@ -40,7 +40,7 @@ fun FeedSettingsScreen() {
 
     PreferenceScreen(
         title = stringResource(R.string.preference_feed_integration),
-        helpUrl = "https://git.disroot.org/souzaricardo/escale/src/branch/main/docs/user-guide/integrations/feed.md",
+        helpUrl = "https://github.com/CommanderSouza/escale/blob/main/docs/user-guide/integrations/feed.md",
     ) {
         item {
             PreferenceCategory {

@@ -62,7 +62,7 @@ fun WeatherIntegrationSettingsScreen() {
 
     PreferenceScreen(
         title = stringResource(R.string.preference_screen_weatherwidget),
-        helpUrl = "https://git.disroot.org/souzaricardo/escale/src/branch/main/docs/user-guide/integrations/weather.md"
+        helpUrl = "https://github.com/CommanderSouza/escale/blob/main/docs/user-guide/integrations/weather.md"
     ) {
         item {
             PreferenceCategory {

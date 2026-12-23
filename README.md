@@ -2,14 +2,14 @@
 
 Escale is a search-first Android launcher. It is a fork of
 [Kvaesitso](https://github.com/MM2-0/Kvaesitso), made into the hub of a small family of
-apps: [Carnet](https://git.disroot.org/souzaricardo/carnet-android) (notes),
-[Tirelire](https://git.disroot.org/souzaricardo/tirelire-android) (budget),
-[Coffret](https://git.disroot.org/souzaricardo/coffret-android) (passwords),
-[Gallery](https://git.disroot.org/souzaricardo/gallery-android) (photos and videos),
-[Contacts](https://git.disroot.org/souzaricardo/contacts-android),
-[Phone](https://git.disroot.org/souzaricardo/phone-android),
-[Messages](https://git.disroot.org/souzaricardo/messages-android) and
-[Navette](https://git.disroot.org/souzaricardo/navette-android) (WebDAV sync). It also builds
+apps: [Carnet](https://github.com/CommanderSouza/carnet-android) (notes),
+[Tirelire](https://github.com/CommanderSouza/tirelire-android) (budget),
+[Coffret](https://github.com/CommanderSouza/coffret-android) (passwords),
+[Gallery](https://github.com/CommanderSouza/gallery-android) (photos and videos),
+[Contacts](https://github.com/CommanderSouza/contacts-android),
+[Phone](https://github.com/CommanderSouza/phone-android),
+[Messages](https://github.com/CommanderSouza/messages-android) and
+[Navette](https://github.com/CommanderSouza/navette-android) (WebDAV sync). It also builds
 in the things those apps leave to others: a news feed, calendar and contact sync, and LocalSend.
 
 <img src="docs/screenshot.png" alt="Escale: the home screen, and a search with a note and photos" width="620">

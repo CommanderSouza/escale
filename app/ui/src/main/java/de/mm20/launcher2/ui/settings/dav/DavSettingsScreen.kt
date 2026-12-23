@@ -57,7 +57,7 @@ data class DavAccountRoute(val id: String) : NavKey
 @Serializable
 data class CalendarSubscriptionRoute(val id: String) : NavKey
 
-private const val HELP = "https://git.disroot.org/souzaricardo/escale/src/branch/main/docs/user-guide/integrations/calendars-contacts.md"
+private const val HELP = "https://github.com/CommanderSouza/escale/blob/main/docs/user-guide/integrations/calendars-contacts.md"
 
 /** The accounts, the subscriptions and when they sync. */
 @Composable

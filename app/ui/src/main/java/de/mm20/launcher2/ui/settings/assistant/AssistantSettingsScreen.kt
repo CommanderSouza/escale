@@ -40,7 +40,7 @@ import org.koin.compose.koinInject
 @Serializable
 data object AssistantSettingsRoute : NavKey
 
-private const val HELP = "https://git.disroot.org/souzaricardo/escale/src/branch/main/docs/user-guide/integrations/assistant.md"
+private const val HELP = "https://github.com/CommanderSouza/escale/blob/main/docs/user-guide/integrations/assistant.md"
 
 @Composable
 fun AssistantSettingsScreen() {

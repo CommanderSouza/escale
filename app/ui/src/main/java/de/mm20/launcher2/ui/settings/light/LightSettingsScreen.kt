@@ -74,7 +74,7 @@ data object LightSettingsRoute : NavKey
 @Serializable
 data object LightAppsRoute : NavKey
 
-private const val HELP = "https://git.disroot.org/souzaricardo/escale/src/branch/main/docs/user-guide/integrations/notification-light.md"
+private const val HELP = "https://github.com/CommanderSouza/escale/blob/main/docs/user-guide/integrations/notification-light.md"
 
 @RequiresApi(31)
 @Composable

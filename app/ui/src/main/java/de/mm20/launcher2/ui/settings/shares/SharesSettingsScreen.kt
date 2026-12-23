@@ -37,7 +37,7 @@ data object SharesSettingsRoute : NavKey
 @Serializable
 data class ShareRoute(val id: String) : NavKey
 
-private const val HELP = "https://git.disroot.org/souzaricardo/escale/src/branch/main/docs/user-guide/integrations/network-shares.md"
+private const val HELP = "https://github.com/CommanderSouza/escale/blob/main/docs/user-guide/integrations/network-shares.md"
 
 @Composable
 fun SharesSettingsScreen() {

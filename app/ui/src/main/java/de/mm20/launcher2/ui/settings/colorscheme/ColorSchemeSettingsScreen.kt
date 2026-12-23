@@ -134,7 +134,7 @@ fun ColorSchemeSettingsScreen(themeId: UUID) {
                 }
             )
         },
-        helpUrl = "https://git.disroot.org/souzaricardo/escale/src/branch/main/docs/user-guide/customization/color-schemes.md",
+        helpUrl = "https://github.com/CommanderSouza/escale/blob/main/docs/user-guide/customization/color-schemes.md",
     ) {
         if (theme == null || previewColorScheme == null) return@PreferenceScreen
         val selectedColorScheme =

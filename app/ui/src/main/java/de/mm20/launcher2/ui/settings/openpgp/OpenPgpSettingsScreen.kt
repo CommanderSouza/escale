@@ -48,7 +48,7 @@ data object OpenPgpSettingsRoute : NavKey
 @Serializable
 data class OpenPgpKeyRoute(val fingerprint: String) : NavKey
 
-private const val HELP = "https://git.disroot.org/souzaricardo/escale/src/branch/main/docs/user-guide/integrations/openpgp.md"
+private const val HELP = "https://github.com/CommanderSouza/escale/blob/main/docs/user-guide/integrations/openpgp.md"
 
 @Composable
 fun OpenPgpSettingsScreen() {

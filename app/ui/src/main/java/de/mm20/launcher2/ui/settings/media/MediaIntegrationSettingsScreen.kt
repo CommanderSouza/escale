@@ -62,7 +62,7 @@ fun MediaIntegrationSettingsScreen() {
 
     PreferenceScreen(
         stringResource(R.string.preference_media_integration),
-        helpUrl = "https://git.disroot.org/souzaricardo/escale/src/branch/main/docs/user-guide/integrations/mediacontrol.md",
+        helpUrl = "https://github.com/CommanderSouza/escale/blob/main/docs/user-guide/integrations/mediacontrol.md",
         verticalArrangement = Arrangement.spacedBy(2.dp)
     ) {
         if (loading) {

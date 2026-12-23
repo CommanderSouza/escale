@@ -540,7 +540,7 @@ fun CustomizeWebSearch(viewModel: EditSearchActionSheetVM) {
                                             .build()
                                             .launchUrl(
                                                 context,
-                                                Uri.parse("https://git.disroot.org/souzaricardo/escale/src/branch/main/docs/user-guide/search/quickactions.md#web-search")
+                                                Uri.parse("https://github.com/CommanderSouza/escale/blob/main/docs/user-guide/search/quickactions.md#web-search")
                                             )
                                     },
                                 color = MaterialTheme.colorScheme.secondary,

@@ -1006,7 +1006,7 @@ fun ColumnScope.ConfigureCalendarWidget(
                     )
                     .build().launchUrl(
                         context,
-                        Uri.parse("https://git.disroot.org/souzaricardo/escale/src/branch/main/docs/user-guide/widgets/calendar-widget.md#my-calendars-dont-show-up")
+                        Uri.parse("https://github.com/CommanderSouza/escale/blob/main/docs/user-guide/widgets/calendar-widget.md#my-calendars-dont-show-up")
                     )
             }) {
             Icon(

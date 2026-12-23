@@ -32,8 +32,8 @@ class CrashReportScreenVM : ViewModel() {
         val deviceInfo = getDeviceInformation(context)
         val url = Uri.Builder()
             .scheme("https")
-            .authority("git.disroot.org")
-            .path("souzaricardo/escale/issues/new")
+            .authority("github.com")
+            .path("CommanderSouza/escale/issues/new")
             .appendQueryParameter("title", title)
             .appendQueryParameter(
                 "body",

@@ -45,7 +45,7 @@ fun TagsSettingsScreen() {
 
     PreferenceScreen(
         title = stringResource(R.string.preference_screen_tags),
-        helpUrl = "https://git.disroot.org/souzaricardo/escale/src/branch/main/docs/user-guide/concepts/tags.md"
+        helpUrl = "https://github.com/CommanderSouza/escale/blob/main/docs/user-guide/concepts/tags.md"
     ) {
         item {
             PreferenceCategory {

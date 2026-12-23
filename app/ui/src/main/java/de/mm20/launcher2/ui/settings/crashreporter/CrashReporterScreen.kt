@@ -36,7 +36,7 @@ fun CrashReporterScreen() {
     val showCrashes by viewModel.showCrashes
     PreferenceScreen(
         title = stringResource(R.string.preference_crash_reporter),
-        helpUrl = "https://git.disroot.org/souzaricardo/escale/src/branch/main/docs/user-guide/troubleshooting/crashreporter.md"
+        helpUrl = "https://github.com/CommanderSouza/escale/blob/main/docs/user-guide/troubleshooting/crashreporter.md"
     ) {
         reports?.let {
             item {

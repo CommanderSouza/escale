@@ -120,7 +120,7 @@ fun RowScope.SearchBarMenu(
                             .build()
                             .launchUrl(
                                 context,
-                                Uri.parse("https://git.disroot.org/souzaricardo/escale/src/branch/main/docs/user-guide")
+                                Uri.parse("https://github.com/CommanderSouza/escale/blob/main/docs/user-guide")
                             )
                         showOverflowMenu = false
                     },

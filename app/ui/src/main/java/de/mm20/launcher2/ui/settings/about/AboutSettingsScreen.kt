@@ -84,10 +84,10 @@ fun AboutSettingsScreen() {
                 Preference(
                     icon = R.drawable.code_24px,
                     title = "Disroot",
-                    summary = "git.disroot.org/souzaricardo/escale",
+                    summary = "github.com/CommanderSouza/escale",
                     onClick = {
                         context.startActivity(Intent(Intent.ACTION_VIEW).apply {
-                            data = "https://git.disroot.org/souzaricardo/escale".toUri()
+                            data = "https://github.com/CommanderSouza/escale".toUri()
                         })
                     }
                 )
