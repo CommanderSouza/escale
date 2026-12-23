@@ -69,6 +69,11 @@ object FolderSyncScreens {
     const val ROUTE = "settings/integrations/sync"
     const val ROUTE_PAIR = "settings/integrations/sync/pair"
 
+    const val ROUTE_ACTIVITY = "settings/integrations/sync/activity"
+
+    /** The activity of every folder. */
+    fun activity(context: Context): Intent = intent(context).putExtra(EXTRA_ROUTE, ROUTE_ACTIVITY)
+
     fun intent(context: Context, pair: String? = null): Intent =
         Intent().setClassName(context.packageName, "de.mm20.launcher2.ui.settings.SettingsActivity")
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)

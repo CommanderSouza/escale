@@ -504,6 +504,7 @@ class SettingsActivity : BaseActivity() {
             ROUTE_MEDIA_INTEGRATION -> MediaIntegrationSettingsRoute
             ROUTE_LOCALSEND -> LocalSendSettingsRoute
             ROUTE_FOLDER_SYNC -> FolderSyncSettingsRoute
+            ROUTE_SYNC_ACTIVITY -> SyncJournalRoute()
             ROUTE_SYNC_PAIR -> SyncPairRoute(intent.getStringExtra(EXTRA_KEY).orEmpty())
             ROUTE_OPENPGP -> OpenPgpSettingsRoute
             ROUTE_OPENPGP_KEY -> OpenPgpKeyRoute(intent.getStringExtra(EXTRA_KEY).orEmpty())
@@ -531,6 +532,7 @@ class SettingsActivity : BaseActivity() {
         const val ROUTE_LOCALSEND = "settings/integrations/localsend"
         const val ROUTE_FOLDER_SYNC = FolderSyncScreens.ROUTE
         const val ROUTE_SYNC_PAIR = FolderSyncScreens.ROUTE_PAIR
+        const val ROUTE_SYNC_ACTIVITY = FolderSyncScreens.ROUTE_ACTIVITY
         const val ROUTE_SEARCH_ACTIONS = "settings/search/searchactions"
         const val ROUTE_HIDDEN_ITEMS = "settings/search/hiddenitems"
         const val ROUTE_CRASH_REPORT = "settings/debug/crashreport"

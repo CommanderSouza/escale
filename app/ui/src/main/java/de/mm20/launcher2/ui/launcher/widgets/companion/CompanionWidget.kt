@@ -51,6 +51,7 @@ import de.mm20.launcher2.ui.launcher.search.mail.MailRow
 import de.mm20.launcher2.ui.launcher.search.messages.MessageRow
 import de.mm20.launcher2.ui.launcher.search.notes.NoteRow
 import de.mm20.launcher2.ui.launcher.search.photos.PhotoTile
+import de.mm20.launcher2.ui.settings.sync.logLook
 import de.mm20.launcher2.ui.theme.transparency.transparency
 import de.mm20.launcher2.widgets.CompanionWidget
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -66,6 +67,7 @@ import local.escale.integrations.RelaisFolder
 import local.escale.integrations.RelaisStatus
 import local.escale.sync.FolderSync
 import local.escale.sync.FolderSyncScreens
+import local.escale.sync.LogEntry
 import local.escale.sync.PairStatus
 import local.escale.sync.SyncFolder
 import local.escale.sync.SyncStatus
@@ -241,6 +243,36 @@ private fun FolderSyncList(status: SyncStatus?) {
     }
     Tile {
         for (folder in status.folders) FolderRow(folder, status.online) { context.tryStartActivity(FolderSyncScreens.intent(context, folder.name)) }
+    }
+    val folderSync: FolderSync = koinInject()
+    val recent by remember { folderSync.journal.recentFiles(3) }.collectAsStateWithLifecycle(emptyList())
+    if (recent.isNotEmpty()) Tile(onClick = { context.tryStartActivity(FolderSyncScreens.activity(context)) }) {
+        for (entry in recent) SyncedFileRow(entry)
+    }
+}
+
+/** A file that was synced lately; the tile around it opens the whole activity. */
+@Composable
+private fun SyncedFileRow(entry: LogEntry) {
+    val (icon, verb) = logLook(entry)
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Icon(painterResource(icon), contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+        Column(Modifier.weight(1f)) {
+            Text(entry.path.substringAfterLast('/'), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                stringResource(verb),
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1, overflow = TextOverflow.Ellipsis,
+            )
+        }
+        Text(
+            DateUtils.getRelativeTimeSpanString(entry.time, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS, DateUtils.FORMAT_ABBREV_ALL).toString(),
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1,
+        )
     }
 }
 

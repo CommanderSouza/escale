@@ -528,19 +528,22 @@ fun SyncJournalScreen(pair: String) {
     }
 }
 
+/** The icon of a log entry, and what happened to its file. */
+internal fun logLook(entry: LogEntry): Pair<Int, Int> = when (entry.kind) {
+    Event.Kind.Download -> R.drawable.cloud_download_24px to if (entry.created) R.string.sync_log_new_here else R.string.sync_log_updated_here
+    Event.Kind.Upload -> R.drawable.cloud_upload_24px to if (entry.created) R.string.sync_log_new_there else R.string.sync_log_updated_there
+    Event.Kind.DeletedHere -> R.drawable.delete_24px to R.string.sync_log_deleted_here
+    Event.Kind.DeletedThere -> R.drawable.delete_24px to R.string.sync_log_deleted_there
+    Event.Kind.Merged -> R.drawable.merge_24px to R.string.sync_log_merged
+    Event.Kind.Conflict -> R.drawable.file_copy_24px to R.string.sync_log_conflict
+    Event.Kind.Error -> R.drawable.error_24px to R.string.sync_log_error
+    Event.Kind.Info -> R.drawable.info_24px to R.string.sync_log_info
+}
+
 @Composable
 private fun LogRow(entry: LogEntry, showPair: Boolean) {
     val context = LocalContext.current
-    val (icon, verb) = when (entry.kind) {
-        Event.Kind.Download -> R.drawable.cloud_download_24px to if (entry.created) R.string.sync_log_new_here else R.string.sync_log_updated_here
-        Event.Kind.Upload -> R.drawable.cloud_upload_24px to if (entry.created) R.string.sync_log_new_there else R.string.sync_log_updated_there
-        Event.Kind.DeletedHere -> R.drawable.delete_24px to R.string.sync_log_deleted_here
-        Event.Kind.DeletedThere -> R.drawable.delete_24px to R.string.sync_log_deleted_there
-        Event.Kind.Merged -> R.drawable.merge_24px to R.string.sync_log_merged
-        Event.Kind.Conflict -> R.drawable.file_copy_24px to R.string.sync_log_conflict
-        Event.Kind.Error -> R.drawable.error_24px to R.string.sync_log_error
-        Event.Kind.Info -> R.drawable.info_24px to R.string.sync_log_info
-    }
+    val (icon, verb) = logLook(entry)
     val what = when {
         entry.kind == Event.Kind.Error || entry.kind == Event.Kind.Info -> entry.detail.ifEmpty { stringResource(verb) }
         else -> stringResource(verb)

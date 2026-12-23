@@ -37,7 +37,8 @@ syncing**. You can also set:
 - A folder that fails for half an hour gets a notification too.
 
 A folder's page has **Sync now**, **Pause** and its activity, file by file. The sync widget and the
-line under the clock show the same state; a tap opens the folder's page.
+line under the clock show the same state; a tap opens the folder's page. Below the folders, the
+widget lists the last three files that were synced; a tap there opens the whole activity.
 
 ## Upload to cloud
 
