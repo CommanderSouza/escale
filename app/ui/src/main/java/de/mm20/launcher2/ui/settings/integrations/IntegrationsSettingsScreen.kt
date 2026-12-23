@@ -61,6 +61,13 @@ fun IntegrationsSettingsScreen() {
                         backStack.add(FeedSettingsRoute)
                     }
                 )
+                Preference(
+                    title = stringResource(R.string.preference_search_wikipedia),
+                    icon = R.drawable.wikipedia,
+                    onClick = {
+                        backStack.add(WikipediaSettingsRoute)
+                    }
+                )
             }
         }
         item {
@@ -77,6 +84,13 @@ fun IntegrationsSettingsScreen() {
                     icon = R.drawable.lan_24px,
                     onClick = {
                         backStack.add(SharesSettingsRoute)
+                    }
+                )
+                Preference(
+                    title = stringResource(R.string.webdav_name),
+                    icon = R.drawable.cloud_24px,
+                    onClick = {
+                        backStack.add(WebDavSettingsRoute)
                     }
                 )
                 Preference(
@@ -119,24 +133,6 @@ fun IntegrationsSettingsScreen() {
                     icon = R.drawable.security_24px,
                     onClick = {
                         backStack.add(ShizukuSettingsRoute)
-                    }
-                )
-            }
-        }
-        item {
-            PreferenceCategory {
-                Preference(
-                    title = stringResource(R.string.webdav_name),
-                    icon = R.drawable.cloud_24px,
-                    onClick = {
-                        backStack.add(WebDavSettingsRoute)
-                    }
-                )
-                Preference(
-                    title = stringResource(R.string.preference_search_wikipedia),
-                    icon = R.drawable.wikipedia,
-                    onClick = {
-                        backStack.add(WikipediaSettingsRoute)
                     }
                 )
             }
