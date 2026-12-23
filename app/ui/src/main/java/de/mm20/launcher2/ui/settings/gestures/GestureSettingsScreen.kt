@@ -77,7 +77,7 @@ fun GestureSettingsScreen() {
             PreferenceCategory {
                 val swipeDown by viewModel.swipeDown.collectAsStateWithLifecycle(null)
                 GuardedPreference(
-                    locked = hasPermission == false && requiresAccessibilityService(swipeDown) && !(shizuku && swipeDown is GestureAction.ScreenLock),
+                    locked = hasPermission == false && requiresAccessibilityService(swipeDown) && !(shizuku && shizukuCan(swipeDown)),
                     description = stringResource(R.string.missing_permission_accessibility_gesture_settings),
                     onUnlock = { viewModel.requestPermission(context as AppCompatActivity) },
                 ) {
@@ -94,7 +94,7 @@ fun GestureSettingsScreen() {
 
                 val swipeLeft by viewModel.swipeLeft.collectAsStateWithLifecycle(null)
                 GuardedPreference(
-                    locked = hasPermission == false && requiresAccessibilityService(swipeLeft) && !(shizuku && swipeLeft is GestureAction.ScreenLock),
+                    locked = hasPermission == false && requiresAccessibilityService(swipeLeft) && !(shizuku && shizukuCan(swipeLeft)),
                     description = stringResource(R.string.missing_permission_accessibility_gesture_settings),
                     onUnlock = { viewModel.requestPermission(context as AppCompatActivity) },
                 ) {
@@ -111,7 +111,7 @@ fun GestureSettingsScreen() {
 
                 val swipeRight by viewModel.swipeRight.collectAsStateWithLifecycle(null)
                 GuardedPreference(
-                    locked = hasPermission == false && requiresAccessibilityService(swipeRight) && !(shizuku && swipeRight is GestureAction.ScreenLock),
+                    locked = hasPermission == false && requiresAccessibilityService(swipeRight) && !(shizuku && shizukuCan(swipeRight)),
                     description = stringResource(R.string.missing_permission_accessibility_gesture_settings),
                     onUnlock = { viewModel.requestPermission(context as AppCompatActivity) },
                 ) {
@@ -128,7 +128,7 @@ fun GestureSettingsScreen() {
 
                 val swipeUp by viewModel.swipeUp.collectAsStateWithLifecycle(null)
                 GuardedPreference(
-                    locked = hasPermission == false && requiresAccessibilityService(swipeUp) && !(shizuku && swipeUp is GestureAction.ScreenLock),
+                    locked = hasPermission == false && requiresAccessibilityService(swipeUp) && !(shizuku && shizukuCan(swipeUp)),
                     description = stringResource(R.string.missing_permission_accessibility_gesture_settings),
                     onUnlock = { viewModel.requestPermission(context as AppCompatActivity) },
                 ) {
@@ -145,7 +145,7 @@ fun GestureSettingsScreen() {
 
                 val doubleTap by viewModel.doubleTap.collectAsStateWithLifecycle(null)
                 GuardedPreference(
-                    locked = hasPermission == false && requiresAccessibilityService(doubleTap) && !(shizuku && doubleTap is GestureAction.ScreenLock),
+                    locked = hasPermission == false && requiresAccessibilityService(doubleTap) && !(shizuku && shizukuCan(doubleTap)),
                     description = stringResource(R.string.missing_permission_accessibility_gesture_settings),
                     onUnlock = { viewModel.requestPermission(context as AppCompatActivity) },
                 ) {
@@ -162,7 +162,7 @@ fun GestureSettingsScreen() {
 
                 val longPress by viewModel.longPress.collectAsStateWithLifecycle(null)
                 GuardedPreference(
-                    locked = hasPermission == false && requiresAccessibilityService(longPress) && !(shizuku && longPress is GestureAction.ScreenLock),
+                    locked = hasPermission == false && requiresAccessibilityService(longPress) && !(shizuku && shizukuCan(longPress)),
                     description = stringResource(R.string.missing_permission_accessibility_gesture_settings),
                     onUnlock = { viewModel.requestPermission(context as AppCompatActivity) },
                 ) {
@@ -178,7 +178,7 @@ fun GestureSettingsScreen() {
                 }
                 val homeButton by viewModel.homeButton.collectAsStateWithLifecycle(null)
                 GuardedPreference(
-                    locked = hasPermission == false && requiresAccessibilityService(homeButton) && !(shizuku && homeButton is GestureAction.ScreenLock),
+                    locked = hasPermission == false && requiresAccessibilityService(homeButton) && !(shizuku && shizukuCan(homeButton)),
                     description = stringResource(R.string.missing_permission_accessibility_gesture_settings),
                     onUnlock = { viewModel.requestPermission(context as AppCompatActivity) },
                 ) {
@@ -293,3 +293,6 @@ fun requiresAccessibilityService(action: GestureAction?): Boolean {
 //    }
 //
 //}
+
+/** What Escale does through Shizuku when the accessibility service is off. */
+private fun shizukuCan(action: GestureAction?) = action is GestureAction.ScreenLock || action is GestureAction.Recents

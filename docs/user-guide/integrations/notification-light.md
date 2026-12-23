@@ -11,6 +11,7 @@ Turn it on, then follow the notes at the top of the page until none is left:
 
 - **Notification access**, to know when something arrives.
 - **Escale's accessibility service**, as only such a service may draw on the always-on display.
+  Banking apps, such as Nubank, refuse to open while any accessibility service is on.
 - **The always-on display** itself, in Android's settings.
 - **No battery limits**, or Android may stop the light while the phone sleeps.
 

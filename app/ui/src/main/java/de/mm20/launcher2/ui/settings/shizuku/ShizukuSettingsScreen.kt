@@ -28,7 +28,6 @@ import androidx.core.net.toUri
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavKey
-import de.mm20.launcher2.globalactions.LauncherAccessibilityService
 import de.mm20.launcher2.ktx.isAtLeastApiLevel
 import de.mm20.launcher2.ktx.tryStartActivity
 import de.mm20.launcher2.notifications.NotificationService
@@ -173,7 +172,6 @@ private fun rights(context: Context): List<Right> {
     }
 
     val listener = ComponentName(context, NotificationService::class.java)
-    val accessibility = ComponentName(context, LauncherAccessibilityService::class.java)
     return listOfNotNull(
         asked(R.string.shizuku_calendar, R.drawable.event_24px, Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR),
         asked(R.string.shizuku_contacts, R.drawable.person_24px, Manifest.permission.READ_CONTACTS, Manifest.permission.WRITE_CONTACTS),
@@ -185,8 +183,6 @@ private fun rights(context: Context): List<Right> {
             has = { Environment.isExternalStorageManager() }, give = { allow("MANAGE_EXTERNAL_STORAGE") }) else null,
         Right(R.string.shizuku_listener, R.drawable.notifications_24px,
             has = { it.lists("enabled_notification_listeners", listener) }, give = { listenToNotifications(listener.flattenToString()) }),
-        Right(R.string.shizuku_accessibility, R.drawable.lock_24px,
-            has = { it.lists(Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, accessibility) }, give = { turnOnAccessibility(accessibility.flattenToString()) }),
     )
 }
 

@@ -1418,7 +1418,6 @@
     <string name="shizuku_network">Local network</string>
     <string name="shizuku_files">All files</string>
     <string name="shizuku_listener">Read notifications</string>
-    <string name="shizuku_accessibility">Accessibility service</string>
     <string name="shizuku_freeze">Freeze</string>
     <string name="shizuku_frozen">Frozen apps</string>
     <string name="shizuku_frozen_none">None</string>

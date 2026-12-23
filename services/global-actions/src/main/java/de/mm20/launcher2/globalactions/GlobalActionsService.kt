@@ -3,11 +3,11 @@ package de.mm20.launcher2.globalactions
 import android.accessibilityservice.AccessibilityService
 import android.content.Context
 import local.escale.shizuku.ShizukuAccess
-import local.escale.shizuku.ShizukuState
 
 class GlobalActionsService(private val context: Context, private val shizuku: ShizukuAccess) {
-    /** Whether the accessibility service or Shizuku can lock the screen. */
-    val canLockScreen get() = LauncherAccessibilityService.getInstance() != null || shizuku.state.value == ShizukuState.Ready
+    /** Shizuku first, so that the accessibility service, which banking apps refuse to run beside, can stay off. */
+    val canLockScreen get() = shizuku.isReady || LauncherAccessibilityService.getInstance() != null
+    val canOpenRecents get() = canLockScreen
 
     fun openNotificationDrawer() {
         try {
@@ -18,8 +18,8 @@ class GlobalActionsService(private val context: Context, private val shizuku: Sh
     }
 
     fun lockScreen() {
-        LauncherAccessibilityService.getInstance()?.performGlobalAction(AccessibilityService.GLOBAL_ACTION_LOCK_SCREEN)
-            ?: shizuku.lockScreen()
+        if (shizuku.isReady) shizuku.lockScreen()
+        else LauncherAccessibilityService.getInstance()?.performGlobalAction(AccessibilityService.GLOBAL_ACTION_LOCK_SCREEN)
     }
 
     fun openQuickSettings() {
@@ -35,7 +35,8 @@ class GlobalActionsService(private val context: Context, private val shizuku: Sh
     }
 
     fun openRecents() {
-        LauncherAccessibilityService.getInstance()?.performGlobalAction(AccessibilityService.GLOBAL_ACTION_RECENTS)
+        if (shizuku.isReady) shizuku.openRecents()
+        else LauncherAccessibilityService.getInstance()?.performGlobalAction(AccessibilityService.GLOBAL_ACTION_RECENTS)
     }
 
     private fun expandNotificationPanel() {

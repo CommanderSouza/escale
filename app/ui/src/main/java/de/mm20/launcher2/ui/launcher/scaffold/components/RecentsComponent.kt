@@ -26,8 +26,6 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import de.mm20.launcher2.globalactions.GlobalActionsService
 import de.mm20.launcher2.ktx.isAtLeastApiLevel
-import de.mm20.launcher2.permissions.PermissionGroup
-import de.mm20.launcher2.permissions.PermissionsManager
 import de.mm20.launcher2.preferences.GestureAction
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.sheets.LocalBottomSheetManager
@@ -36,7 +34,6 @@ import org.koin.core.component.inject
 
 internal object RecentsComponent : ScaffoldComponent(), KoinComponent {
 
-    private val permissionsManager: PermissionsManager by inject()
     private val globalActionService: GlobalActionsService by inject()
 
     override val showSearchBar: Boolean = false
@@ -56,7 +53,7 @@ internal object RecentsComponent : ScaffoldComponent(), KoinComponent {
             val bottomSheetManager = LocalBottomSheetManager.current
             LaunchedEffect(Unit) {
                 val gesture = state.currentGesture ?: return@LaunchedEffect
-                if (!permissionsManager.checkPermissionOnce(PermissionGroup.Accessibility)) {
+                if (!globalActionService.canOpenRecents) {
                     bottomSheetManager.showFailedGestureSheet(
                         gesture = gesture,
                         action = GestureAction.Recents,
@@ -68,7 +65,7 @@ internal object RecentsComponent : ScaffoldComponent(), KoinComponent {
 
     override fun onPreActivate(state: LauncherScaffoldState) {
         super.onPreActivate(state)
-        if (permissionsManager.checkPermissionOnce(PermissionGroup.Accessibility)) {
+        if (globalActionService.canOpenRecents) {
             globalActionService.openRecents()
         }
     }

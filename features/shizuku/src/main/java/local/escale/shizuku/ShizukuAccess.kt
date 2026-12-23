@@ -69,8 +69,14 @@ class ShizukuAccess(private val context: Context) {
         return true
     }
 
+    val isReady get() = state.value == ShizukuState.Ready
+
     fun lockScreen() {
         scope.launch { use { lockScreen() } }
+    }
+
+    fun openRecents() {
+        scope.launch { use { recents() } }
     }
 
     /**

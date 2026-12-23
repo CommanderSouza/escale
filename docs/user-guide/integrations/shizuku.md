@@ -17,8 +17,9 @@ by itself. What Escale has already changed stays.
 ## What Escale may do
 
 The page lists the permissions Escale uses. Tap one to allow it, or **Allow all** for the ones that
-are missing. This includes notification access and the accessibility service, which Android blocks
-for apps installed outside a store until you allow restricted settings.
+are missing. This includes notification access, which Android blocks for apps installed outside a
+store until you allow restricted settings. The accessibility service is not on the list: banking apps
+refuse to run while one is on, so it is only asked for by the notification light.
 
 To take a permission back, use Android's settings.
 
@@ -34,7 +35,8 @@ System apps, Escale, Shizuku, the keyboard in use and device administrators cann
 
 - **Assistant.** The app behind the power button can be chosen inside Escale
   ([Assistant](assistant.md)).
-- **Screen lock.** The gesture that locks the screen works without the accessibility service.
+- **Gestures.** The gestures that lock the screen or open Recents work without the accessibility
+  service. Opening the power menu still needs it.
 
 ## What runs
 

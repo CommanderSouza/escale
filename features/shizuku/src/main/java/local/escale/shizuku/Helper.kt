@@ -21,20 +21,15 @@ class Helper(context: Context) : IHelper.Stub() {
     // The power key, so that Android locks as it would by hand
     override fun lockScreen() = run("input", "keyevent", "KEYCODE_POWER")
 
+    // What the Recents button does
+    override fun recents() = run("input", "keyevent", "KEYCODE_APP_SWITCH")
+
     override fun grant(permission: String) = run("pm", "grant", "--user", user, escale, permission)
 
     override fun allow(operation: String) = run("cmd", "appops", "set", "--user", user, escale, operation, "allow")
 
     override fun listenToNotifications(service: String) = own(service) {
         allow(RESTRICTED) ?: run("cmd", "notification", "allow_listener", service, user)
-    }
-
-    override fun turnOnAccessibility(service: String) = own(service) {
-        allow(RESTRICTED)?.let { return@own it }
-        val on = output("settings", "get", "--user", user, "secure", SERVICES).second.trim()
-            .split(':').filter { it.isNotEmpty() && it != "null" }
-        run("settings", "put", "--user", user, "secure", SERVICES, (on - service + service).joinToString(":"))
-            ?: run("settings", "put", "--user", user, "secure", "accessibility_enabled", "1")
     }
 
     // Taken away first: Android only writes the settings behind the role when its holder changes
@@ -68,7 +63,6 @@ class Helper(context: Context) : IHelper.Stub() {
 
     private companion object {
         const val RESTRICTED = "ACCESS_RESTRICTED_SETTINGS"
-        const val SERVICES = "enabled_accessibility_services"
         const val ASSISTANT = "android.app.role.ASSISTANT"
     }
 }

@@ -1223,7 +1223,6 @@
     <string name="shizuku_network">Rede local</string>
     <string name="shizuku_files">Todos os arquivos</string>
     <string name="shizuku_listener">Ler notificações</string>
-    <string name="shizuku_accessibility">Serviço de acessibilidade</string>
     <string name="shizuku_freeze">Congelar</string>
     <string name="shizuku_frozen">Apps congelados</string>
     <string name="shizuku_frozen_none">Nenhum</string>

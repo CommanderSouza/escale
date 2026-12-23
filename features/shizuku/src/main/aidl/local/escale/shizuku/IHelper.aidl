@@ -10,7 +10,7 @@ interface IHelper {
     /** An app operation, for what Android grants on a page of its own. */
     String allow(String operation) = 3;
     String listenToNotifications(String service) = 4;
-    String turnOnAccessibility(String service) = 5;
     String setAssistant(String packageName) = 6;
     String freeze(String packageName, boolean frozen) = 7;
+    String recents() = 8;
 }
