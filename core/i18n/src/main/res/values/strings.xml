@@ -1221,6 +1221,8 @@
     <string name="feed_saved">Saved</string>
     <string name="feed_saved_none">Articles you save are kept here</string>
     <string name="feed_like">More like this</string>
+    <string name="feed_remove">Remove from the feed</string>
+    <string name="feed_removed">Removed from the feed</string>
     <string name="feed_dislike">Less like this</string>
     <string name="feed_save">Save for later</string>
     <string name="feed_unsave">Remove from saved</string>

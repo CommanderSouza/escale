@@ -11,7 +11,7 @@ in `app/ui`, under `ui/feed`. What it does for the user: [the guide](user-guide/
   (TF-IDF). A like counts 1, opening an article 0.5, a dislike -1. After 50 of them, articles are
   ordered by how close they are to what was liked. The same words group articles that tell one story.
 - **Storage**: JSON files in the app's private `files/feed`: `library.json` (feeds, saved articles,
-  learning), `articles.json`, and one file per kept page. Only the library is part of a backup.
+  learning, and the addresses of the last 5000 articles swiped away), `articles.json`, and one file per kept page. Only the library is part of a backup.
 - **Fetching**: every three hours (WorkManager), when the page opens and the articles are over an hour
   old, and on demand. Feeds are asked with `ETag` and `If-Modified-Since`.
 

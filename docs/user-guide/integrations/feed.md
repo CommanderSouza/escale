@@ -22,7 +22,9 @@ Tap an article to open it in the reader, which shows only the text and pictures.
 top right opens its page in the browser. With **Reader view** off, articles always open there.
 
 Every article can be liked, disliked, saved and shared. Saved articles stay until you remove them;
-the others go after two weeks. Articles you opened or rated stay in place, dimmed, and leave with
+the others go after two weeks. Swipe a card to the right to remove it: it does not come
+back, and **Undo** at the bottom puts it back. Unlike **Less like this**, that says nothing about your
+taste. Among the saved articles, the swipe takes an article out of them. Articles you opened or rated stay in place, dimmed, and leave with
 the next fetch.
 
 **Read offline** keeps the pages of the first 20 articles after each fetch.

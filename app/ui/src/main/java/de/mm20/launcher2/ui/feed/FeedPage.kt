@@ -29,6 +29,8 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -64,6 +66,7 @@ import de.mm20.launcher2.ui.component.LargeMessage
 import de.mm20.launcher2.ui.component.LauncherCard
 import de.mm20.launcher2.ui.launcher.widgets.calendar.CalendarWidget
 import de.mm20.launcher2.ui.launcher.widgets.companion.CompanionWidget
+import de.mm20.launcher2.ui.locals.LocalSnackbarHostState
 import de.mm20.launcher2.ui.settings.SettingsActivity
 import de.mm20.launcher2.widgets.CalendarWidget
 import de.mm20.launcher2.widgets.CompanionWidget
@@ -84,6 +87,10 @@ fun FeedPage(listState: LazyListState, insets: PaddingValues, modifier: Modifier
     val settings: FeedSettings = koinInject()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+
+    val snackbar = LocalSnackbarHostState.current
+    val removedText = stringResource(R.string.feed_removed)
+    val undoText = stringResource(R.string.action_undo)
 
     val library by feeds.library.collectAsStateWithLifecycle()
     val stories by feeds.stories.collectAsStateWithLifecycle()
@@ -106,7 +113,7 @@ fun FeedPage(listState: LazyListState, insets: PaddingValues, modifier: Modifier
         else {
             val tagged = known.feeds.filter { filter == null || filter in it.tags }.map { it.url }.toSet()
             stories?.mapNotNull { story ->
-                val left = story.all.filter { it.feed in tagged && known.learning.ratings[it.url] != Learning.DISLIKE }
+                val left = story.all.filter { it.feed in tagged && known.learning.ratings[it.url] != Learning.DISLIKE && it.url !in known.removed }
                 left.firstOrNull()?.let { Story(it, left.drop(1)) }
             }
         }
@@ -137,7 +144,20 @@ fun FeedPage(listState: LazyListState, insets: PaddingValues, modifier: Modifier
                 else Message(R.drawable.news_48px, stringResource(R.string.feed_nothing_new))
             }
             items(shown.orEmpty(), key = { it.article.url }) { story ->
-                StoryCard(story, shownOptions, known.learning.ratings, saved, feeds, Modifier.widthIn(max = MaxWidth).animateItem())
+                val keep = filter == SAVED
+                SwipeAway(stringResource(R.string.feed_remove), onAway = {
+                    // Among the saved articles, it takes the article out of them.
+                    if (keep) feeds.setSaved(story.article, false) else feeds.setRemoved(story.all, true)
+                    scope.launch {
+                        snackbar.currentSnackbarData?.dismiss()
+                        val result = snackbar.showSnackbar(removedText, undoText, duration = SnackbarDuration.Short)
+                        if (result == SnackbarResult.ActionPerformed) {
+                            if (keep) feeds.setSaved(story.article, true) else feeds.setRemoved(story.all, false)
+                        }
+                    }
+                }, Modifier.widthIn(max = MaxWidth).animateItem()) {
+                    StoryCard(story, shownOptions, known.learning.ratings, saved, feeds, Modifier)
+                }
             }
         }
     }

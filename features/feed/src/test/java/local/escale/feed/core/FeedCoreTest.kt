@@ -1,5 +1,8 @@
 package local.escale.feed.core
 
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
+import local.escale.feed.Library
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -115,6 +118,17 @@ class FeedCoreTest {
         assertEquals(read.rate(a, Learning.LIKE), read.rate(a, Learning.LIKE).rate(a, Learning.READ))
         assertTrue(read.rate(a, Learning.DISLIKE).score(a) < 0)
         assertEquals(1, read.rate(a, Learning.LIKE).current.likes)
+    }
+
+    @Test fun removedArticlesStayAway() {
+        val urls = (0 until 5100).map { "https://a.test/$it" }
+        val library = urls.fold(Library()) { library, url -> library.remove(listOf(url)) }
+        assertEquals(urls.drop(100).toSet(), library.removed)
+        assertEquals(Learning(), library.learning)
+        assertTrue(urls.last() !in library.bringBack(listOf(urls.last())).removed)
+        // It is kept on the disk, and a file from before it still reads.
+        assertEquals(library, Json.decodeFromString<Library>(Json.encodeToString(library)))
+        assertEquals(emptySet<String>(), Json.decodeFromString<Library>("""{"feeds":[]}""").removed)
     }
 
     @Test fun oldInterestsFade() {

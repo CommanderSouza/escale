@@ -66,7 +66,22 @@ data class Articles(val fetched: Long = 0, val all: List<Article> = emptyList(),
 
 /** What cannot be fetched again, and goes in Escale's backups. */
 @Serializable
-data class Library(val feeds: List<Feed> = emptyList(), val saved: List<Article> = emptyList(), val learning: Learning = Learning())
+data class Library(
+    val feeds: List<Feed> = emptyList(),
+    val saved: List<Article> = emptyList(),
+    val learning: Learning = Learning(),
+    /** The addresses of articles swiped away, the newest last. They do not come back, and teach nothing. */
+    val removed: Set<String> = emptySet(),
+) {
+    fun remove(urls: List<String>) = copy(removed = (removed - urls.toSet() + urls).let { if (it.size > REMOVED) it.drop(it.size - REMOVED).toSet() else it })
+
+    fun bringBack(urls: List<String>) = copy(removed = removed - urls.toSet())
+
+    private companion object {
+        /** More than two weeks of swiping, after which articles are too old to be shown anyway. */
+        const val REMOVED = 5000
+    }
+}
 
 /** The page of an article, or why there is none. */
 sealed interface Reading {
@@ -136,8 +151,9 @@ class FeedRepository internal constructor(
 
     private fun arrange(articles: Articles, feeds: List<Feed>, byTaste: Boolean, group: Boolean): List<Story> {
         val learning = _library.value?.learning ?: Learning()
+        val removed = _library.value?.removed.orEmpty()
         val shown = feeds.filter { it.enabled }.associateBy { it.url }
-        val left = articles.all.filter { article -> article.url !in learning.ratings && shown[article.feed]?.hides(article) == false }
+        val left = articles.all.filter { article -> article.url !in learning.ratings && article.url !in removed && shown[article.feed]?.hides(article) == false }
             .map { if (shown.getValue(it.feed).images) it else it.copy(image = null) }
         val stories = if (group) Ranking.stories(left) else left.map { Story(it) }
         return if (byTaste) Ranking.byTaste(stories, learning, System.currentTimeMillis(), articles.fetched.hashCode()) else Ranking.byDate(stories)
@@ -262,6 +278,11 @@ class FeedRepository internal constructor(
         _articles.value?.all?.firstOrNull { it.url == url } ?: _library.value?.saved?.firstOrNull { it.url == url }
 
     fun rate(article: Article, rating: Float) = change { it.copy(learning = it.learning.rate(article, rating)) }
+
+    /** Takes articles off the page for good, or puts them back. */
+    fun setRemoved(articles: List<Article>, removed: Boolean) = change { library ->
+        articles.map { it.url }.let { if (removed) library.remove(it) else library.bringBack(it) }
+    }
 
     fun setSaved(article: Article, saved: Boolean) = change {
         val rest = it.saved.filterNot { other -> other.url == article.url }

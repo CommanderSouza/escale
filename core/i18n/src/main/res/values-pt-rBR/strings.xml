@@ -1040,6 +1040,8 @@
     <string name="feed_saved">Salvos</string>
     <string name="feed_saved_none">Os artigos que você salvar ficam aqui</string>
     <string name="feed_like">Mais como este</string>
+    <string name="feed_remove">Remover do feed</string>
+    <string name="feed_removed">Removido do feed</string>
     <string name="feed_dislike">Menos como este</string>
     <string name="feed_save">Salvar para depois</string>
     <string name="feed_unsave">Remover dos salvos</string>
