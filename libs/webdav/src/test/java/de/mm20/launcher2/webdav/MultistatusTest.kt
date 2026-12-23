@@ -228,4 +228,14 @@ class MultistatusTest {
             WebDavApi.transferHeaders(DavPath.child(base, "New name.txt")),
         )
     }
+
+    // The XML declaration has to come first, or Nextcloud answers 400 (Escale 0.18.0)
+    @Test
+    fun bodiesAreWellFormed() {
+        for (body in listOf(WebDavApi.PROPFIND, WebDavApi.searchBody("/remote.php/dav/files/u/", "a & b", 10))) {
+            assertTrue(body.startsWith("<?xml"))
+            javax.xml.parsers.DocumentBuilderFactory.newInstance().apply { isNamespaceAware = true }
+                .newDocumentBuilder().parse(body.byteInputStream())
+        }
+    }
 }

@@ -77,12 +77,14 @@ object WebDavApi {
         </d:prop>
     """.trimIndent()
 
-    private val PROPFIND = """
+    // PROPS goes in after trimIndent: put in before, its lines would keep the template's indent in
+    // front of <?xml, which makes the body bad XML (Nextcloud answers 400)
+    internal val PROPFIND = """
         <?xml version="1.0" encoding="UTF-8"?>
         <d:propfind xmlns:d="DAV:" xmlns:oc="http://owncloud.org/ns">
-        $PROPS
+        @PROPS@
         </d:propfind>
-    """.trimIndent()
+    """.trimIndent().replace("@PROPS@", PROPS)
 
     fun createClient() = HttpClient(OkHttp) {
         expectSuccess = false
@@ -112,7 +114,7 @@ object WebDavApi {
         <d:searchrequest xmlns:d="DAV:" xmlns:oc="http://owncloud.org/ns">
             <d:basicsearch>
                 <d:select>
-                    $PROPS
+                    @PROPS@
                 </d:select>
                 <d:from>
                     <d:scope>
@@ -130,7 +132,7 @@ object WebDavApi {
                 <d:limit><d:nresults>$limit</d:nresults></d:limit>
             </d:basicsearch>
         </d:searchrequest>
-    """.trimIndent()
+    """.trimIndent().replace("@PROPS@", PROPS)
 
     /** Where SEARCH may be answered: the folder itself, or the root of Nextcloud's and ownCloud's WebDAV. */
     fun searchArbiters(accountUrl: String): List<String> {
