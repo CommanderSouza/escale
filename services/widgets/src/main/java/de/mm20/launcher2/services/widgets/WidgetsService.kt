@@ -79,14 +79,14 @@ class WidgetsService(
     /** Widgets of the companion apps that are installed. */
     private fun getCompanionWidgets(installed: Set<CompanionApp>) = CompanionWidget.Kind.entries.filter {
         when (it) {
-            CompanionWidget.Kind.Notes -> CompanionApp.Carnet
-            CompanionWidget.Kind.Month -> CompanionApp.Tirelire
-            CompanionWidget.Kind.Sync -> CompanionApp.Navette
-            CompanionWidget.Kind.Photos -> CompanionApp.Gallery
-            CompanionWidget.Kind.Calls -> CompanionApp.Phone
-            CompanionWidget.Kind.Messages -> CompanionApp.Messages
-            CompanionWidget.Kind.Mail -> CompanionApp.Courrier
-        } in installed
+            CompanionWidget.Kind.Notes -> setOf(CompanionApp.Carnet)
+            CompanionWidget.Kind.Month -> setOf(CompanionApp.Tirelire)
+            CompanionWidget.Kind.Sync -> setOf(CompanionApp.Navette, CompanionApp.Relais)
+            CompanionWidget.Kind.Photos -> setOf(CompanionApp.Gallery)
+            CompanionWidget.Kind.Calls -> setOf(CompanionApp.Phone)
+            CompanionWidget.Kind.Messages -> setOf(CompanionApp.Messages)
+            CompanionWidget.Kind.Mail -> setOf(CompanionApp.Courrier)
+        }.any { app -> app in installed }
     }.map { BuiltInWidgetInfo(type = it.type, label = context.getString(it.label)) }
 
     fun addWidget(widget: Widget, position: Int, parentId: UUID? = null) {

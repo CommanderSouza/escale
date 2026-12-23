@@ -59,6 +59,25 @@ data class SyncFolder(
     val failed get() = state == State.Error || state == State.Stopped
 }
 
+/** Syncthing in Relais: whether it [running] or was [paused] there, with its folders and devices. */
+data class RelaisStatus(val running: Boolean, val paused: Boolean, val folders: List<RelaisFolder>, val devices: List<RelaisDevice>) {
+    val busy get() = folders.any { it.busy }
+    val failed get() = folders.filter { it.state == RelaisFolder.State.Error }
+}
+
+/** One of Relais's folders: [completion] in percent, [lastSync] in ms (0 when not known). */
+data class RelaisFolder(
+    val name: String, val state: State, val error: String, val lastSync: Long, val completion: Int, val needBytes: Long,
+) {
+    /** Syncthing's folder states, grouped: scanning and every kind of waiting are [Checking]. */
+    enum class State { Idle, Checking, Syncing, Paused, Error }
+
+    val busy get() = state == State.Checking || state == State.Syncing
+}
+
+/** A device Relais syncs with; [completion] is how far it has what this phone shares, in percent. */
+data class RelaisDevice(val name: String, val connected: Boolean, val completion: Int)
+
 /** An item of the vault in Coffret: its name and what can be copied of it, never a secret. */
 data class VaultEntry(val id: String, val name: String, val detail: String, val kind: Kind, val offers: Set<Part>) {
     /** In the order of Bitwarden's numbers for them. */
@@ -224,6 +243,15 @@ class Integrations(val companions: Companions) {
     /** Has Navette check every folder now; false when it has to be opened for that. */
     suspend fun syncNow(): Boolean = companions.ask(CompanionApp.Navette, "sync")?.getBoolean("started") == true
 
+    fun relaisStatus(): Flow<Answer<RelaisStatus>> = follow(CompanionApp.Relais, "status", read = ::readRelais)
+
+    /** Has Relais rescan every folder; false when Syncthing is not running. */
+    suspend fun relaisSync(): Boolean = companions.ask(CompanionApp.Relais, "sync")?.getBoolean("started") == true
+
+    /** Stops Syncthing in Relais, or lets it run again; false when Relais has to be opened for that. */
+    suspend fun relaisPause(pause: Boolean): Boolean =
+        companions.ask(CompanionApp.Relais, if (pause) "pause" else "resume")?.getBoolean("done") == true
+
     fun open(app: CompanionApp): Intent = companions.intent(app, Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
     fun openNote(note: Note): Intent = companions.intent(CompanionApp.Carnet, "local.carnet.action.OPEN").putExtra("path", note.path)
     fun openVault(entry: VaultEntry): Intent = companions.intent(CompanionApp.Coffret, "local.coffret.action.OPEN").putExtra("id", entry.id)
@@ -360,5 +388,27 @@ class Integrations(val companions: Companions) {
             val state = SyncFolder.State.entries.firstOrNull { it.name.equals(states[i], ignoreCase = true) } ?: SyncFolder.State.Idle
             SyncFolder(name, state, errors[i], lastSync[i], done[i], total[i], conflicts[i])
         })
+    }
+
+    private fun readRelais(b: Bundle): RelaisStatus {
+        val states = b.getStringArray("states")!!
+        val errors = b.getStringArray("errors")!!
+        val lastSync = b.getLongArray("lastSync")!!
+        val completion = b.getIntArray("completion")!!
+        val needBytes = b.getLongArray("needBytes")!!
+        val folders = b.getStringArray("names")!!.mapIndexed { i, name ->
+            val state = when (states[i]) {
+                "idle" -> RelaisFolder.State.Idle
+                "syncing" -> RelaisFolder.State.Syncing
+                "paused" -> RelaisFolder.State.Paused
+                "error", "unknown" -> RelaisFolder.State.Error
+                else -> RelaisFolder.State.Checking
+            }
+            RelaisFolder(name, state, errors[i], lastSync[i], completion[i], needBytes[i])
+        }
+        val connected = b.getBooleanArray("connected")!!
+        val deviceCompletion = b.getIntArray("deviceCompletion")!!
+        val devices = b.getStringArray("deviceNames")!!.mapIndexed { i, name -> RelaisDevice(name, connected[i], deviceCompletion[i]) }
+        return RelaisStatus(b.getBoolean("running"), b.getBoolean("paused"), folders, devices)
     }
 }

@@ -58,7 +58,11 @@ import local.escale.integrations.Answer
 import local.escale.integrations.CompanionApp
 import local.escale.integrations.Integrations
 import local.escale.integrations.RecentCall
+import local.escale.integrations.RelaisDevice
+import local.escale.integrations.RelaisFolder
+import local.escale.integrations.RelaisStatus
 import local.escale.integrations.SyncFolder
+import local.escale.integrations.SyncStatus
 import org.koin.compose.koinInject
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
@@ -177,30 +181,175 @@ private fun Amount(
     }
 }
 
+/** Navette's folders and Relais's Syncthing, each under its own name when both are installed. */
 @Composable
 private fun SyncContent() {
     val integrations: Integrations = koinInject()
+    val navette by remember { integrations.syncStatus() }.collectAsStateWithLifecycle(null)
+    val relais by remember { integrations.relaisStatus() }.collectAsStateWithLifecycle(null)
+    val withRelais = relais != null && relais != Answer.Missing
+    // Navette's hint that it is missing stays when there is nothing else to show.
+    val withNavette = navette != Answer.Missing || !withRelais
+    val both = withNavette && withRelais
+    Header(stringResource(R.string.widget_name_sync)) {
+        if (!both && withNavette) NavetteActions(navette)
+        if (!both && withRelais) RelaisActions(relais)
+    }
+    if (withNavette) {
+        if (both) SubHeader(CompanionApp.Navette.name) { NavetteActions(navette) }
+        NavetteSync(navette)
+    }
+    if (withRelais) {
+        if (both) SubHeader(CompanionApp.Relais.name) { RelaisActions(relais) }
+        RelaisSync(relais)
+    }
+}
+
+@Composable
+private fun NavetteActions(status: Answer<SyncStatus>?) {
+    val integrations: Integrations = koinInject()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val status by remember { integrations.syncStatus() }.collectAsStateWithLifecycle(null)
     val ready = (status as? Answer.Ready)?.value
-    Header(stringResource(R.string.widget_name_sync)) {
-        IconButton(
-            enabled = ready != null && !ready.busy && ready.online,
-            onClick = {
-                scope.launch {
-                    // The system may not let Navette start its service from here; opened, it syncs too.
-                    if (!integrations.syncNow()) context.tryStartActivity(integrations.open(CompanionApp.Navette))
-                }
-            },
-        ) { Icon(painterResource(R.drawable.sync_24px), stringResource(R.string.sync_now)) }
-        OpenApp(CompanionApp.Navette)
-    }
+    IconButton(
+        enabled = ready != null && !ready.busy && ready.online,
+        onClick = {
+            scope.launch {
+                // The system may not let Navette start its service from here; opened, it syncs too.
+                if (!integrations.syncNow()) context.tryStartActivity(integrations.open(CompanionApp.Navette))
+            }
+        },
+    ) { Icon(painterResource(R.drawable.sync_24px), stringResource(R.string.sync_now)) }
+    OpenApp(CompanionApp.Navette)
+}
+
+@Composable
+private fun NavetteSync(status: Answer<SyncStatus>?) {
+    val integrations: Integrations = koinInject()
+    val context = LocalContext.current
     WhenReady(status, CompanionApp.Navette) { sync ->
         Tile {
             if (sync.folders.isEmpty()) Hint(stringResource(R.string.sync_no_folders))
             for (folder in sync.folders) FolderRow(folder, sync.online) { context.tryStartActivity(integrations.openFolder(folder)) }
         }
+    }
+}
+
+@Composable
+private fun RelaisActions(status: Answer<RelaisStatus>?) {
+    val integrations: Integrations = koinInject()
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val ready = (status as? Answer.Ready)?.value
+    if (ready != null) IconButton(
+        onClick = {
+            scope.launch {
+                // Android may not let Relais start Syncthing from here; opened, it starts.
+                if (!integrations.relaisPause(!ready.paused)) context.tryStartActivity(integrations.open(CompanionApp.Relais))
+            }
+        },
+    ) {
+        if (ready.paused) Icon(painterResource(R.drawable.play_arrow_24px), stringResource(R.string.relais_resume))
+        else Icon(painterResource(R.drawable.pause_24px), stringResource(R.string.relais_pause))
+    }
+    IconButton(
+        enabled = ready != null && ready.running && !ready.busy,
+        onClick = { scope.launch { integrations.relaisSync() } },
+    ) { Icon(painterResource(R.drawable.sync_24px), stringResource(R.string.sync_now)) }
+    OpenApp(CompanionApp.Relais)
+}
+
+@Composable
+private fun RelaisSync(status: Answer<RelaisStatus>?) {
+    val integrations: Integrations = koinInject()
+    val context = LocalContext.current
+    val open = { context.tryStartActivity(integrations.open(CompanionApp.Relais)); Unit }
+    WhenReady(status, CompanionApp.Relais) { relais ->
+        if (!relais.running) {
+            Tile(onClick = open) { Hint(stringResource(if (relais.paused) R.string.relais_paused else R.string.relais_not_running)) }
+            return@WhenReady
+        }
+        Tile {
+            if (relais.folders.isEmpty()) Hint(stringResource(R.string.sync_no_folders))
+            for (folder in relais.folders) RelaisFolderRow(folder, open)
+        }
+        if (relais.devices.isNotEmpty()) Tile {
+            for (device in relais.devices) RelaisDeviceRow(device, open)
+        }
+    }
+}
+
+@Composable
+private fun RelaisFolderRow(folder: RelaisFolder, onClick: () -> Unit) {
+    val trouble = folder.state == RelaisFolder.State.Error
+    Column(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 12.dp, vertical = 8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            Icon(
+                painterResource(
+                    when {
+                        trouble -> R.drawable.sync_problem_24px
+                        folder.state == RelaisFolder.State.Paused -> R.drawable.pause_24px
+                        folder.busy -> R.drawable.sync_24px
+                        else -> R.drawable.check_circle_24px
+                    }
+                ),
+                contentDescription = null,
+                tint = if (trouble) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
+            )
+            Column(Modifier.weight(1f)) {
+                Text(folder.name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    relaisFolderState(folder),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (trouble) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+        if (folder.state == RelaisFolder.State.Syncing) LinearProgressIndicator(
+            progress = { folder.completion / 100f },
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+        )
+    }
+}
+
+@Composable
+private fun relaisFolderState(folder: RelaisFolder): String = when (folder.state) {
+    RelaisFolder.State.Paused -> stringResource(R.string.sync_paused)
+    RelaisFolder.State.Checking -> stringResource(R.string.sync_checking)
+    RelaisFolder.State.Syncing -> stringResource(R.string.relais_syncing, folder.completion)
+    RelaisFolder.State.Error -> folder.error.ifEmpty { stringResource(R.string.sync_needs_attention, folder.name) }
+    RelaisFolder.State.Idle -> when {
+        folder.lastSync == 0L -> stringResource(R.string.sync_up_to_date)
+        System.currentTimeMillis() - folder.lastSync < DateUtils.MINUTE_IN_MILLIS -> stringResource(R.string.sync_just_now)
+        else -> stringResource(R.string.sync_up_to_date_since, DateUtils.getRelativeTimeSpanString(folder.lastSync).toString())
+    }
+}
+
+@Composable
+private fun RelaisDeviceRow(device: RelaisDevice, onClick: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 12.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Icon(
+            painterResource(if (device.connected) R.drawable.link_24px else R.drawable.link_off_24px),
+            contentDescription = null,
+            tint = if (device.connected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Text(device.name, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(
+            when {
+                !device.connected -> stringResource(R.string.relais_disconnected)
+                device.completion < 100 -> stringResource(R.string.relais_syncing, device.completion)
+                else -> stringResource(R.string.sync_up_to_date)
+            },
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+        )
     }
 }
 
@@ -402,6 +551,21 @@ private fun Header(title: String, actions: @Composable () -> Unit) {
             style = MaterialTheme.typography.titleMedium,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
+        )
+        actions()
+    }
+}
+
+/** The name of one app's part of a widget, with its own actions. */
+@Composable
+private fun SubHeader(title: String, actions: @Composable () -> Unit) {
+    Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            title,
+            modifier = Modifier.weight(1f).padding(start = 8.dp),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
         )
         actions()
     }

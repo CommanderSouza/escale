@@ -928,7 +928,7 @@
     <string name="preference_transliteration">Transliteração preferida</string>
     <string name="tag_icon_emoji">Emoji</string>
 
-    <!-- Companion apps: Carnet, Tirelire, Navette, Coffret, Gallery, Contacts, Phone, Messages and Courrier -->
+    <!-- Companion apps: Carnet, Tirelire, Navette, Relais, Coffret, Gallery, Contacts, Phone, Messages and Courrier -->
     <string name="vault_copy_password">Copiar senha</string>
     <string name="vault_copy_user">Copiar nome de usuário</string>
     <string name="vault_copy_code">Copiar código único</string>
@@ -1004,6 +1004,12 @@
     <string name="sync_stopped">Parado, precisa da sua decisão</string>
     <string name="sync_no_folders">Nenhuma pasta para sincronizar</string>
     <string name="sync_needs_attention">%1$s precisa de atenção</string>
+    <string name="relais_pause">Pausar o Syncthing</string>
+    <string name="relais_resume">Retomar o Syncthing</string>
+    <string name="relais_paused">Pausado no Relais</string>
+    <string name="relais_not_running">O Syncthing não está rodando</string>
+    <string name="relais_syncing">Sincronizando, %1$d%%</string>
+    <string name="relais_disconnected">Desconectado</string>
     <plurals name="sync_conflicts">
         <item quantity="one">%1$d conflito</item>
         <item quantity="many">%1$d conflitos</item>
