@@ -36,4 +36,4 @@ opened or rated there is too little to learn from. **Start learning again** forg
 
 ## Cards
 
-The calendar, Tirelire's month and Navette's sync status can be shown above the articles.
+The calendar, Tirelire's month and the sync status can be shown above the articles.

@@ -1,6 +1,6 @@
 # Integrations
 
-How Escale shows notes from Carnet, the month from Tirelire, sync from Navette and Relais, photos from Gallery, private
+How Escale shows notes from Carnet, the month from Tirelire, sync from Relais, photos from Gallery, private
 contacts from Contacts, calls from Phone, messages from Messages and mail from Courrier, and copies from the vault in Coffret.
 
 ## Trust
@@ -16,7 +16,7 @@ each app at `local/escale/integration/`. Change every copy together.
 
 ## Calls
 
-Authority: `<package>.escale`. Every answer but `sync` has `ready`: false means the app has to be
+Authority: `<package>.escale`. Every answer but Relais's `sync` has `ready`: false means the app has to be
 opened first (no storage access, no account).
 
 | App | Method | Argument and extras | Answer |
@@ -35,8 +35,7 @@ opened first (no storage access, no account).
 | Messages | `search` | the words; `limit` | the same without `unread`: conversations by name or number first, then messages by what they say, with their id in `messages` |
 | Courrier | `recent` | `limit` | `ids` (K-9's message references), `accounts` (names), `colors` (the account's, ARGB), `senders`, `subjects`, `previews`, `times` (ms) and `unreadFlags`, from the unified inbox, unread first and then newest; and `unread`, the unread count there |
 | Courrier | `search` | the words; `limit` | the same without `unread`: mail in every folder whose senders, recipients, subject or preview hold every word, newest first |
-| Navette | `status` | | `online`, and per folder `names`, `states`, `errors`, `lastSync` (ms), `done`, `total`, `conflicts` |
-| Navette | `sync` | | `started`: false when Navette has to be opened |
+| Navette | `pairs` | | `url` and `user` of its account (never the password), and per pair `names`, `locals`, `remotes` (relative to `url`), `intervals` (s), `hidden`, `ignores` (one pattern per line) and `paused`; for [Import from Navette](sync.md), Navette 0.5.1 and later |
 | Relais | `status` | | `running` (Syncthing works), `paused` (stopped from Relais or Escale); per folder `names`, `states` (Syncthing's own: `idle`, `scanning`, `syncing`..., or `paused` and `error`), `errors`, `lastSync` (ms, 0 when not known), `completion` (percent), `needBytes`; per device `deviceNames`, `connected` and `deviceCompletion` (percent) |
 | Relais | `sync` | | `started`: Syncthing rescans every folder; false when it is not running |
 | Relais | `pause`, `resume` | | `done`: Syncthing stops, or follows Relais's run conditions again; false when Relais has to be opened |
@@ -55,8 +54,10 @@ Messages shares what its own list shows: nothing archived, blocked or in the rec
 default SMS app, nor while the whole app has a lock.
 
 Relais is not `ready` until it has been set up. While Syncthing is not running it sends no folders or devices.
-It tells Escale of changes at most once a second. The sync widget shows Navette and Relais, each under its own name when
-both are installed; the line under the clock names a Relais folder in error, as it does Navette's.
+It tells Escale of changes at most once a second. The sync widget shows Escale's own [folder sync](sync.md) and Relais,
+each under its own name when Relais is installed; the line under the clock names a Relais folder in error, as it does a
+synced folder's. Navette's own sync status is no longer asked: Escale syncs the folders itself, and asks Navette only for
+its pairs, once.
 
 Courrier is not `ready` until it has an account. It searches only what it has downloaded, not the server.
 
@@ -66,5 +67,4 @@ in Android's own media store, as Gallery need not be running then.
 ## Screens
 
 Explicit intents to `<package>.MainActivity`: `local.carnet.action.OPEN` (extra `path`),
-`local.carnet.action.CAPTURE`, `local.coffret.action.OPEN` (extra `id`), `local.gallery.action.OPEN` (extra `path`, a file or a folder), `local.contacts.action.OPEN` (extra `id`), `local.messages.action.OPEN` (extras `id` and `message`, longs, and `title`), `local.messages.action.NEW`, `local.courrier.action.OPEN` (extra `id`, a message reference), `local.courrier.action.COMPOSE`, `local.tirelire.action.ADD`, `local.tirelire.action.MONTH`,
-`local.navette.action.PAIR` (extra `name`). Relais's `MainActivity` opens Relais itself.
+`local.carnet.action.CAPTURE`, `local.coffret.action.OPEN` (extra `id`), `local.gallery.action.OPEN` (extra `path`, a file or a folder), `local.contacts.action.OPEN` (extra `id`), `local.messages.action.OPEN` (extras `id` and `message`, longs, and `title`), `local.messages.action.NEW`, `local.courrier.action.OPEN` (extra `id`, a message reference), `local.courrier.action.COMPOSE`, `local.tirelire.action.ADD`, `local.tirelire.action.MONTH`. Relais's `MainActivity` opens Relais itself.

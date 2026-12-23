@@ -52,3 +52,8 @@ Search ignores case and accents: `relatorio` finds `Relatório.pdf`.
   the phone. Downloads are cleared after a day. A folder opens in the browser, which asks for the
   login itself.
 - If no app on the phone can open that kind of file, Escale says so.
+
+## Folder sync
+
+The same login keeps folders on the phone in two-way sync with folders in the WebDAV folder, and
+takes files shared from other apps up to it: see [Folder sync](folder-sync.md).
