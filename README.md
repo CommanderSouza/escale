@@ -9,8 +9,9 @@ apps: [Carnet](https://github.com/CommanderSouza/carnet-android) (notes),
 [Contacts](https://github.com/CommanderSouza/contacts-android),
 [Phone](https://github.com/CommanderSouza/phone-android),
 [Messages](https://github.com/CommanderSouza/messages-android),
-[Courrier](https://github.com/CommanderSouza/courrier-android) (mail) and
-[Navette](https://github.com/CommanderSouza/navette-android) (WebDAV sync). It also builds
+[Courrier](https://github.com/CommanderSouza/courrier-android) (mail),
+[Navette](https://github.com/CommanderSouza/navette-android) (WebDAV sync) and
+[Relais](https://github.com/CommanderSouza/relais-android) (Syncthing). It also builds
 in the things those apps leave to others: a news feed, calendar and contact sync, and LocalSend.
 
 <img src="docs/screenshot.png" alt="Escale: the home screen, and a search with a note and photos" width="620">
@@ -57,6 +58,7 @@ Tirelire, Coffret, Gallery, Contacts, Phone, Messages and Courrier follow its pa
   - Carnet: notes in search, a quick note, a recent-notes widget.
   - Tirelire: a month-summary widget.
   - Navette: sync status, "Sync now" and conflicts.
+  - Relais: Syncthing's folders and devices in the same widget, "Sync now", pause and resume.
   - Coffret: passwords in search. A tap copies one, and Escale never sees it.
   - Gallery: photos and folders in search, a recent-photos widget.
   - Contacts: its private contacts in search, if you allow it there.
