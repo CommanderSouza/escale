@@ -18,8 +18,8 @@ Every app follows [look.md](look.md).
 
 ## What to do next, in this order
 
-1. **Second look pass.** Calendar 0.2.1 is done and is the example for the view-based apps. Left: Contacts (view and edit),
-   Messages (conversation), Phone (dialpad, call history) and Gallery (folder grid, viewer), with empty states as in look.md.
+1. **Second look pass.** Calendar 0.2.1 is done and is the example for the view-based apps; Contacts and
+   Messages 0.2.1 too. Left: Phone (dialpad, call history) and Gallery (folder grid, viewer), with empty states as in look.md.
    A `wip-look` branch in a repository holds half-done work: go on from it.
 2. **Courrier's look.** Its screens have no screenshot tests, as K-9 needs Koin and its modules. Make the message list,
    message view, compose, drawer and settings drawable in Robolectric first, then bring them to look.md.
