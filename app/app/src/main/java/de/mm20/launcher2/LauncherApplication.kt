@@ -56,6 +56,7 @@ import local.escale.integrations.integrationsModule
 import local.escale.localsend.LocalSend
 import local.escale.localsend.localSendModule
 import local.escale.sync.syncModule
+import local.escale.syncthing.syncthingModule
 import local.escale.scan.scanModule
 import local.escale.theme.themeContractModule
 import org.koin.android.ext.android.get
@@ -121,6 +122,7 @@ class LauncherApplication : Application(), CoroutineScope, ImageLoaderFactory {
                     localSendModule,
                     sharesModule,
                     syncModule,
+                    syncthingModule,
                     lightModule,
                     openPgpModule,
                     shizukuModule,

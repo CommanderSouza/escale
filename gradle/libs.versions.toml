@@ -45,6 +45,7 @@ espressoCore = "3.7.0"
 
 osmOpeningHours = "0.4.0"
 shizuku = "13.1.5"
+roborazzi = "1.83.0"
 
 [libraries]
 shizuku-api = { module = "dev.rikka.shizuku:api", version.ref = "shizuku" }
@@ -139,10 +140,17 @@ smbj = { group = "com.hierynomus", name = "smbj", version = "0.15.0" }
 okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version = "5.5.1" }
 pgpainless = { group = "org.pgpainless", name = "pgpainless-core", version = "2.0.5" }
 slf4j-jdk = { group = "org.slf4j", name = "slf4j-jdk14", version = "2.0.20" }
+gson = { group = "com.google.code.gson", name = "gson", version = "2.15.0" }
+volley = { group = "com.android.volley", name = "volley", version = "1.2.1" }
+jbcrypt = { group = "org.mindrot", name = "jbcrypt", version = "0.4" }
+zip4j = { group = "net.lingala.zip4j", name = "zip4j", version = "2.11.6" }
 spotbugs-annotations = { group = "com.github.spotbugs", name = "spotbugs-annotations", version = "4.10.5" }
 
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 kotlin-test-junit = { group = "org.jetbrains.kotlin", name = "kotlin-test-junit", version.ref = "kotlin" }
+robolectric = { group = "org.robolectric", name = "robolectric", version = "4.17" }
+roborazzi = { group = "io.github.takahirom.roborazzi", name = "roborazzi", version.ref = "roborazzi" }
+roborazzi-compose = { group = "io.github.takahirom.roborazzi", name = "roborazzi-compose", version.ref = "roborazzi" }
 json = { group = "org.json", name = "json", version = "20260814" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
 androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
@@ -165,3 +173,4 @@ ksp = { id = "com.google.devtools.ksp", version.ref = "ksp-gradle-plugin" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-plugin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 kotlin-plugin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+roborazzi = { id = "io.github.takahirom.roborazzi", version.ref = "roborazzi" }

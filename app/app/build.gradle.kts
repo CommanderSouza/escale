@@ -16,6 +16,8 @@ android {
     }
 
     packaging {
+        // Android only lets an app run a program it unpacked at install, and Syncthing is one.
+        jniLibs.useLegacyPackaging = true
         resources.excludes.add("META-INF/DEPENDENCIES")
         resources.excludes.add("META-INF/LICENSE")
         resources.excludes.add("META-INF/LICENSE.txt")
@@ -153,6 +155,7 @@ dependencies {
     implementation(project(":features:integrations"))
     implementation(project(":features:localsend"))
     implementation(project(":features:sync"))
+    implementation(project(":features:syncthing"))
 
     // Uncomment this if you want annoying notifications in your debug builds
     //debugImplementation(libs.leakcanary)

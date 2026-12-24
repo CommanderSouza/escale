@@ -4,4 +4,5 @@
     <include domain="database" path="."/>
     <include domain="sharedpref" path="."/>
     <exclude domain="sharedpref" path="webdav.xml" />
+    <exclude domain="sharedpref" path="syncthing.xml" />
 </full-backup-content>
