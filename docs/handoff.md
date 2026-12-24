@@ -18,13 +18,15 @@ Every app follows [look.md](look.md).
 
 ## What to do next, in this order
 
-1. **Second look pass.** Calendar 0.2.1 is done and is the example for the view-based apps; Contacts and
-   Messages 0.2.1 too. Left: Phone (dialpad, call history) and Gallery (folder grid, viewer), with empty states as in look.md.
-   A `wip-look` branch in a repository holds half-done work: go on from it.
-2. **Courrier's look.** Its screens have no screenshot tests, as K-9 needs Koin and its modules. Make the message list,
+1. **Courrier's look.** Its screens have no screenshot tests, as K-9 needs Koin and its modules. Make the message list,
    message view, compose, drawer and settings drawable in Robolectric first, then bring them to look.md.
-3. **The web GUI, log, advanced and share pages of Syncthing** (`app/ui/.../settings/syncthing`): never drawn in a test. Add them
-   to `SyncthingScreensTest` and fix what looks off.
+2. **What the second look pass never drew**, in its screenshot tests, fixing what looks off: Gallery's folder grid, viewer and
+   editor; Calendar's day view, pickers and widgets; Phone's contacts, favourites and incoming call; Messages' archive,
+   recycle bin and blocked numbers; Contacts' favourites and group members. Calendar 0.2.1 is the example.
+3. **The web GUI, advanced and share pages of Syncthing** (`app/ui/.../settings/syncthing`): add them to `SyncthingScreensTest`
+   and fix what looks off.
+
+Messages has a `wip-look` branch with a test fix (tests close their screens) that Claude Code is finishing: leave it.
 
 Not now: the "Veilleuse" light app, new features.
 
