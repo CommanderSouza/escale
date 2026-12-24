@@ -90,6 +90,29 @@ import de.mm20.launcher2.ui.settings.sync.SyncPairEditScreen
 import de.mm20.launcher2.ui.settings.sync.SyncPairRoute
 import de.mm20.launcher2.ui.settings.sync.SyncPairScreen
 import local.escale.sync.FolderSyncScreens
+import de.mm20.launcher2.ui.settings.syncthing.SyncthingAdvancedRoute
+import de.mm20.launcher2.ui.settings.syncthing.SyncthingAdvancedScreen
+import de.mm20.launcher2.ui.settings.syncthing.SyncthingChangesRoute
+import de.mm20.launcher2.ui.settings.syncthing.SyncthingChangesScreen
+import de.mm20.launcher2.ui.settings.syncthing.SyncthingConditionsRoute
+import de.mm20.launcher2.ui.settings.syncthing.SyncthingConditionsScreen
+import de.mm20.launcher2.ui.settings.syncthing.SyncthingDeviceRoute
+import de.mm20.launcher2.ui.settings.syncthing.SyncthingDeviceScreen
+import de.mm20.launcher2.ui.settings.syncthing.SyncthingFolderRoute
+import de.mm20.launcher2.ui.settings.syncthing.SyncthingFolderScreen
+import de.mm20.launcher2.ui.settings.syncthing.SyncthingLogRoute
+import de.mm20.launcher2.ui.settings.syncthing.SyncthingLogScreen
+import de.mm20.launcher2.ui.settings.syncthing.SyncthingOptionsRoute
+import de.mm20.launcher2.ui.settings.syncthing.SyncthingOptionsScreen
+import de.mm20.launcher2.ui.settings.syncthing.SyncthingRoute
+import de.mm20.launcher2.ui.settings.syncthing.SyncthingRunConditionsRoute
+import de.mm20.launcher2.ui.settings.syncthing.SyncthingRunConditionsScreen
+import de.mm20.launcher2.ui.settings.syncthing.SyncthingScreen
+import de.mm20.launcher2.ui.settings.syncthing.SyncthingSettingsRoute
+import de.mm20.launcher2.ui.settings.syncthing.SyncthingSettingsScreen
+import de.mm20.launcher2.ui.settings.syncthing.SyncthingWebRoute
+import de.mm20.launcher2.ui.settings.syncthing.SyncthingWebScreen
+import local.escale.syncthing.SyncthingScreens
 import de.mm20.launcher2.ui.settings.shares.ShareScreen
 import de.mm20.launcher2.ui.settings.shares.SharesSettingsRoute
 import de.mm20.launcher2.ui.settings.shares.SharesSettingsScreen
@@ -410,6 +433,39 @@ class SettingsActivity : BaseActivity() {
             entry<SyncJournalRoute> {
                 SyncJournalScreen(it.pair)
             }
+            entry<SyncthingRoute> {
+                SyncthingScreen()
+            }
+            entry<SyncthingSettingsRoute> {
+                SyncthingSettingsScreen()
+            }
+            entry<SyncthingFolderRoute> {
+                SyncthingFolderScreen(it.id, it.offer)
+            }
+            entry<SyncthingDeviceRoute> {
+                SyncthingDeviceScreen(it.id, it.offer)
+            }
+            entry<SyncthingRunConditionsRoute> {
+                SyncthingRunConditionsScreen()
+            }
+            entry<SyncthingConditionsRoute> {
+                SyncthingConditionsScreen(it.key, it.name)
+            }
+            entry<SyncthingOptionsRoute> {
+                SyncthingOptionsScreen()
+            }
+            entry<SyncthingAdvancedRoute> {
+                SyncthingAdvancedScreen()
+            }
+            entry<SyncthingChangesRoute> {
+                SyncthingChangesScreen()
+            }
+            entry<SyncthingLogRoute> {
+                SyncthingLogScreen()
+            }
+            entry<SyncthingWebRoute> {
+                SyncthingWebScreen()
+            }
             entry<SharesSettingsRoute> {
                 SharesSettingsScreen()
             }
@@ -506,6 +562,11 @@ class SettingsActivity : BaseActivity() {
             ROUTE_FOLDER_SYNC -> FolderSyncSettingsRoute
             ROUTE_SYNC_ACTIVITY -> SyncJournalRoute()
             ROUTE_SYNC_PAIR -> SyncPairRoute(intent.getStringExtra(EXTRA_KEY).orEmpty())
+            SyncthingScreens.ROUTE -> SyncthingRoute
+            SyncthingScreens.ROUTE_LOG -> SyncthingLogRoute
+            SyncthingScreens.ROUTE_CHANGES -> SyncthingChangesRoute
+            SyncthingScreens.ROUTE_DEVICE -> SyncthingDeviceRoute(offer = intent.getStringExtra(EXTRA_KEY))
+            SyncthingScreens.ROUTE_FOLDER -> SyncthingFolderRoute(offer = intent.getStringExtra(EXTRA_KEY))
             ROUTE_OPENPGP -> OpenPgpSettingsRoute
             ROUTE_OPENPGP_KEY -> OpenPgpKeyRoute(intent.getStringExtra(EXTRA_KEY).orEmpty())
             ROUTE_FEED -> FeedSettingsRoute

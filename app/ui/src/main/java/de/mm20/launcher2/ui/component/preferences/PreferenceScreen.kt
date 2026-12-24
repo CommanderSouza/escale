@@ -43,6 +43,7 @@ fun PreferenceScreen(
     title: String,
     topBarActions: @Composable RowScope.() -> Unit = {},
     helpUrl: String? = null,
+    onBack: (() -> Unit)? = null,
     lazyColumnState: LazyListState = rememberLazyListState(),
     verticalArrangement: Arrangement.Vertical = Arrangement.spacedBy(12.dp),
     content: LazyListScope.() -> Unit,
@@ -58,6 +59,7 @@ fun PreferenceScreen(
         },
         topBarActions = topBarActions,
         helpUrl = helpUrl,
+        onBack = onBack,
         lazyColumnState = lazyColumnState,
         verticalArrangement = verticalArrangement,
         content = content
@@ -69,6 +71,7 @@ fun PreferenceScreen(
     title: @Composable () -> Unit = {},
     topBarActions: @Composable RowScope.() -> Unit = {},
     helpUrl: String? = null,
+    onBack: (() -> Unit)? = null,
     lazyColumnState: LazyListState = rememberLazyListState(),
     verticalArrangement: Arrangement.Vertical = Arrangement.spacedBy(12.dp),
     content: LazyListScope.() -> Unit,
@@ -82,6 +85,7 @@ fun PreferenceScreen(
                 title = title,
                 actions = topBarActions,
                 helpUrl = helpUrl,
+                onBack = onBack,
                 scrollBehavior = scrollBehavior,
             )
         },
@@ -150,6 +154,8 @@ private fun PreferenceScreenTopBar(
     title: @Composable () -> Unit = {},
     actions: @Composable RowScope.() -> Unit = {},
     helpUrl: String? = null,
+    /** Replaces leaving the screen, for one that has something to ask first. */
+    onBack: (() -> Unit)? = null,
     scrollBehavior: TopAppBarScrollBehavior,
 ) {
     val backStack = LocalBackStack.current
@@ -165,7 +171,9 @@ private fun PreferenceScreenTopBar(
         ),
         navigationIcon = {
             IconButton(onClick = {
-                if (backStack.size <= 1) {
+                if (onBack != null) {
+                    onBack()
+                } else if (backStack.size <= 1) {
                     activity?.onBackPressed()
                 } else {
                     backStack.removeLastOrNull()

@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.plugin.serialization)
     alias(libs.plugins.kotlin.plugin.compose)
+    alias(libs.plugins.roborazzi)
 }
 
 android {
@@ -62,6 +63,19 @@ android {
 
     lint {
         abortOnError = false
+    }
+
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true
+            all {
+                it.maxHeapSize = "2g"
+                it.jvmArgs(
+                    "--add-exports=java.base/jdk.internal.access=ALL-UNNAMED",
+                    "--add-opens=java.base/java.io=ALL-UNNAMED",
+                )
+            }
+        }
     }
     namespace = "de.mm20.launcher2.ui"
 }
@@ -163,5 +177,11 @@ dependencies {
     implementation(project(":features:integrations"))
     implementation(project(":features:localsend"))
     implementation(project(":features:sync"))
+    implementation(project(":features:syncthing"))
     implementation(project(":core:devicepose"))
+
+    testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.roborazzi)
+    testImplementation(libs.roborazzi.compose)
 }

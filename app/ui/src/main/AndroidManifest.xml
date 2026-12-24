@@ -165,6 +165,24 @@
             </intent-filter>
         </activity>
 
+        <!-- Save to Syncthing: enabled only while Syncthing is on, see SyncthingControl -->
+        <activity
+            android:name=".sync.SyncthingShareActivity"
+            android:enabled="false"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:icon="@drawable/sync_24px"
+            android:label="@string/syncthing_share_name"
+            android:taskAffinity="${applicationId}.syncthing"
+            android:theme="@style/DialogTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity>
+
         <!-- Codes: scanned, read from a shared picture, made from shared text, or scanned for another app -->
         <activity
             android:name=".scan.ScanActivity"

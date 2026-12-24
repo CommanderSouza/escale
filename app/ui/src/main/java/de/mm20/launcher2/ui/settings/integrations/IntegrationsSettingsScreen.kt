@@ -26,6 +26,7 @@ import de.mm20.launcher2.ui.settings.smartspacer.SmartspacerSettingsRoute
 import de.mm20.launcher2.ui.settings.tasks.TasksIntegrationSettingsRoute
 import de.mm20.launcher2.ui.settings.weather.WeatherIntegrationSettingsRoute
 import de.mm20.launcher2.ui.settings.sync.FolderSyncSettingsRoute
+import de.mm20.launcher2.ui.settings.syncthing.SyncthingRoute
 import de.mm20.launcher2.ui.settings.webdav.WebDavSettingsRoute
 import de.mm20.launcher2.ui.settings.wikipedia.WikipediaSettingsRoute
 import kotlinx.serialization.Serializable
@@ -53,6 +54,13 @@ fun IntegrationsSettingsScreen() {
                     icon = R.drawable.sync_24px,
                     onClick = {
                         backStack.add(FolderSyncSettingsRoute)
+                    }
+                )
+                Preference(
+                    title = stringResource(R.string.syncthing_name),
+                    icon = R.drawable.devices_24px,
+                    onClick = {
+                        backStack.add(SyncthingRoute)
                     }
                 )
                 Preference(
