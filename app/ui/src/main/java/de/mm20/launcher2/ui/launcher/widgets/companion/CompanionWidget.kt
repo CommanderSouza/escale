@@ -62,15 +62,14 @@ import local.escale.integrations.Answer
 import local.escale.integrations.CompanionApp
 import local.escale.integrations.Integrations
 import local.escale.integrations.RecentCall
-import local.escale.integrations.RelaisDevice
-import local.escale.integrations.RelaisFolder
-import local.escale.integrations.RelaisStatus
 import local.escale.sync.FolderSync
 import local.escale.sync.FolderSyncScreens
-import local.escale.sync.LogEntry
 import local.escale.sync.PairStatus
 import local.escale.sync.SyncFolder
 import local.escale.sync.SyncStatus
+import local.escale.syncthing.Syncthing
+import local.escale.syncthing.SyncthingScreens
+import local.escale.syncthing.SyncthingStatus
 import org.koin.compose.koinInject
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
@@ -193,28 +192,27 @@ private fun Amount(
     }
 }
 
-/** Escale's own folder sync and Relais's Syncthing, each under its own name when Relais is installed. */
+/** Folder sync and Syncthing, each under its own name when both are used. */
 @Composable
 private fun SyncContent() {
     val folderSync: FolderSync = koinInject()
-    val integrations: Integrations = koinInject()
+    val syncthing: Syncthing = koinInject()
     val folders by remember { folderSync.overview() }.collectAsStateWithLifecycle(null)
-    val relais by remember { integrations.relaisStatus() }.collectAsStateWithLifecycle(null)
-    val withRelais = relais != null && relais != Answer.Missing
+    val status by syncthing.status.collectAsStateWithLifecycle(SyncthingStatus())
     // Folder sync's hint to set it up stays when there is nothing else to show.
-    val withFolders = folders?.folders?.isNotEmpty() == true || !withRelais
-    val both = withFolders && withRelais
+    val withFolders = folders?.folders?.isNotEmpty() == true || !status.enabled
+    val both = withFolders && status.enabled
     Header(stringResource(R.string.widget_name_sync)) {
         if (!both && withFolders) FolderSyncActions(folders)
-        if (!both && withRelais) RelaisActions(relais)
+        if (!both && status.enabled) SyncthingActions(status)
     }
     if (withFolders) {
         if (both) SubHeader(stringResource(R.string.sync_name)) { FolderSyncActions(folders) }
         FolderSyncList(folders)
     }
-    if (withRelais) {
-        if (both) SubHeader(CompanionApp.Relais.name) { RelaisActions(relais) }
-        RelaisSync(relais)
+    if (status.enabled) {
+        if (both) SubHeader(stringResource(R.string.syncthing_name)) { SyncthingActions(status) }
+        SyncthingList(status)
     }
 }
 
@@ -247,14 +245,16 @@ private fun FolderSyncList(status: SyncStatus?) {
     val folderSync: FolderSync = koinInject()
     val recent by remember { folderSync.journal.recentFiles(3) }.collectAsStateWithLifecycle(emptyList())
     if (recent.isNotEmpty()) Tile(onClick = { context.tryStartActivity(FolderSyncScreens.activity(context)) }) {
-        for (entry in recent) SyncedFileRow(entry)
+        for (entry in recent) {
+            val (icon, verb) = logLook(entry)
+            SyncedFileRow(icon, entry.path, stringResource(verb), entry.time)
+        }
     }
 }
 
 /** A file that was synced lately; the tile around it opens the whole activity. */
 @Composable
-private fun SyncedFileRow(entry: LogEntry) {
-    val (icon, verb) = logLook(entry)
+private fun SyncedFileRow(@DrawableRes icon: Int, path: String, detail: String, time: Long) {
     Row(
         Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -262,74 +262,68 @@ private fun SyncedFileRow(entry: LogEntry) {
     ) {
         Icon(painterResource(icon), contentDescription = null, tint = MaterialTheme.colorScheme.primary)
         Column(Modifier.weight(1f)) {
-            Text(entry.path.substringAfterLast('/'), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(path.substringAfterLast('/'), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(
-                stringResource(verb),
+                detail,
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
         }
         Text(
-            DateUtils.getRelativeTimeSpanString(entry.time, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS, DateUtils.FORMAT_ABBREV_ALL).toString(),
+            DateUtils.getRelativeTimeSpanString(time, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS, DateUtils.FORMAT_ABBREV_ALL).toString(),
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1,
         )
     }
 }
 
 @Composable
-private fun RelaisActions(status: Answer<RelaisStatus>?) {
-    val integrations: Integrations = koinInject()
+private fun SyncthingActions(status: SyncthingStatus) {
+    val syncthing: Syncthing = koinInject()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val ready = (status as? Answer.Ready)?.value
-    if (ready != null) IconButton(
-        onClick = {
-            scope.launch {
-                // Android may not let Relais start Syncthing from here; opened, it starts.
-                if (!integrations.relaisPause(!ready.paused)) context.tryStartActivity(integrations.open(CompanionApp.Relais))
-            }
-        },
-    ) {
-        if (ready.paused) Icon(painterResource(R.drawable.play_arrow_24px), stringResource(R.string.relais_resume))
-        else Icon(painterResource(R.drawable.pause_24px), stringResource(R.string.relais_pause))
+    IconButton(onClick = { scope.launch { syncthing.setPaused(!status.paused) } }) {
+        if (status.paused) Icon(painterResource(R.drawable.play_arrow_24px), stringResource(R.string.syncthing_widget_resume))
+        else Icon(painterResource(R.drawable.pause_24px), stringResource(R.string.syncthing_widget_pause))
     }
     IconButton(
-        enabled = ready != null && ready.running && !ready.busy,
-        onClick = { scope.launch { integrations.relaisSync() } },
+        enabled = status.running && status.folders.none { it.busy },
+        onClick = { scope.launch { syncthing.syncNow() } },
     ) { Icon(painterResource(R.drawable.sync_24px), stringResource(R.string.sync_now)) }
-    OpenApp(CompanionApp.Relais)
-}
-
-@Composable
-private fun RelaisSync(status: Answer<RelaisStatus>?) {
-    val integrations: Integrations = koinInject()
-    val context = LocalContext.current
-    val open = { context.tryStartActivity(integrations.open(CompanionApp.Relais)); Unit }
-    WhenReady(status, CompanionApp.Relais) { relais ->
-        if (!relais.running) {
-            Tile(onClick = open) { Hint(stringResource(if (relais.paused) R.string.relais_paused else R.string.relais_not_running)) }
-            return@WhenReady
-        }
-        Tile {
-            if (relais.folders.isEmpty()) Hint(stringResource(R.string.sync_no_folders))
-            for (folder in relais.folders) RelaisFolderRow(folder, open)
-        }
-        if (relais.devices.isNotEmpty()) Tile {
-            for (device in relais.devices) RelaisDeviceRow(device, open)
-        }
+    IconButton(onClick = { context.tryStartActivity(SyncthingScreens.intent(context)) }) {
+        Icon(painterResource(R.drawable.settings_24px), stringResource(R.string.syncthing_name))
     }
 }
 
 @Composable
-private fun RelaisFolderRow(folder: RelaisFolder, onClick: () -> Unit) {
-    val trouble = folder.state == RelaisFolder.State.Error
+private fun SyncthingList(status: SyncthingStatus) {
+    val context = LocalContext.current
+    val open = { context.tryStartActivity(SyncthingScreens.intent(context)); Unit }
+    if (!status.running) {
+        Tile(onClick = open) { Hint(stringResource(if (status.paused) R.string.syncthing_widget_paused else R.string.syncthing_widget_not_running)) }
+        return
+    }
+    Tile {
+        if (status.folders.isEmpty()) Hint(stringResource(R.string.sync_no_folders))
+        for (folder in status.folders) SyncthingFolderRow(folder, open)
+    }
+    if (status.devices.isNotEmpty()) Tile {
+        for (device in status.devices) SyncthingDeviceRow(device, open)
+    }
+    if (status.recent.isNotEmpty()) Tile(onClick = { context.tryStartActivity(SyncthingScreens.intent(context, SyncthingScreens.ROUTE_CHANGES)) }) {
+        for (file in status.recent) SyncedFileRow(R.drawable.draft_24px, file.path, file.folder, file.time)
+    }
+}
+
+@Composable
+private fun SyncthingFolderRow(folder: SyncthingStatus.FolderInfo, onClick: () -> Unit) {
+    val trouble = folder.failed
     Column(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 12.dp, vertical = 8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             Icon(
                 painterResource(
                     when {
                         trouble -> R.drawable.sync_problem_24px
-                        folder.state == RelaisFolder.State.Paused -> R.drawable.pause_24px
+                        folder.state == "paused" -> R.drawable.pause_24px
                         folder.busy -> R.drawable.sync_24px
                         else -> R.drawable.check_circle_24px
                     }
@@ -340,7 +334,7 @@ private fun RelaisFolderRow(folder: RelaisFolder, onClick: () -> Unit) {
             Column(Modifier.weight(1f)) {
                 Text(folder.name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(
-                    relaisFolderState(folder),
+                    syncthingFolderState(folder),
                     style = MaterialTheme.typography.bodySmall,
                     color = if (trouble) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2,
@@ -348,7 +342,7 @@ private fun RelaisFolderRow(folder: RelaisFolder, onClick: () -> Unit) {
                 )
             }
         }
-        if (folder.state == RelaisFolder.State.Syncing) LinearProgressIndicator(
+        if (folder.state == "syncing") LinearProgressIndicator(
             progress = { folder.completion / 100f },
             modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
         )
@@ -356,20 +350,18 @@ private fun RelaisFolderRow(folder: RelaisFolder, onClick: () -> Unit) {
 }
 
 @Composable
-private fun relaisFolderState(folder: RelaisFolder): String = when (folder.state) {
-    RelaisFolder.State.Paused -> stringResource(R.string.sync_paused)
-    RelaisFolder.State.Checking -> stringResource(R.string.sync_checking)
-    RelaisFolder.State.Syncing -> stringResource(R.string.relais_syncing, folder.completion)
-    RelaisFolder.State.Error -> folder.error.ifEmpty { stringResource(R.string.sync_needs_attention, folder.name) }
-    RelaisFolder.State.Idle -> when {
-        folder.lastSync == 0L -> stringResource(R.string.sync_up_to_date)
-        System.currentTimeMillis() - folder.lastSync < DateUtils.MINUTE_IN_MILLIS -> stringResource(R.string.sync_just_now)
-        else -> stringResource(R.string.sync_up_to_date_since, DateUtils.getRelativeTimeSpanString(folder.lastSync).toString())
-    }
+private fun syncthingFolderState(folder: SyncthingStatus.FolderInfo): String = when {
+    folder.state == "paused" -> stringResource(R.string.sync_paused)
+    folder.failed -> folder.error.ifEmpty { stringResource(R.string.sync_needs_attention, folder.name) }
+    folder.state == "syncing" -> stringResource(R.string.syncthing_widget_syncing, folder.completion)
+    folder.busy -> stringResource(R.string.sync_checking)
+    folder.lastSync == 0L -> stringResource(R.string.sync_up_to_date)
+    System.currentTimeMillis() - folder.lastSync < DateUtils.MINUTE_IN_MILLIS -> stringResource(R.string.sync_just_now)
+    else -> stringResource(R.string.sync_up_to_date_since, DateUtils.getRelativeTimeSpanString(folder.lastSync).toString())
 }
 
 @Composable
-private fun RelaisDeviceRow(device: RelaisDevice, onClick: () -> Unit) {
+private fun SyncthingDeviceRow(device: SyncthingStatus.DeviceInfo, onClick: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -383,8 +375,8 @@ private fun RelaisDeviceRow(device: RelaisDevice, onClick: () -> Unit) {
         Text(device.name, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
         Text(
             when {
-                !device.connected -> stringResource(R.string.relais_disconnected)
-                device.completion < 100 -> stringResource(R.string.relais_syncing, device.completion)
+                !device.connected -> stringResource(R.string.syncthing_widget_disconnected)
+                device.completion < 100 -> stringResource(R.string.syncthing_widget_syncing, device.completion)
                 else -> stringResource(R.string.sync_up_to_date)
             },
             style = MaterialTheme.typography.bodySmall,

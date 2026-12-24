@@ -50,25 +50,6 @@ data class NavettePair(
 /** Navette's account address and user (never its password) and its pairs. */
 data class NavettePairs(val url: String, val user: String, val pairs: List<NavettePair>)
 
-/** Syncthing in Relais: whether it [running] or was [paused] there, with its folders and devices. */
-data class RelaisStatus(val running: Boolean, val paused: Boolean, val folders: List<RelaisFolder>, val devices: List<RelaisDevice>) {
-    val busy get() = folders.any { it.busy }
-    val failed get() = folders.filter { it.state == RelaisFolder.State.Error }
-}
-
-/** One of Relais's folders: [completion] in percent, [lastSync] in ms (0 when not known). */
-data class RelaisFolder(
-    val name: String, val state: State, val error: String, val lastSync: Long, val completion: Int, val needBytes: Long,
-) {
-    /** Syncthing's folder states, grouped: scanning and every kind of waiting are [Checking]. */
-    enum class State { Idle, Checking, Syncing, Paused, Error }
-
-    val busy get() = state == State.Checking || state == State.Syncing
-}
-
-/** A device Relais syncs with; [completion] is how far it has what this phone shares, in percent. */
-data class RelaisDevice(val name: String, val connected: Boolean, val completion: Int)
-
 /** An item of the vault in Coffret: its name and what can be copied of it, never a secret. */
 data class VaultEntry(val id: String, val name: String, val detail: String, val kind: Kind, val offers: Set<Part>) {
     /** In the order of Bitwarden's numbers for them. */
@@ -128,7 +109,7 @@ sealed interface CopyResult {
     data object Failed : CopyResult
 }
 
-/** Notes, the month, Relais's sync, Navette's pairs to import, the vault, photos, private contacts, calls, messages and mail, from the apps in [CompanionApp]. */
+/** Notes, the month, Navette's pairs to import, the vault, photos, private contacts, calls, messages and mail, from the apps in [CompanionApp]. */
 class Integrations(val companions: Companions) {
     /**
      * Follows [app]: asks again when it says something changed, when it is installed or removed, and
@@ -222,15 +203,6 @@ class Integrations(val companions: Companions) {
         if (!companions.isInstalled(CompanionApp.Navette)) return Answer.Missing
         return answer(companions.ask(CompanionApp.Navette, "pairs"), ::readNavettePairs)
     }
-
-    fun relaisStatus(): Flow<Answer<RelaisStatus>> = follow(CompanionApp.Relais, "status", read = ::readRelais)
-
-    /** Has Relais rescan every folder; false when Syncthing is not running. */
-    suspend fun relaisSync(): Boolean = companions.ask(CompanionApp.Relais, "sync")?.getBoolean("started") == true
-
-    /** Stops Syncthing in Relais, or lets it run again; false when Relais has to be opened for that. */
-    suspend fun relaisPause(pause: Boolean): Boolean =
-        companions.ask(CompanionApp.Relais, if (pause) "pause" else "resume")?.getBoolean("done") == true
 
     fun open(app: CompanionApp): Intent = companions.intent(app, Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
     fun openNote(note: Note): Intent = companions.intent(CompanionApp.Carnet, "local.carnet.action.OPEN").putExtra("path", note.path)
@@ -366,27 +338,5 @@ class Integrations(val companions: Companions) {
         return NavettePairs(b.getString("url").orEmpty(), b.getString("user").orEmpty(), b.getStringArray("names")!!.mapIndexed { i, name ->
             NavettePair(name, locals[i], remotes[i], intervals[i], hidden[i], ignores[i].split('\n').filter { it.isNotBlank() }, paused[i])
         })
-    }
-
-    private fun readRelais(b: Bundle): RelaisStatus {
-        val states = b.getStringArray("states")!!
-        val errors = b.getStringArray("errors")!!
-        val lastSync = b.getLongArray("lastSync")!!
-        val completion = b.getIntArray("completion")!!
-        val needBytes = b.getLongArray("needBytes")!!
-        val folders = b.getStringArray("names")!!.mapIndexed { i, name ->
-            val state = when (states[i]) {
-                "idle" -> RelaisFolder.State.Idle
-                "syncing" -> RelaisFolder.State.Syncing
-                "paused" -> RelaisFolder.State.Paused
-                "error", "unknown" -> RelaisFolder.State.Error
-                else -> RelaisFolder.State.Checking
-            }
-            RelaisFolder(name, state, errors[i], lastSync[i], completion[i], needBytes[i])
-        }
-        val connected = b.getBooleanArray("connected")!!
-        val deviceCompletion = b.getIntArray("deviceCompletion")!!
-        val devices = b.getStringArray("deviceNames")!!.mapIndexed { i, name -> RelaisDevice(name, connected[i], deviceCompletion[i]) }
-        return RelaisStatus(b.getBoolean("running"), b.getBoolean("paused"), folders, devices)
     }
 }

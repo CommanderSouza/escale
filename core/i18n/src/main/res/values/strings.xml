@@ -1092,7 +1092,7 @@
     <string name="hold_to_close">Hold to close</string>
     <string name="release_to_close">Release to close</string>
 
-    <!-- Companion apps: Carnet, Tirelire, Navette, Relais, Coffret, Gallery, Contacts, Phone, Messages and Courrier -->
+    <!-- Companion apps: Carnet, Tirelire, Navette, Coffret, Gallery, Contacts, Phone, Messages and Courrier -->
     <string name="vault_copy_password">Copy password</string>
     <string name="vault_copy_user">Copy user name</string>
     <string name="vault_copy_code">Copy one-time code</string>
@@ -1165,12 +1165,6 @@
     <string name="sync_stopped">Stopped, needs your decision</string>
     <string name="sync_no_folders">No folders to sync</string>
     <string name="sync_needs_attention">%1$s needs attention</string>
-    <string name="relais_pause">Pause Syncthing</string>
-    <string name="relais_resume">Resume Syncthing</string>
-    <string name="relais_paused">Paused in Relais</string>
-    <string name="relais_not_running">Syncthing is not running</string>
-    <string name="relais_syncing">Syncing, %1$d%%</string>
-    <string name="relais_disconnected">Not connected</string>
     <plurals name="sync_conflicts">
         <item quantity="one">%1$d conflict</item>
         <item quantity="other">%1$d conflicts</item>

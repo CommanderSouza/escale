@@ -11,5 +11,4 @@ enum class CompanionApp(val packageName: String, internal val certificate: Strin
     Courrier("local.courrier.android", "0cd26b2285e9c91786f230bca96190bfea93068eca436ee87f9a88f35f8731d0"),
     Gallery("local.gallery.android", "b3ba06a39dabe7b6c4bf2b3807afc7d9b42fee6a2a0951fb247e6c7cf0d887bf"),
     Navette("local.navette.android", "08cf75d5cdfb5f98eef702a04716373dfd85795141d21fd5cf54349944d49e8b"),
-    Relais("local.relais.android", "2feada4f1a7f17f76c52157d1ab6d4c3b9135b94dd453ec649bc0448b71a2c51"),
 }

@@ -24,64 +24,49 @@ import de.mm20.launcher2.ui.R
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.onStart
-import local.escale.integrations.Answer
-import local.escale.integrations.CompanionApp
-import local.escale.integrations.Integrations
-import local.escale.integrations.RelaisFolder
 import local.escale.sync.FolderSync
 import local.escale.sync.FolderSyncScreens
 import local.escale.sync.SyncStatus
+import local.escale.syncthing.Syncthing
+import local.escale.syncthing.SyncthingScreens
 
 /**
- * Under the clock while a synced folder failed or has conflicts to settle, or one of Relais's
+ * Under the clock while a synced folder failed or has conflicts to settle, or one of Syncthing's
  * folders failed; a tap opens it.
  */
-class SyncPartProvider(private val integrations: Integrations, private val folderSync: FolderSync) : PartProvider {
+class SyncPartProvider(private val folderSync: FolderSync, private val syncthing: Syncthing) : PartProvider {
     private val status = mutableStateOf<SyncStatus?>(null)
-    private val relaisFolder = mutableStateOf<RelaisFolder?>(null)
+    private val failedInSyncthing = mutableStateOf<String?>(null)
 
     override fun getRanking(context: Context): Flow<Int> =
-        combine(folderSync.overview(), integrations.relaisStatus()) { folders, relais ->
+        combine(folderSync.overview(), syncthing.status) { folders, syncthing ->
             status.value = folders
-            relaisFolder.value = (relais as? Answer.Ready)?.value?.failed?.firstOrNull()
-            if (status.value?.troubled != null || relaisFolder.value != null) 40 else 0
+            failedInSyncthing.value = syncthing.folders.firstOrNull { it.failed }?.name
+            if (folders.troubled != null || failedInSyncthing.value != null) 40 else 0
         }.onStart { emit(0) } // the other parts are not shown until each has answered
 
     @Composable
     override fun Component(compactLayout: Boolean) {
         val context = LocalContext.current
         val status by status
-        val relaisFolder by relaisFolder
+        val failedInSyncthing by failedInSyncthing
         val folder = status?.troubled
-        if (folder == null) {
-            RelaisProblem(relaisFolder ?: return, compactLayout)
-            return
-        }
-        TextButton(
-            onClick = { context.tryStartActivity(FolderSyncScreens.intent(context, folder.name)) },
-            colors = ButtonDefaults.textButtonColors(contentColor = LocalContentColor.current),
-        ) {
-            Icon(
-                painterResource(R.drawable.sync_problem_24px),
-                contentDescription = null,
-                modifier = if (compactLayout) Modifier.padding(end = 8.dp).size(32.dp) else Modifier,
-            )
-            Text(
-                if (folder.failed) stringResource(R.string.sync_needs_attention, folder.name)
-                else status!!.conflicts.let { pluralStringResource(R.plurals.sync_conflicts, it, it) },
-                modifier = Modifier.padding(start = 12.dp),
-                style = if (compactLayout) MaterialTheme.typography.titleMedium else MaterialTheme.typography.labelLarge,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+        if (folder != null) Problem(
+            if (folder.failed) stringResource(R.string.sync_needs_attention, folder.name)
+            else status!!.conflicts.let { pluralStringResource(R.plurals.sync_conflicts, it, it) },
+            compactLayout,
+        ) { context.tryStartActivity(FolderSyncScreens.intent(context, folder.name)) }
+        else failedInSyncthing?.let { name ->
+            Problem(stringResource(R.string.sync_needs_attention, name), compactLayout) {
+                context.tryStartActivity(SyncthingScreens.intent(context))
+            }
         }
     }
 
     @Composable
-    private fun RelaisProblem(folder: RelaisFolder, compactLayout: Boolean) {
-        val context = LocalContext.current
+    private fun Problem(text: String, compactLayout: Boolean, onClick: () -> Unit) {
         TextButton(
-            onClick = { context.tryStartActivity(integrations.open(CompanionApp.Relais)) },
+            onClick = onClick,
             colors = ButtonDefaults.textButtonColors(contentColor = LocalContentColor.current),
         ) {
             Icon(
@@ -90,7 +75,7 @@ class SyncPartProvider(private val integrations: Integrations, private val folde
                 modifier = if (compactLayout) Modifier.padding(end = 8.dp).size(32.dp) else Modifier,
             )
             Text(
-                stringResource(R.string.sync_needs_attention, folder.name),
+                text,
                 modifier = Modifier.padding(start = 12.dp),
                 style = if (compactLayout) MaterialTheme.typography.titleMedium else MaterialTheme.typography.labelLarge,
                 maxLines = 1,
