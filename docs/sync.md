@@ -30,7 +30,7 @@ user: [the guide](user-guide/integrations/folder-sync.md).
   notification and the problem notices (deletions that wait; a pair failing for half an hour) use
   Escale's palette.
 - **Home screen:** `FolderSync.overview()` feeds the sync widget and the line under the clock
-  directly; Relais still answers through its provider ([integrations](integrations.md)).
+  directly, beside [Syncthing](syncthing.md).
 - **Upload to cloud:** a share target. Files are opened while the activity lives, then uploaded by
   `CloudUpload` under a short "data sync" foreground service, with a progress notification. The folder
   is made when missing; a taken name gets a number (`name (2).ext`); nothing is replaced. A failure

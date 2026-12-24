@@ -8,11 +8,11 @@ apps: [Carnet](https://github.com/CommanderSouza/carnet-android) (notes),
 [Gallery](https://github.com/CommanderSouza/gallery-android) (photos and videos),
 [Contacts](https://github.com/CommanderSouza/contacts-android),
 [Phone](https://github.com/CommanderSouza/phone-android),
-[Messages](https://github.com/CommanderSouza/messages-android),
-[Courrier](https://github.com/CommanderSouza/courrier-android) (mail) and
-[Relais](https://github.com/CommanderSouza/relais-android) (Syncthing). It also builds
+[Messages](https://github.com/CommanderSouza/messages-android) and
+[Courrier](https://github.com/CommanderSouza/courrier-android) (mail). It also builds
 in the things those apps leave to others: a news feed, calendar and contact sync, folder sync with
-a WebDAV server (once the [Navette](https://github.com/CommanderSouza/navette-android) app), and LocalSend.
+a WebDAV server (once the [Navette](https://github.com/CommanderSouza/navette-android) app), Syncthing
+(once the [Relais](https://github.com/CommanderSouza/relais-android) app), and LocalSend.
 
 <img src="docs/screenshot.png" alt="Escale: the home screen, and a search with a note and photos" width="620">
 
@@ -20,7 +20,7 @@ a WebDAV server (once the [Navette](https://github.com/CommanderSouza/navette-an
 Tirelire, Coffret, Gallery, Contacts, Phone, Messages and Courrier follow its palette and roundness
 ([the contract](docs/theme-contract.md)) and show up in its search and widgets ([integrations](docs/integrations.md)). [LocalSend](docs/localsend.md), the
 [feed](docs/feed.md), [calendar and contact sync](docs/dav.md),
-[network shares](docs/shares.md), [folder sync](docs/sync.md), the [notification light](docs/light.md) and a
+[network shares](docs/shares.md), [folder sync](docs/sync.md), [Syncthing](docs/syncthing.md), the [notification light](docs/light.md) and a
 [code scanner](docs/scan.md) are built in.
 
 ## What it will be
@@ -43,6 +43,9 @@ Tirelire, Coffret, Gallery, Contacts, Phone, Messages and Courrier follow its pa
 - **Folder sync built in.** Folders on the phone in two-way sync with folders on the same WebDAV
   account, with Navette's rules: conflicts kept as copies, filters, an activity log. Files shared
   from any app go up to the cloud too ([how](docs/user-guide/integrations/folder-sync.md)).
+- **Syncthing built in, if you turn it on.** Folders kept the same on all your devices, directly
+  between them and without a server. Run conditions, versioning, conflicts, the web GUI, and an
+  import that keeps the device ID ([how](docs/user-guide/integrations/syncthing.md)).
 - **Claude, or another assistant.** Holding the power button opens it, and the search bar can hand it
   what you typed ([how](docs/user-guide/integrations/assistant.md)).
 - **Codes, scanned and made.** QR codes and barcodes from the camera or a picture, with what to do
@@ -62,7 +65,6 @@ Tirelire, Coffret, Gallery, Contacts, Phone, Messages and Courrier follow its pa
 - **Built-in plugins for the family.** The apps stay, and Escale shows them where you already look:
   - Carnet: notes in search, a quick note, a recent-notes widget.
   - Tirelire: a month-summary widget.
-  - Relais: Syncthing's folders and devices in the sync widget beside folder sync, "Sync now", pause and resume.
   - Coffret: passwords in search. A tap copies one, and Escale never sees it.
   - Gallery: photos and folders in search, a recent-photos widget.
   - Contacts: its private contacts in search, if you allow it there.
@@ -96,7 +98,7 @@ Each phase ends in a release.
    [AODLed](https://github.com/7Ds7/AODLed).
 
 New work lives in its own modules (`core/theme-contract`, `features/integrations`,
-`features/localsend`, `features/feed`, `features/dav`, `features/shares`, `features/sync`, `features/light`, `features/shizuku`,
+`features/localsend`, `features/feed`, `features/dav`, `features/shares`, `features/sync`, `features/syncthing`, `features/light`, `features/shizuku`,
 `features/openpgp`). Escale goes its own way from
 Kvaesitso and picks up upstream fixes from new releases.
 
@@ -107,6 +109,9 @@ The toolchain is pinned in `mise.toml`; the Android SDK path goes in `local.prop
 ```sh
 mise exec -- gradle testDebugUnitTest assembleDebug
 ```
+
+The first build fetches Syncthing and compiles it with the pinned Go, which needs the Android NDK and
+the network; everything stays in `features/syncthing/build`.
 
 The Kotlin packages keep Kvaesitso's names (`de.mm20.launcher2`), so its fixes still apply.
 Kvaesitso backups can be restored in Escale. The [user guide](docs/user-guide) is in this repo.
@@ -132,6 +137,13 @@ Thanks to these open source projects:
 - [iCal4j](https://github.com/ical4j/ical4j) and [ez-vcard](https://github.com/mangstadt/ez-vcard)
   (BSD): reading and writing calendars and contacts.
 - [OkHttp](https://github.com/square/okhttp) (Apache-2.0): folder sync's WebDAV client, from Navette.
+- [Syncthing](https://github.com/syncthing/syncthing) by the Syncthing Authors (MPL-2.0): the engine that
+  keeps folders the same between devices.
+- [Syncthing-Fork](https://github.com/researchxxl/syncthing-android) by researchxxl, Catfriend1, Nutomic and
+  others (MPL-2.0): running Syncthing on Android, in `features/syncthing`.
+- [Zip4j](https://github.com/srikanth-lingala/zip4j), [Volley](https://github.com/google/volley),
+  [Gson](https://github.com/google/gson) and [jBCrypt](https://github.com/jeremyh/jBCrypt)
+  (Apache-2.0, ISC): what it is built with.
 - [CIFS Documents Provider](https://github.com/wa2c/cifs-documents-provider) by wa2c (MIT): the
   idea and the model for network shares.
 - [AODLed](https://github.com/7Ds7/AODLed) by BinaryUnit (GPL-3.0): the notification light, itself

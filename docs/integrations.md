@@ -1,6 +1,6 @@
 # Integrations
 
-How Escale shows notes from Carnet, the month from Tirelire, sync from Relais, photos from Gallery, private
+How Escale shows notes from Carnet, the month from Tirelire, photos from Gallery, private
 contacts from Contacts, calls from Phone, messages from Messages and mail from Courrier, and copies from the vault in Coffret.
 
 ## Trust
@@ -16,7 +16,7 @@ each app at `local/escale/integration/`. Change every copy together.
 
 ## Calls
 
-Authority: `<package>.escale`. Every answer but Relais's `sync` has `ready`: false means the app has to be
+Authority: `<package>.escale`. Every answer has `ready`: false means the app has to be
 opened first (no storage access, no account).
 
 | App | Method | Argument and extras | Answer |
@@ -36,9 +36,6 @@ opened first (no storage access, no account).
 | Courrier | `recent` | `limit` | `ids` (K-9's message references), `accounts` (names), `colors` (the account's, ARGB), `senders`, `subjects`, `previews`, `times` (ms) and `unreadFlags`, from the unified inbox, unread first and then newest; and `unread`, the unread count there |
 | Courrier | `search` | the words; `limit` | the same without `unread`: mail in every folder whose senders, recipients, subject or preview hold every word, newest first |
 | Navette | `pairs` | | `url` and `user` of its account (never the password), and per pair `names`, `locals`, `remotes` (relative to `url`), `intervals` (s), `hidden`, `ignores` (one pattern per line) and `paused`; for [Import from Navette](sync.md), Navette 0.5.1 and later |
-| Relais | `status` | | `running` (Syncthing works), `paused` (stopped from Relais or Escale); per folder `names`, `states` (Syncthing's own: `idle`, `scanning`, `syncing`..., or `paused` and `error`), `errors`, `lastSync` (ms, 0 when not known), `completion` (percent), `needBytes`; per device `deviceNames`, `connected` and `deviceCompletion` (percent) |
-| Relais | `sync` | | `started`: Syncthing rescans every folder; false when it is not running |
-| Relais | `pause`, `resume` | | `done`: Syncthing stops, or follows Relais's run conditions again; false when Relais has to be opened |
 
 No secret passes through Escale. Coffret's `ready` is false while its vault is locked, unless the user lets it
 share the names then.
@@ -53,11 +50,8 @@ permission when "call on tap" is on.
 Messages shares what its own list shows: nothing archived, blocked or in the recycle bin. It is not `ready` until it is the
 default SMS app, nor while the whole app has a lock.
 
-Relais is not `ready` until it has been set up. While Syncthing is not running it sends no folders or devices.
-It tells Escale of changes at most once a second. The sync widget shows Escale's own [folder sync](sync.md) and Relais,
-each under its own name when Relais is installed; the line under the clock names a Relais folder in error, as it does a
-synced folder's. Navette's own sync status is no longer asked: Escale syncs the folders itself, and asks Navette only for
-its pairs, once.
+The sync widget and the line under the clock need no companion app: they read Escale's own [folder sync](sync.md) and
+[Syncthing](syncthing.md) directly. Navette is only asked for its pairs, once.
 
 Courrier is not `ready` until it has an account. It searches only what it has downloaded, not the server.
 
