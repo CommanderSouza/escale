@@ -26,8 +26,6 @@ Every app follows [look.md](look.md).
 3. **The web GUI, advanced and share pages of Syncthing** (`app/ui/.../settings/syncthing`): add them to `SyncthingScreensTest`
    and fix what looks off.
 
-Messages has a `wip-look` branch with a test fix (tests close their screens) that Claude Code is finishing: leave it.
-
 Not now: the "Veilleuse" light app, new features.
 
 ## Rules
