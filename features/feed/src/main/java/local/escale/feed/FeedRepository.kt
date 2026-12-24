@@ -64,7 +64,10 @@ data class Fetch(val etag: String? = null, val modified: String? = null, val err
 @Serializable
 data class Articles(val fetched: Long = 0, val all: List<Article> = emptyList(), val fetches: Map<String, Fetch> = emptyMap())
 
-/** What cannot be fetched again, and goes in Escale's backups. */
+/**
+ * What cannot be fetched again, and goes in Escale's backups. Its companion object must not be private:
+ * the serializer is found through it, and in a release build a private one is out of reach.
+ */
 @Serializable
 data class Library(
     val feeds: List<Feed> = emptyList(),
@@ -76,12 +79,10 @@ data class Library(
     fun remove(urls: List<String>) = copy(removed = (removed - urls.toSet() + urls).let { if (it.size > REMOVED) it.drop(it.size - REMOVED).toSet() else it })
 
     fun bringBack(urls: List<String>) = copy(removed = removed - urls.toSet())
-
-    private companion object {
-        /** More than two weeks of swiping, after which articles are too old to be shown anyway. */
-        const val REMOVED = 5000
-    }
 }
+
+/** More than two weeks of swiping, after which articles are too old to be shown anyway. */
+private const val REMOVED = 5000
 
 /** The page of an article, or why there is none. */
 sealed interface Reading {
@@ -345,8 +346,8 @@ class FeedRepository internal constructor(
 
     /** Writes [value], or the library as it is by then. */
     private suspend fun write(name: String, value: Articles?) = writing.withLock {
-        val text = if (value != null) json.encodeToString(value) else json.encodeToString(_library.value ?: return@withLock)
-        runCatching { store(File(folder, name), text) }.onFailure { Log.e("Escale", "Could not write $name", it) }
+        val library = if (value == null) _library.value ?: return@withLock else null
+        runCatching { store(File(folder, name), if (value != null) json.encodeToString(value) else json.encodeToString(library!!)) }.onFailure { Log.e("Escale", "Could not write $name", it) }
     }
 
     private fun store(file: File, text: String) {
@@ -361,9 +362,15 @@ class FeedRepository internal constructor(
         }
     }
 
-    private inline fun <reified T> read(name: String): T? = runCatching {
-        json.decodeFromString<T>(AtomicFile(File(folder, name)).readFully().decodeToString())
-    }.getOrNull()
+    private inline fun <reified T> read(name: String): T? {
+        val file = File(folder, name)
+        return runCatching { json.decodeFromString<T>(AtomicFile(file).readFully().decodeToString()) }.onFailure {
+            if (!file.exists()) return@onFailure
+            Log.e("Escale", "Could not read $name", it)
+            // The next change writes over it: keep what was there, unless a copy is kept already.
+            runCatching { file.copyTo(File(folder, "$name.unread")) }
+        }.getOrNull()
+    }
 
     override suspend fun backup(toDir: File) {
         val library = library.filterNotNull().first()
