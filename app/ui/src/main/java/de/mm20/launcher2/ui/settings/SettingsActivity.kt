@@ -521,6 +521,12 @@ class SettingsActivity : BaseActivity() {
                         ) {
                             val density = LocalDensity.current
                             val scrim = HorizontalSharedAxisNavigationTransitions.scrimColor
+                            // A page opened from outside, as by a notification, is the only one: when it
+                            // closes itself nothing is left to show, and NavDisplay does not take that.
+                            if (backStack.isEmpty()) {
+                                LaunchedEffect(Unit) { activity?.finish() }
+                                return@OverlayHost
+                            }
                             NavDisplay(
                                 backStack = backStack,
                                 onBack = { backStack.removeLastOrNull() },

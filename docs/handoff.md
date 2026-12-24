@@ -1,0 +1,61 @@
+# Handoff
+
+For a Duet session working from the GitHub copies while Claude Code on Ricardo's machine rests.
+Updated 2026-12-24.
+
+## The apps
+
+| App | Repository (`CommanderSouza/…`) | What it is |
+|---|---|---|
+| Escale | `escale` | the launcher (Kvaesitso fork, Compose), with sync, feed, OpenPGP and WebDAV built in |
+| Courrier | `courrier-android` | mail (K-9 fork) |
+| Calendar | `calendar-android` | Etar fork (views) |
+| Contacts, Phone, Messages, Gallery | `contacts-android`, `phone-android`, `messages-android`, `gallery-android` | Fossify forks (views) over the submodule `escale-commons` |
+| Tirelire, Carnet, Coffret | `tirelire-android`, `carnet-android`, `coffret-android` | his own (Compose) |
+| Relais | `relais-android` | Syncthing as an app; retired once Escale's own Syncthing is in use |
+
+Every app follows [look.md](look.md).
+
+## What to do next, in this order
+
+1. **Second look pass.** Calendar 0.2.1 is done and is the example for the view-based apps. Left: Contacts (view and edit),
+   Messages (conversation), Phone (dialpad, call history) and Gallery (folder grid, viewer), with empty states as in look.md.
+   A `wip-look` branch in a repository holds half-done work: go on from it.
+2. **Courrier's look.** Its screens have no screenshot tests, as K-9 needs Koin and its modules. Make the message list,
+   message view, compose, drawer and settings drawable in Robolectric first, then bring them to look.md.
+3. **The web GUI, log, advanced and share pages of Syncthing** (`app/ui/.../settings/syncthing`): never drawn in a test. Add them
+   to `SyncthingScreensTest` and fix what looks off.
+
+Not now: the "Veilleuse" light app, new features.
+
+## Rules
+
+- Work on `duet/<what>`, one commit per finished piece, tests passing. Never force-push, never push to `main`, no tags or
+  releases: the signing keys are only on Ricardo's machine, and Claude Code merges, builds and publishes.
+- Do not raise versions. English everywhere in code, comments and commits; interface texts in English **and** pt-BR.
+- GPL-3.0-or-later; keep the licence headers of upstream files, and credit borrowed code in the README.
+- Remove code that is no longer used. No trackers, no closed libraries.
+- Look at every changed screen as a picture (Roborazzi, `:app:recordRoborazziDebug`, light and dark, roundness 0 and 24).
+
+## Traps
+
+- A `@Serializable` class must not have a `private companion object`: tests pass, but the minified release cannot
+  reach its serializer. It hid the feeds in 0.20.0.
+- Whatever changes how data is stored needs a try in the release build on a phone. Say so under "To test".
+- A settings page opened from a notification or a widget is the only page: it may close itself, and the settings
+  window then finishes (`SettingsActivity`).
+- Fossify forks: run `rm -rf app/build/kspCaches` between two Gradle runs, and clear the RecyclerView's layout animation
+  before a capture. A change in `escale-commons` needs the submodule moved in each app.
+- Escale's first build of Syncthing needs network, the NDK and Go (pinned in `mise.toml`).
+
+## The prompt
+
+> Work on my Android apps from GitHub (`CommanderSouza/escale` and its companions). Read `docs/handoff.md` and `docs/look.md` in
+> `escale` first, and follow both. Start with item 1 of "What to do next". Work on a branch `duet/<what>` in each
+> repository, commit each finished piece with tests passing, and push the branch to GitHub. I can't test right now, so
+> decide small things yourself and write down what I have to test. When you stop, update "Where it stopped" in
+> `docs/handoff.md` on your branch: what is finished, what is half done, and the next step.
+
+## Where it stopped
+
+- Nothing by Duet yet.
