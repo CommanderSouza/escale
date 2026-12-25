@@ -167,6 +167,7 @@ dependencies {
     implementation(project(":services:widgets"))
     implementation(project(":services:favorites"))
     implementation(project(":features:feed"))
+    implementation(project(":features:ntfy"))
     implementation(project(":features:dav"))
     implementation(project(":features:shares"))
     implementation(project(":features:light"))

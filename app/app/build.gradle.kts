@@ -146,6 +146,7 @@ dependencies {
     implementation(project(":services:plugins"))
     implementation(project(":core:devicepose"))
     implementation(project(":features:feed"))
+    implementation(project(":features:ntfy"))
     implementation(project(":features:dav"))
     implementation(project(":features:shares"))
     implementation(project(":features:light"))

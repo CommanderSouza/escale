@@ -1584,4 +1584,54 @@
         <item quantity="other">%1$d arquivos não puderam ser enviados: %2$s</item>
     </plurals>
     <string name="upload_http_error">O servidor respondeu %1$d</string>
+
+    <!-- ntfy -->
+    <string name="ntfy_name">ntfy</string>
+    <string name="ntfy_enable">Receber mensagens</string>
+    <string name="ntfy_enable_summary">Notificações dos seus próprios scripts, servidores e apps, por tópicos do ntfy</string>
+    <string name="ntfy_instant">Na hora</string>
+    <string name="ntfy_instant_summary">Mantém uma conexão aberta, com uma notificação silenciosa. Sem isso, o Escale pergunta a cada 15 minutos</string>
+    <string name="ntfy_topics">Tópicos</string>
+    <string name="ntfy_add">Adicionar um tópico</string>
+    <string name="ntfy_topic">Tópico</string>
+    <string name="ntfy_server">Servidor</string>
+    <string name="ntfy_user">Nome de usuário</string>
+    <string name="ntfy_user_hint">Só se o servidor pedir login. Deixe vazio para usar um token de acesso</string>
+    <string name="ntfy_secret">Senha ou token de acesso</string>
+    <string name="ntfy_login">Login</string>
+    <string name="ntfy_login_none">Nenhum</string>
+    <string name="ntfy_login_token">Token de acesso</string>
+    <string name="ntfy_login_needed">O servidor pede um login</string>
+    <string name="ntfy_no_connection">Sem conexão com %1$s</string>
+    <string name="ntfy_connecting">Conectando</string>
+    <string name="ntfy_connected">Esperando mensagens</string>
+    <string name="ntfy_problem_address">Isto não pode ser um tópico ou um servidor. Um tópico só tem letras, números, - e _</string>
+    <string name="ntfy_problem_connection">Sem conexão com o servidor</string>
+    <string name="ntfy_problem_server">Não há um servidor ntfy neste endereço</string>
+    <string name="ntfy_problem_login">O servidor não permite que este login use o tópico</string>
+    <string name="ntfy_problem_refused">O servidor recusou. Talvez tenha recebido pedidos demais</string>
+    <string name="ntfy_permission_battery">O Android pode cortar a conexão enquanto o celular dorme. Deixe o Escale funcionar sem limites de bateria.</string>
+    <string name="ntfy_permission_notifications">O Escale precisa de permissão para mostrar notificações.</string>
+    <string name="ntfy_send">Enviar</string>
+    <string name="ntfy_send_hint">Enviar para este tópico</string>
+    <string name="ntfy_empty">Nada ainda. O que for enviado para %1$s aparece aqui</string>
+    <string name="ntfy_open">Abrir</string>
+    <string name="ntfy_attachment">Anexo</string>
+    <string name="ntfy_action_done">%1$s: feito</string>
+    <string name="ntfy_action_failed">%1$s: não funcionou</string>
+    <string name="ntfy_label">Nome</string>
+    <string name="ntfy_address">Endereço</string>
+    <string name="ntfy_mute">Silenciar</string>
+    <string name="ntfy_mute_summary">As mensagens são guardadas, sem notificação</string>
+    <string name="ntfy_least">Notificar a partir desta prioridade</string>
+    <string name="ntfy_clear">Apagar todas as mensagens</string>
+    <string name="ntfy_clear_confirm">Apagar deste celular todas as mensagens de %1$s?</string>
+    <string name="ntfy_leave">Sair do tópico</string>
+    <string name="ntfy_leave_confirm">Sair de %1$s e apagar deste celular as mensagens dele?</string>
+    <string name="ntfy_channel_service">Conexão</string>
+    <string name="ntfy_priority_max">Urgente</string>
+    <string name="ntfy_priority_high">Prioridade alta</string>
+    <string name="ntfy_priority_default">Prioridade normal</string>
+    <string name="ntfy_priority_low">Prioridade baixa</string>
+    <string name="ntfy_priority_min">Prioridade mínima</string>
 </resources>

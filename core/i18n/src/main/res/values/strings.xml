@@ -1759,4 +1759,54 @@
         <item quantity="other">%1$d files could not be uploaded: %2$s</item>
     </plurals>
     <string name="upload_http_error">The server answered %1$d</string>
+
+    <!-- ntfy -->
+    <string name="ntfy_name">ntfy</string>
+    <string name="ntfy_enable">Receive messages</string>
+    <string name="ntfy_enable_summary">Notifications from your own scripts, servers and apps, over ntfy topics</string>
+    <string name="ntfy_instant">At once</string>
+    <string name="ntfy_instant_summary">Keeps a connection open, with a quiet notification. Otherwise Escale asks every 15 minutes</string>
+    <string name="ntfy_topics">Topics</string>
+    <string name="ntfy_add">Add a topic</string>
+    <string name="ntfy_topic">Topic</string>
+    <string name="ntfy_server">Server</string>
+    <string name="ntfy_user">User name</string>
+    <string name="ntfy_user_hint">Only if the server wants a login. Leave it empty for an access token</string>
+    <string name="ntfy_secret">Password or access token</string>
+    <string name="ntfy_login">Login</string>
+    <string name="ntfy_login_none">None</string>
+    <string name="ntfy_login_token">Access token</string>
+    <string name="ntfy_login_needed">The server wants a login</string>
+    <string name="ntfy_no_connection">No connection to %1$s</string>
+    <string name="ntfy_connecting">Connecting</string>
+    <string name="ntfy_connected">Waiting for messages</string>
+    <string name="ntfy_problem_address">This cannot be a topic or a server. A topic has letters, digits, - and _ only</string>
+    <string name="ntfy_problem_connection">No connection to the server</string>
+    <string name="ntfy_problem_server">There is no ntfy server at this address</string>
+    <string name="ntfy_problem_login">The server does not allow this login to use the topic</string>
+    <string name="ntfy_problem_refused">The server refused. It may have had too many requests</string>
+    <string name="ntfy_permission_battery">Android may cut the connection while the phone sleeps. Let Escale run without battery limits.</string>
+    <string name="ntfy_permission_notifications">Escale needs to be allowed to show notifications.</string>
+    <string name="ntfy_send">Send</string>
+    <string name="ntfy_send_hint">Send to this topic</string>
+    <string name="ntfy_empty">Nothing yet. Whatever is sent to %1$s shows up here</string>
+    <string name="ntfy_open">Open</string>
+    <string name="ntfy_attachment">Attachment</string>
+    <string name="ntfy_action_done">%1$s: done</string>
+    <string name="ntfy_action_failed">%1$s: did not work</string>
+    <string name="ntfy_label">Name</string>
+    <string name="ntfy_address">Address</string>
+    <string name="ntfy_mute">Mute</string>
+    <string name="ntfy_mute_summary">Messages are kept, without a notification</string>
+    <string name="ntfy_least">Notify from this priority on</string>
+    <string name="ntfy_clear">Delete all messages</string>
+    <string name="ntfy_clear_confirm">Delete all messages of %1$s from this phone?</string>
+    <string name="ntfy_leave">Leave the topic</string>
+    <string name="ntfy_leave_confirm">Leave %1$s and delete its messages from this phone?</string>
+    <string name="ntfy_channel_service">Connection</string>
+    <string name="ntfy_priority_max">Urgent</string>
+    <string name="ntfy_priority_high">High priority</string>
+    <string name="ntfy_priority_default">Normal priority</string>
+    <string name="ntfy_priority_low">Low priority</string>
+    <string name="ntfy_priority_min">Lowest priority</string>
 </resources>

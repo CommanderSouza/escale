@@ -34,6 +34,7 @@ import de.mm20.launcher2.devicepose.devicePoseModule
 import de.mm20.launcher2.webdav.webDavModule
 import local.escale.dav.davModule
 import local.escale.feed.feedModule
+import local.escale.ntfy.ntfyModule
 import local.escale.light.lightModule
 import local.escale.openpgp.openPgpModule
 import local.escale.shizuku.shizukuModule
@@ -118,6 +119,7 @@ class LauncherApplication : Application(), CoroutineScope, ImageLoaderFactory {
                     davModule,
                     webDavModule,
                     feedModule,
+                    ntfyModule,
                     integrationsModule,
                     localSendModule,
                     sharesModule,

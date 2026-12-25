@@ -224,11 +224,11 @@ private fun importText(plan: ImportPlan): String {
     return lines.joinToString("\n\n")
 }
 
-/** All files access, no battery restrictions and notifications, each with a banner until given. */
+/** All files access, no battery restrictions and notifications, each with a banner until given; those without a text are not needed. */
 @Composable
 internal fun Permissions(
-    @StringRes filesText: Int = R.string.sync_permission_files,
-    @StringRes batteryText: Int = R.string.sync_permission_battery,
+    @StringRes filesText: Int? = R.string.sync_permission_files,
+    @StringRes batteryText: Int? = R.string.sync_permission_battery,
     @StringRes notificationsText: Int = R.string.sync_permission_notifications,
 ) {
     val context = LocalContext.current
@@ -238,16 +238,16 @@ internal fun Permissions(
         onPauseOrDispose {}
     }
     val notify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { tick++ }
-    val files = remember(tick) { Build.VERSION.SDK_INT < 30 || Environment.isExternalStorageManager() }
+    val files = remember(tick) { filesText == null || Build.VERSION.SDK_INT < 30 || Environment.isExternalStorageManager() }
     val battery = remember(tick) { context.getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(context.packageName) }
     val notifications = remember(tick) {
         Build.VERSION.SDK_INT < 33 || context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
     }
     Column {
-        if (!files) MissingPermissionBanner(Modifier.padding(bottom = 12.dp), stringResource(filesText), onClick = {
+        if (!files && filesText != null) MissingPermissionBanner(Modifier.padding(bottom = 12.dp), stringResource(filesText), onClick = {
             open(context, Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.fromParts("package", context.packageName, null)))
         })
-        if (!battery) MissingPermissionBanner(Modifier.padding(bottom = 12.dp), stringResource(batteryText), onClick = {
+        if (!battery && batteryText != null) MissingPermissionBanner(Modifier.padding(bottom = 12.dp), stringResource(batteryText), onClick = {
             @Suppress("BatteryLife")
             open(context, Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.fromParts("package", context.packageName, null)))
         })
