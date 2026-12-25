@@ -77,6 +77,7 @@ androidx-camera-camera2 = { group = "androidx.camera", name = "camera-camera2", 
 androidx-camera-lifecycle = { group = "androidx.camera", name = "camera-lifecycle", version.ref = "androidx-camera" }
 androidx-camera-compose = { group = "androidx.camera", name = "camera-compose", version.ref = "androidx-camera" }
 zxing-cpp = { group = "io.github.zxing-cpp", name = "android", version = "3.2.2" }
+firestack = { group = "com.celzero", name = "firestack", version = "390ee9e6a7" }
 zxing-core = { group = "com.google.zxing", name = "core", version = "3.6.0" }
 androidx-lifecycle-viewmodel = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-ktx", version.ref = "androidx-lifecycle" }
 androidx-lifecycle-common = { group = "androidx.lifecycle", name = "lifecycle-common-java8", version.ref = "androidx-lifecycle" }

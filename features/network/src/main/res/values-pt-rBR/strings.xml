@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_name">Proteção de rede</string>
+    <string name="network_enable">Proteger este celular</string>
+    <string name="network_enable_summary">Seu servidor DNS, suas listas e suas regras para todos os apps, por uma VPN que não sai deste celular</string>
+    <string name="network_starting">Iniciando…</string>
+    <string name="network_on">Ativada. %1$s consultas DNS, %2$s delas bloqueadas</string>
+    <string name="network_not_running">Ativada, mas ainda não está em execução</string>
+    <string name="network_dns_silent">Ativada, mas o servidor DNS não responde. Sem ele, nenhum site abre</string>
+    <string name="network_notification_on">Ativada</string>
+    <string name="network_channel_problems">Proteção de rede encerrada</string>
+    <string name="network_no_permission">O Android precisa da sua permissão para uma VPN</string>
+
+    <string name="network_problem_revoked">Desativada, porque outra VPN assumiu ou porque foi encerrada nas configurações do Android. O Android permite uma VPN por vez.</string>
+    <string name="network_problem_permission">Desativada, porque o Android não tem mais permissão para esta VPN. Ative de novo para concedê-la.</string>
+    <string name="network_problem_crashes">Desativada, porque falhou três vezes seguidas. O celular agora usa a rede diretamente.</string>
+    <string name="network_problem_engine">Desativada, porque o motor não conseguiu iniciar. O celular agora usa a rede diretamente.</string>
+    <string name="network_private_dns">O DNS particular do Android está definido para um servidor. Essas consultas não passam pelo Escale, e as listas não conseguem bloquear nada. Defina o DNS particular como Automático ou Desativado.</string>
+    <string name="network_open_settings">Abrir configurações</string>
+    <string name="network_lockdown">O Android bloqueia todas as conexões enquanto esta VPN não está em execução, como durante uma atualização do Escale. Os apps deixados de fora também passam por ela.</string>
+    <string name="network_local_permission">Sem acesso à rede local, o DNS do roteador e os servidores de casa podem não responder</string>
+
+    <string name="network_category_rules">O que passa</string>
+    <string name="network_category_vpn">VPN</string>
+    <string name="network_skip_local">Não mexer na rede local</string>
+    <string name="network_skip_local_summary">Impressoras, transmissão e outros aparelhos de casa são acessados diretamente. Um túnel WireGuard ainda recebe as redes que ele indica</string>
+    <string name="network_always_on">VPN sempre ativa</string>
+    <string name="network_always_on_summary">Nas configurações do Android. Inicia a VPN junto com o celular. Deixe “Bloquear conexões sem VPN” desativado lá, a não ser que ficar sem rede seja melhor do que ficar sem proteção</string>
+
+    <string name="network_dns">Servidor DNS</string>
+    <string name="network_dns_automatic">Automático</string>
+    <string name="network_dns_automatic_summary">O servidor do túnel WireGuard, se ele indicar um; senão, o da própria rede</string>
+    <string name="network_dns_known">Servidores criptografados</string>
+    <string name="network_dns_other">Outro servidor</string>
+    <string name="network_dns_other_summary">https://… para DNS sobre HTTPS, tls://… para DNS sobre TLS, ou um endereço IP</string>
+    <string name="network_dns_invalid">Isto não é um servidor DNS: escreva https://…, tls://… ou um endereço IP</string>
+    <string name="network_dns_note">Nomes locais, como router.lan, são sempre consultados na sua própria rede. O endereço do próprio servidor criptografado é consultado uma vez pelo DNS da rede.</string>
+
+    <string name="network_lists">Listas de bloqueio</string>
+    <string name="network_lists_none">Nenhuma lista ativada</string>
+    <plurals name="network_lists_names">
+        <item quantity="one">%1$s domínio</item>
+        <item quantity="many">%1$s de domínios</item>
+        <item quantity="other">%1$s domínios</item>
+    </plurals>
+    <string name="network_lists_summary">%1$s, verificada %2$s</string>
+    <string name="network_list_loading">Carregando…</string>
+    <string name="network_list_missing">Ainda não está neste celular</string>
+    <string name="network_list_failed">Não foi possível carregar</string>
+    <string name="network_list_failed_old">%1$s. A última tentativa de buscar uma versão mais nova falhou</string>
+    <string name="network_lists_own">Suas próprias listas</string>
+    <string name="network_list_add">Adicionar lista</string>
+    <string name="network_list_address">Endereço da lista</string>
+    <string name="network_list_invalid">O endereço precisa começar com https://</string>
+    <string name="network_list_remove">Remover esta lista?</string>
+    <string name="network_lists_update">Procurar listas mais novas agora</string>
+    <string name="network_lists_note">Uma lista bloqueia anúncios e rastreadores em todos os apps pelo domínio. Elas vêm dos autores e são verificadas uma vez por dia no Wi-Fi. Se algo parar de funcionar, veja em Atividade e libere o domínio.</string>
+
+    <string name="network_apps">Apps</string>
+    <string name="network_apps_none">Todos os apps podem usar a rede</string>
+    <plurals name="network_apps_rules">
+        <item quantity="one">%1$d app tem uma regra</item>
+        <item quantity="many">%1$d de apps têm uma regra</item>
+        <item quantity="other">%1$d apps têm uma regra</item>
+    </plurals>
+    <string name="network_apps_search">Pesquisar apps</string>
+    <string name="network_apps_system">Mostrar apps do sistema</string>
+    <string name="network_apps_empty">Nenhum app tem este nome</string>
+    <string name="network_rule_allowed">Permitido</string>
+    <string name="network_rule_allowed_summary">Com seu servidor DNS, suas listas e seus túneis</string>
+    <string name="network_rule_wifi">Só no Wi-Fi</string>
+    <string name="network_rule_wifi_summary">Não por dados móveis</string>
+    <string name="network_rule_blocked">Bloqueado</string>
+    <string name="network_rule_blocked_summary">Sem nenhuma rede</string>
+    <string name="network_rule_left_out">Deixado de fora</string>
+    <string name="network_rule_left_out_summary">Não passa pelo Escale, para apps que recusam uma VPN</string>
+
+    <string name="network_domains">Domínios</string>
+    <string name="network_domains_none">Nenhuma regra sua</string>
+    <string name="network_domains_summary">%1$d bloqueados, %2$d liberados</string>
+    <string name="network_domain_blocked">Bloqueado, com os subdomínios</string>
+    <string name="network_domain_allowed">Liberado, mesmo que esteja em uma lista</string>
+    <string name="network_domain_add">Adicionar domínio</string>
+    <string name="network_domain_block">Bloquear</string>
+    <string name="network_domain_allow">Liberar</string>
+    <string name="network_domain_invalid">Isto não é um domínio. Escreva como example.com</string>
+    <string name="network_domain_remove">Remover a regra</string>
+
+    <string name="network_wireguard_none">Nenhum túnel</string>
+    <string name="network_wireguard_empty">Um túnel WireGuard leva à sua rede de casa ou a um provedor de VPN</string>
+    <string name="network_tunnel_off">Desativado</string>
+    <string name="network_tunnel_waiting">Aguardando o outro lado</string>
+    <string name="network_tunnel_up">Conectado</string>
+    <string name="network_tunnel_idle">Ativado, última resposta %1$s</string>
+    <string name="network_tunnel_traffic">%1$s recebidos, %2$s enviados</string>
+    <string name="network_tunnel_error">Não funciona: %1$s</string>
+    <string name="network_tunnel_add">Adicionar túnel</string>
+    <string name="network_tunnel_file">Abrir um arquivo</string>
+    <string name="network_tunnel_scan">Ler um código QR</string>
+    <string name="network_tunnel_write">Escrever à mão</string>
+    <string name="network_tunnel_new">Novo túnel</string>
+    <string name="network_tunnel_name">Nome</string>
+    <string name="network_tunnel_config">Configuração</string>
+    <string name="network_tunnel_details">O que ele faz</string>
+    <string name="network_tunnel_everything">Todo o tráfego passa por ele</string>
+    <string name="network_tunnel_networks">Só estas redes passam por ele</string>
+    <string name="network_tunnel_server">Servidor</string>
+    <string name="network_tunnel_dns">Servidor DNS</string>
+    <string name="network_tunnel_dns_used">%1$s, usado enquanto o servidor DNS estiver em Automático</string>
+    <string name="network_tunnel_some_apps">Só alguns apps o usam, como diz o arquivo</string>
+    <string name="network_tunnel_save">Salvar</string>
+    <string name="network_tunnel_remove">Remover este túnel?</string>
+    <string name="network_tunnel_remove_text">A chave privada dele é apagada junto.</string>
+    <string name="network_tunnel_unreadable">Não foi possível ler este arquivo</string>
+    <string name="network_wg_not_wireguard">Isto não é uma configuração do WireGuard</string>
+    <string name="network_wg_unknown_line">O Escale não conhece esta linha: %1$s</string>
+    <string name="network_wg_bad_key">Uma chave está incompleta</string>
+    <string name="network_wg_bad_address">Isto não é um endereço: %1$s</string>
+    <string name="network_wg_bad_endpoint">Isto não é um servidor com porta: %1$s</string>
+    <string name="network_wg_bad_number">Este número não é possível: %1$s</string>
+    <string name="network_wg_no_private_key">Falta PrivateKey em [Interface]</string>
+    <string name="network_wg_no_address">Falta Address em [Interface]</string>
+    <string name="network_wg_no_peer">Falta [Peer]</string>
+    <string name="network_wg_no_public_key">Falta PublicKey em [Peer]</string>
+
+    <string name="network_activity">Atividade</string>
+    <string name="network_activity_summary">As últimas conexões e o que foi bloqueado. Fica só na memória</string>
+    <string name="network_activity_empty">Nada ainda. As conexões aparecem aqui enquanto a proteção de rede está ativada</string>
+    <string name="network_activity_all">Tudo</string>
+    <string name="network_activity_blocked">Bloqueados</string>
+    <string name="network_activity_clear">Limpar</string>
+    <string name="network_activity_app_rules">Regras deste app</string>
+    <string name="network_event_dns">Consulta DNS</string>
+    <string name="network_event_unknown">App desconhecido</string>
+    <string name="network_event_times">%1$s, %2$d vezes</string>
+    <string name="network_event_app">Bloqueado pela regra do app</string>
+    <string name="network_event_mobile">Bloqueado nos dados móveis</string>
+    <string name="network_event_domain">Bloqueado por uma regra sua</string>
+    <string name="network_event_list">Bloqueado por %1$s</string>
+    <string name="network_event_tunnel">Bloqueado, porque o túnel não aceita este tráfego</string>
+    <string name="network_event_through">Por %1$s</string>
+    <string name="network_event_direct">Permitido</string>
+</resources>
