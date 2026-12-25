@@ -7,8 +7,7 @@ import android.appwidget.AppWidgetProviderInfo
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.browser.customtabs.CustomTabColorSchemeParams
 import androidx.browser.customtabs.CustomTabsIntent
@@ -74,7 +73,6 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
@@ -84,7 +82,6 @@ import androidx.compose.ui.zIndex
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import de.mm20.launcher2.calendar.CalendarRepository
-import de.mm20.launcher2.crashreporter.CrashReporter
 import de.mm20.launcher2.data.customattrs.CustomAttributesRepository
 import de.mm20.launcher2.ktx.isAtLeastApiLevel
 import de.mm20.launcher2.permissions.PermissionGroup
@@ -110,6 +107,9 @@ import de.mm20.launcher2.ui.ktx.atTone
 import de.mm20.launcher2.ui.ktx.harmonized
 import de.mm20.launcher2.ui.ktx.toDp
 import de.mm20.launcher2.ui.launcher.widgets.external.AppWidgetHost
+import de.mm20.launcher2.ui.launcher.widgets.notes.DocumentNote
+import de.mm20.launcher2.ui.launcher.widgets.notes.NoteFileTypes
+import de.mm20.launcher2.ui.launcher.widgets.notes.rememberNotePicker
 import de.mm20.launcher2.ui.locals.LocalDarkTheme
 import de.mm20.launcher2.ui.locals.LocalPreferDarkContentOverWallpaper
 import de.mm20.launcher2.ui.settings.SettingsActivity
@@ -119,14 +119,13 @@ import de.mm20.launcher2.widgets.CalendarWidget
 import de.mm20.launcher2.widgets.CompanionWidget
 import de.mm20.launcher2.widgets.MusicWidget
 import de.mm20.launcher2.widgets.NotesWidget
+import de.mm20.launcher2.widgets.NotesWidgetConfig
 import de.mm20.launcher2.widgets.WeatherWidget
 import de.mm20.launcher2.widgets.Widget
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.map
 import org.koin.compose.koinInject
 import java.text.Collator
-import java.time.ZonedDateTime
-import java.time.format.DateTimeFormatter
 import kotlin.math.roundToInt
 
 @Composable
@@ -1026,40 +1025,17 @@ fun ConfigureNotesWidget(
     onWidgetUpdated: (NotesWidget) -> Unit
 ) {
     val context = LocalContext.current
-    val resources = LocalResources.current
-    val linkFileLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.CreateDocument("text/markdown")
-    ) {
-        it ?: return@rememberLauncherForActivityResult
-        try {
-            context.contentResolver.takePersistableUriPermission(
-                it,
-                Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-            )
-            if (widget.config.linkedFile != null) {
-                try {
-                    context.contentResolver.releasePersistableUriPermission(
-                        Uri.parse(widget.config.linkedFile),
-                        Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-                    )
-                } catch (e: SecurityException) {
-                    CrashReporter.logException(e)
-                }
-            }
-            onWidgetUpdated(
-                widget.copy(
-                    config = widget.config.copy(
-                        linkedFile = it.toString(),
-                        lastSyncSuccessful = false
-                    )
-                )
-            )
-        } catch (e: SecurityException) {
-            CrashReporter.logException(e)
+    val notePicker = rememberNotePicker {
+        if (DocumentNote(context, it).keepAccess()) {
+            // The widget reads the file, and asks if both have a text.
+            onWidgetUpdated(widget.copy(config = NotesWidgetConfig(widget.config.storedText, linkedFile = it.toString())))
+        } else {
+            Toast.makeText(context, R.string.note_widget_link_failed, Toast.LENGTH_LONG).show()
         }
     }
     OutlinedCard {
-        if (widget.config.linkedFile != null) {
+        val linkedFile = widget.config.linkedFile?.toUri()
+        if (linkedFile != null) {
             Preference(
                 icon = { Icon(painterResource(R.drawable.link_off_24px), null) },
                 title = { Text(stringResource(R.string.note_widget_action_unlink_file)) },
@@ -1067,20 +1043,13 @@ fun ConfigureNotesWidget(
                     Text(
                         stringResource(
                             R.string.note_widget_linked_file_summary,
-                            formatLinkedFileUri(widget.config.linkedFile?.toUri())
+                            formatLinkedFileUri(linkedFile)
                         )
                     )
                 },
                 onClick = {
-                    try {
-                        context.contentResolver.releasePersistableUriPermission(
-                            Uri.parse(widget.config.linkedFile),
-                            Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-                        )
-                    } catch (e: SecurityException) {
-                        CrashReporter.logException(e)
-                    }
-                    onWidgetUpdated(widget.copy(config = widget.config.copy(linkedFile = null)))
+                    DocumentNote(context, linkedFile).releaseAccess()
+                    onWidgetUpdated(widget.copy(config = NotesWidgetConfig(widget.config.storedText)))
                 }
             )
         } else {
@@ -1088,16 +1057,7 @@ fun ConfigureNotesWidget(
                 title = stringResource(R.string.note_widget_link_file),
                 summary = stringResource(R.string.note_widget_link_file_summary),
                 icon = R.drawable.link_24px,
-                onClick = {
-                    linkFileLauncher.launch(
-                        resources.getString(
-                            R.string.notes_widget_export_filename,
-                            ZonedDateTime.now().format(
-                                DateTimeFormatter.ISO_INSTANT
-                            )
-                        )
-                    )
-                }
+                onClick = { notePicker.launch(NoteFileTypes) }
             )
         }
     }

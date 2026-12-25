@@ -182,6 +182,7 @@ dependencies {
 
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.compose.uitest)
     testImplementation(libs.roborazzi)
     testImplementation(libs.roborazzi.compose)
 }

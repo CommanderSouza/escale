@@ -1,291 +1,139 @@
 package de.mm20.launcher2.ui.launcher.widgets.notes
 
 import android.content.Context
-import android.content.Intent
 import android.net.Uri
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.core.net.toUri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import de.mm20.launcher2.crashreporter.CrashReporter
 import de.mm20.launcher2.services.widgets.WidgetsService
 import de.mm20.launcher2.widgets.NotesWidget
 import de.mm20.launcher2.widgets.NotesWidgetConfig
 import de.mm20.launcher2.widgets.Widget
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.withContext
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.get
 
+/** A note widget. [NoteSession] keeps it and the file it is linked to alike. */
 class NotesWidgetVM(
+    private val context: Context,
     private val widgetsService: WidgetsService,
 ) : ViewModel() {
-    private val widget = MutableStateFlow<NotesWidget?>(null)
+    private var widget: NotesWidget? = null
 
-    val noteText = mutableStateOf(TextFieldValue(widget.value?.config?.storedText ?: ""))
+    /** The file the widget was linked to when it last came from the database. */
+    private var knownFile: String? = null
 
-    val linkedFileConflict = mutableStateOf(false)
-    val linkedFileSavingState = mutableStateOf(LinkedFileSavingState.Saved)
-    val linkedFileReadError = mutableStateOf(false)
+    private val session = NoteSession(viewModelScope, Dispatchers.IO, { file(it) }, keep = ::keep)
+    val state: StateFlow<NoteSession.State> = session.state
+
+    /** The note as edited, with its cursor. */
+    val noteText = mutableStateOf(TextFieldValue())
+
+    /** The title of the linked note, or null without one. */
+    val title = mutableStateOf<String?>(null)
 
     val isLastNoteWidget = widgetsService.countWidgets(NotesWidget.Type).map {
         it == 1
     }.shareIn(viewModelScope, SharingStarted.WhileSubscribed(), 1)
 
-    fun updateWidget(context: Context, widget: NotesWidget) {
-        val oldId = this.widget.value?.id
-        val oldFileUri = this.widget.value?.config?.linkedFile
-        this.widget.value = widget
-        if (widget.id != oldId || oldFileUri != widget.config.linkedFile) {
-            val file = widget.config.linkedFile
-            linkedFileConflict.value = false
-            linkedFileReadError.value = false
-            linkedFileSavingState.value = LinkedFileSavingState.Saved
-            if (file != null) {
-                reloadLinkedFile(context)
-            } else {
-                noteText.value = TextFieldValue(widget.config.storedText)
-            }
-        }
-    }
-
-    fun onResume(context: Context) {
-        val widget = widget.value ?: return
-        if (widget.config.linkedFile != null) {
-            reloadLinkedFile(context)
-        }
-    }
-
-    private fun reloadLinkedFile(context: Context) {
-        val widget = widget.value ?: return
-        val file = widget.config.linkedFile ?: return
-        val uri = Uri.parse(file)
-        viewModelScope.launch(Dispatchers.IO) {
-            try {
-                context.contentResolver.openInputStream(uri).use {
-                    val text = it?.bufferedReader()?.readText()
-                    if (text != widget.config.storedText) {
-                        when {
-                            widget.config.lastSyncSuccessful -> {
-                                setText(context, TextFieldValue(text ?: ""))
-                            }
-                            text?.isNotBlank() == true && widget.config.storedText.isNotBlank() -> {
-                                if (!widget.config.lastSyncSuccessful) {
-                                    linkedFileConflict.value = true
-                                    noteText.value = TextFieldValue(text)
-                                } else {
-                                    setText(context, TextFieldValue(text))
-                                }
-                            }
-                            text.isNullOrBlank() -> {
-                                setText(context, TextFieldValue(widget.config.storedText))
-                            }
-                            else -> {
-                                setText(context, TextFieldValue(text))
-                            }
-                        }
-                    } else {
-                        noteText.value = TextFieldValue(widget.config.storedText)
-                    }
+    init {
+        viewModelScope.launch {
+            state.collect {
+                if (it.text != noteText.value.text) {
+                    val end = minOf(noteText.value.selection.end, it.text.length)
+                    noteText.value = TextFieldValue(it.text, TextRange(end))
                 }
-            } catch (e: Exception) {
-                // Catch-all because for some reason the content resolver can throw all sorts of exceptions
-                CrashReporter.logException(e)
-                noteText.value = TextFieldValue(widget.config.storedText)
-                linkedFileReadError.value = true
-                widgetsService.updateWidget(
-                    widget.copy(
-                        config = widget.config.copy(
-                            lastSyncSuccessful = false
-                        )
-                    )
-                )
+            }
+        }
+        viewModelScope.launch {
+            state.map { it.config.linkedFile }.distinctUntilChanged().collectLatest { uri ->
+                title.value = null
+                if (uri != null) title.value = withContext(Dispatchers.IO) { file(uri).name() }?.let(NoteSync::title)
             }
         }
     }
 
-    private var updateJob: Job? = null
-    fun setText(context: Context, text: TextFieldValue) {
-        noteText.value = text
-        updateJob?.cancel()
-        val widget = widget.value ?: return
-        updateJob = viewModelScope.launch {
-            delay(1000)
-            val success = if (widget.config.linkedFile != null) {
-                writeContentToFile(context, Uri.parse(widget.config.linkedFile), text.text)
-            } else false
-            widgetsService.updateWidget(widget.copy(config = widget.config.copy(storedText = text.text, lastSyncSuccessful = success)))
-        }
+    private fun file(uri: String) = DocumentNote(context, uri.toUri())
+
+    private fun keep(config: NotesWidgetConfig) {
+        val changed = widget?.copy(config = config) ?: return
+        widget = changed
+        widgetsService.updateWidget(changed)
     }
 
-    fun exportNote(context: Context, uri: Uri) {
+    /**
+     * Shows [widget] as it comes from the database. What was changed here comes back from there a little later, and
+     * is known already; only another widget or a link changed elsewhere is taken over.
+     */
+    fun updateWidget(widget: NotesWidget) {
+        val current = this.widget
+        val file = widget.config.linkedFile
+        val isNew = widget.id != current?.id || (file != knownFile && file != current.config.linkedFile)
+        knownFile = file
+        if (!isNew) return
+        this.widget = widget
+        session.load(widget.config)
+    }
+
+    fun onResume() = session.reload()
+
+    fun onPause() = session.flush()
+
+    fun setText(text: TextFieldValue) {
+        noteText.value = text
+        session.edit(text.text)
+    }
+
+    fun exportNote(uri: Uri) {
+        val text = noteText.value.text
         viewModelScope.launch(Dispatchers.IO) {
-            val text = noteText.value.text
-            val outputStream = context.contentResolver.openOutputStream(uri)
-            outputStream?.use {
+            context.contentResolver.openOutputStream(uri, "wt")?.use {
                 it.write(text.toByteArray())
             }
         }
     }
 
-    fun dismissNote() {
-        widgetsService.removeWidget(widget.value ?: return)
+    /** False when the file cannot be linked. */
+    fun linkFile(uri: Uri): Boolean {
+        val file = uri.toString()
+        if (!file(file).keepAccess()) return false
+        val before = state.value.config.linkedFile
+        session.link(file) { if (before != null && before != file) file(before).releaseAccess() }
+        return true
     }
 
-    private var writeSemaphore = Semaphore(1)
-    private suspend fun writeContentToFile(context: Context, uri: Uri, text: String): Boolean {
-        return withContext(Dispatchers.IO) {
-            writeSemaphore.acquire()
-            try {
-                val outputStream = context.contentResolver.openOutputStream(uri, "wt")
-                outputStream?.use {
-                    it.bufferedWriter().use {
-                        it.write(text)
-                    }
-                }
-            } catch (e: Exception) {
-                linkedFileSavingState.value = LinkedFileSavingState.Error
-                CrashReporter.logException(e)
-                return@withContext false
-            }
-            writeSemaphore.release()
-            return@withContext true
-        }
+    fun unlinkFile() {
+        val before = state.value.config.linkedFile ?: return
+        session.unlink { file(before).releaseAccess() }
     }
 
-    fun resolveFileContentConflict(context: Context, strategy: LinkedFileConflictStrategy) {
-        val widget = widget.value ?: return
-        val linkedFile = widget.config.linkedFile ?: return
-        when (strategy) {
-            LinkedFileConflictStrategy.KeepLocal -> {
-                val text = widget.config.storedText
-                viewModelScope.launch {
-                    val success = writeContentToFile(context, Uri.parse(linkedFile), text)
-                    noteText.value = TextFieldValue(text)
-                    if (success) {
-                        widgetsService.updateWidget(
-                            widget.copy(
-                                config = widget.config.copy(
-                                    lastSyncSuccessful = true
-                                )
-                            )
-                        )
-                    }
-                }
-            }
-
-            LinkedFileConflictStrategy.KeepFile -> {
-                val text = noteText.value.text
-                widgetsService.updateWidget(
-                    widget.copy(
-                        config = widget.config.copy(
-                            lastSyncSuccessful = true,
-                            storedText = text,
-                        )
-                    )
-                )
-            }
-
-            LinkedFileConflictStrategy.Unlink -> {
-                noteText.value = TextFieldValue(widget.config.storedText)
-                unlinkFile(context)
-            }
-        }
-        linkedFileConflict.value = false
+    fun resolveConflict(choice: LinkedFileConflictStrategy) {
+        if (choice == LinkedFileConflictStrategy.Unlink) unlinkFile() else session.resolve(choice)
     }
 
-    fun unlinkFile(context: Context) {
-        val widget = widget.value ?: return
-        widgetsService.updateWidget(
-            widget.copy(
-                config = widget.config.copy(
-                    linkedFile = null,
-                    lastSyncSuccessful = false
-                )
-            )
-        )
-        linkedFileSavingState.value = LinkedFileSavingState.Saved
-        linkedFileReadError.value = false
-        linkedFileConflict.value = false
-        try {
-            context.contentResolver.releasePersistableUriPermission(
-                Uri.parse(widget.config.linkedFile),
-                Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-            )
-        } catch (e: SecurityException) {
-            CrashReporter.logException(e)
-        }
-    }
+    fun dismissWidget(widget: Widget) = session.whenSaved { widgetsService.removeWidget(widget) }
 
-    fun dismissWidget(widget: Widget) {
-        widgetsService.removeWidget(widget)
-    }
-
-    fun linkFile(context: Context, uri: Uri) {
-        val widget = widget.value ?: return
-        try {
-            context.contentResolver.takePersistableUriPermission(
-                uri,
-                Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-            )
-            if (widget.config.linkedFile != null) {
-                try {
-                    context.contentResolver.releasePersistableUriPermission(
-                        Uri.parse(widget.config.linkedFile),
-                        Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-                    )
-                } catch (e: SecurityException) {
-                    CrashReporter.logException(e)
-                }
-            }
-            widgetsService.updateWidget(
-                widget.copy(
-                    config = widget.config.copy(
-                        linkedFile = uri.toString(),
-                        lastSyncSuccessful = false
-                    )
-                )
-            )
-        } catch (e: SecurityException) {
-            CrashReporter.logException(e)
-        }
-    }
-
-    fun updateWidgetContent(config: NotesWidgetConfig) {
-        val updatedWidget = widget.value?.copy(config = config) ?: return
-        noteText.value = TextFieldValue(config.storedText)
-        widget.value = updatedWidget
-        widgetsService.updateWidget(updatedWidget)
-    }
-
+    /** Puts another note in this widget; what was typed before is saved first. */
+    fun replaceNote(config: NotesWidgetConfig) = session.replace(config)
 
     companion object : KoinComponent {
         val Factory = viewModelFactory {
             initializer {
-                NotesWidgetVM(get())
+                NotesWidgetVM(get(), get())
             }
         }
     }
-}
-
-enum class LinkedFileConflictStrategy {
-    KeepLocal,
-    KeepFile,
-    Unlink,
-}
-
-enum class LinkedFileSavingState {
-    Saved,
-    Saving,
-    Error,
 }

@@ -36,7 +36,7 @@ syntax is supported:
 ### Export notes
 
 Notes can be exported as markdown files. To do so, tap the <span class="material-symbols-rounded">
-more_vert</span> icon in the bottom right corner and select "Save".
+more_vert</span> icon in the top right corner and select "Save".
 
 ### Add notes
 
@@ -47,18 +47,27 @@ selecting "New note".
 ### Dismiss notes
 
 Notes can be dismissed by tapping the <span class="material-symbols-rounded">more_vert</span> icon
-in the bottom right corner and
+in the top right corner and
 selecting "Dismiss". If you dismiss a note, the widget will be removed, unless it is the last
 instance
 of a note widget. In this case the note widget's content will be cleared instead.
 
-## File linking
+## Link a note
 
-An instance of a notes widget can be linked to a file. If a file is linked, the content of the file
-is kept in sync with the note widget's content. To link a file, tap on
-the <span class="material-symbols-rounded">link</span> icon and select a file. If the notes widget
-is not empty and you select a file that is not empty, you will be asked which content you want to
-keep.
+A notes widget can show and edit a file, such as any note of your Carnet vault. Tap the
+<span class="material-symbols-rounded">link</span> icon, or **Link a note** in the menu, and pick the
+file. Its text stays as it is, and its title is shown at the top of the widget. What you type is saved
+to the file about a second later, and what changes in the file shows up when you come back to the home
+screen.
 
-To unlink a file, tap
-on **<span class="material-symbols-rounded">link_off</span> Unlink**. 
+Nothing is ever written over a text you have not seen:
+
+- If the widget already has a text of its own, you are asked which one to keep, or to keep both, the
+  widget's after the file's.
+- If the file was changed elsewhere while you typed, you are asked in the same way.
+- If the file cannot be read, what you type is kept in the launcher until it can.
+
+Long notes are cut after a few lines: **Show all** opens them up, and a tap on the text edits it.
+
+To link another file, tap **Link another note** in the menu. **Unlink the note** leaves the file as it
+is and its text in the widget. Files larger than 512 KB cannot be linked.
