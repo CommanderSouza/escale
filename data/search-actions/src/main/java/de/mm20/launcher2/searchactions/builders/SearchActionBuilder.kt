@@ -72,7 +72,7 @@ interface SearchActionBuilder {
                 "websearch" -> return WebsearchActionBuilder(context)
                 "share" -> return ShareActionBuilder(context)
                 "code" -> return MakeCodeActionBuilder(context)
-                else -> return null
+                else -> return SearchInAppActionBuilder.from(entity.type)
             }
         }
 

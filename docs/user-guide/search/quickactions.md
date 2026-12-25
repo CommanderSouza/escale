@@ -11,7 +11,7 @@ drag actions to reorder them.
 
 ## Built-in
 
-Built-in actions can be enabled or disabled using the switches. There are currently eight built-in
+Built-in actions can be enabled or disabled using the switches. These are the built-in
 actions.
 
 - **Call**: Dial the number that has been typed into the search bar, only shown if the search term
@@ -28,6 +28,8 @@ actions.
 - **Schedule event**: Create a new event, only shown if the search term is a date or a date with a
   time. The date format depends on the system's locale.
 - **Open website**: Open a website, only shown if the search term is a URL.
+- **PipePipe** and **Metrolist**: Search for the search term in that app, only listed while it is
+  installed.
 
 ## Web search
 

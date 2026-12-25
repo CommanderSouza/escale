@@ -6,6 +6,7 @@ import de.mm20.launcher2.crashreporter.CrashReporter
 import de.mm20.launcher2.database.AppDatabase
 import de.mm20.launcher2.database.entities.SearchActionEntity
 import de.mm20.launcher2.ktx.jsonObjectOf
+import de.mm20.launcher2.searchactions.actions.SearchableApp
 import de.mm20.launcher2.searchactions.builders.CallActionBuilder
 import de.mm20.launcher2.searchactions.builders.CreateContactActionBuilder
 import de.mm20.launcher2.searchactions.builders.PrivateSpaceLockActionBuilder
@@ -15,6 +16,7 @@ import de.mm20.launcher2.searchactions.builders.MessageActionBuilder
 import de.mm20.launcher2.searchactions.builders.OpenUrlActionBuilder
 import de.mm20.launcher2.searchactions.builders.ScheduleEventActionBuilder
 import de.mm20.launcher2.searchactions.builders.SearchActionBuilder
+import de.mm20.launcher2.searchactions.builders.SearchInAppActionBuilder
 import de.mm20.launcher2.searchactions.builders.SetAlarmActionBuilder
 import de.mm20.launcher2.searchactions.builders.ShareActionBuilder
 import de.mm20.launcher2.searchactions.builders.TimerActionBuilder
@@ -65,7 +67,7 @@ internal class SearchActionRepositoryImpl(
             MakeCodeActionBuilder(context),
         )
 
-        return allActions
+        return allActions + SearchableApp.entries.filter { it.isInstalled(context) }.map(::SearchInAppActionBuilder)
     }
 
     override fun saveSearchActionBuilders(builders: List<SearchActionBuilder>) {
