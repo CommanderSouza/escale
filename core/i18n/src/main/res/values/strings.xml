@@ -1251,7 +1251,6 @@
     <string name="preference_feed_offline_summary">Keep the pages of the first 20 articles</string>
     <string name="preference_feed_unmetered">Only on Wi-Fi</string>
     <string name="preference_feed_unmetered_summary">Do not fetch over mobile data, unless you ask</string>
-    <string name="preference_feed_category_cards">Cards above the articles</string>
     <string name="preference_feed_learning">Learning</string>
     <string name="preference_feed_learning_progress">%1$d of %2$d articles until there is enough to order by</string>
     <string name="preference_feed_learning_ready">Learned from %1$d opened or liked and %2$d disliked. All of it stays on this device.</string>

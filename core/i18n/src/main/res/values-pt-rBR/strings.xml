@@ -1072,7 +1072,6 @@
     <string name="preference_feed_offline_summary">Guarda as páginas dos primeiros 20 artigos</string>
     <string name="preference_feed_unmetered">Só no Wi-Fi</string>
     <string name="preference_feed_unmetered_summary">Não busca pelos dados móveis, a menos que você peça</string>
-    <string name="preference_feed_category_cards">Cartões acima dos artigos</string>
     <string name="preference_feed_learning">Aprendizado</string>
     <string name="preference_feed_learning_progress">%1$d de %2$d artigos até haver o bastante para ordenar</string>
     <string name="preference_feed_learning_ready">Aprendeu com %1$d abertos ou curtidos e %2$d não curtidos. Tudo fica neste aparelho.</string>

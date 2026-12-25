@@ -12,7 +12,6 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavKey
-import de.mm20.launcher2.preferences.feed.FeedCard
 import de.mm20.launcher2.preferences.feed.FeedOptions
 import de.mm20.launcher2.preferences.feed.FeedSettings
 import de.mm20.launcher2.ui.R
@@ -75,17 +74,6 @@ fun FeedSettingsScreen() {
             }
         }
         item {
-            PreferenceCategory(stringResource(R.string.preference_feed_category_cards)) {
-                for (card in FeedCard.entries) Option(
-                    when (card) {
-                        FeedCard.Calendar -> R.string.widget_name_calendar
-                        FeedCard.Month -> R.string.widget_name_month
-                        FeedCard.Sync -> R.string.widget_name_sync
-                    }, null, card in options.cards,
-                ) { on -> settings.update { it.copy(cards = if (on) it.cards + card else it.cards - card) } }
-            }
-        }
-        item {
             var asking by remember { mutableStateOf(false) }
             val taste = (library?.learning ?: Learning())
             PreferenceCategory(stringResource(R.string.preference_feed_learning)) {
@@ -104,8 +92,8 @@ fun FeedSettingsScreen() {
 }
 
 @Composable
-private fun Option(title: Int, summary: Int?, value: Boolean, onChange: (Boolean) -> Unit) =
-    SwitchPreference(title = stringResource(title), summary = summary?.let { stringResource(it) }, value = value, onValueChanged = onChange)
+private fun Option(title: Int, summary: Int, value: Boolean, onChange: (Boolean) -> Unit) =
+    SwitchPreference(title = stringResource(title), summary = stringResource(summary), value = value, onValueChanged = onChange)
 
 @Composable
 internal fun Confirm(title: String, text: String, onDismiss: () -> Unit, onConfirm: () -> Unit) = AlertDialog(
