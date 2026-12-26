@@ -81,6 +81,8 @@ If it fails: `adb logcat | grep -E "Network(Service|Engine|Lists)|GoLog"`.
 
 ## Next step
 
+Merged with `duet/feed-notes-codes-ntfy`, only `README.md` conflicts: keep both sides.
+
 1. Build the release variant and go through 1 to 7. Merge only after that.
 2. If the release build cannot read `config.json` or shows no state, look at R8 first.
 3. Later, if wanted: Orbot as a proxy, a quick settings tile, what was blocked per app.
