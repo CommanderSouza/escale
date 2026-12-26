@@ -33,7 +33,7 @@ import io.ktor.http.Url
 import kotlinx.coroutines.flow.toList
 import java.io.IOException
 
-/** Finds the calendars and address books of an account, from any address of its server. */
+/** Finds the calendars, task lists and address books of an account, from any address of its server. */
 internal class Discovery(private val client: HttpClient) {
 
     class Found(val homes: List<Url>, val collections: List<DavCollection>, val email: String?)
@@ -50,7 +50,7 @@ internal class Discovery(private val client: HttpClient) {
             if (start == null || (principals.isNotEmpty() && start != base)) continue
             try {
                 for (response in ask(start, 0, *HOMES, *COLLECTION, WebDAV.CurrentUserPrincipal)) {
-                    collection(response)?.let { collections[it.url] = it }
+                    collections(response).forEach { collections[it.key] = it }
                     homes += homes(response)
                     response[CurrentUserPrincipal::class.java]?.href?.let { response.requestedUrl.resolve(it) }?.let { principals += it }
                 }
@@ -70,7 +70,7 @@ internal class Discovery(private val client: HttpClient) {
             failure = worst(failure, e)
         }
         for (home in homes) try {
-            list(home).forEach { collections[it.url] = it }
+            list(home).forEach { collections[it.key] = it }
         } catch (e: Exception) {
             failure = worst(failure, e)
         }
@@ -78,12 +78,12 @@ internal class Discovery(private val client: HttpClient) {
         return Found(homes.toList(), collections.values.toList(), email).takeIf { collections.isNotEmpty() || homes.isNotEmpty() }
     }
 
-    /** The calendars and address books in a folder of them. */
-    suspend fun list(home: Url): List<DavCollection> = ask(home, 1, *COLLECTION).filter { it.isSuccess() }.mapNotNull { collection(it) }
+    /** The calendars, task lists and address books in a folder of them. */
+    suspend fun list(home: Url): List<DavCollection> = ask(home, 1, *COLLECTION).filter { it.isSuccess() }.flatMap { collections(it) }
 
     /** Whether a collection that was not listed is really gone. */
     suspend fun isGone(url: Url): Boolean = try {
-        ask(url, 0, WebDAV.ResourceType).none { collection(it) != null }
+        ask(url, 0, WebDAV.ResourceType).all { collections(it).isEmpty() }
     } catch (e: HttpException) {
         e is NotFoundException || e is GoneException
     }
@@ -102,15 +102,22 @@ internal class Discovery(private val client: HttpClient) {
         else -> before
     }
 
-    private fun collection(response: Response): DavCollection? {
-        val types = response[ResourceType::class.java]?.types ?: return null
-        val kind = when {
-            CardDAV.Addressbook in types -> CollectionKind.AddressBook
-            CalDAV.Calendar in types -> CollectionKind.Calendar
-            else -> return null
+    private fun collections(response: Response): List<DavCollection> {
+        val types = response[ResourceType::class.java]?.types ?: return emptyList()
+        val holds = response[SupportedCalendarComponentSet::class.java]
+        val kinds = when {
+            CardDAV.Addressbook in types -> listOf(CollectionKind.AddressBook)
+            // To the server a task list is a calendar for tasks. Without a word about it, a calendar takes both.
+            CalDAV.Calendar in types -> listOfNotNull(
+                CollectionKind.Calendar.takeIf { holds?.supportsEvents != false },
+                CollectionKind.TaskList.takeIf { holds?.supportsTasks != false },
+            )
+            else -> return emptyList()
         }
-        // Lists that only hold tasks are calendars too.
-        if (kind == CollectionKind.Calendar && response[SupportedCalendarComponentSet::class.java]?.supportsEvents == false) return null
+        return kinds.map { collection(response, it) }
+    }
+
+    private fun collection(response: Response, kind: CollectionKind): DavCollection {
         val url = response.href.withTrailingSlash()
         return DavCollection(
             url = url.toString(),

@@ -19,7 +19,7 @@ a WebDAV server (once the [Navette](https://github.com/CommanderSouza/navette-an
 **Status: phase 6, the last one planned.** The launcher is forked from Kvaesitso 1.42.2 and rebranded. Carnet,
 Tirelire, Coffret, Gallery, Contacts, Phone, Messages and Courrier follow its palette and roundness
 ([the contract](docs/theme-contract.md)) and show up in its search and widgets ([integrations](docs/integrations.md)). [LocalSend](docs/localsend.md), the
-[feed](docs/feed.md), [calendar and contact sync](docs/dav.md),
+[feed](docs/feed.md), [calendar, contact and task sync](docs/dav.md),
 [network shares](docs/shares.md), [folder sync](docs/sync.md), [Syncthing](docs/syncthing.md), the [notification light](docs/light.md) and a
 [code scanner](docs/scan.md) are built in.
 
@@ -32,10 +32,10 @@ Tirelire, Coffret, Gallery, Contacts, Phone, Messages and Courrier follow its pa
   Discover, built from [Nunti](https://gitlab.com/ondrejfoltyn/nunti)'s ideas: RSS and Atom
   feeds, OPML import, articles kept for offline reading, a reader view, and a ranking that
   learns from what you read, all on the device.
-- **Calendar and contact sync built in.** CalDAV and CardDAV accounts from
+- **Calendar, contact and task sync built in.** CalDAV and CardDAV accounts from
   [DAVx5](https://github.com/bitfireAT/davx5-ose) and webcal subscriptions from
   [ICSx5](https://github.com/bitfireAT/icsx5), in one place in the settings, syncing into
-  Android's own calendar and contacts.
+  Android's own calendar and contacts. Task lists go into [Tasks.org](https://tasks.org).
 - **Network shares built in.** Folders on a computer in your network (SMB) appear in the Files app
   and wherever an app opens or saves a file.
 - **Files on a WebDAV server in search.** One folder on Nextcloud, ownCloud, copyparty or any other
@@ -134,6 +134,7 @@ Thanks to these open source projects:
   by bitfire web engineering (GPL-3.0), with synctools and
   [dav4jvm](https://github.com/bitfireAT/dav4jvm) (MPL-2.0): calendar and contact sync and
   webcal subscriptions.
+- [Tasks.org](https://github.com/tasks/tasks) by Alex Baker (GPL-3.0): keeps the synced tasks, through its interface for other apps.
 - [iCal4j](https://github.com/ical4j/ical4j) and [ez-vcard](https://github.com/mangstadt/ez-vcard)
   (BSD): reading and writing calendars and contacts.
 - [OkHttp](https://github.com/square/okhttp) (Apache-2.0): folder sync's WebDAV client, from Navette.

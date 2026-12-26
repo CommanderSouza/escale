@@ -1,5 +1,6 @@
 package de.mm20.launcher2.ui.settings.dav
 
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.text.format.DateUtils
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -21,10 +22,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavKey
+import de.mm20.launcher2.ktx.tryStartActivity
 import de.mm20.launcher2.permissions.PermissionsManager
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.component.MissingPermissionBanner
@@ -70,7 +73,10 @@ fun DavSettingsScreen() {
     var subscribing by remember { mutableStateOf(false) }
 
     PreferenceScreen(title = stringResource(R.string.dav_name), helpUrl = HELP) {
-        item { PermissionBanner(if (state.accounts.isEmpty()) emptyList() else CollectionKind.entries) }
+        item { PermissionBanner(CollectionKind.entries.filter { kind ->
+            // Not everyone has tasks, but nearly everyone calendars and contacts.
+            if (kind == CollectionKind.TaskList) state.accounts.any { it.taskLists.any { list -> list.sync } } else state.accounts.isNotEmpty()
+        }) }
         item {
             PreferenceCategory(stringResource(R.string.dav_accounts)) {
                 for (account in state.accounts) Preference(
@@ -147,12 +153,15 @@ fun DavAccountScreen(id: String) {
                 )
             }
         }
-        for ((title, collections) in listOf(R.string.dav_calendars to account.calendars, R.string.dav_address_books to account.addressBooks)) {
+        for ((title, collections) in listOf(
+            R.string.dav_calendars to account.calendars, R.string.dav_address_books to account.addressBooks, R.string.dav_task_lists to account.taskLists,
+        )) {
             if (collections.isNotEmpty()) item {
                 PreferenceCategory(stringResource(title)) {
+                    if (title == R.string.dav_task_lists) TasksAppPreference()
                     for (collection in collections) CollectionPreference(collection) { on ->
-                        val chosen = account.collections.filter { it.sync }.map { it.url }.toSet()
-                        dav.setCollections(id, if (on) chosen + collection.url else chosen - collection.url)
+                        val chosen = account.collections.filter { it.sync }.map { it.key }.toSet()
+                        dav.setCollections(id, if (on) chosen + collection.key else chosen - collection.key)
                     }
                 }
             }
@@ -187,6 +196,18 @@ fun DavAccountScreen(id: String) {
     }
 }
 
+/** Shows where to get the app that keeps the tasks, while it is not there. */
+@Composable
+private fun TasksAppPreference() {
+    val context = LocalContext.current
+    var missing by remember { mutableStateOf(!DavRepository.hasTasksApp(context)) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { missing = !DavRepository.hasTasksApp(context) }
+    if (missing) Preference(
+        title = stringResource(R.string.dav_tasks_app), summary = stringResource(R.string.dav_tasks_app_summary), icon = R.drawable.info_24px,
+        onClick = { context.tryStartActivity(Intent(Intent.ACTION_VIEW, "market://details?id=org.tasks".toUri())) },
+    )
+}
+
 @Composable
 private fun CollectionPreference(collection: DavCollection, onChange: (Boolean) -> Unit) {
     val summary = listOfNotNull(
@@ -196,7 +217,7 @@ private fun CollectionPreference(collection: DavCollection, onChange: (Boolean) 
     if (collection.kind == CollectionKind.Calendar) CheckboxPreference(
         title = collection.name, icon = { Dot(collection.color ?: local.escale.dav.DEFAULT_COLOR) }, summary = summary, value = collection.sync, onValueChanged = onChange,
     ) else CheckboxPreference(
-        title = collection.name, icon = R.drawable.group_24px, summary = summary, value = collection.sync, onValueChanged = onChange,
+        title = collection.name, icon = if (collection.kind == CollectionKind.TaskList) R.drawable.task_alt_24px else R.drawable.group_24px, summary = summary, value = collection.sync, onValueChanged = onChange,
     )
 }
 
@@ -222,7 +243,8 @@ internal fun PermissionBanner(kinds: List<CollectionKind>) {
     val context = LocalContext.current
     val dav: DavRepository = koinInject()
     val permissions: PermissionsManager = koinInject()
-    val needed = kinds.flatMap { DavRepository.permissions(it) }
+    // Without Tasks.org, Android does not know its permissions.
+    val needed = kinds.filter { it != CollectionKind.TaskList || DavRepository.hasTasksApp(context) }.flatMap { DavRepository.permissions(it) }
     fun missing() = needed.any { context.checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
     var missing by remember(needed) { mutableStateOf(missing()) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { missing = missing() }
