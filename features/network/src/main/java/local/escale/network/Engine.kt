@@ -230,7 +230,7 @@ internal class Engine(private val host: Host, private val journal: Journal) : Br
 
     private fun refused(name: String, verdict: Verdict.Block) {
         blocked.incrementAndGet()
-        journal.add(Event(System.currentTimeMillis(), target = name, blocked = verdict.reason, list = verdict.list))
+        journal.add(Event(System.currentTimeMillis(), target = name, blocked = verdict.reason, list = verdict.list, dns = true))
     }
 
     override fun onResponse(summary: DNSSummary?) {

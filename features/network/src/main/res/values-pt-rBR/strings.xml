@@ -140,4 +140,16 @@
     <string name="network_event_tunnel">Bloqueado, porque o túnel não aceita este tráfego</string>
     <string name="network_event_through">Por %1$s</string>
     <string name="network_event_direct">Permitido</string>
+    <string name="network_search_clear">Limpar a busca</string>
+    <string name="network_lists_hagezi">Uma das três listas HaGeZi basta: cada uma é mais rígida que a anterior.</string>
+    <string name="network_apps_system_hide">Ocultar apps do sistema</string>
+    <string name="network_domain_rule">Regra para um domínio</string>
+    <string name="network_domain_hint">Os subdomínios seguem a mesma regra</string>
+    <string name="network_wireguard_off">Os túneis só funcionam com a proteção de rede ligada.</string>
+    <string name="network_tunnel_use">Usar este túnel</string>
+    <string name="network_tunnel_traffic_title">Tráfego</string>
+    <string name="network_tunnel_edit">Editar a configuração</string>
+    <string name="network_tunnel_delete">Remover o túnel</string>
+    <string name="network_tunnel_discard">Descartar as alterações?</string>
+    <string name="network_tunnel_discard_text">Esta configuração não foi salva.</string>
 </resources>

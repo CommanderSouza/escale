@@ -48,6 +48,8 @@ data class Event(
     val list: String? = null,
     val tunnel: String? = null,
     val count: Int = 1,
+    /** A DNS question, not a connection. */
+    val dns: Boolean = false,
 )
 
 /** The last events, newest first. */

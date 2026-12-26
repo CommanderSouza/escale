@@ -55,6 +55,8 @@ import local.escale.theme.ThemePublisher
 import local.escale.integrations.integrationsModule
 import local.escale.localsend.LocalSend
 import local.escale.localsend.localSendModule
+import local.escale.network.Network
+import local.escale.network.networkModule
 import local.escale.sync.syncModule
 import local.escale.syncthing.syncthingModule
 import local.escale.scan.scanModule
@@ -70,6 +72,9 @@ class LauncherApplication : Application(), CoroutineScope, ImageLoaderFactory {
 
     override fun onCreate() {
         super.onCreate()
+
+        // The VPN's own process. It stays small, and nothing of the launcher can break it.
+        if (Network.isNetworkProcess(this)) return
 
         if (BuildConfig.BUILD_TYPE == "debug") initDebugMode()
 
@@ -123,6 +128,7 @@ class LauncherApplication : Application(), CoroutineScope, ImageLoaderFactory {
                     sharesModule,
                     syncModule,
                     syncthingModule,
+                    networkModule,
                     lightModule,
                     openPgpModule,
                     shizukuModule,

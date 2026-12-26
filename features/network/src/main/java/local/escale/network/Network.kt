@@ -103,6 +103,16 @@ class Network(private val context: Context) {
         }
     }
 
+    /** Adds a tunnel, off at first, and tells its number. */
+    fun addTunnel(name: String, text: String): Int {
+        val id = (config.value.tunnels.maxOfOrNull { it.id } ?: 0) + 1
+        change { it.copy(tunnels = it.tunnels + Tunnel(id, name, text)) }
+        return id
+    }
+
+    fun changeTunnel(id: Int, edit: (Tunnel) -> Tunnel) =
+        change { all -> all.copy(tunnels = all.tunnels.map { if (it.id == id) edit(it) else it }) }
+
     /** Fetches lists: the missing ones, or whatever is new in [all] of them. */
     suspend fun refreshLists(all: Boolean) {
         if (lists.refresh(config.value.lists, all) && enabled.value) tellService()

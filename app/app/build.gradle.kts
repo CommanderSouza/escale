@@ -18,6 +18,8 @@ android {
     packaging {
         // Android only lets an app run a program it unpacked at install, and Syncthing is one.
         jniLibs.useLegacyPackaging = true
+        // The network engine, 20 MB for each kind of processor. As with Syncthing, 64-bit ARM only.
+        for (abi in listOf("armeabi-v7a", "x86", "x86_64")) jniLibs.excludes.add("lib/$abi/libgojni.so")
         resources.excludes.add("META-INF/DEPENDENCIES")
         resources.excludes.add("META-INF/LICENSE")
         resources.excludes.add("META-INF/LICENSE.txt")
@@ -156,6 +158,7 @@ dependencies {
     implementation(project(":features:localsend"))
     implementation(project(":features:sync"))
     implementation(project(":features:syncthing"))
+    implementation(project(":features:network"))
 
     // Uncomment this if you want annoying notifications in your debug builds
     //debugImplementation(libs.leakcanary)

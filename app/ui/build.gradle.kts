@@ -178,6 +178,7 @@ dependencies {
     implementation(project(":features:localsend"))
     implementation(project(":features:sync"))
     implementation(project(":features:syncthing"))
+    implementation(project(":features:network"))
     implementation(project(":core:devicepose"))
 
     testImplementation(libs.junit)

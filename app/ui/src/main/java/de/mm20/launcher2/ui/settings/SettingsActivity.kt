@@ -90,6 +90,24 @@ import de.mm20.launcher2.ui.settings.sync.SyncPairEditScreen
 import de.mm20.launcher2.ui.settings.sync.SyncPairRoute
 import de.mm20.launcher2.ui.settings.sync.SyncPairScreen
 import local.escale.sync.FolderSyncScreens
+import de.mm20.launcher2.ui.settings.network.NetworkActivityRoute
+import de.mm20.launcher2.ui.settings.network.NetworkActivityScreen
+import de.mm20.launcher2.ui.settings.network.NetworkAppsRoute
+import de.mm20.launcher2.ui.settings.network.NetworkAppsScreen
+import de.mm20.launcher2.ui.settings.network.NetworkDnsRoute
+import de.mm20.launcher2.ui.settings.network.NetworkDnsScreen
+import de.mm20.launcher2.ui.settings.network.NetworkDomainsRoute
+import de.mm20.launcher2.ui.settings.network.NetworkDomainsScreen
+import de.mm20.launcher2.ui.settings.network.NetworkListsRoute
+import de.mm20.launcher2.ui.settings.network.NetworkListsScreen
+import de.mm20.launcher2.ui.settings.network.NetworkRoute
+import de.mm20.launcher2.ui.settings.network.NetworkScreen
+import de.mm20.launcher2.ui.settings.network.NetworkTunnelRoute
+import de.mm20.launcher2.ui.settings.network.NetworkTunnelScreen
+import de.mm20.launcher2.ui.settings.network.NetworkTunnelTextRoute
+import de.mm20.launcher2.ui.settings.network.NetworkTunnelTextScreen
+import de.mm20.launcher2.ui.settings.network.NetworkWireGuardRoute
+import de.mm20.launcher2.ui.settings.network.NetworkWireGuardScreen
 import de.mm20.launcher2.ui.settings.syncthing.SyncthingAdvancedRoute
 import de.mm20.launcher2.ui.settings.syncthing.SyncthingAdvancedScreen
 import de.mm20.launcher2.ui.settings.syncthing.SyncthingChangesRoute
@@ -112,6 +130,7 @@ import de.mm20.launcher2.ui.settings.syncthing.SyncthingSettingsRoute
 import de.mm20.launcher2.ui.settings.syncthing.SyncthingSettingsScreen
 import de.mm20.launcher2.ui.settings.syncthing.SyncthingWebRoute
 import de.mm20.launcher2.ui.settings.syncthing.SyncthingWebScreen
+import local.escale.network.Network
 import local.escale.syncthing.SyncthingScreens
 import de.mm20.launcher2.ui.settings.shares.ShareScreen
 import de.mm20.launcher2.ui.settings.shares.SharesSettingsRoute
@@ -433,6 +452,33 @@ class SettingsActivity : BaseActivity() {
             entry<SyncJournalRoute> {
                 SyncJournalScreen(it.pair)
             }
+            entry<NetworkRoute> {
+                NetworkScreen()
+            }
+            entry<NetworkDnsRoute> {
+                NetworkDnsScreen()
+            }
+            entry<NetworkListsRoute> {
+                NetworkListsScreen()
+            }
+            entry<NetworkAppsRoute> {
+                NetworkAppsScreen()
+            }
+            entry<NetworkDomainsRoute> {
+                NetworkDomainsScreen()
+            }
+            entry<NetworkWireGuardRoute> {
+                NetworkWireGuardScreen()
+            }
+            entry<NetworkTunnelRoute> {
+                NetworkTunnelScreen(it.id)
+            }
+            entry<NetworkTunnelTextRoute> {
+                NetworkTunnelTextScreen(it.id)
+            }
+            entry<NetworkActivityRoute> {
+                NetworkActivityScreen()
+            }
             entry<SyncthingRoute> {
                 SyncthingScreen()
             }
@@ -568,6 +614,7 @@ class SettingsActivity : BaseActivity() {
             ROUTE_FOLDER_SYNC -> FolderSyncSettingsRoute
             ROUTE_SYNC_ACTIVITY -> SyncJournalRoute()
             ROUTE_SYNC_PAIR -> SyncPairRoute(intent.getStringExtra(EXTRA_KEY).orEmpty())
+            Network.ROUTE -> NetworkRoute
             SyncthingScreens.ROUTE -> SyncthingRoute
             SyncthingScreens.ROUTE_LOG -> SyncthingLogRoute
             SyncthingScreens.ROUTE_CHANGES -> SyncthingChangesRoute

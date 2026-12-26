@@ -20,7 +20,7 @@ a WebDAV server (once the [Navette](https://github.com/CommanderSouza/navette-an
 Tirelire, Coffret, Gallery, Contacts, Phone, Messages and Courrier follow its palette and roundness
 ([the contract](docs/theme-contract.md)) and show up in its search and widgets ([integrations](docs/integrations.md)). [LocalSend](docs/localsend.md), the
 [feed](docs/feed.md), [calendar and contact sync](docs/dav.md),
-[network shares](docs/shares.md), [folder sync](docs/sync.md), [Syncthing](docs/syncthing.md), the [notification light](docs/light.md) and a
+[network shares](docs/shares.md), [folder sync](docs/sync.md), [Syncthing](docs/syncthing.md), [network protection](docs/network.md), the [notification light](docs/light.md) and a
 [code scanner](docs/scan.md) are built in.
 
 ## What it will be
@@ -46,6 +46,9 @@ Tirelire, Coffret, Gallery, Contacts, Phone, Messages and Courrier follow its pa
 - **Syncthing built in, if you turn it on.** Folders kept the same on all your devices, directly
   between them and without a server. Run conditions, versioning, conflicts, the web GUI, and an
   import that keeps the device ID ([how](docs/user-guide/integrations/syncthing.md)).
+- **Network protection, if you turn it on.** The DNS server you choose, blocklists against ads and trackers, rules
+  for apps and domains, and WireGuard, over the engine of RethinkDNS
+  ([how](docs/user-guide/integrations/network.md)).
 - **Claude, or another assistant.** Holding the power button opens it, and the search bar can hand it
   what you typed ([how](docs/user-guide/integrations/assistant.md)).
 - **Codes, scanned and made.** QR codes and barcodes from the camera or a picture, with what to do
@@ -98,7 +101,7 @@ Each phase ends in a release.
    [AODLed](https://github.com/7Ds7/AODLed).
 
 New work lives in its own modules (`core/theme-contract`, `features/integrations`,
-`features/localsend`, `features/feed`, `features/dav`, `features/shares`, `features/sync`, `features/syncthing`, `features/light`, `features/shizuku`,
+`features/localsend`, `features/feed`, `features/dav`, `features/shares`, `features/sync`, `features/syncthing`, `features/network`, `features/light`, `features/shizuku`,
 `features/openpgp`). Escale goes its own way from
 Kvaesitso and picks up upstream fixes from new releases.
 
@@ -141,6 +144,8 @@ Thanks to these open source projects:
   keeps folders the same between devices.
 - [Syncthing-Fork](https://github.com/researchxxl/syncthing-android) by researchxxl, Catfriend1, Nutomic and
   others (MPL-2.0): running Syncthing on Android, in `features/syncthing`.
+- [Firestack](https://github.com/celzero/firestack), the engine of
+  [RethinkDNS](https://github.com/celzero/rethink-app), by its authors (MPL-2.0): DNS, firewall and WireGuard.
 - [Zip4j](https://github.com/srikanth-lingala/zip4j), [Volley](https://github.com/google/volley),
   [Gson](https://github.com/google/gson) and [jBCrypt](https://github.com/jeremyh/jBCrypt)
   (Apache-2.0, ISC): what it is built with.

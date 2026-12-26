@@ -139,4 +139,16 @@
     <string name="network_event_tunnel">Blocked, because the tunnel does not take it</string>
     <string name="network_event_through">Through %1$s</string>
     <string name="network_event_direct">Allowed</string>
+    <string name="network_search_clear">Clear the search</string>
+    <string name="network_lists_hagezi">One of the three HaGeZi lists is enough: each is stricter than the one before.</string>
+    <string name="network_apps_system_hide">Hide system apps</string>
+    <string name="network_domain_rule">Rule for a domain</string>
+    <string name="network_domain_hint">Its subdomains follow the same rule</string>
+    <string name="network_wireguard_off">Tunnels only run while network protection is on.</string>
+    <string name="network_tunnel_use">Use this tunnel</string>
+    <string name="network_tunnel_traffic_title">Traffic</string>
+    <string name="network_tunnel_edit">Edit the configuration</string>
+    <string name="network_tunnel_delete">Remove the tunnel</string>
+    <string name="network_tunnel_discard">Discard your changes?</string>
+    <string name="network_tunnel_discard_text">This configuration has not been saved.</string>
 </resources>
