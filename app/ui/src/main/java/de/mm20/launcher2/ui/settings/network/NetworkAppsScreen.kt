@@ -7,6 +7,7 @@ import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -106,7 +107,7 @@ internal fun AppRules(all: List<NetworkApp>?, rules: Map<String, AppRule>, onCha
                 }
             }
         },
-        verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(2.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         item(key = "search") { Box(Modifier.padding(bottom = 10.dp)) { SearchField(search, stringResource(R.string.network_apps_search)) { search = it } } }
         if (all == null) item(key = "loading") { LinearProgressIndicator(Modifier.fillMaxWidth()) }

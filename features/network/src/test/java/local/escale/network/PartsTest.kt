@@ -32,8 +32,8 @@ class RoutesTest {
     @Test
     fun aTunnelsLocalNetworkComesBack() {
         val routes = routes(skipLocal = true, tunnel = Samples.SPLIT)
-        assertTrue(routes.take("192.168.50.20") && routes.take("10.8.0.1"))
-        assertFalse(routes.take("192.168.51.1") || routes.take("10.8.0.3"))
+        assertTrue(routes.take("192.168.77.20") && routes.take("10.20.0.1"))
+        assertFalse(routes.take("192.168.51.1") || routes.take("10.20.0.3"))
     }
 
     @Test
@@ -47,7 +47,7 @@ class RoutesTest {
 
     @Test
     fun blocksAreReadStrictly() {
-        assertEquals("192.168.50.0/24", Cidr.parse("192.168.50.7/24").toString())
+        assertEquals("192.168.77.0/24", Cidr.parse("192.168.77.7/24").toString())
         assertEquals(Cidr.parse("1.2.3.4/32"), Cidr.parse("1.2.3.4"))
         for (wrong in listOf("1.2.3", "1.2.3.4/33", "example.org", "1.2.3.256", "::/129", "", "1.2.3.4/x")) assertNull(wrong, Cidr.parse(wrong))
     }

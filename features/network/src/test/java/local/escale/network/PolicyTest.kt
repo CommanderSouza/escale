@@ -65,8 +65,8 @@ class PolicyTest {
     @Test
     fun aSplitTunnelOnlyTakesItsNetworks() {
         val policy = Policy(NetworkConfig(), tunnels = listOf(Samples.active(1, Samples.SPLIT)))
-        assertEquals(Verdict.Allow(1), policy.open("a", "192.168.50.7"))
-        assertEquals(Verdict.Allow(1), policy.open("a", "10.8.0.1"))
+        assertEquals(Verdict.Allow(1), policy.open("a", "192.168.77.7"))
+        assertEquals(Verdict.Allow(1), policy.open("a", "10.20.0.1"))
         assertEquals(allowed, policy.open("a", "192.168.1.7"))
         assertEquals(allowed, policy.open("a", "1.1.1.1"))
         assertEquals(allowed, policy.open("a", "2606:4700::1111"))
@@ -77,7 +77,7 @@ class PolicyTest {
     @Test
     fun homeAndAProviderAtOnce() {
         val policy = Policy(NetworkConfig(), tunnels = listOf(Samples.active(1, Samples.FULL), Samples.active(2, Samples.SPLIT)))
-        assertEquals("The narrower network wins", Verdict.Allow(2), policy.open("a", "192.168.50.7"))
+        assertEquals("The narrower network wins", Verdict.Allow(2), policy.open("a", "192.168.77.7"))
         assertEquals(Verdict.Allow(1), policy.open("a", "1.1.1.1"))
         assertEquals(1, policy.tunnelWithDns?.id)
     }
@@ -99,7 +99,7 @@ class PolicyTest {
     fun whichWayDnsGoes() {
         val full = Samples.active(1, Samples.FULL)
         val split = Samples.active(2, Samples.SPLIT)
-        val splitWithDns = Samples.active(3, Samples.SPLIT.replace("[Interface]", "[Interface]\nDNS = 192.168.50.1"))
+        val splitWithDns = Samples.active(3, Samples.SPLIT.replace("[Interface]", "[Interface]\nDNS = 192.168.77.1"))
         val chosen = NetworkConfig(dns = "https://dns.adguard-dns.com/dns-query")
         assertEquals("the user's server, through the tunnel", listOf(null, 1), Policy(chosen, tunnels = listOf(full, split)).let { listOf(it.tunnelWithDns?.id, it.tunnelForDns?.id) })
         assertEquals("the user's server, directly", listOf(null, null), Policy(chosen, tunnels = listOf(splitWithDns)).let { listOf(it.tunnelWithDns?.id, it.tunnelForDns?.id) })

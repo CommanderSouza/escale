@@ -94,7 +94,7 @@ class NetworkScreensTest(private val dark: Boolean, private val corner: Int) {
     private val key = Base64.getEncoder().encodeToString(ByteArray(32) { 7 })
     private val home = Tunnel(
         1, "Home", "[Interface]\nPrivateKey = $key\nAddress = 10.0.0.2/32\n\n[Peer]\nPublicKey = $key\n" +
-            "Endpoint = home.example.net:51820\nAllowedIPs = 10.0.0.1/32, 192.168.50.0/24\nPersistentKeepalive = 25", enabled = true,
+            "Endpoint = home.example.net:51820\nAllowedIPs = 10.0.0.1/32, 192.168.77.0/24\nPersistentKeepalive = 25", enabled = true,
     )
     private val travel = Tunnel(
         2, "Travel", "[Interface]\nPrivateKey = $key\nAddress = 10.9.0.2/32\nDNS = 10.9.0.1\n\n[Peer]\nPublicKey = $key\n" +
@@ -183,7 +183,7 @@ class NetworkScreensTest(private val dark: Boolean, private val corner: Int) {
             listOf(
                 Event(1_766_700_000_000, target = "tracker.example.com", blocked = Reason.List, list = "HaGeZi Light", count = 14, dns = true),
                 Event(1_766_699_990_000, "org.example.browser", "www.example.org"),
-                Event(1_766_699_980_000, "org.example.mail", "192.168.50.12", tunnel = "Home"),
+                Event(1_766_699_980_000, "org.example.mail", "192.168.77.12", tunnel = "Home"),
                 Event(1_766_699_970_000, "org.example.game", "play.example.com", Reason.App, count = 3),
                 Event(1_766_699_960_000, "", "203.0.113.9"),
             ),

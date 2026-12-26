@@ -28,9 +28,9 @@ class WireGuardConfigTest {
         assertFalse(home.isFull)
         assertTrue(home.dns.isEmpty())
         // The engine's "proxy: invalid config" comes from a missing server.
-        assertEquals(listOf("10.8.0.2"), lines(home, "dns"))
-        assertEquals(listOf("10.8.0.2/32"), lines(home, "address"))
-        assertEquals(listOf("10.8.0.1/32", "192.168.50.0/24"), lines(home, "allowed_ip"))
+        assertEquals(listOf("10.20.0.2"), lines(home, "dns"))
+        assertEquals(listOf("10.20.0.2/32"), lines(home, "address"))
+        assertEquals(listOf("10.20.0.1/32", "192.168.77.0/24"), lines(home, "allowed_ip"))
         assertEquals(listOf("home.example.org:51820"), lines(home, "endpoint"))
         assertEquals(listOf("auto"), lines(home, "mtu"))
     }
@@ -59,10 +59,10 @@ class WireGuardConfigTest {
     @Test
     fun theFormIsForgiving() {
         val config = WireGuardConfig.parse(
-            "\uFEFF# from the router\r\n[interface]\r\nprivatekey=${Samples.KEY_A}\r\nADDRESS = 10.8.0.2/24 , fd00::2\r\nPostUp = echo hi\r\n\r\n" +
+            "\uFEFF# from the router\r\n[interface]\r\nprivatekey=${Samples.KEY_A}\r\nADDRESS = 10.20.0.2/24 , fd00::2\r\nPostUp = echo hi\r\n\r\n" +
                 "[PEER]\r\npublickey = ${Samples.KEY_B} # home\r\nAllowedIPs=\r\nPersistentKeepalive = off\r\n",
         )
-        assertEquals(listOf("10.8.0.2/32,fd00:0:0:0:0:0:0:2/128"), lines(config, "address"))
+        assertEquals(listOf("10.20.0.2/32,fd00:0:0:0:0:0:0:2/128"), lines(config, "address"))
         assertTrue(config.allowedIps.isEmpty())
         assertTrue(lines(config, "persistent_keepalive_interval").isEmpty())
     }
@@ -85,7 +85,7 @@ class WireGuardConfigTest {
         assertEquals(WireGuardError.Reason.NoPeer, reason("[Interface]\nPrivateKey = ${Samples.KEY_A}\nAddress = 10.0.0.1"))
         assertEquals(WireGuardError.Reason.NoAddress, reason("[Interface]\nPrivateKey = ${Samples.KEY_A}\n[Peer]\nPublicKey = ${Samples.KEY_B}"))
         assertEquals(WireGuardError.Reason.BadKey, reason(Samples.SPLIT.replace(Samples.KEY_B, "AAAA")))
-        assertEquals(WireGuardError.Reason.BadAddress, reason(Samples.SPLIT.replace("192.168.50.0/24", "192.168.50.0/33")))
+        assertEquals(WireGuardError.Reason.BadAddress, reason(Samples.SPLIT.replace("192.168.77.0/24", "192.168.77.0/33")))
         assertEquals(WireGuardError.Reason.BadEndpoint, reason(Samples.SPLIT.replace("home.example.org:51820", "home.example.org")))
         // What it cannot do must not be left out in silence: this one would never connect.
         assertEquals(WireGuardError.Reason.UnknownLine, reason(Samples.SPLIT.replace("[Interface]", "[Interface]\nJc = 4")))
@@ -108,11 +108,11 @@ internal object Samples {
     /** A home network behind a router, as its phone has it: no DNS line. */
     const val SPLIT = """[Interface]
 PrivateKey = $KEY_A
-Address = 10.8.0.2/32
+Address = 10.20.0.2/32
 
 [Peer]
 PublicKey = $KEY_B
-AllowedIPs = 10.8.0.1/32, 192.168.50.0/24
+AllowedIPs = 10.20.0.1/32, 192.168.77.0/24
 Endpoint = home.example.org:51820
 """
 

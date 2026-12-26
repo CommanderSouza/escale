@@ -6,18 +6,21 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.ToggleButton
+import androidx.compose.material3.ToggleButtonDefaults
+import androidx.compose.material3.ToggleButtonShapes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -79,7 +82,6 @@ fun NetworkActivityScreen() {
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun ActivityLog(
     events: List<Event>, labels: Map<String, String>, rules: Map<String, Boolean>, onDomain: (String, Boolean?) -> Unit, onApp: (String) -> Unit, onClear: () -> Unit,
@@ -96,13 +98,9 @@ internal fun ActivityLog(
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         item(key = "view") {
-            Row(Modifier.fillMaxWidth().padding(bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
-                ToggleButton(!blocked, { blocked = false }, Modifier.weight(1f).height(40.dp), shapes = ButtonGroupDefaults.connectedLeadingButtonShapes()) {
-                    Text(stringResource(R.string.network_activity_all))
-                }
-                ToggleButton(blocked, { blocked = true }, Modifier.weight(1f).height(40.dp), shapes = ButtonGroupDefaults.connectedTrailingButtonShapes()) {
-                    Text(stringResource(R.string.network_activity_blocked))
-                }
+            Row(Modifier.fillMaxWidth().padding(bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                ViewButton(stringResource(R.string.network_activity_all), !blocked, first = true) { blocked = false }
+                ViewButton(stringResource(R.string.network_activity_blocked), blocked, first = false) { blocked = true }
             }
         }
         if (shown.isEmpty()) item(key = "none") {
@@ -156,6 +154,19 @@ internal fun ActivityLog(
             },
         )
     }
+}
+
+/** One of two views: the group's outer corners are large, the ones between small, whatever is chosen. */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun RowScope.ViewButton(text: String, chosen: Boolean, first: Boolean, onClick: () -> Unit) {
+    val outer = MaterialTheme.shapes.large as CornerBasedShape
+    val inner = MaterialTheme.shapes.small as CornerBasedShape
+    val shape = if (first) outer.copy(topEnd = inner.topEnd, bottomEnd = inner.bottomEnd) else outer.copy(topStart = inner.topStart, bottomStart = inner.bottomStart)
+    ToggleButton(
+        chosen, { onClick() }, Modifier.weight(1f).height(40.dp), shapes = ToggleButtonShapes(shape, shape, shape),
+        colors = ToggleButtonDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceBright),
+    ) { Text(text) }
 }
 
 @Composable

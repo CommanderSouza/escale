@@ -89,7 +89,7 @@ class WireGuardConfig(
         private fun blocks(value: String) =
             items(value).map { Cidr.parse(it) ?: throw WireGuardError(WireGuardError.Reason.BadAddress, it) }
 
-        /** A network's address keeps its host bits here: 10.8.0.2/24 is this phone, 10.8.0.0/24 is not. */
+        /** A network's address keeps its host bits here: 10.20.0.2/24 is this phone, 10.20.0.0/24 is not. */
         private fun hosts(value: String) = items(value).map {
             Cidr.parse(it) ?: throw WireGuardError(WireGuardError.Reason.BadAddress, it)
             Cidr.of(parseAddress(it.substringBefore('/'))!!)

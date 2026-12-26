@@ -10,6 +10,8 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -24,6 +26,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavKey
 import de.mm20.launcher2.ui.R
@@ -118,7 +122,7 @@ internal fun WireGuardTunnels(
             Preference(title = stringResource(R.string.network_tunnel_write), icon = R.drawable.edit_24px, onClick = onWrite)
         }
     }
-    if (refused != null) item { Text(refused, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium) }
+    if (refused != null) item { Text(refused, Modifier.padding(horizontal = 16.dp), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium) }
 }
 
 private const val LONGEST = 256 * 1024
@@ -295,8 +299,8 @@ internal fun TunnelText(oldName: String, oldText: String, onLeave: () -> Unit, o
     if (leaving) Confirm(stringResource(R.string.network_tunnel_discard), stringResource(R.string.network_tunnel_discard_text), { leaving = false }, onLeave)
 }
 
-private val plainKeyboard = androidx.compose.foundation.text.KeyboardOptions(
-    autoCorrectEnabled = false, keyboardType = androidx.compose.ui.text.input.KeyboardType.Password,
+private val plainKeyboard = KeyboardOptions(
+    autoCorrectEnabled = false, keyboardType = KeyboardType.Password,
 )
 
 private const val EXAMPLE = "[Interface]\nPrivateKey = \nAddress = 10.0.0.2/32\n\n[Peer]\nPublicKey = \nEndpoint = vpn.example.com:51820\nAllowedIPs = 0.0.0.0/0, ::/0"
