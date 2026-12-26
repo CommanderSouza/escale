@@ -47,6 +47,7 @@ import java.io.StringWriter
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
+import java.time.ZoneOffset
 import java.time.ZonedDateTime
 import java.time.temporal.Temporal
 import java.time.Duration as JavaDuration
@@ -216,11 +217,13 @@ internal class RemoteTask(val text: String, private val parts: AssociatedCompone
             val instant = Instant.ofEpochMilli(millis)
             if (allDay) return instant.atZone(ZoneId.systemDefault()).toLocalDate()
             val date = like?.takeUnless { it.isAllDay() }?.let { runCatching { it.normalizedDate() }.getOrNull() }
-            return when (date) {
-                is Instant -> instant
-                is ZonedDateTime -> instant.atZone(date.zone)
-                else -> instant.atZone(ZoneId.systemDefault())
+            val zone = when (date) {
+                is Instant -> return instant
+                is ZonedDateTime -> date.zone
+                else -> ZoneId.systemDefault()
             }
+            // UTC has a form of its own, and must not be named as a time zone.
+            return if (zone.normalized() == ZoneOffset.UTC) instant else instant.atZone(zone)
         }
 
         private fun reminder(alarm: VAlarm): TaskReminder? {

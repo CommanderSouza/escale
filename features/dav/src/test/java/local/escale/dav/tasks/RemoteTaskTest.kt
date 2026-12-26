@@ -129,6 +129,13 @@ class RemoteTaskTest {
     }
 
     @Test
+    fun aPhoneInUtc() {
+        TimeZone.setDefault(TimeZone.getTimeZone("Etc/UTC"))
+        val fields = TaskFields(title = "a", due = TaskDate(1_800_000_000_000L, allDay = false))
+        assertTrue("DUE:20270115T080000Z" in RemoteTask.create("x", 0).changed(TaskFields.Field.entries.toSet(), fields, null).lines())
+    }
+
+    @Test
     fun onlyWholeTasks() {
         assertNull(RemoteTask.parse(vcalendar("BEGIN:VEVENT", "UID:a", "DTSTAMP:20261201T080000Z", "DTSTART:20261201T080000Z", "END:VEVENT")))
     }
