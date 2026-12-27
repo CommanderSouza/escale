@@ -96,6 +96,7 @@
     <string name="network_tunnel_error">Não funciona: %1$s</string>
     <string name="network_tunnel_add">Adicionar túnel</string>
     <string name="network_tunnel_file">Abrir um arquivo</string>
+    <string name="network_tunnel_file_summary">Um arquivo .conf, ou o .zip que o app WireGuard exporta</string>
     <string name="network_tunnel_scan">Ler um código QR</string>
     <string name="network_tunnel_write">Escrever à mão</string>
     <string name="network_tunnel_new">Novo túnel</string>

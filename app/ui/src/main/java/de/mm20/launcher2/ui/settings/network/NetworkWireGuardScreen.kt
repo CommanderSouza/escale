@@ -49,6 +49,7 @@ import kotlinx.serialization.Serializable
 import local.escale.network.Network
 import local.escale.network.NetworkState
 import local.escale.network.Tunnel
+import local.escale.network.TunnelFile
 import local.escale.network.WireGuardConfig
 import local.escale.network.WireGuardError
 import org.koin.compose.koinInject
@@ -75,20 +76,27 @@ fun NetworkWireGuardScreen() {
     val state by network.state.collectAsStateWithLifecycle(NetworkState())
     var refused by remember { mutableStateOf<String?>(null) }
 
-    fun add(name: String, text: String) {
-        refused = problem(context, text)
-        if (refused == null) backStack.add(NetworkTunnelRoute(network.addTunnel(name, text)))
+    /** Adds those that are fine and not there yet, and tells what is wrong with the others. */
+    fun add(found: List<Pair<String?, String>>) {
+        val (good, bad) = found.map { (name, text) -> Triple(name ?: context.getString(R.string.network_tunnel_new), text, problem(context, text)) }.partition { it.third == null }
+        refused = when {
+            found.isEmpty() -> context.getString(R.string.network_wg_not_wireguard)
+            found.size == 1 -> bad.firstOrNull()?.third
+            else -> bad.joinToString("\n") { (name, _, problem) -> "$name: $problem" }.ifEmpty { null }
+        }
+        val added = good.map { (name, text) -> network.config.value.tunnels.find { it.name == name && it.config == text }?.id ?: network.addTunnel(name, text) }
+        if (found.size == 1) added.firstOrNull()?.let { backStack.add(NetworkTunnelRoute(it)) }
     }
 
     val file = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         if (uri != null) scope.launch {
             val read = withContext(Dispatchers.IO) { readFile(context, uri) }
-            if (read == null) refused = context.getString(R.string.network_tunnel_unreadable) else add(read.first, read.second)
+            if (read == null) refused = context.getString(R.string.network_tunnel_unreadable) else add(read)
         }
     }
     val scan = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         val text = result.data?.getStringExtra("SCAN_RESULT")
-        if (result.resultCode == Activity.RESULT_OK && !text.isNullOrBlank()) add(context.getString(R.string.network_tunnel_new), text)
+        if (result.resultCode == Activity.RESULT_OK && !text.isNullOrBlank()) add(listOf(null to text))
     }
     WireGuardTunnels(
         config.tunnels, enabled, state, refused,
@@ -117,7 +125,7 @@ internal fun WireGuardTunnels(
     if (tunnels.any { it.enabled } && !protecting) item { Explanation(stringResource(R.string.network_wireguard_off)) }
     item {
         PreferenceCategory(stringResource(R.string.network_tunnel_add)) {
-            Preference(title = stringResource(R.string.network_tunnel_file), icon = R.drawable.description_24px, onClick = onFile)
+            Preference(title = stringResource(R.string.network_tunnel_file), summary = stringResource(R.string.network_tunnel_file_summary), icon = R.drawable.description_24px, onClick = onFile)
             Preference(title = stringResource(R.string.network_tunnel_scan), icon = R.drawable.qr_code_scanner_24px, onClick = onScan)
             Preference(title = stringResource(R.string.network_tunnel_write), icon = R.drawable.edit_24px, onClick = onWrite)
         }
@@ -125,24 +133,12 @@ internal fun WireGuardTunnels(
     if (refused != null) item { Text(refused, Modifier.padding(horizontal = 16.dp), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium) }
 }
 
-private const val LONGEST = 256 * 1024
-
-/** The name of a tunnel's file without its ending, and what is in it. */
-private fun readFile(context: Context, uri: Uri): Pair<String, String>? = try {
+/** The tunnels in a file. */
+private fun readFile(context: Context, uri: Uri): List<Pair<String?, String>>? = try {
     val name = context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use {
         if (it.moveToFirst()) it.getString(0) else null
     }
-    val text = context.contentResolver.openInputStream(uri)?.use { source ->
-        val bytes = ByteArray(LONGEST)
-        var size = 0
-        while (size < LONGEST) {
-            val count = source.read(bytes, size, LONGEST - size)
-            if (count < 0) break
-            size += count
-        }
-        String(bytes, 0, size)
-    }
-    text?.let { (name?.substringBeforeLast('.')?.ifBlank { null } ?: context.getString(R.string.network_tunnel_new)) to it }
+    context.contentResolver.openInputStream(uri)?.use { TunnelFile.read(name, it) }
 } catch (_: IOException) {
     null
 } catch (_: SecurityException) {

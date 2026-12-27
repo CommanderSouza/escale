@@ -52,7 +52,7 @@ the name wins.
 
 ## WireGuard
 
-Add a tunnel from its `.conf` file, from its QR code or by hand, then turn it on. Several can run at once:
+Add a tunnel from its `.conf` file, from the `.zip` that the WireGuard app exports (it adds all of them), from its QR code or by hand, then turn it on. Several can run at once:
 
 - A tunnel for some networks (`AllowedIPs = 192.168.1.0/24`) leads only those through it. The rest goes out directly.
 - A tunnel for everything (`0.0.0.0/0, ::/0`) takes all of it. DNS goes through it as
