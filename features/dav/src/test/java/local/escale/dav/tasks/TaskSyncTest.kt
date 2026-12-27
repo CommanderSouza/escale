@@ -1,9 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package local.escale.dav.tasks
 
-import android.content.ContentResolver
 import android.content.Context
-import android.content.ContextWrapper
 import android.content.pm.ProviderInfo
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -23,6 +21,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.shadows.ShadowContentResolver
 import java.time.LocalDate
 import java.time.ZoneId
 
@@ -30,14 +29,11 @@ import java.time.ZoneId
 @RunWith(AndroidJUnit4::class)
 class TaskSyncTest {
     private val tasks = FakeTasksOrg()
-    private val base: Context = ApplicationProvider.getApplicationContext()
-    private val context = object : ContextWrapper(base) {
-        override fun getContentResolver(): ContentResolver = ContentResolver.wrap(tasks)
-    }
+    private val context: Context = ApplicationProvider.getApplicationContext()
     private val app = object : TasksApp(context) {
         override val isUsable = true
     }
-    private val store = TaskStore(base, name = null)
+    private val store = TaskStore(context, name = null)
     private val lists = TaskLists(context, app, store)
     private val home = list("home", "Home")
     private val work = list("work", "Work")
@@ -49,7 +45,8 @@ class TaskSyncTest {
 
     @Before
     fun setUp() {
-        tasks.attachInfo(base, ProviderInfo().apply { authority = TasksApp.AUTHORITY })
+        tasks.attachInfo(context, ProviderInfo().apply { authority = TasksApp.AUTHORITY })
+        ShadowContentResolver.registerProviderInternal(TasksApp.AUTHORITY, tasks)
     }
 
     @After
