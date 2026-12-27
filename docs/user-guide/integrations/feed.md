@@ -21,6 +21,8 @@ with certain words.
 New articles are fetched when the page opens after an hour or more. To fetch them now, pull the page down at
 the top, or tap the refresh button.
 
+Further down the page, the arrow at the bottom leads back to the first article.
+
 Tap an article to open it in the reader, which shows only the text and pictures. The button at the
 top right opens its page in the browser. With **Reader view** off, articles always open there.
 

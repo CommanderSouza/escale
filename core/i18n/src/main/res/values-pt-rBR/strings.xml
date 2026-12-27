@@ -1038,6 +1038,7 @@
     <string name="feed_add_feeds">Adicionar feeds</string>
     <string name="feed_nothing_new">Nada novo para ler</string>
     <string name="feed_refresh">Buscar novos artigos</string>
+    <string name="feed_to_top">Voltar ao topo</string>
     <string name="feed_all">Todos</string>
     <string name="feed_saved">Salvos</string>
     <string name="feed_saved_none">Os artigos que você salvar ficam aqui</string>

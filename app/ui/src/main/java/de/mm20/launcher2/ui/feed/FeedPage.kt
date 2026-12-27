@@ -7,6 +7,10 @@ import android.widget.Toast
 import androidx.annotation.DrawableRes
 import androidx.browser.customtabs.CustomTabsIntent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -27,6 +31,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -38,6 +43,7 @@ import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -82,7 +88,7 @@ import org.koin.compose.koinInject
 private const val SAVED = "\u0000saved"
 
 @Composable
-fun FeedPage(listState: LazyListState, insets: PaddingValues, modifier: Modifier = Modifier) {
+fun FeedPage(listState: LazyListState, insets: PaddingValues, modifier: Modifier = Modifier, onToTop: () -> Unit = {}) {
     val feeds: FeedRepository = koinInject()
     val settings: FeedSettings = koinInject()
     val context = LocalContext.current
@@ -137,7 +143,7 @@ fun FeedPage(listState: LazyListState, insets: PaddingValues, modifier: Modifier
     }, insets, modifier) { LazyColumn(
         state = listState,
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 8.dp, end = 8.dp, top = insets.calculateTopPadding(), bottom = insets.calculateBottomPadding() + 8.dp),
+        contentPadding = PaddingValues(start = 8.dp, end = 8.dp, top = insets.calculateTopPadding(), bottom = insets.calculateBottomPadding() + ToTopSpace),
         verticalArrangement = Arrangement.spacedBy(8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -167,11 +173,41 @@ fun FeedPage(listState: LazyListState, insets: PaddingValues, modifier: Modifier
                         }
                     }
                 }, Modifier.widthIn(max = MaxWidth).animateItem()) {
-                    StoryCard(story, shownOptions, known.learning.ratings, saved, feeds, Modifier)
+                    StoryCard(story, shownOptions, known.learning.ratings, saved, feeds::rate, feeds::setSaved)
                 }
             }
         }
-    } }
+    }
+        ToTop(listState, insets, onToTop)
+    }
+}
+
+/** Below the last article, so the button can be scrolled away from it. */
+private val ToTopSpace = 64.dp
+
+/**
+ * Leads back to the first article, once that one is out of sight. It sits at the start of the page, as the actions of
+ * the cards are at their end.
+ */
+@Composable
+internal fun BoxScope.ToTop(listState: LazyListState, insets: PaddingValues, onClick: () -> Unit = {}) {
+    val scope = rememberCoroutineScope()
+    // The first item is the header.
+    val away by remember(listState) { derivedStateOf { listState.firstVisibleItemIndex > 1 } }
+    AnimatedVisibility(
+        away, Modifier.align(Alignment.BottomStart).padding(start = 16.dp, bottom = insets.calculateBottomPadding() + 8.dp),
+        enter = fadeIn() + scaleIn(), exit = fadeOut() + scaleOut(),
+    ) {
+        FloatingActionButton(
+            onClick = {
+                onClick()
+                scope.launch { listState.animateScrollToItem(0) }
+            },
+            modifier = Modifier.size(48.dp),
+            shape = MaterialTheme.shapes.medium,
+            containerColor = MaterialTheme.colorScheme.secondaryContainer,
+        ) { Icon(painterResource(R.drawable.arrow_upward_24px), stringResource(R.string.feed_to_top)) }
+    }
 }
 
 /** Pulling down at the top of [content] refreshes it. The indicator has the corners of the theme, as any button. */
@@ -225,7 +261,7 @@ private fun Message(@DrawableRes icon: Int, text: String, action: @Composable ()
 }
 
 @Composable
-private fun Header(tags: List<String>, filter: String?, refreshing: Boolean, onFilter: (String?) -> Unit, onRefresh: () -> Unit) {
+internal fun Header(tags: List<String>, filter: String?, refreshing: Boolean, onFilter: (String?) -> Unit, onRefresh: () -> Unit) {
     val context = LocalContext.current
     LauncherCard(Modifier.widthIn(max = MaxWidth)) {
         Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -250,16 +286,17 @@ private fun Action(@DrawableRes icon: Int, label: String, onClick: () -> Unit) =
     IconButton(onClick = onClick) { Icon(painterResource(icon), contentDescription = label) }
 
 @Composable
-private fun StoryCard(
-    story: Story, options: FeedOptions, ratings: Map<String, Float>, saved: Set<String>, feeds: FeedRepository, modifier: Modifier,
+internal fun StoryCard(
+    story: Story, options: FeedOptions, ratings: Map<String, Float>, saved: Set<String>,
+    onRate: (Article, Float) -> Unit, onSave: (Article, Boolean) -> Unit,
 ) {
     val context = LocalContext.current
     var open by rememberSaveable(story.article.url) { mutableStateOf(false) }
     fun read(article: Article) {
-        feeds.rate(article, Learning.READ)
+        onRate(article, Learning.READ)
         if (options.reader) context.tryStartActivity(ReaderActivity.intent(context, article.url)) else openInBrowser(context, article.url)
     }
-    LauncherCard(modifier) {
+    LauncherCard {
         Column {
             val article = story.article
             ArticleSummary(article, read = article.url in ratings) { read(article) }
@@ -270,10 +307,10 @@ private fun StoryCard(
                         Icon(painterResource(if (open) R.drawable.keyboard_arrow_up_24px else R.drawable.keyboard_arrow_down_24px), null)
                     }
                 }
-                Action(R.drawable.thumb_down_24px, stringResource(R.string.feed_dislike)) { feeds.rate(article, Learning.DISLIKE) }
+                Action(R.drawable.thumb_down_24px, stringResource(R.string.feed_dislike)) { onRate(article, Learning.DISLIKE) }
                 val liked = ratings[article.url] == Learning.LIKE
-                Action(if (liked) R.drawable.thumb_up_24px_filled else R.drawable.thumb_up_24px, stringResource(R.string.feed_like)) { feeds.rate(article, Learning.LIKE) }
-                SaveAction(article, article.url in saved, feeds)
+                Action(if (liked) R.drawable.thumb_up_24px_filled else R.drawable.thumb_up_24px, stringResource(R.string.feed_like)) { onRate(article, Learning.LIKE) }
+                SaveAction(article.url in saved) { onSave(article, it) }
                 Action(R.drawable.share_24px, stringResource(R.string.menu_share)) { share(context, article) }
             }
             AnimatedVisibility(open) {
@@ -291,9 +328,9 @@ private fun StoryCard(
 }
 
 @Composable
-internal fun SaveAction(article: Article, saved: Boolean, feeds: FeedRepository) =
+internal fun SaveAction(saved: Boolean, onSave: (Boolean) -> Unit) =
     Action(if (saved) R.drawable.bookmark_24px_filled else R.drawable.bookmark_24px, stringResource(if (saved) R.string.feed_unsave else R.string.feed_save)) {
-        feeds.setSaved(article, !saved)
+        onSave(!saved)
     }
 
 @Composable

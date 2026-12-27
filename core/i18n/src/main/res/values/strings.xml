@@ -1218,6 +1218,7 @@
     <string name="feed_add_feeds">Add feeds</string>
     <string name="feed_nothing_new">Nothing new to read</string>
     <string name="feed_refresh">Fetch new articles</string>
+    <string name="feed_to_top">Back to the top</string>
     <string name="feed_all">All</string>
     <string name="feed_saved">Saved</string>
     <string name="feed_saved_none">Articles you save are kept here</string>
