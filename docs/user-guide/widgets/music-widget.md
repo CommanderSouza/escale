@@ -6,4 +6,4 @@ previous, skip next and toggle pause buttons. Tap on the album cover to open the
 player app. Long-press the album cover to open a player chooser.
 
 It is backed by the [media control integration](../integrations/mediacontrol.md) which
-can be configured at Settings > Integrations > Media control.
+can be configured at Settings > Home screen > Media control.

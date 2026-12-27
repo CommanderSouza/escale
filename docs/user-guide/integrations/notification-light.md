@@ -3,7 +3,7 @@
 A light on the always-on display when an app has something new, in a colour of Escale's palette. It
 needs Android 12 or newer and a phone with an always-on display.
 
-Everything is under Settings > Integrations > Notification light.
+Everything is under Settings > Tools > Notification light.
 
 ## Set it up
 

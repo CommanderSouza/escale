@@ -7,7 +7,7 @@ the [media control part](../widgets/clock.md#dynamic-components) of the clock wi
 ## My media playback doesn't show up!
 
 Per default, only media sessions from "music apps" are recognized by the media control integration.
-You can select which apps should be included in Settings > Integrations > Media control.
+You can select which apps should be included in Settings > Home screen > Media control.
 
 ## I can't grant notification access permission!
 

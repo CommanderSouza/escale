@@ -24,6 +24,7 @@ import de.mm20.launcher2.ui.settings.integrations.IntegrationsSettingsRoute
 import de.mm20.launcher2.ui.settings.locale.LocaleSettingsRoute
 import de.mm20.launcher2.ui.settings.plugins.PluginsSettingsRoute
 import de.mm20.launcher2.ui.settings.search.SearchSettingsRoute
+import de.mm20.launcher2.ui.settings.tools.ToolsSettingsRoute
 import kotlinx.serialization.Serializable
 import local.escale.integrations.CompanionApp
 import local.escale.integrations.Companions
@@ -93,6 +94,14 @@ fun MainSettingsScreen() {
                         }
                     )
                 }
+                Preference(
+                    icon = R.drawable.handyman_24px,
+                    title = stringResource(id = R.string.preference_screen_tools),
+                    summary = stringResource(id = R.string.preference_screen_tools_summary),
+                    onClick = {
+                        backStack.add(ToolsSettingsRoute)
+                    }
+                )
                 Preference(
                     icon = R.drawable.power_24px,
                     title = stringResource(id = R.string.preference_screen_integrations),

@@ -1,7 +1,7 @@
 # Codes
 
 Escale reads QR codes, barcodes, Aztec, Data Matrix, PDF417 and other codes, and makes most of them.
-Everything happens on the phone. The settings are under Settings > Integrations > Codes.
+Everything happens on the phone. The settings are under Settings > Tools > Codes.
 
 ## Scan
 

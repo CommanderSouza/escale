@@ -36,7 +36,8 @@ internal object FeedComponent : ScaffoldComponent() {
                 }
             }
         }
-        FeedPage(listState, insets, modifier.nestedScroll(scrollConnection))
+        // Only a finger's scrolling passes the connection, so the way to the top brings the search bar back itself.
+        FeedPage(listState, insets, modifier.nestedScroll(scrollConnection), onToTop = { state.onComponentScroll(-Float.MAX_VALUE) })
     }
 
     override suspend fun onDismiss(state: LauncherScaffoldState) {

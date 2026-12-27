@@ -2,7 +2,7 @@
 
 The weather integration provides the weather data that is used by
 the [weather widget](../widgets/weather-widget.md). It can be configured at Settings >
-Integrations > Weather.
+Home screen > Weather.
 
 ## Providers
 

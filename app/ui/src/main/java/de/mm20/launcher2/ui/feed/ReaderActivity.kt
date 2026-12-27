@@ -130,7 +130,7 @@ private fun Reader(article: Article, feeds: FeedRepository, onBack: () -> Unit) 
                 title = {},
                 navigationIcon = { IconButton(onClick = onBack) { Icon(painterResource(R.drawable.arrow_back_24px), stringResource(R.string.menu_back)) } },
                 actions = {
-                    SaveAction(article, library?.saved?.any { it.url == article.url } == true, feeds)
+                    SaveAction(library?.saved?.any { it.url == article.url } == true) { feeds.setSaved(article, it) }
                     IconButton(onClick = { share(context, article) }) { Icon(painterResource(R.drawable.share_24px), stringResource(R.string.menu_share)) }
                     IconButton(onClick = { openInBrowser(context, article.url) }) {
                         Icon(painterResource(R.drawable.open_in_browser_24px), stringResource(R.string.reader_open_page))
