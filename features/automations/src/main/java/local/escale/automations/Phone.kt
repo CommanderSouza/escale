@@ -233,6 +233,8 @@ internal class Phone(private val context: Context, private val has: (Need) -> Bo
     @SuppressLint("MissingPermission")
     private fun bluetooth(): Flow<Set<String>> = callbackFlow {
         val adapter = context.getSystemService(BluetoothManager::class.java)?.adapter ?: return@callbackFlow awaitClose()
+        // Without it, Android's answer about the connected devices is an error on the main thread, and the home screen would end.
+        if (!has(Need.Bluetooth)) throw SecurityException("No access to Bluetooth")
         val connected = mutableSetOf<String>()
         fun tell() = trySend(connected.toSet())
         // Only audio devices and the like can be asked for; the others are known from when they come.

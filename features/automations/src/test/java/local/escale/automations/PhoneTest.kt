@@ -10,6 +10,7 @@ import android.media.AudioManager
 import android.os.PowerManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -20,7 +21,7 @@ import local.escale.automations.core.Place
 import local.escale.automations.core.Screen
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -117,6 +118,10 @@ class PhoneTest {
 
     @Test
     fun `says so when it may not`() {
-        assertThrows(SecurityException::class.java) { runBlocking { Phone(app) { false }.follow(Watch.AppInFront).collect {} } }
+        for (watch in listOf(Watch.AppInFront, Watch.BluetoothDevices, Watch.Position(Place(1.0, 2.0, 300.0)))) {
+            val answer = scope.async { runCatching { Phone(app) { false }.follow(watch).collect {} } }
+            until { answer.isCompleted }
+            assertTrue("$watch", runBlocking { answer.await() }.exceptionOrNull() is SecurityException)
+        }
     }
 }
