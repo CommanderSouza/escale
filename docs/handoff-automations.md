@@ -57,3 +57,47 @@ credited (`LICENSE-OpenTasker`, README, licences page). The original repository,
 6. **Do Not Disturb** set by a step is Escale's own rule on Android 15 and newer: "off" ends that rule, not one he turned on himself.
 7. **After more than 20 starts in a minute** an automation is turned off.
 8. **Toggle** steps look at the phone first, and radio steps look again afterwards, as some of the commands say nothing when nothing changed.
+
+## Checked here
+
+- Unit tests: `:features:automations` (rules, sun against another calculation, engine, templates, forms, what Android tells), `:features:shizuku`, `:features:ntfy`.
+  The pages as pictures, in English and Portuguese, light and dark, roundness 0 and 24 (`AutomationsScreensTest`).
+- The **minified release** on an emulator with Android 16 (no Play services), Escale as the home app:
+  - These started, and ended where they last: every so often, charging, battery level, screen, airplane mode, battery saver, Do Not Disturb, a notification,
+    an app on the screen, a place, a calendar event, the phone's start (as a broadcast with a new count of starts, not a real restart).
+  - These steps did what they say: variable, log, wait of 70 s, volume, brightness, screen timeout, rotation, Do Not Disturb, vibration, copy, toast, notification, write and read
+    a file, home screen, web request with an answer in JSON, torch, sound, and opening an app while another one was in front.
+  - Without a voice, without Shizuku and with an app that is not there, the log says so in plain words.
+  - With all of them off, no alarm, no service and none of its receivers was left.
+  - A condition was added on the pages, and was there afterwards.
+- Found and fixed that way: following the app on the screen ended Escale; stopping Escale in the settings counted as a start of the phone, as Android 15 and newer
+  then send the same message.
+- The helper's commands for Wi-Fi, airplane mode, location, dark theme, Bluetooth, screenshot, waking the screen and Do Not Disturb access, typed into adb by hand.
+
+## Not checked
+
+- **Shizuku itself**, so every step that needs it has only been seen refusing without it. Mobile data, NFC and battery saver by command could not be tried at all.
+- NFC tags, Bluetooth devices, headphones, Wi-Fi as a trigger, internet as a trigger, text-to-speech with a voice, ntfy from a real server, folder sync and the tunnel as steps.
+- A real restart of the phone, a night in deep sleep, battery use over a day, LineageOS.
+- An update from 0.25.0 with his data. Nothing existing is stored in another way; the new files are in `files/automations`.
+
+## To test on the phone (Nothing Phone 2, LineageOS 23.2, release build)
+
+1. Settings > Integrations > Automations: the page, and the eight examples. All are off, and no new notification is there.
+2. Turn on the example that fits best. Only what it needs is asked for; the banner goes once it is allowed.
+3. Something at a time, five minutes ahead, screen off, phone unplugged. It should come on the minute.
+4. Between two times overnight with Do Not Disturb. In the morning: did it end, and what does Android say about Escale's battery use?
+5. Headphones or a Bluetooth device with a volume. Connect, then disconnect: the steps for the end come.
+6. An app on the screen, for example rotation on in a video app and off again after.
+7. With Shizuku running, one after the other with "Try this step": Wi-Fi, mobile data, Bluetooth, NFC, location, airplane mode, battery saver, dark theme, screenshot, close an app.
+   Wi-Fi off and on again must leave Escale's other Shizuku features working.
+8. The same with Shizuku stopped: the log says that it is needed, and the rest of the automation behaves as chosen.
+9. An NFC tag with the screen on and unlocked. Another tag must do nothing.
+10. Restart the phone, do not open Escale's settings: an automation with "the phone has started" and one at a time still come.
+11. A place: at home, then leave. It may take some minutes, as it saves battery.
+12. Back up Escale, delete an automation, restore: it is back, with its variables.
+13. Turn everything off: the quiet "Automations" notification goes.
+
+## Next step
+
+Review the branch, fix what the tests above show, merge, raise the version, and delete this file. `docs/automations.md` and the guide stay.
