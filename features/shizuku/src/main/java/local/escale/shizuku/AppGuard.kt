@@ -69,19 +69,19 @@ internal class InUse(
     fun keep(app: Traits): Keep? = when {
         app.name == escale -> Keep.Escale
         app.name == shizuku -> Keep.Shizuku
+        app.turnedOff -> Keep.Elsewhere
         app.system && isPart(app) -> Keep.Android
         app.name in keyboards -> Keep.Keyboard
         app.name in admins -> Keep.Admin
         app.name in home -> Keep.Home
         app.name == phone -> Keep.Phone
-        app.turnedOff -> Keep.Elsewhere
         else -> null
     }
 
     fun risk(app: Traits): Risk? = when {
         !app.system -> null
-        app.name == emergency -> Risk.Emergency
-        VENDOR.any { app.source.startsWith(it) } -> Risk.Hardware
+        app.name == emergency || app.name == SOS -> Risk.Emergency
+        VENDOR.any { app.source.startsWith(it) } || MAKERS.any { app.name.startsWith(it) } -> Risk.Hardware
         else -> null
     }
 
@@ -93,13 +93,20 @@ internal class InUse(
         app.source.startsWith("/apex/") || app.name in ALWAYS || app.name in parts
 
     companion object {
+        /** Emergency information, and the call for help from the power button. */
+        private const val SOS = "com.android.emergency"
         private val VENDOR = listOf("/vendor/", "/odm/", "/system/vendor/")
+
+        /** The same, for ROMs that put them elsewhere: calls over 4G and Wi-Fi, the SIM, the sensors. */
+        private val MAKERS = listOf("com.qualcomm.", "com.qti.", "vendor.", "org.codeaurora.", "com.android.ims", "com.android.carrierconfig")
 
         /** Android does not start without most of these, and it has no question that would lead to them. */
         private val ALWAYS = setOf(
             "android", "android.ext.shared", "android.ext.services", "com.android.location.fused", "com.android.systemui",
             // Asks before a VPN starts, Escale's network protection included.
             "com.android.vpndialogs",
+            // Draws the share sheet and "Open with" for every app.
+            "com.android.intentresolver",
         )
 
         /** Who keeps what other apps ask for: files, contacts, calendars, downloads. */

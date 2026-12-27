@@ -7,6 +7,7 @@
     <string name="appman_off">Off</string>
     <string name="appman_search">Search apps</string>
     <string name="appman_empty">No app matches</string>
+    <string name="appman_none">No apps here</string>
     <string name="appman_off_empty">No app is turned off. Frozen apps, and system apps you uninstalled, show up here</string>
     <string name="appman_without_shizuku">Without it you can still uninstall your own apps and set their network access. The rest needs it.</string>
     <string name="appman_state_frozen">Frozen</string>

@@ -7,6 +7,7 @@
     <string name="appman_off">Desligados</string>
     <string name="appman_search">Buscar apps</string>
     <string name="appman_empty">Nenhum app encontrado</string>
+    <string name="appman_none">Nenhum app aqui</string>
     <string name="appman_off_empty">Nenhum app está desligado. Apps congelados, e apps do sistema que você desinstalou, aparecem aqui</string>
     <string name="appman_without_shizuku">Sem ele você ainda pode desinstalar seus próprios apps e definir o acesso deles à rede. O resto depende dele.</string>
     <string name="appman_state_frozen">Congelado</string>

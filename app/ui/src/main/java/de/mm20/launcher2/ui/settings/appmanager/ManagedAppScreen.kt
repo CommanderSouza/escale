@@ -101,6 +101,7 @@ fun ManagedAppScreen(name: String) {
         tick++
         onPauseOrDispose {}
     }
+    OnAppsChanged { if (!busy) tick++ }
     LaunchedEffect(tick) {
         permissions = apps.permissions(name)
         app = apps.one(name)

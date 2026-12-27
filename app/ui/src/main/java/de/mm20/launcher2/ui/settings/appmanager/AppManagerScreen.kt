@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package de.mm20.launcher2.ui.settings.appmanager
 
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.text.format.Formatter
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
@@ -15,12 +19,14 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -30,6 +36,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavKey
@@ -80,8 +87,9 @@ fun AppManagerScreen() {
         tick++
         onPauseOrDispose {}
     }
-    LaunchedEffect(tick) { all = apps.all() }
     var busy by remember { mutableStateOf(false) }
+    OnAppsChanged { if (!busy) tick++ }
+    LaunchedEffect(tick) { all = apps.all() }
     AppList(
         all, config.apps, state, busy = busy,
         onBatch = { batch, chosen ->
@@ -107,6 +115,24 @@ fun AppManagerScreen() {
             }
         },
     ) { backStack.add(ManagedAppRoute(it.name)) }
+}
+
+/** Android uninstalls after its question is gone, so coming back to the page is too early to look. */
+@Composable
+internal fun OnAppsChanged(then: () -> Unit) {
+    val context = LocalContext.current
+    val now by rememberUpdatedState(then)
+    DisposableEffect(context) {
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context, intent: Intent) = now()
+        }
+        val filter = IntentFilter().apply {
+            for (action in listOf(Intent.ACTION_PACKAGE_ADDED, Intent.ACTION_PACKAGE_CHANGED, Intent.ACTION_PACKAGE_REMOVED)) addAction(action)
+            addDataScheme("package")
+        }
+        ContextCompat.registerReceiver(context, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
+        onDispose { context.unregisterReceiver(receiver) }
+    }
 }
 
 /** Every app is in one of them. */
@@ -178,9 +204,13 @@ internal fun AppList(
         }
         if (all == null || busy) item(key = "loading") { LinearProgressIndicator(Modifier.fillMaxWidth().padding(bottom = 10.dp)) }
         if (all != null && shown.isEmpty()) item(key = "none") {
+            val (icon, text) = when {
+                search.isNotBlank() -> R.drawable.search_24px to R.string.appman_empty
+                view == AppView.Off -> R.drawable.ac_unit_24px to R.string.appman_off_empty
+                else -> R.drawable.apps_24px to R.string.appman_none
+            }
             LargeMessage(
-                Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 96.dp), if (search.isBlank()) R.drawable.ac_unit_24px else R.drawable.search_24px,
-                stringResource(if (search.isBlank()) R.string.appman_off_empty else R.string.appman_empty), MaterialTheme.colorScheme.onSurfaceVariant,
+                Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 96.dp), icon, stringResource(text), MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         itemsIndexed(shown, key = { _, app -> app.name }) { index, app ->

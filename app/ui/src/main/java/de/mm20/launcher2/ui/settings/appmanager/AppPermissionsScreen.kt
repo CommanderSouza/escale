@@ -8,6 +8,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -96,7 +97,11 @@ internal fun Permissions(all: List<AppPermission>?, state: ShizukuState, enabled
                             Preference(
                                 title = permission.label, summary = if (permission.always) stringResource(R.string.appman_permission_always) else null,
                                 icon = { GroupIcon(permission.group) }, enabled = may, onClick = { onChange(permission, !permission.granted) },
-                                controls = { Switch(permission.granted, onCheckedChange = { onChange(permission, it) }, enabled = may) },
+                                controls = {
+                                    Switch(permission.granted, onCheckedChange = { onChange(permission, it) }, enabled = may, thumbContent = {
+                                        Sym(if (permission.granted) R.drawable.check_20px else R.drawable.close_20px, modifier = Modifier.size(SwitchDefaults.IconSize))
+                                    })
+                                },
                             )
                         }
                     }

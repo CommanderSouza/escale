@@ -61,13 +61,18 @@ class AppGuardTest {
     fun anAppOfTheUserCannotPassForAPartOfAndroid() = assertNull(inUse.keep(own("com.android.systemui")))
 
     @Test
-    fun whatThePhoneTurnedOffIsOutOfReach() = assertEquals(Keep.Elsewhere, inUse.keep(system("com.android.stk").copy(turnedOff = true)))
+    fun whatThePhoneTurnedOffIsOutOfReach() {
+        assertEquals(Keep.Elsewhere, inUse.keep(system("org.example.carrier").copy(turnedOff = true)))
+        // Android 16 does that to NFC on a phone without it.
+        assertEquals(Keep.Elsewhere, inUse.keep(system("com.android.nfc", uid = 1027).copy(turnedOff = true)))
+    }
 
     @Test
     fun someMayGoWithAWarning() {
         assertEquals(Risk.Emergency, inUse.risk(system("com.android.dialer")))
         assertNull(inUse.keep(system("com.android.dialer")))
         assertEquals(Risk.Hardware, inUse.risk(system("org.codeaurora.ims", source = "/vendor/app/ims/ims.apk")))
+        assertEquals(Risk.Hardware, inUse.risk(system("org.codeaurora.ims", source = "/system_ext/priv-app/ims/ims.apk")))
         assertNull(inUse.risk(system("org.lineageos.eleven")))
     }
 }
