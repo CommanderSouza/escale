@@ -18,12 +18,10 @@ Every app follows [look.md](look.md).
 
 ## What to do next, in this order
 
-1. **Courrier's look.** Its screens have no screenshot tests, as K-9 needs Koin and its modules. Make the message list,
-   message view, compose, drawer and settings drawable in Robolectric first, then bring them to look.md.
-2. **What the second look pass never drew**, in its screenshot tests, fixing what looks off: Gallery's folder grid, viewer and
+1. **What the second look pass never drew**, in its screenshot tests, fixing what looks off: Gallery's folder grid, viewer and
    editor; Calendar's day view, pickers and widgets; Phone's contacts, favourites and incoming call; Messages' archive,
    recycle bin and blocked numbers; Contacts' favourites and group members. Calendar 0.2.1 is the example.
-3. **The web GUI, advanced and share pages of Syncthing** (`app/ui/.../settings/syncthing`): add them to `SyncthingScreensTest`
+2. **The web GUI, advanced and share pages of Syncthing** (`app/ui/.../settings/syncthing`): add them to `SyncthingScreensTest`
    and fix what looks off.
 
 Not now: the "Veilleuse" light app, new features.
