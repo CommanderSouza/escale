@@ -1,12 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package de.mm20.launcher2.ui.settings.appmanager
 
+import android.widget.Toast
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -16,11 +19,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -35,7 +41,10 @@ import de.mm20.launcher2.ui.settings.network.AppIcon
 import de.mm20.launcher2.ui.settings.network.SearchField
 import de.mm20.launcher2.ui.settings.network.ViewButton
 import de.mm20.launcher2.ui.settings.shizuku.ShizukuBanner
+import de.mm20.launcher2.ui.settings.syncthing.MenuItem
+import de.mm20.launcher2.ui.settings.syncthing.MoreMenu
 import de.mm20.launcher2.ui.settings.syncthing.rowShape
+import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import local.escale.network.AppRule
 import local.escale.network.Network
@@ -54,6 +63,8 @@ internal const val HELP = "https://github.com/CommanderSouza/escale/blob/main/do
 
 @Composable
 fun AppManagerScreen() {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val backStack = LocalBackStack.current
     val apps: PhoneApps = koinInject()
     val shizuku: ShizukuAccess = koinInject()
@@ -69,7 +80,22 @@ fun AppManagerScreen() {
         onPauseOrDispose {}
     }
     LaunchedEffect(tick) { all = apps.all() }
-    AppList(all, config.apps, state) { backStack.add(ManagedAppRoute(it.name)) }
+    var busy by remember { mutableStateOf(false) }
+    AppList(
+        all, config.apps, state, busy = busy,
+        onBatch = { batch, chosen ->
+            scope.launch {
+                busy = true
+                // All of them, whatever happens to one
+                val failed = chosen.mapNotNull { app -> batch.act(apps, app.name)?.let { app to it } }
+                val text = if (failed.isEmpty()) context.resources.getQuantityString(R.plurals.appman_batch_done, chosen.size, chosen.size)
+                else failed.joinToString("\n") { (app, error) -> context.getString(R.string.appman_batch_failed, app.label, error) }
+                Toast.makeText(context, text, Toast.LENGTH_LONG).show()
+                busy = false
+                tick++
+            }
+        },
+    ) { backStack.add(ManagedAppRoute(it.name)) }
 }
 
 /** Every app is in one of them. */
@@ -84,16 +110,45 @@ internal enum class AppView(val label: Int) {
 }
 
 @Composable
-internal fun AppList(all: List<PhoneApp>?, rules: Map<String, AppRule>, state: ShizukuState, start: AppView = AppView.Own, onOpen: (PhoneApp) -> Unit) {
+internal fun AppList(
+    all: List<PhoneApp>?, rules: Map<String, AppRule>, state: ShizukuState, start: AppView = AppView.Own, startChosen: Set<String>? = null,
+    busy: Boolean = false, onBatch: (Batch, List<PhoneApp>) -> Unit = { _, _ -> }, onOpen: (PhoneApp) -> Unit,
+) {
     var search by rememberSaveable { mutableStateOf("") }
     var view by rememberSaveable { mutableStateOf(start) }
+    // The packages chosen for a batch; null while a tap opens an app's page.
+    var chosen by rememberSaveable { mutableStateOf(startChosen) }
+    var asking by remember { mutableStateOf<Batch?>(null) }
     val shown = remember(all, search, view) {
         val text = search.trim()
         all.orEmpty().filter {
             if (text.isEmpty()) view.has(it) else it.label.contains(text, ignoreCase = true) || it.name.contains(text, ignoreCase = true)
         }
     }
-    PreferenceScreen(title = { Text(stringResource(R.string.appman_name)) }, helpUrl = HELP, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+    val picked = all.orEmpty().filter { it.name in chosen.orEmpty() }
+    val finish = { batch: Batch ->
+        chosen = null
+        onBatch(batch, picked.filter(batch.fits))
+    }
+    val ready = state == ShizukuState.Ready && !busy
+    BackHandler(chosen != null) { chosen = null }
+    PreferenceScreen(
+        title = { Text(if (chosen == null) stringResource(R.string.appman_name) else pluralStringResource(R.plurals.appman_selected, picked.size, picked.size)) },
+        topBarActions = {
+            MoreMenu { close ->
+                if (chosen == null) MenuItem(stringResource(R.string.appman_select), R.drawable.check_circle_24px, enabled = ready) {
+                    close()
+                    chosen = emptySet()
+                } else for (batch in Batch.entries) MenuItem(stringResource(batch.label), batch.icon, enabled = ready && picked.any(batch.fits)) {
+                    close()
+                    if (batch.question != null) asking = batch else finish(batch)
+                }
+            }
+        },
+        onBack = if (chosen != null) ({ chosen = null }) else null,
+        helpUrl = if (chosen == null) HELP else null,
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
         if (state != ShizukuState.Ready) item(key = "shizuku") {
             Box(Modifier.padding(bottom = 10.dp)) { ShizukuBanner(state, stringResource(R.string.appman_without_shizuku)) }
         }
@@ -104,14 +159,19 @@ internal fun AppList(all: List<PhoneApp>?, rules: Map<String, AppRule>, state: S
                 for (one in AppView.entries) ViewButton(stringResource(one.label), view == one, first = one.ordinal == 0, last = one == AppView.entries.last()) { view = one }
             }
         }
-        if (all == null) item(key = "loading") { LinearProgressIndicator(Modifier.fillMaxWidth()) }
-        else if (shown.isEmpty()) item(key = "none") {
+        if (all == null || busy) item(key = "loading") { LinearProgressIndicator(Modifier.fillMaxWidth().padding(bottom = 10.dp)) }
+        if (all != null && shown.isEmpty()) item(key = "none") {
             LargeMessage(
                 Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 96.dp), if (search.isBlank()) R.drawable.ac_unit_24px else R.drawable.search_24px,
                 stringResource(if (search.isBlank()) R.string.appman_off_empty else R.string.appman_empty), MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         itemsIndexed(shown, key = { _, app -> app.name }) { index, app ->
+            val now = chosen
+            val isChosen = now != null && app.name in now
+            val toggle = { chosen = if (isChosen) now.orEmpty() - app.name else now.orEmpty() + app.name }
+            // Nothing in the menu is for the others.
+            val fits = Batch.entries.any { it.fits(app) }
             Box(Modifier.clip(rowShape(index, shown.size))) {
                 val states = app.states(rules[app.name])
                 Preference(
@@ -126,11 +186,16 @@ internal fun AppList(all: List<PhoneApp>?, rules: Map<String, AppRule>, state: S
                         }
                     },
                     icon = { AppIcon(app.name) },
-                    onClick = { onOpen(app) },
+                    enabled = now == null || fits,
+                    onClick = { if (now == null) onOpen(app) else toggle() },
+                    onLongClick = if (ready && fits) toggle else null,
+                    controls = if (now == null) null else ({ Checkbox(isChosen, onCheckedChange = null, enabled = fits) }),
+                    containerColor = if (isChosen) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceBright,
                 )
             }
         }
     }
+    asking?.let { batch -> BatchDialog(batch, picked, { asking = null }) { finish(batch) } }
 }
 
 /** What is held back, in a few words. Nothing for an app that is as Android would have it. */

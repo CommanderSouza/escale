@@ -50,6 +50,26 @@
     <string name="appman_background_never_summary">It only works while it is open. Its notifications come late or not at all</string>
     <string name="appman_background_kept">Android keeps this app running, whatever is chosen</string>
 
+    <string name="appman_stop">Force stop</string>
+    <string name="appman_stop_summary">Ends it now, until you or another app opens it</string>
+    <string name="appman_stopped">%1$s was stopped</string>
+    <string name="appman_select">Select apps</string>
+    <plurals name="appman_selected">
+        <item quantity="one">%1$d selected</item>
+        <item quantity="other">%1$d selected</item>
+    </plurals>
+    <string name="appman_hold">Never in the background</string>
+    <string name="appman_batch_freeze">Freeze these apps?</string>
+    <string name="appman_batch_freeze_text">Some of them may have come with the phone, and other parts of the phone may count on them. If something stops working, unfreeze them here, under Off.</string>
+    <string name="appman_batch_uninstall">Uninstall these apps?</string>
+    <string name="appman_batch_uninstall_text">Their data is deleted for good. Those that came with the phone can be brought back here, under Off, without their data.</string>
+    <string name="appman_batch_not">Left as they are: %1$s</string>
+    <plurals name="appman_batch_done">
+        <item quantity="one">Done for %1$d app</item>
+        <item quantity="other">Done for %1$d apps</item>
+    </plurals>
+    <string name="appman_batch_failed">%1$s: %2$s</string>
+
     <string name="appman_network">Network</string>
     <string name="appman_network_none">It does not use the network</string>
     <string name="appman_network_off">This has no effect yet</string>

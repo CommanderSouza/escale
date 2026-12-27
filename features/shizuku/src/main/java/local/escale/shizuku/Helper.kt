@@ -55,6 +55,8 @@ class Helper(context: Context) : IHelper.Stub() {
             ?: BACKGROUND.firstNotNullOfOrNull { run("cmd", "appops", "set", "--user", user, packageName, it, mode) }
     }
 
+    override fun stop(packageName: String) = checked(packageName) { run("am", "force-stop", "--user", user, packageName) }
+
     override fun exempted() = output("cmd", "deviceidle", "whitelist").second.lines()
         .filter { it.startsWith("system") }.mapNotNull { it.split(',').getOrNull(1) }.distinct().joinToString("\n")
 

@@ -102,6 +102,8 @@ class PhoneApps(private val context: Context, private val shizuku: ShizukuAccess
     suspend fun background(name: String, use: Background) =
         change(name, { it.isOpen }) { background(name, use != Background.Never, use == Background.Unrestricted) }
 
+    suspend fun stop(name: String) = change(name, { it.isOpen }) { stop(name) }
+
     /** Looks again first: since the page was drawn, the app may have become the keyboard in use. */
     private suspend fun change(name: String, may: (PhoneApp) -> Boolean, action: IHelper.() -> String?): String? {
         val app = one(name) ?: return context.getString(R.string.appman_gone)

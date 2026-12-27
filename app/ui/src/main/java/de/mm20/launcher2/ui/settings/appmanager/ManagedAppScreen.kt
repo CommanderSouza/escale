@@ -71,6 +71,7 @@ internal sealed interface Deed {
     data object Uninstall : Deed
     data object Restore : Deed
     data class Hold(val use: Background) : Deed
+    data object Stop : Deed
     data class Reach(val rule: AppRule?) : Deed
     data object NetworkProtection : Deed
     data object AndroidPage : Deed
@@ -119,6 +120,9 @@ fun ManagedAppScreen(name: String) {
             Deed.Uninstall -> if (now.system) change { apps.remove(name) } else open(context, Intent(Intent.ACTION_DELETE, page))
             Deed.Restore -> change { apps.restore(name) }
             is Deed.Hold -> change { apps.background(name, deed.use) }
+            Deed.Stop -> change {
+                apps.stop(name).also { if (it == null) Toast.makeText(context, context.getString(R.string.appman_stopped, now.label), Toast.LENGTH_SHORT).show() }
+            }
             is Deed.Reach -> network.change { it.copy(apps = it.apps.with(name, deed.rule)) }
             Deed.NetworkProtection -> backStack.add(NetworkRoute)
             Deed.AndroidPage -> open(context, Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, page))
@@ -173,6 +177,10 @@ internal fun ManagedApp(
                         title = stringResource(R.string.appman_background), icon = R.drawable.battery_full_24px,
                         summary = stringResource(if (exempted) R.string.appman_background_kept else app.background.label),
                         enabled = ready && !exempted, onClick = { question = Question.Background },
+                    )
+                    if (app.isOpen && !app.frozen) Preference(
+                        title = stringResource(R.string.appman_stop), summary = stringResource(R.string.appman_stop_summary), icon = R.drawable.close_24px,
+                        enabled = ready, onClick = { onDeed(Deed.Stop) },
                     )
                 }
             }

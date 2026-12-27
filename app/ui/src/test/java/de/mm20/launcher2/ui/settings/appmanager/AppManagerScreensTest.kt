@@ -83,5 +83,22 @@ class AppManagerScreensTest(dark: Boolean, corner: Int) : ScreenTest(dark, corne
     fun background() = draw("background") { BackgroundDialog("Podcasts", Background.Never, {}) {} }
 
     @Test
+    fun selecting() = draw("selecting") {
+        AppList(apps, rules, ShizukuState.Ready, AppView.System, startChosen = setOf("org.example.radio")) {}
+    }
+
+    @Test
+    fun askForSeveral() = draw("ask_several") { BatchDialog(Batch.Uninstall, listOf(podcasts, radio, apps[6]), {}, {}) }
+
+    @Test
+    fun aBatchLeavesTheRestAlone() {
+        assertEquals(emptyList<Batch>(), Batch.entries.filter { it.fits(apps[6]) }) // a part of Android
+        assertEquals(listOf(Batch.Stop, Batch.Hold), Batch.entries.filter { it.fits(apps[0].copy(keep = Keep.Keyboard)) })
+        assertEquals(listOf(Batch.Unfreeze, Batch.Uninstall), Batch.entries.filter { it.fits(apps[4]) }) // frozen
+        assertEquals(emptyList<Batch>(), Batch.entries.filter { it.fits(apps[8]) }) // uninstalled
+        assertEquals(emptyList<Batch>(), Batch.entries.filter { it.fits(apps[9]) }) // turned off by the phone
+    }
+
+    @Test
     fun everyAppIsInOneView() = apps.forEach { app -> assertEquals(app.name, 1, AppView.entries.count { it.has(app) }) }
 }

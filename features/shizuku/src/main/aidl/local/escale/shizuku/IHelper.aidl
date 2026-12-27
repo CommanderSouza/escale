@@ -19,6 +19,8 @@ interface IHelper {
     String restore(String packageName) = 10;
     /** Whether an app may work in the background, and whether battery saving leaves it alone. */
     String background(String packageName, boolean allowed, boolean unrestricted) = 11;
+    /** Ends an app and all it is doing, until something opens it again. */
+    String stop(String packageName) = 13;
     /** Answers with the apps that Android itself keeps out of battery saving, one a line. */
     String exempted() = 12;
 }
