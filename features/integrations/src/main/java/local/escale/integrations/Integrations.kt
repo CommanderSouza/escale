@@ -101,6 +101,12 @@ data class Mail(
 /** Mail of the unified inbox, unread first, and how many in it are [unread]. */
 data class Mails(val recent: List<Mail>, val unread: Int)
 
+/** An installed app with a newer [version], which may have no name. */
+data class AppUpdate(val packageName: String, val name: String, val version: String)
+
+/** The first of the updates that Store found, and how many there are. */
+data class AppUpdates(val some: List<AppUpdate>, val count: Int)
+
 sealed interface CopyResult {
     data object Copied : CopyResult
 
@@ -109,7 +115,7 @@ sealed interface CopyResult {
     data object Failed : CopyResult
 }
 
-/** Notes, the month, Navette's pairs to import, the vault, photos, private contacts, calls, messages and mail, from the apps in [CompanionApp]. */
+/** Notes, the month, Navette's pairs to import, the vault, photos, private contacts, calls, messages, mail and app updates, from the apps in [CompanionApp]. */
 class Integrations(val companions: Companions) {
     /**
      * Follows [app]: asks again when it says something changed, when it is installed or removed, and
@@ -195,6 +201,9 @@ class Integrations(val companions: Companions) {
         return (answer(found, ::readMail) as? Answer.Ready)?.value.orEmpty()
     }
 
+    fun appUpdates(limit: Int): Flow<Answer<AppUpdates>> =
+        follow(CompanionApp.Store, "updates", extras = Bundle().apply { putInt("limit", limit) }, read = ::readUpdates)
+
     /** The budget of [month] (`YYYY-MM`), or of the current month. */
     fun month(month: String? = null): Flow<Answer<Month>> = follow(CompanionApp.Tirelire, "month", month, read = ::readMonth)
 
@@ -214,6 +223,9 @@ class Integrations(val companions: Companions) {
     fun newMessage(): Intent = companions.intent(CompanionApp.Messages, "local.messages.action.NEW")
     fun openMail(mail: Mail): Intent = companions.intent(CompanionApp.Courrier, "local.courrier.action.OPEN").putExtra("id", mail.id)
     fun newMail(): Intent = companions.intent(CompanionApp.Courrier, "local.courrier.action.COMPOSE")
+
+    fun openUpdates(): Intent = companions.intent(CompanionApp.Store, "local.echoppe.action.UPDATES")
+    fun openInStore(update: AppUpdate): Intent = companions.intent(CompanionApp.Store, Intent.ACTION_SHOW_APP_INFO).putExtra(Intent.EXTRA_PACKAGE_NAME, update.packageName)
 
     /** Calls [number] at once if [now], for which Escale needs the permission to call, or puts it on the dialpad. */
     fun call(number: String, now: Boolean): Intent = Intent(if (now) Intent.ACTION_CALL else Intent.ACTION_DIAL, Uri.fromParts("tel", number, null))
@@ -303,6 +315,12 @@ class Integrations(val companions: Companions) {
         return b.getStringArray("ids")!!.mapIndexed { i, id ->
             Mail(id, accounts[i], colors[i], senders[i], subjects[i], previews[i], times[i], unread[i])
         }
+    }
+
+    private fun readUpdates(b: Bundle): AppUpdates {
+        val names = b.getStringArray("names")!!
+        val versions = b.getStringArray("versions")!!
+        return AppUpdates(b.getStringArray("packages")!!.mapIndexed { i, name -> AppUpdate(name, names[i], versions[i]) }, b.getInt("count"))
     }
 
     private fun readPhotos(b: Bundle): Photos {

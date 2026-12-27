@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Icon
@@ -59,6 +60,8 @@ import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import local.escale.integrations.Answer
+import local.escale.integrations.AppUpdate
+import local.escale.integrations.AppUpdates
 import local.escale.integrations.CompanionApp
 import local.escale.integrations.Integrations
 import local.escale.integrations.RecentCall
@@ -85,6 +88,7 @@ fun CompanionWidget(widget: CompanionWidget) {
             CompanionWidget.Kind.Calls -> CallsContent()
             CompanionWidget.Kind.Messages -> MessagesContent()
             CompanionWidget.Kind.Mail -> MailContent()
+            CompanionWidget.Kind.Updates -> UpdatesContent()
             CompanionWidget.Kind.Network -> NetworkContent()
         }
     }
@@ -572,6 +576,36 @@ private fun MailContent() {
             for (item in mail.recent) MailRow(item)
         }
     }
+}
+
+@Composable
+private fun UpdatesContent() {
+    val integrations: Integrations = koinInject()
+    val answer by remember { integrations.appUpdates(4) }.collectAsStateWithLifecycle(null)
+    Header(stringResource(R.string.widget_name_updates)) { OpenApp(CompanionApp.Store) }
+    val context = LocalContext.current
+    WhenReady(answer, CompanionApp.Store) { updates ->
+        UpdatesTile(updates, { context.tryStartActivity(integrations.openInStore(it)) }, { context.tryStartActivity(integrations.openUpdates()) })
+    }
+}
+
+/** The apps with an update; a tap opens one in Store, and the line for those left out opens the list. */
+@Composable
+internal fun UpdatesTile(updates: AppUpdates, onOpen: (AppUpdate) -> Unit, onMore: () -> Unit) = Tile {
+    if (updates.some.isEmpty()) Hint(stringResource(R.string.updates_none))
+    for (update in updates.some) Row(
+        Modifier.fillMaxWidth().clickable { onOpen(update) }.padding(horizontal = 12.dp, vertical = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Text(update.name, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(update.version, Modifier.widthIn(max = 140.dp), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+    val left = updates.count - updates.some.size
+    if (left > 0) Text(
+        pluralStringResource(R.plurals.updates_more, left, left),
+        Modifier.fillMaxWidth().clickable(onClick = onMore).padding(horizontal = 12.dp, vertical = 10.dp),
+        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary,
+    )
 }
 
 // The parts they share.
