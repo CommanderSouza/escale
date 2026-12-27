@@ -12,7 +12,7 @@ data class DavState(
     val unmeteredOnly: Boolean = false,
 )
 
-/** A CalDAV and CardDAV account. */
+/** A CalDAV and CardDAV account. A calendar that can hold tasks too is there twice, as a calendar and as a task list. */
 @Serializable
 data class DavAccount(
     val id: String,
@@ -35,12 +35,13 @@ data class DavAccount(
 ) {
     val calendars get() = collections.filter { it.kind == CollectionKind.Calendar }
     val addressBooks get() = collections.filter { it.kind == CollectionKind.AddressBook }
+    val taskLists get() = collections.filter { it.kind == CollectionKind.TaskList }
 
     /** The account's own problem, or the first one among its collections. */
     val anyProblem get() = problem ?: collections.firstNotNullOfOrNull { collection -> collection.problem.takeIf { collection.sync } }
 }
 
-enum class CollectionKind { Calendar, AddressBook }
+enum class CollectionKind { Calendar, AddressBook, TaskList }
 
 /** How a server stores contact groups. */
 enum class ContactGroups {
@@ -62,7 +63,10 @@ data class DavCollection(
     val readOnly: Boolean = false,
     val sync: Boolean = false,
     val problem: Problem? = null,
-)
+) {
+    /** Tells it from the others of the account. */
+    val key get() = "$kind $url"
+}
 
 /** A calendar file on the web, shown read-only. */
 @Serializable
@@ -82,7 +86,18 @@ data class Subscription(
 /** Why a sync failed. */
 @Serializable
 data class Problem(val kind: Kind, val detail: String? = null) {
-    enum class Kind { Network, Login, Server, Permission, NotFound, NotACalendar, Storage }
+    enum class Kind {
+        Network, Login, Server, Permission, NotFound, NotACalendar, Storage,
+
+        /** Tasks.org is not there, or it is too old. */
+        TasksMissing,
+
+        /** Tasks.org has no local lists yet, where ours would go. */
+        TasksLocal,
+
+        /** Tasks.org has the same list from somewhere else. */
+        TasksTwice,
+    }
 
     /** Whether trying again later can help without anyone doing something. */
     val passing get() = kind == Kind.Network || kind == Kind.Server

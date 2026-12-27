@@ -5,6 +5,7 @@ import android.accounts.Account
 import android.accounts.AccountManager
 import android.content.Context
 import android.content.pm.PackageManager
+import android.database.ContentObserver
 import android.net.ConnectivityManager
 import android.provider.CalendarContract
 import android.provider.ContactsContract
@@ -28,7 +29,9 @@ import local.escale.theme.ThemePublisher
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -52,6 +55,10 @@ import local.escale.dav.remote.CalendarQueryFilter
 import local.escale.dav.remote.CardDavCollection
 import local.escale.dav.sync.CalendarSync
 import local.escale.dav.sync.ContactsSync
+import local.escale.dav.sync.TaskSync
+import local.escale.dav.tasks.LocalTaskList
+import local.escale.dav.tasks.TaskLists
+import local.escale.dav.tasks.TasksApp
 import java.io.File
 import java.io.IOException
 import java.time.Instant
@@ -59,11 +66,12 @@ import java.time.temporal.ChronoUnit
 import java.util.UUID
 import java.util.concurrent.TimeUnit
 
-/** The calendar and contact accounts and the subscriptions, and their sync into Android's own storage. */
+/** The calendar, contact and task accounts and the subscriptions, and their sync into Android's own storage and Tasks.org. */
 class DavRepository internal constructor(private val context: Context, themes: ThemePublisher) : Backupable {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val accounts = Accounts(context)
     private val notifications = Notifications(context, themes)
+    private val taskLists by lazy { TaskLists(context) }
     private val json = Json { ignoreUnknownKeys = true }
     private val file = AtomicFile(File(context.filesDir, "dav.json"))
 
@@ -85,6 +93,7 @@ class DavRepository internal constructor(private val context: Context, themes: T
     init {
         scope.launch {
             _state.value = runCatching { json.decodeFromString<DavState>(file.readFully().decodeToString()) }.getOrNull() ?: DavState()
+            launch { state.filterNotNull().map { state -> state.accounts.any { it.taskLists.any { list -> list.sync } } }.distinctUntilChanged().collect { if (it) watchTasks() } }
             launch {
                 state.filterNotNull().map { Triple(it.accounts.isNotEmpty() || it.subscriptions.isNotEmpty(), it.every, it.unmeteredOnly) }
                     .distinctUntilChanged().collect { (on, every, unmetered) -> schedule(on, every, unmetered) }
@@ -135,6 +144,15 @@ class DavRepository internal constructor(private val context: Context, themes: T
     private suspend fun forgetRemoved() = oneAtATime.withLock {
         change { state -> state.copy(accounts = state.accounts.filter { accounts.exists(it) }) }
         accounts.removeStrayBooks(state.filterNotNull().first().accounts)
+        releaseTasks()
+    }
+
+    /** Takes the lists of accounts that are gone out of Tasks.org. */
+    private suspend fun releaseTasks() = withContext(Dispatchers.IO) {
+        val present = state.filterNotNull().first().accounts.map { it.id }
+        if (context.getDatabasePath("tasks.db").exists()) (taskLists.owners - present.toSet()).forEach { id ->
+            runCatching { taskLists.release(id) }.onFailure { Log.w(TAG, "Could not remove the task lists", it) }
+        }
     }
 
     // ---- Settings ----
@@ -194,18 +212,20 @@ class DavRepository internal constructor(private val context: Context, themes: T
         return null
     }
 
-    /** Removes the account and its calendars and contacts from the device. The server keeps them. */
+    /** Removes the account and its calendars, contacts and tasks from the device. The server keeps them. */
     fun removeAccount(id: String) = launch {
         oneAtATime.withLock {
             val account = account(id) ?: return@withLock
             change { state -> state.copy(accounts = state.accounts.filter { it.id != id }) }
             accounts.remove(account)
+            releaseTasks()
             notifications.clear(id)
         }
     }
 
-    fun setCollections(id: String, urls: Set<String>) = launch {
-        changeAccount(id) { account -> account.copy(collections = account.collections.map { it.copy(sync = it.url in urls, problem = null) }) }
+    /** @param keys of the collections to sync */
+    fun setCollections(id: String, keys: Set<String>) = launch {
+        changeAccount(id) { account -> account.copy(collections = account.collections.map { it.copy(sync = it.key in keys, problem = null) }) }
         // The settings ask for a missing permission, and sync once they have it.
         for (kind in CollectionKind.entries) if (canUse(kind)) sync(id, only = kind)
     }
@@ -275,13 +295,47 @@ class DavRepository internal constructor(private val context: Context, themes: T
         return (state.accounts.map { it.id } + state.subscriptions.map { it.id }).map { sync(it, full) }.all { it }
     }
 
+    private fun mayUseNetwork(state: DavState) = !state.unmeteredOnly || context.getSystemService<ConnectivityManager>()?.isActiveNetworkMetered == false
+
     /** Called by Android when something of [account] was edited, or when a calendar app asks. */
     internal suspend fun syncFor(account: Account, authority: String) {
         val state = state.filterNotNull().first()
-        if (state.unmeteredOnly && context.getSystemService<ConnectivityManager>()?.isActiveNetworkMetered != false) return
+        if (!mayUseNetwork(state)) return
         if (accounts.isSubscriptions(account)) state.subscriptions.forEach { sync(it.id) }
         else accounts.ownerOf(account, state.accounts)?.let { owner ->
             sync(owner.id, only = if (authority == CalendarContract.AUTHORITY) CollectionKind.Calendar else CollectionKind.AddressBook)
+        }
+    }
+
+    private var watching = false
+    private var tasksChanged: Job? = null
+
+    /** Sends what was changed in Tasks.org soon after. Android has no sync adapter for that, but Escale is running anyway. */
+    private fun watchTasks() {
+        if (watching || !TasksApp.isInstalled(context)) return
+        val observer = object : ContentObserver(null) {
+            override fun onChange(self: Boolean) = synchronized(this@DavRepository) {
+                tasksChanged?.cancel()
+                tasksChanged = scope.launch {
+                    delay(TASKS_SETTLE)
+                    // Not cancelled any more once it started.
+                    scope.launch { syncChangedTasks() }
+                }
+            }
+        }
+        watching = runCatching { context.contentResolver.registerContentObserver(TasksApp.CONTENT, true, observer) }.isSuccess
+    }
+
+    /** A sync changes Tasks.org too, so first see whether there is anything to send. */
+    private suspend fun syncChangedTasks() {
+        val state = state.filterNotNull().first()
+        if (!canUse(CollectionKind.TaskList) || !mayUseNetwork(state)) return
+        for (account in state.accounts) {
+            val wanted = account.taskLists.filter { it.sync }
+            val changed = wanted.isNotEmpty() && oneAtATime.withLock {
+                runCatching { taskLists.hasChanges(account, wanted) }.onFailure { Log.w(TAG, "Could not read the tasks", it) }.getOrDefault(false)
+            }
+            if (changed) sync(account.id, only = CollectionKind.TaskList)
         }
     }
 
@@ -331,26 +385,31 @@ class DavRepository internal constructor(private val context: Context, themes: T
     /** Reads the list of collections again, keeping what was chosen for each. */
     private suspend fun refreshCollections(account: DavAccount, client: HttpClient) {
         val discovery = Discovery(client)
-        val listed = account.homes.flatMap { discovery.list(Url(it)) }.associateBy { it.url }
+        val listed = account.homes.flatMap { discovery.list(Url(it)) }.associateBy { it.key }
         val kept = account.collections.mapNotNull { known ->
             // One that is not listed goes only when the server says that it is gone: its local copy goes with it.
-            val now = listed[known.url] ?: return@mapNotNull known.takeUnless { discovery.isGone(Url(known.url)) }
+            val now = listed[known.key] ?: return@mapNotNull known.takeUnless { discovery.isGone(Url(known.url)) }
             now.copy(sync = known.sync, problem = known.problem)
         }
-        val new = listed.values.filter { found -> account.collections.none { it.url == found.url } }
+        val new = listed.values.filter { found -> account.collections.none { it.key == found.key } }
         changeAccount(account.id) { current ->
             // The choice may have changed while the server was asked.
-            val chosen = current.collections.filter { it.sync }.map { it.url }
-            current.copy(collections = (kept + new).map { it.copy(sync = it.url in chosen) }.sortedBy { it.name.lowercase() }, listed = System.currentTimeMillis())
+            val chosen = current.collections.filter { it.sync }.map { it.key }
+            current.copy(collections = (kept + new).map { it.copy(sync = it.key in chosen) }.sortedBy { it.name.lowercase() }, listed = System.currentTimeMillis())
         }
     }
 
     private suspend fun syncKind(account: DavAccount, kind: CollectionKind, client: HttpClient, full: Boolean) {
         val wanted = account.collections.filter { it.kind == kind && it.sync }
+        if (kind == CollectionKind.TaskList && !TasksApp.isInstalled(context)) {
+            wanted.forEach { report(account, it, Problem(Problem.Kind.TasksMissing)) }
+            return
+        }
         if (!canUse(kind)) {
             wanted.forEach { report(account, it, Problem(Problem.Kind.Permission)) }
             return
         }
+        if (kind == CollectionKind.TaskList) return syncTasks(account, wanted, client, full)
         val storage = context.storage(if (kind == CollectionKind.Calendar) CalendarContract.AUTHORITY else ContactsContract.AUTHORITY)
         if (storage == null) {
             wanted.forEach { report(account, it, Problem(Problem.Kind.Storage)) }
@@ -376,7 +435,21 @@ class DavRepository internal constructor(private val context: Context, themes: T
                         ContactsSync(storage.addressBook(context, book, collection.readOnly, groups), CardDavCollection(client, Url(collection.url)), client, full).run()
                     }
                 }
+
+                CollectionKind.TaskList -> {}
             }
+        }
+    }
+
+    private suspend fun syncTasks(account: DavAccount, wanted: List<DavCollection>, client: HttpClient, full: Boolean) {
+        if (wanted.isEmpty() && !taskLists.has(account.id)) return
+        watchTasks()
+        runCatching { taskLists.release(account.id, wanted) }.onFailure { Log.w(TAG, "Could not remove a task list", it) }
+        // All of them are read before one is synced: a task moved to another list is new there, and deleted here.
+        val lists = mutableMapOf<String, LocalTaskList>()
+        for (collection in wanted) attempt(account, collection) { lists[collection.key] = taskLists.list(account, collection) }
+        for (collection in wanted) lists[collection.key]?.let { list ->
+            attempt(account, collection) { TaskSync(list, CalDavCollection(client, Url(collection.url), CalendarQueryFilter(listOf("VTODO"))), full).run() }
         }
     }
 
@@ -391,7 +464,7 @@ class DavRepository internal constructor(private val context: Context, themes: T
     }
 
     private suspend fun report(account: DavAccount, collection: DavCollection, problem: Problem?) = changeAccount(account.id) { current ->
-        current.copy(collections = current.collections.map { if (it.url == collection.url) it.copy(problem = problem) else it })
+        current.copy(collections = current.collections.map { if (it.key == collection.key) it.copy(problem = problem) else it })
     }
 
     private suspend fun syncSubscription(id: String, full: Boolean): Problem? {
@@ -429,7 +502,7 @@ class DavRepository internal constructor(private val context: Context, themes: T
 
     // ---- Helpers ----
 
-    private fun canUse(kind: CollectionKind) = permissions(kind).all { context.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }
+    private fun canUse(kind: CollectionKind) = (kind != CollectionKind.TaskList || TasksApp.isInstalled(context)) && permissions(kind).all { context.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }
 
     private fun problem(e: Exception): Problem {
         if (e is CancellationException) throw e
@@ -442,6 +515,7 @@ class DavRepository internal constructor(private val context: Context, themes: T
             is InvalidResourceException -> Problem(Problem.Kind.NotACalendar)
             is IOException -> Problem(Problem.Kind.Network, e.localizedMessage)
             is SecurityException -> Problem(Problem.Kind.Permission)
+            is TaskLists.Refused -> Problem(e.kind)
             else -> Problem(Problem.Kind.Storage, e.localizedMessage ?: e.javaClass.simpleName)
         }
     }
@@ -472,11 +546,18 @@ class DavRepository internal constructor(private val context: Context, themes: T
         fun permissions(kind: CollectionKind) = when (kind) {
             CollectionKind.Calendar -> listOf(Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR)
             CollectionKind.AddressBook -> listOf(Manifest.permission.READ_CONTACTS, Manifest.permission.WRITE_CONTACTS)
+            CollectionKind.TaskList -> TasksApp.PERMISSIONS
         }
+
+        /** Whether the app that keeps the tasks is there. */
+        fun hasTasksApp(context: Context) = TasksApp.isInstalled(context)
 
         private const val TAG = "Escale"
         private const val WORK = "dav"
         private const val BACKUP = "dav.0000"
         private const val LIST_AGE = 24 * 60 * 60_000L
+
+        /** After an edit in Tasks.org, as others may follow. */
+        private const val TASKS_SETTLE = 15_000L
     }
 }

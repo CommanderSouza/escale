@@ -1099,18 +1099,21 @@
     <string name="feed_enabled">Mostrar no feed</string>
     <string name="feed_images">Imagens</string>
     <!-- Calendar and contact sync -->
-    <string name="dav_name">Agendas e contatos</string>
+    <string name="dav_name">Agendas, contatos e tarefas</string>
     <string name="dav_account_label">Escale</string>
     <string name="dav_book_label">Contatos do Escale</string>
     <string name="dav_subscriptions">Assinaturas de agenda</string>
-    <string name="dav_channel">Sincronização de agendas e contatos</string>
+    <string name="dav_channel">Sincronização de agendas, contatos e tarefas</string>
     <string name="dav_problem_network">Não foi possível acessar o servidor</string>
     <string name="dav_problem_login">O servidor recusou o usuário ou a senha</string>
     <string name="dav_problem_server">O servidor teve um problema</string>
-    <string name="dav_problem_permission">O Escale não tem acesso à agenda ou aos contatos</string>
+    <string name="dav_problem_permission">O Escale não tem acesso à agenda, aos contatos ou às tarefas</string>
     <string name="dav_problem_not_found">Nada foi encontrado neste endereço</string>
     <string name="dav_problem_not_a_calendar">Isto não é um arquivo de agenda</string>
     <string name="dav_problem_storage">O armazenamento do Android recusou</string>
+    <string name="dav_problem_tasks_missing">Precisa do aplicativo Tasks.org, 15.12 ou mais novo</string>
+    <string name="dav_problem_tasks_local">O Tasks.org ainda não tem listas locais. Adicione uma lá primeiro</string>
+    <string name="dav_problem_tasks_twice">O Tasks.org já tem esta lista por outra conta. Remova-a lá primeiro</string>
     <string name="dav_accounts">Contas</string>
     <string name="dav_add_account">Adicionar uma conta</string>
     <string name="dav_add_account_summary">CalDAV e CardDAV, como no Nextcloud</string>
@@ -1134,6 +1137,10 @@
     <string name="dav_unmetered_summary">Não sincronizar pela rede móvel, a menos que você peça</string>
     <string name="dav_calendars">Agendas</string>
     <string name="dav_address_books">Listas de contatos</string>
+    <string name="dav_task_lists">Listas de tarefas</string>
+    <string name="dav_untitled">Sem título</string>
+    <string name="dav_tasks_app">Instalar o Tasks.org</string>
+    <string name="dav_tasks_app_summary">As tarefas ficam no aplicativo Tasks.org, 15.12 ou mais novo</string>
     <string name="dav_read_only">Somente leitura</string>
     <string name="dav_choose">Escolha o que sincronizar</string>
     <string name="dav_past">Eventos passados</string>
@@ -1142,7 +1149,7 @@
     <string name="dav_groups_categories">Como categorias de cada contato (Nextcloud)</string>
     <string name="dav_groups_cards">Como contatos próprios (iCloud)</string>
     <string name="dav_remove_account">Remover deste celular</string>
-    <string name="dav_remove_account_confirm">As agendas e os contatos de %1$s saem deste celular. O servidor os mantém.</string>
+    <string name="dav_remove_account_confirm">As agendas, os contatos e as tarefas de %1$s saem deste celular. O servidor os mantém.</string>
     <string name="dav_unsubscribe">Cancelar assinatura</string>
     <string name="dav_unsubscribe_confirm">%1$s sai das suas agendas.</string>
     <string name="dav_address">Endereço</string>
@@ -1150,9 +1157,9 @@
     <string name="dav_color">Cor</string>
     <string name="dav_reminders">Lembretes</string>
     <string name="dav_reminders_summary">Manter os lembretes que vêm com os eventos</string>
-    <string name="dav_permission">O Escale precisa de acesso às suas agendas e contatos para sincronizá-los.</string>
+    <string name="dav_permission">O Escale precisa de acesso às suas agendas, contatos e tarefas para sincronizá-los.</string>
     <string name="dav_permission_grant">Permitir</string>
-    <string name="dav_none">Nenhuma agenda ou lista de contatos aqui</string>
+    <string name="dav_none">Nenhuma agenda, lista de contatos ou de tarefas aqui</string>
     <plurals name="dav_every_hours">
         <item quantity="one">A cada hora</item>
         <item quantity="many">A cada %1$d horas</item>

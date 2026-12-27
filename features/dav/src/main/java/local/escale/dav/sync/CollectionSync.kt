@@ -120,12 +120,12 @@ internal abstract class CollectionSync<L : LocalResource>(private val full: Bool
         } catch (e: HttpException) {
             when (e) {
                 // Not allowed, or the server does not accept the object. It would refuse it every time.
-                is ForbiddenException -> discard(resource, e)
+                is ForbiddenException -> discard(resource, fileName, e)
                 // Gone from the server. When it is a new object, its whole collection is.
-                is NotFoundException, is GoneException -> if (existing == null) throw e else discard(resource, e)
+                is NotFoundException, is GoneException -> if (existing == null) throw e else discard(resource, fileName, e)
                 // Changed on the server since, or a new object is there already from a sync that was cut off.
-                is PreconditionFailedException -> discard(resource, e)
-                is ConflictException -> if (existing == null && e.errors.isEmpty()) throw e else discard(resource, e)
+                is PreconditionFailedException -> discard(resource, fileName, e)
+                is ConflictException -> if (existing == null && e.errors.isEmpty()) throw e else discard(resource, fileName, e)
                 else -> throw e
             }
         }
@@ -135,7 +135,7 @@ internal abstract class CollectionSync<L : LocalResource>(private val full: Bool
      * Gives up a local change: the server's version replaces it, or it is deleted when the server has none.
      * Everything is listed again for that, as the server would not report the object as changed.
      */
-    private suspend fun discard(resource: L, e: HttpException) {
+    protected open suspend fun discard(resource: L, fileName: String, e: HttpException) {
         logger.log(Level.WARNING, "The server refused a change (HTTP ${e.statusCode}, ${e.errors}), taking its version")
         resource.clearDirty(Optional.empty(), null, null)
         local.lastSyncState = null
