@@ -78,5 +78,7 @@ enum class Need(@StringRes val label: Int, @StringRes val why: Int) {
 
     /** Android's yes to a VPN. */
     Vpn(R.string.auto_need_vpn, R.string.auto_need_vpn_why),
+    /** Not for one automation, but for all that have to be watched for. */
+    Battery(R.string.auto_need_battery, R.string.auto_need_battery_why),
     Shizuku(R.string.auto_need_shizuku, R.string.auto_need_shizuku_why),
 }

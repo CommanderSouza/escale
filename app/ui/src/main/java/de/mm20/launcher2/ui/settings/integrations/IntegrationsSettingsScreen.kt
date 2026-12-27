@@ -12,6 +12,7 @@ import de.mm20.launcher2.ui.component.preferences.PreferenceCategory
 import de.mm20.launcher2.ui.component.preferences.PreferenceScreen
 import de.mm20.launcher2.ui.locals.LocalBackStack
 import de.mm20.launcher2.ui.settings.appmanager.AppManagerRoute
+import de.mm20.launcher2.ui.settings.automations.AutomationsRoute
 import de.mm20.launcher2.ui.settings.breezyweather.BreezyWeatherSettingsRoute
 import de.mm20.launcher2.ui.settings.dav.DavSettingsRoute
 import de.mm20.launcher2.ui.settings.feed.FeedSettingsRoute
@@ -170,6 +171,13 @@ fun IntegrationsSettingsScreen() {
                     icon = R.drawable.apps_24px,
                     onClick = {
                         backStack.add(AppManagerRoute)
+                    }
+                )
+                Preference(
+                    title = stringResource(R.string.auto_name),
+                    icon = R.drawable.bolt_24px,
+                    onClick = {
+                        backStack.add(AutomationsRoute)
                     }
                 )
                 if (isAtLeastApiLevel(31)) Preference(
