@@ -45,13 +45,14 @@ internal enum class Batch(
 @Composable
 internal fun BatchDialog(batch: Batch, chosen: List<PhoneApp>, onDismiss: () -> Unit, onYes: () -> Unit) {
     val (fit, not) = chosen.partition(batch.fits)
+    val risks = if (batch == Batch.Clear) emptyList() else fit.mapNotNull { app -> app.risk?.let { "${app.label}: ${stringResource(it.text)}" } }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(batch.question!!)) },
         text = {
             Text(
                 listOfNotNull(
-                    fit.joinToString { it.label }, stringResource(batch.text),
+                    fit.joinToString { it.label }, *risks.toTypedArray(), stringResource(batch.text),
                     if (not.isEmpty()) null else stringResource(R.string.appman_batch_not, not.joinToString { it.label }),
                 ).joinToString("\n\n"),
                 Modifier.verticalScroll(rememberScrollState()),

@@ -245,16 +245,18 @@ internal fun Ask(@StringRes title: Int, @StringRes text: Int, @StringRes yes: In
     onDismissRequest = onDismiss,
     title = { Text(stringResource(title, app.label)) },
     text = {
-        val risk = when (app.risk) {
-            Risk.Hardware -> R.string.appman_risk_hardware
-            Risk.Emergency -> R.string.appman_risk_emergency
-            null -> null
-        }
-        Text(listOfNotNull(risk, text).map { stringResource(it) }.joinToString("\n\n"))
+        Text(listOfNotNull(app.risk?.text, text).map { stringResource(it) }.joinToString("\n\n"))
     },
     confirmButton = { TextButton(onClick = { onDismiss(); onYes() }) { Text(stringResource(yes)) } },
     dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(android.R.string.cancel)) } },
 )
+
+@get:StringRes
+internal val Risk.text
+    get() = when (this) {
+        Risk.Hardware -> R.string.appman_risk_hardware
+        Risk.Emergency -> R.string.appman_risk_emergency
+    }
 
 private val Background.label
     get() = when (this) {

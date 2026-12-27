@@ -95,7 +95,7 @@ class AppManagerScreensTest(dark: Boolean, corner: Int) : ScreenTest(dark, corne
     }
 
     @Test
-    fun askForSeveral() = draw("ask_several") { BatchDialog(Batch.Uninstall, listOf(podcasts, radio, apps[6]), {}, {}) }
+    fun askForSeveral() = draw("ask_several") { BatchDialog(Batch.Uninstall, listOf(podcasts, radio.copy(risk = Risk.Hardware), apps[6]), {}, {}) }
 
     private val permissions = listOf(
         AppPermission("android.permission-group.CAMERA", "Camera", listOf("android.permission.CAMERA"), granted = false),
