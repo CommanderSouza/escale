@@ -143,6 +143,7 @@ fun WeatherWidget(widget: WeatherWidget) {
                 icon = R.drawable.error_24px,
                 primaryAction = {
                     Button(
+                        shape = MaterialTheme.shapes.medium,
                         onClick = {
                             viewModel.openSettings(context)
                         },
@@ -174,7 +175,7 @@ fun WeatherWidget(widget: WeatherWidget) {
                         viewModel.requestLocationPermission(context as AppCompatActivity)
                     },
                     secondaryAction = {
-                        OutlinedButton(onClick = {
+                        OutlinedButton(shape = MaterialTheme.shapes.medium, onClick = {
                             showLocationDialog = true
                         }) {
                             Text(

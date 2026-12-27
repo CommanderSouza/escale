@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -58,12 +59,12 @@ fun AppWidget(
             text = stringResource(R.string.app_widget_loading_failed),
             icon = R.drawable.warning_24px,
             secondaryAction = {
-                OutlinedButton(onClick = onWidgetRemove) {
+                OutlinedButton(shape = MaterialTheme.shapes.medium, onClick = onWidgetRemove) {
                     Text(stringResource(R.string.widget_action_remove))
                 }
             },
             primaryAction = {
-                Button(onClick = { replaceWidget = true }) {
+                Button(shape = MaterialTheme.shapes.medium, onClick = { replaceWidget = true }) {
                     Text(stringResource(R.string.widget_action_replace))
                 }
             }

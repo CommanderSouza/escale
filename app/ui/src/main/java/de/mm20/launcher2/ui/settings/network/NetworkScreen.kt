@@ -10,6 +10,7 @@ import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -112,7 +113,7 @@ internal fun NetworkMain(
         if (now.problem != null && !now.enabled) add { Banner(text = stringResource(now.problem.text), icon = R.drawable.warning_24px) }
         if (now.state.privateDns) add {
             Banner(text = stringResource(R.string.network_private_dns), icon = R.drawable.warning_24px, primaryAction = {
-                Button(onClick = { onSettings(Settings.ACTION_WIRELESS_SETTINGS) }) { Text(stringResource(R.string.network_open_settings)) }
+                Button(shape = MaterialTheme.shapes.medium, onClick = { onSettings(Settings.ACTION_WIRELESS_SETTINGS) }) { Text(stringResource(R.string.network_open_settings)) }
             })
         }
         if (now.state.lockdown) add { Banner(text = stringResource(R.string.network_lockdown), icon = R.drawable.info_24px) }

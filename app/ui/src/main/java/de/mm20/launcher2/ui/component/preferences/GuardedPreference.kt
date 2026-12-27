@@ -40,7 +40,7 @@ fun GuardedPreference(
                 text = description,
                 primaryAction = if (onUnlock != null) {
                     {
-                        Button(onClick = onUnlock) {
+                        Button(shape = MaterialTheme.shapes.medium, onClick = onUnlock) {
                             Text(text = unlockLabel)
                         }
                     }

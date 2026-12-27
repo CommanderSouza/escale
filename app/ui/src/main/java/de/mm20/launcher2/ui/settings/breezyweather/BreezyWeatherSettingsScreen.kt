@@ -47,7 +47,7 @@ fun BreezyWeatherSettingsScreen() {
                         icon = R.drawable.info_24px,
                         modifier = Modifier.background(MaterialTheme.colorScheme.surface).padding(16.dp),
                         primaryAction = {
-                            Button(onClick = {
+                            Button(shape = MaterialTheme.shapes.medium, onClick = {
                                 viewModel.downloadBreezyApp(activity)
                             }) {
                                 Text(stringResource(R.string.action_install))

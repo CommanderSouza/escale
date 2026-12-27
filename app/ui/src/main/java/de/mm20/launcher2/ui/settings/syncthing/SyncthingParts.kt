@@ -217,7 +217,7 @@ internal fun SyncthingBanners() {
         if (relais) Banner(
             Modifier.padding(bottom = 12.dp), stringResource(R.string.syncthing_relais_installed), R.drawable.warning_24px,
             primaryAction = {
-                Button(onClick = { RelaisGuard.page(context)?.let { open(context, it) } }) { Text(stringResource(R.string.syncthing_uninstall_relais)) }
+                Button(shape = MaterialTheme.shapes.medium, onClick = { RelaisGuard.page(context)?.let { open(context, it) } }) { Text(stringResource(R.string.syncthing_uninstall_relais)) }
             },
         )
         Permissions(R.string.syncthing_permission_files, R.string.syncthing_permission_battery, R.string.syncthing_permission_notifications)

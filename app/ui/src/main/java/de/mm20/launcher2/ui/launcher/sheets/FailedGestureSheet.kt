@@ -72,7 +72,7 @@ fun FailedGestureSheet(
                 modifier = Modifier.padding(vertical = 16.dp),
                 text = stringResource(id = R.string.missing_permission_accessibility_gesture_failed),
                 secondaryAction = {
-                    OutlinedButton(onClick = {
+                    OutlinedButton(shape = MaterialTheme.shapes.medium, onClick = {
                         viewModel.disableGesture(it.gesture)
                         onDismiss()
                     }) {

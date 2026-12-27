@@ -3,6 +3,7 @@ package de.mm20.launcher2.ui.launcher.search.contacts
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.ui.Modifier
@@ -50,7 +51,7 @@ fun LazyListScope.ContactResults(
                     text = stringResource(R.string.missing_permission_contact_search),
                     onClick = onPermissionRequest,
                     secondaryAction = {
-                        OutlinedButton(onClick = onPermissionRequestRejected) {
+                        OutlinedButton(shape = MaterialTheme.shapes.medium, onClick = onPermissionRequestRejected) {
                             Text(
                                 stringResource(R.string.turn_off),
                             )

@@ -188,7 +188,7 @@ fun NotesWidget(
                 text = stringResource(R.string.note_widget_conflict),
                 icon = R.drawable.error_24px,
                 primaryAction = {
-                    Button(onClick = { showConflictResolveSheet = true }) {
+                    Button(shape = MaterialTheme.shapes.medium, onClick = { showConflictResolveSheet = true }) {
                         Text(stringResource(R.string.note_widget_conflict_action_resolve))
                     }
                 },

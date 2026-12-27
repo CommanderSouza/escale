@@ -3,6 +3,7 @@ package de.mm20.launcher2.ui.launcher.search.shortcut
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.ui.Modifier
@@ -53,7 +54,7 @@ fun LazyListScope.ShortcutResults(
                     ),
                     onClick = onPermissionRequest,
                     secondaryAction = {
-                        OutlinedButton(onClick = onPermissionRequestRejected) {
+                        OutlinedButton(shape = MaterialTheme.shapes.medium, onClick = onPermissionRequestRejected) {
                             Text(
                                 stringResource(R.string.turn_off),
                             )

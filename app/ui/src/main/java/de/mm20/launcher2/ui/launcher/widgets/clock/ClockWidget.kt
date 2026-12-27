@@ -634,6 +634,7 @@ fun ConfigureClockWidgetSheet(
                             icon = R.drawable.info_24px,
                             primaryAction = {
                                 Button(
+                                    shape = MaterialTheme.shapes.medium,
                                     onClick = {
                                         viewModel.disableSmartspacer()
                                     }

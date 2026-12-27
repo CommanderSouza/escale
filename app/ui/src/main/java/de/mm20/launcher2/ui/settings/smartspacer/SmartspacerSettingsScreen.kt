@@ -52,7 +52,7 @@ fun SmartspacerSettingsScreen() {
                             .background(MaterialTheme.colorScheme.surface)
                             .padding(16.dp),
                         primaryAction = {
-                            Button(onClick = {
+                            Button(shape = MaterialTheme.shapes.medium, onClick = {
                                 viewModel.downloadSmartspacerApp(activity as AppCompatActivity)
                             }) {
                                 Text(stringResource(R.string.action_install))
