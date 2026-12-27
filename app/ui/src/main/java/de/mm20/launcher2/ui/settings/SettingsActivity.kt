@@ -82,6 +82,20 @@ import de.mm20.launcher2.ui.settings.easteregg.EasterEggSettingsRoute
 import de.mm20.launcher2.ui.settings.easteregg.EasterEggSettingsScreen
 import de.mm20.launcher2.ui.settings.favorites.FavoritesSettingsRoute
 import de.mm20.launcher2.ui.settings.favorites.FavoritesSettingsScreen
+import de.mm20.launcher2.ui.settings.automations.AddPartRoute
+import de.mm20.launcher2.ui.settings.automations.AddPartScreen
+import de.mm20.launcher2.ui.settings.automations.AutomationLogRoute
+import de.mm20.launcher2.ui.settings.automations.AutomationLogScreen
+import de.mm20.launcher2.ui.settings.automations.AutomationRoute
+import de.mm20.launcher2.ui.settings.automations.AutomationScreen
+import de.mm20.launcher2.ui.settings.automations.AutomationsRoute
+import de.mm20.launcher2.ui.settings.automations.AutomationsScreen
+import de.mm20.launcher2.ui.settings.automations.ExamplesRoute
+import de.mm20.launcher2.ui.settings.automations.ExamplesScreen
+import de.mm20.launcher2.ui.settings.automations.PartRoute
+import de.mm20.launcher2.ui.settings.automations.PartScreen
+import de.mm20.launcher2.ui.settings.automations.VariablesRoute
+import de.mm20.launcher2.ui.settings.automations.VariablesScreen
 import de.mm20.launcher2.ui.settings.ntfy.NtfySettingsRoute
 import de.mm20.launcher2.ui.settings.ntfy.NtfySettingsScreen
 import de.mm20.launcher2.ui.settings.ntfy.NtfyTopicRoute
@@ -105,6 +119,7 @@ import de.mm20.launcher2.ui.settings.sync.SyncPairEditRoute
 import de.mm20.launcher2.ui.settings.sync.SyncPairEditScreen
 import de.mm20.launcher2.ui.settings.sync.SyncPairRoute
 import de.mm20.launcher2.ui.settings.sync.SyncPairScreen
+import local.escale.automations.AutomationsScreens
 import local.escale.ntfy.NtfyScreens
 import local.escale.sync.FolderSyncScreens
 import de.mm20.launcher2.ui.settings.network.NetworkActivityRoute
@@ -539,6 +554,27 @@ class SettingsActivity : BaseActivity() {
             entry<ShareRoute> {
                 ShareScreen(it.id)
             }
+            entry<AutomationsRoute> {
+                AutomationsScreen()
+            }
+            entry<ExamplesRoute> {
+                ExamplesScreen()
+            }
+            entry<AutomationRoute> {
+                AutomationScreen(it.id)
+            }
+            entry<AddPartRoute> {
+                AddPartScreen(it.id, it.part)
+            }
+            entry<PartRoute> {
+                PartScreen(it)
+            }
+            entry<VariablesRoute> {
+                VariablesScreen()
+            }
+            entry<AutomationLogRoute> {
+                AutomationLogScreen(it.id)
+            }
             entry<NtfySettingsRoute> {
                 NtfySettingsScreen()
             }
@@ -655,6 +691,8 @@ class SettingsActivity : BaseActivity() {
             ROUTE_OPENPGP -> OpenPgpSettingsRoute
             ROUTE_OPENPGP_KEY -> OpenPgpKeyRoute(intent.getStringExtra(EXTRA_KEY).orEmpty())
             ROUTE_FEED -> FeedSettingsRoute
+            AutomationsScreens.ROUTE -> AutomationsRoute
+            AutomationsScreens.ROUTE_ONE -> AutomationRoute(intent.getStringExtra(EXTRA_KEY).orEmpty())
             NtfyScreens.ROUTE -> NtfySettingsRoute
             NtfyScreens.ROUTE_TOPIC -> NtfyTopicRoute(intent.getStringExtra(EXTRA_KEY).orEmpty())
             ROUTE_SUBSCRIPTIONS -> SubscriptionsRoute

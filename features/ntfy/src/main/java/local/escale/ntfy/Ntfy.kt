@@ -21,11 +21,14 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.callbackFlow
@@ -85,6 +88,11 @@ class Ntfy internal constructor(
     /** By the server's address; empty while nothing is kept open. */
     private val _connections = MutableStateFlow<Map<String, Connection>>(emptyMap())
     val connections: StateFlow<Map<String, Connection>> = _connections.asStateFlow()
+
+    private val _arrived = MutableSharedFlow<Message>(extraBufferCapacity = 32, onBufferOverflow = BufferOverflow.DROP_OLDEST)
+
+    /** Each new message of a topic, muted ones too. */
+    val arrived: SharedFlow<Message> = _arrived
 
     init {
         scope.launch {
@@ -188,6 +196,7 @@ class Ntfy internal constructor(
         for (message in received.gone) notifications.cancel(message)
         val message = received.new ?: return
         val topic = settings.topics.find { it.id == message.topicId } ?: return
+        _arrived.tryEmit(message)
         if (!topic.announces(message)) return notifications.cancel(message)
         notifications.show(message, topic)
         // Not waited for: the message matters more than its picture.

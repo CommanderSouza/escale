@@ -2,6 +2,7 @@ package de.mm20.launcher2.ui.base
 
 import androidx.appcompat.app.AppCompatActivity
 import de.mm20.launcher2.permissions.PermissionsManager
+import local.escale.automations.Automations
 import local.escale.localsend.LocalSend
 import local.escale.network.Network
 import local.escale.sync.FolderSync
@@ -14,6 +15,7 @@ abstract class BaseActivity : AppCompatActivity() {
     private val folderSync: FolderSync by inject()
     private val syncthing: Syncthing by inject()
     private val network: Network by inject()
+    private val automations: Automations by inject()
 
     override fun onRequestPermissionsResult(
         requestCode: Int,
@@ -31,5 +33,6 @@ abstract class BaseActivity : AppCompatActivity() {
         folderSync.ensureRunning()
         syncthing.ensureRunning()
         network.ensureRunning()
+        automations.ensureRunning()
     }
 }

@@ -32,6 +32,7 @@ import de.mm20.launcher2.permissions.permissionsModule
 import de.mm20.launcher2.data.plugins.dataPluginsModule
 import de.mm20.launcher2.devicepose.devicePoseModule
 import de.mm20.launcher2.webdav.webDavModule
+import local.escale.automations.automationsModule
 import local.escale.dav.davModule
 import local.escale.feed.feedModule
 import local.escale.ntfy.ntfyModule
@@ -125,6 +126,7 @@ class LauncherApplication : Application(), CoroutineScope, ImageLoaderFactory {
                     webDavModule,
                     feedModule,
                     ntfyModule,
+                    automationsModule,
                     integrationsModule,
                     localSendModule,
                     sharesModule,
