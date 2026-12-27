@@ -39,6 +39,15 @@ class TemplateTest {
     }
 
     @Test
+    fun `text from outside that reads as a number`() {
+        val odd = Template(mapOf("x" to "NaN", "y" to "Infinity")::get)
+        assertEquals("{{x|round}} NaN Infinity", odd.fill("{{x|round}} {{x|floor}} {{y|floor}}"))
+    }
+
+    @Test
+    fun `a whole variable fits`() = assertEquals(100_000, Template { "a".repeat(100_000) }.fill("{{long}}").length)
+
+    @Test
     fun compare() {
         assertTrue(Compare.Is.holds("5", "5.0"))
         assertTrue(Compare.Is.holds("Home", "home"))

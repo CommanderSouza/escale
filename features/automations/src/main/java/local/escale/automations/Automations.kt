@@ -142,7 +142,7 @@ class Automations internal constructor(
     fun setEnabled(id: String, on: Boolean) = change { all -> all[id]?.let { all.with(it.copy(enabled = on)) } ?: all }
 
     /** An empty [value] is a variable without one; it is still there to be chosen. */
-    fun setVariable(name: String, value: String) = change { it.copy(variables = it.variables + (name to value.take(LONGEST))) }
+    fun setVariable(name: String, value: String) = change { it.copy(variables = it.variables + (name to value.take(Template.LONGEST))) }
 
     fun removeVariable(name: String) = change { it.copy(variables = it.variables - name) }
 
@@ -584,9 +584,6 @@ class Automations internal constructor(
         private const val MOST_STARTS = 20
         private const val LONGEST_QUEUE = 10
         private const val MOST_RUNS = 200
-
-        /** Of a variable, in characters. */
-        private const val LONGEST = 256 * 1024
 
         /** How long a step may keep the phone awake, in milliseconds. */
         private const val LONGEST_STEP = 10 * 60_000L

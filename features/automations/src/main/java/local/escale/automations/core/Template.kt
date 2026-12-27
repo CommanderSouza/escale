@@ -125,7 +125,10 @@ class Template(private val value: (String) -> String?) {
     companion object {
         private const val OPEN = "{{"
         private const val CLOSE = "}}"
-        private const val LONGEST = 20_000
+
+        /** Of what comes out, in characters. As long as a variable may be, so that one can be written to a file whole. */
+        const val LONGEST = 256 * 1024
+
         private val STEP = Regex("""\.[^.\[\]]+|\[(?:\d+|#)]""")
 
         /** What a variable may be called. */

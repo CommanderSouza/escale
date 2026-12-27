@@ -43,6 +43,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import local.escale.automations.core.Step
+import local.escale.automations.core.Template
 import local.escale.automations.core.entries
 import local.escale.network.Network
 import local.escale.ntfy.Ntfy
@@ -104,6 +105,9 @@ internal class Actions(
         val kind = StepKind.of(step) ?: fail(R.string.auto_fail_unknown)
         if (step.isIncomplete()) fail(R.string.auto_fail_incomplete)
         fun text(key: String) = here.fill(step[key])
+
+        /** For what must not lose its end without a word. */
+        fun whole(key: String) = text(key).also { if (it.length >= Template.LONGEST) fail(R.string.auto_fail_big) }
         when (kind) {
             StepKind.Notify -> {
                 need(Need.Notify)
@@ -202,7 +206,7 @@ internal class Actions(
             StepKind.Other -> here.other(step["automation"], step["do"])
 
             StepKind.Web -> {
-                val answer = ask(step, link(text("link")), text("body"))
+                val answer = ask(step, link(text("link")), whole("body"))
                 if (step["into"].isNotEmpty()) here.set(step["into"], answer)
             }
             StepKind.Read -> onFile(text("file")) { file ->
@@ -211,15 +215,15 @@ internal class Actions(
                 here.set(step["into"], file.readText().trimEnd('\n'))
             }
             StepKind.Write -> onFile(text("file")) { file ->
+                val line = whole("text") + "\n"
                 file.parentFile?.mkdirs()
-                val line = text("text") + "\n"
                 if (step["how"] == "replace") file.writeText(line) else file.appendText(line)
             }
             StepKind.Copy -> text("text").let { withContext(Dispatchers.Main) { context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText(here.name, it)) } }
 
             StepKind.Wait -> here.wait((step["minutes"].toLongOrNull() ?: 0) * 60_000 + (step["seconds"].toLongOrNull() ?: 0) * 1000)
             StepKind.Set -> here.set(step["name"], text("value"))
-            StepKind.Log -> here.note(text("text"))
+            StepKind.Log -> here.note(text("text").take(LONGEST_LINE))
             StepKind.Stop -> Unit // the run itself ends
         }
     }
@@ -479,6 +483,9 @@ internal class Actions(
     internal companion object {
         /** The largest file or answer that is read, in bytes. */
         const val MOST = 256 * 1024L
+
+        /** Of a line in the log, in characters. */
+        private const val LONGEST_LINE = 20_000
 
         /**
          * From a place on Android's slider to the value behind it, which is not in proportion: the eye is not either. The
