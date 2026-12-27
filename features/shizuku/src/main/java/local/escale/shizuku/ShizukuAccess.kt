@@ -1,16 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package local.escale.shizuku
 
-import android.app.admin.DevicePolicyManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.ServiceConnection
-import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.os.IBinder
-import android.os.Process
-import android.os.UserHandle
-import android.provider.Settings
 import android.util.Log
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -79,30 +74,6 @@ class ShizukuAccess(private val context: Context) {
         scope.launch { use { recents() } }
     }
 
-    /**
-     * Only what the user installed for themselves, and nothing the phone would be hard to use without: Escale, Shizuku,
-     * the keyboard in use and device administrators stay on.
-     */
-    fun mayFreeze(packageName: String, user: UserHandle): Boolean {
-        if (user != Process.myUserHandle() || packageName == context.packageName || packageName == manager()) return false
-        val keyboard = Settings.Secure.getString(context.contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD).orEmpty()
-        if (packageName == keyboard.substringBefore('/')) return false
-        if (context.getSystemService(DevicePolicyManager::class.java).activeAdmins.orEmpty().any { it.packageName == packageName }) return false
-        return try {
-            context.packageManager.getApplicationInfo(packageName, 0).flags and ApplicationInfo.FLAG_SYSTEM == 0
-        } catch (_: PackageManager.NameNotFoundException) {
-            false
-        }
-    }
-
-    /** Turns an app off until it is unfrozen. [onDone] gets null, or what went wrong. */
-    fun freeze(packageName: String, onDone: (String?) -> Unit) {
-        scope.launch {
-            val error = use { freeze(packageName, true) }
-            withContext(Dispatchers.Main) { onDone(error) }
-        }
-    }
-
     /** Null when all went well, or what went wrong. */
     suspend fun use(action: IHelper.() -> String?): String? = withContext(Dispatchers.IO) {
         try {
@@ -131,6 +102,6 @@ class ShizukuAccess(private val context: Context) {
 
     private companion object {
         /** To be raised with every change of [Helper], or an old one may answer. */
-        const val VERSION = 2
+        const val VERSION = 3
     }
 }

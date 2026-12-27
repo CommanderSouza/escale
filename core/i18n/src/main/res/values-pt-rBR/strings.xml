@@ -1216,12 +1216,6 @@
     <string name="shizuku_network">Rede local</string>
     <string name="shizuku_files">Todos os arquivos</string>
     <string name="shizuku_listener">Ler notificações</string>
-    <string name="shizuku_freeze">Congelar</string>
-    <string name="shizuku_frozen">Apps congelados</string>
-    <string name="shizuku_frozen_none">Nenhum</string>
-    <string name="shizuku_frozen_help">Congelar está no menu dos apps que você instalou. Um app congelado mantém os dados, mas não funciona</string>
-    <string name="shizuku_frozen_now">%1$s foi congelado. Descongele em Configurações, Integrações, Shizuku</string>
-    <string name="shizuku_unfreeze">Toque para descongelar</string>
     <string name="assistant_lost">O Android perdeu metade desta configuração, então o botão não faz nada. Escolha o app de novo</string>
     <string name="openpgp_use">Usar o OpenPGP</string>
     <string name="openpgp_help">Apps de e-mail como o K-9 Mail podem então criptografar, assinar e descriptografar com as chaves guardadas aqui. Cada app pede sua permissão uma vez.</string>

@@ -1,0 +1,87 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+package de.mm20.launcher2.ui.settings.appmanager
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.navigation3.runtime.NavBackStack
+import androidx.navigation3.runtime.NavKey
+import de.mm20.launcher2.ui.R
+import de.mm20.launcher2.ui.ScreenTest
+import de.mm20.launcher2.ui.locals.LocalBackStack
+import local.escale.network.AppRule
+import local.escale.shizuku.Background
+import local.escale.shizuku.Keep
+import local.escale.shizuku.PhoneApp
+import local.escale.shizuku.Risk
+import local.escale.shizuku.ShizukuState
+import local.escale.shizuku.shizukuModule
+import org.junit.Assert.assertEquals
+import org.junit.Test
+import org.robolectric.annotation.Config
+
+/** The app manager with made-up apps. */
+class AppManagerScreensTest(dark: Boolean, corner: Int) : ScreenTest(dark, corner) {
+    override val modules = listOf(shizukuModule)
+
+    private fun draw(file: String, content: @Composable () -> Unit) = shoot("appman_$file") {
+        CompositionLocalProvider(LocalBackStack provides NavBackStack<NavKey>(AppManagerRoute), content = content)
+    }
+
+    private val podcasts = PhoneApp("org.example.podcasts", "Podcasts", "4.2.0", background = Background.Never)
+    private val radio = PhoneApp("org.example.radio", "FM Radio", "1.8", system = true)
+    private val apps = listOf(
+        PhoneApp("org.example.browser", "Browser", "140.0"), PhoneApp("org.example.game", "Game", "2.1"), podcasts,
+        PhoneApp("org.example.shop", "Shop", "9.3", background = Background.Never), PhoneApp("org.example.bank", "Bank", "7.0", frozen = true),
+        radio, PhoneApp("org.example.settings", "Settings", "16", system = true, keep = Keep.Android),
+        PhoneApp("org.example.recorder", "Recorder", "16", system = true, background = Background.Never),
+        PhoneApp("org.example.browser2", "Old browser", "12", system = true, installed = false),
+        PhoneApp("org.example.carrier", "SIM toolkit", "16", system = true, frozen = true, keep = Keep.Elsewhere),
+    )
+    private val rules = mapOf("org.example.game" to AppRule.Blocked, "org.example.shop" to AppRule.WifiOnly)
+
+    @Test
+    fun own() = draw("own") { AppList(apps, rules, ShizukuState.Ready) {} }
+
+    @Test
+    fun system() = draw("system") { AppList(apps, rules, ShizukuState.Ready, AppView.System) {} }
+
+    @Test
+    fun off() = draw("off") { AppList(apps, rules, ShizukuState.Ready, AppView.Off) {} }
+
+    @Test
+    fun nothingOff() = draw("off_empty") { AppList(apps.take(2), rules, ShizukuState.Ready, AppView.Off) {} }
+
+    @Test
+    fun withoutShizuku() = draw("no_shizuku") { AppList(apps, rules, ShizukuState.NotRunning) {} }
+
+    @Test
+    @Config(qualifiers = "pt-rBR-w360dp-h780dp-xhdpi")
+    fun portuguese() = draw("own_pt") { AppList(apps, rules, ShizukuState.NotRunning) {} }
+
+    @Test
+    fun app() = draw("app") { ManagedApp(podcasts, AppRule.WifiOnly, protects = false, ShizukuState.Ready) {} }
+
+    @Test
+    fun appWithoutShizuku() = draw("app_no_shizuku") { ManagedApp(podcasts, null, protects = true, ShizukuState.NotInstalled) {} }
+
+    @Test
+    @Config(qualifiers = "pt-rBR-w360dp-h780dp-xhdpi")
+    fun appInPortuguese() = draw("app_pt") { ManagedApp(radio, AppRule.Blocked, protects = false, ShizukuState.Ready) {} }
+
+    @Test
+    fun partOfAndroid() = draw("app_kept") { ManagedApp(apps[6], null, protects = true, ShizukuState.Ready) {} }
+
+    @Test
+    fun uninstalled() = draw("app_removed") { ManagedApp(apps[8], null, protects = true, ShizukuState.Ready) {} }
+
+    @Test
+    fun askFreeze() = draw("ask_freeze") {
+        Ask(R.string.appman_freeze_ask, R.string.appman_freeze_ask_text, R.string.appman_freeze, radio.copy(risk = Risk.Hardware), {}, {})
+    }
+
+    @Test
+    fun background() = draw("background") { BackgroundDialog("Podcasts", Background.Never, {}) {} }
+
+    @Test
+    fun everyAppIsInOneView() = apps.forEach { app -> assertEquals(app.name, 1, AppView.entries.count { it.has(app) }) }
+}

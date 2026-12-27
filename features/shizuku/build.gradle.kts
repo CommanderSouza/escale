@@ -40,5 +40,7 @@ dependencies {
 
     implementation(project(":core:base"))
     implementation(project(":core:i18n"))
+
+    testImplementation(libs.junit)
 }
 

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appman_name">App manager</string>
+    <string name="appman_summary">Freeze, uninstall and hold back apps</string>
+    <string name="appman_own">Yours</string>
+    <string name="appman_system">System</string>
+    <string name="appman_off">Off</string>
+    <string name="appman_search">Search apps</string>
+    <string name="appman_empty">No app matches</string>
+    <string name="appman_off_empty">No app is turned off. Frozen apps, and system apps you uninstalled, show up here</string>
+    <string name="appman_without_shizuku">Without it you can still uninstall your own apps and set their network access. Freezing, system apps and background use need it.</string>
+    <string name="appman_state_frozen">Frozen</string>
+    <string name="appman_state_off">Turned off by the phone</string>
+    <string name="appman_state_removed">Uninstalled</string>
+    <string name="appman_state_background">Nothing in the background</string>
+    <string name="appman_state_network">No network</string>
+    <string name="appman_state_wifi">Network only on Wi-Fi</string>
+
+    <string name="appman_from_phone">Came with the phone</string>
+    <string name="appman_freeze">Freeze</string>
+    <string name="appman_unfreeze">Unfreeze</string>
+    <string name="appman_freeze_summary">Turned off, as Android\'s “Disable”. It keeps its data, but cannot run, notify or be opened</string>
+    <string name="appman_frozen_now">%1$s is frozen. Unfreeze it in Settings, Integrations, App manager</string>
+    <string name="appman_uninstall">Uninstall</string>
+    <string name="appman_uninstall_summary">With its data. Android asks first</string>
+    <string name="appman_uninstall_system_summary">With its data. Its file stays on the phone, so you can bring it back here</string>
+    <string name="appman_restore">Bring it back</string>
+    <string name="appman_restore_summary">As it came with the phone, without its old data</string>
+    <string name="appman_freeze_ask">Freeze %1$s?</string>
+    <string name="appman_freeze_ask_text">It came with the phone, and other parts of the phone may count on it. If something stops working, unfreeze it here, under Off.</string>
+    <string name="appman_uninstall_ask">Uninstall %1$s?</string>
+    <string name="appman_uninstall_ask_text">It came with the phone, and other parts of the phone may count on it. Its data is deleted for good. You can bring the app itself back here, under Off.</string>
+    <string name="appman_risk_hardware">It belongs to this phone\'s hardware: calls, the camera or a sensor may stop working.</string>
+    <string name="appman_risk_emergency">Android falls back on this app for emergency calls.</string>
+
+    <string name="appman_keep_shizuku">This app gives Escale its rights. Without it, nothing here could be undone.</string>
+    <string name="appman_keep_android">A part of Android. The phone may not work or start without it, so Escale leaves it alone.</string>
+    <string name="appman_keep_keyboard">It cannot be turned off: it is the keyboard in use, or the only one that can type a password before the phone is unlocked.</string>
+    <string name="appman_keep_admin">It cannot be turned off while it is a device administrator. Android\'s settings can end that, under Security.</string>
+    <string name="appman_keep_home">It cannot be turned off: it is the home screen in use, or draws Recents and the gestures.</string>
+    <string name="appman_keep_phone">It cannot be turned off while it is your phone app. Choose another one in Android\'s settings first.</string>
+    <string name="appman_keep_elsewhere">The phone turned this app off by itself. Escale cannot change that.</string>
+
+    <string name="appman_background">In the background</string>
+    <string name="appman_background_normal">As Android decides</string>
+    <string name="appman_background_normal_summary">It saves battery on apps you rarely use</string>
+    <string name="appman_background_unrestricted">Unrestricted</string>
+    <string name="appman_background_unrestricted_summary">Battery saving leaves it alone</string>
+    <string name="appman_background_never">Never</string>
+    <string name="appman_background_never_summary">It only works while it is open. Its notifications come late or not at all</string>
+    <string name="appman_background_kept">Android keeps this app running, whatever is chosen</string>
+
+    <string name="appman_network">Network</string>
+    <string name="appman_network_none">It does not use the network</string>
+    <string name="appman_network_off">This has no effect yet</string>
+    <string name="appman_network_off_summary">Network protection is off. Tap to turn it on</string>
+    <string name="appman_android_page">Android\'s page for this app</string>
+    <string name="appman_android_page_summary">Storage, notifications and more. It works without Shizuku</string>
+    <string name="appman_manage">Manage</string>
+    <string name="appman_gone">This app is not installed any more</string>
+    <string name="appman_refused">%1$s has to stay on</string>
+</resources>

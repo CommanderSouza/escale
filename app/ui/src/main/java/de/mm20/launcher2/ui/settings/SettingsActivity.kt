@@ -44,6 +44,10 @@ import de.mm20.launcher2.ui.settings.appearance.ExportThemeSettingsRoute
 import de.mm20.launcher2.ui.settings.appearance.ExportThemeSettingsScreen
 import de.mm20.launcher2.ui.settings.appearance.ImportThemeSettingsRoute
 import de.mm20.launcher2.ui.settings.appearance.ImportThemeSettingsScreen
+import de.mm20.launcher2.ui.settings.appmanager.AppManagerRoute
+import de.mm20.launcher2.ui.settings.appmanager.AppManagerScreen
+import de.mm20.launcher2.ui.settings.appmanager.ManagedAppRoute
+import de.mm20.launcher2.ui.settings.appmanager.ManagedAppScreen
 import de.mm20.launcher2.ui.settings.apps.AppSearchSettingsRoute
 import de.mm20.launcher2.ui.settings.apps.AppSearchSettingsScreen
 import de.mm20.launcher2.ui.settings.appshortcuts.AppShortcutsSettingsRoute
@@ -440,6 +444,12 @@ class SettingsActivity : BaseActivity() {
             entry<ShizukuSettingsRoute> {
                 ShizukuSettingsScreen()
             }
+            entry<AppManagerRoute> {
+                AppManagerScreen()
+            }
+            entry<ManagedAppRoute> {
+                ManagedAppScreen(it.name)
+            }
             entry<LightSettingsRoute> {
                 if (Build.VERSION.SDK_INT >= 31) LightSettingsScreen()
             }
@@ -631,6 +641,7 @@ class SettingsActivity : BaseActivity() {
             ROUTE_SYNC_ACTIVITY -> SyncJournalRoute()
             ROUTE_SYNC_PAIR -> SyncPairRoute(intent.getStringExtra(EXTRA_KEY).orEmpty())
             Network.ROUTE -> NetworkRoute
+            ROUTE_MANAGED_APP -> ManagedAppRoute(intent.getStringExtra(EXTRA_KEY).orEmpty())
             SyncthingScreens.ROUTE -> SyncthingRoute
             SyncthingScreens.ROUTE_LOG -> SyncthingLogRoute
             SyncthingScreens.ROUTE_CHANGES -> SyncthingChangesRoute
@@ -665,6 +676,8 @@ class SettingsActivity : BaseActivity() {
         const val ROUTE_OPENPGP = "settings/integrations/openpgp"
         const val ROUTE_OPENPGP_KEY = "settings/integrations/openpgp/key"
         const val EXTRA_KEY = "key"
+        /** An app's page in the app manager; [EXTRA_KEY] is its package. */
+        const val ROUTE_MANAGED_APP = "settings/integrations/appmanager/app"
         const val ROUTE_FEED = "settings/integrations/feed"
         const val ROUTE_SUBSCRIPTIONS = "settings/integrations/feed/subscriptions"
         const val ROUTE_LOCALSEND = "settings/integrations/localsend"

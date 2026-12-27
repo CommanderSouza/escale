@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appman_name">Gerenciador de apps</string>
+    <string name="appman_summary">Congele, desinstale e contenha apps</string>
+    <string name="appman_own">Seus</string>
+    <string name="appman_system">Sistema</string>
+    <string name="appman_off">Desligados</string>
+    <string name="appman_search">Buscar apps</string>
+    <string name="appman_empty">Nenhum app encontrado</string>
+    <string name="appman_off_empty">Nenhum app está desligado. Apps congelados, e apps do sistema que você desinstalou, aparecem aqui</string>
+    <string name="appman_without_shizuku">Sem ele você ainda pode desinstalar seus próprios apps e definir o acesso deles à rede. Congelar, mexer em apps do sistema e no segundo plano dependem dele.</string>
+    <string name="appman_state_frozen">Congelado</string>
+    <string name="appman_state_off">Desligado pelo celular</string>
+    <string name="appman_state_removed">Desinstalado</string>
+    <string name="appman_state_background">Nada em segundo plano</string>
+    <string name="appman_state_network">Sem rede</string>
+    <string name="appman_state_wifi">Rede só no Wi-Fi</string>
+
+    <string name="appman_from_phone">Veio com o celular</string>
+    <string name="appman_freeze">Congelar</string>
+    <string name="appman_unfreeze">Descongelar</string>
+    <string name="appman_freeze_summary">Desligado, como o “Desativar” do Android. Mantém os dados, mas não funciona, não notifica nem pode ser aberto</string>
+    <string name="appman_frozen_now">%1$s foi congelado. Descongele em Configurações, Integrações, Gerenciador de apps</string>
+    <string name="appman_uninstall">Desinstalar</string>
+    <string name="appman_uninstall_summary">Com os dados. O Android pergunta antes</string>
+    <string name="appman_uninstall_system_summary">Com os dados. O arquivo dele fica no celular, e você pode trazê-lo de volta aqui</string>
+    <string name="appman_restore">Trazer de volta</string>
+    <string name="appman_restore_summary">Como veio com o celular, sem os dados antigos</string>
+    <string name="appman_freeze_ask">Congelar %1$s?</string>
+    <string name="appman_freeze_ask_text">Ele veio com o celular, e outras partes do celular podem depender dele. Se algo parar de funcionar, descongele aqui, em Desligados.</string>
+    <string name="appman_uninstall_ask">Desinstalar %1$s?</string>
+    <string name="appman_uninstall_ask_text">Ele veio com o celular, e outras partes do celular podem depender dele. Os dados são apagados para sempre. O app em si você pode trazer de volta aqui, em Desligados.</string>
+    <string name="appman_risk_hardware">Ele faz parte do hardware deste celular: ligações, a câmera ou um sensor podem parar de funcionar.</string>
+    <string name="appman_risk_emergency">O Android recorre a este app nas ligações de emergência.</string>
+
+    <string name="appman_keep_shizuku">É este app que dá os direitos ao Escale. Sem ele, nada aqui poderia ser desfeito.</string>
+    <string name="appman_keep_android">Uma parte do Android. O celular pode não funcionar ou não iniciar sem ela, por isso o Escale não mexe nela.</string>
+    <string name="appman_keep_keyboard">Não pode ser desligado: é o teclado em uso, ou o único capaz de digitar uma senha antes de o celular ser desbloqueado.</string>
+    <string name="appman_keep_admin">Não pode ser desligado enquanto for administrador do dispositivo. Isso se encerra nas configurações do Android, em Segurança.</string>
+    <string name="appman_keep_home">Não pode ser desligado: é a tela inicial em uso, ou desenha os Recentes e os gestos.</string>
+    <string name="appman_keep_phone">Não pode ser desligado enquanto for seu app de telefone. Escolha outro nas configurações do Android antes.</string>
+    <string name="appman_keep_elsewhere">O próprio celular desligou este app. O Escale não pode mudar isso.</string>
+
+    <string name="appman_background">Em segundo plano</string>
+    <string name="appman_background_normal">Como o Android decidir</string>
+    <string name="appman_background_normal_summary">Ele economiza bateria nos apps que você usa pouco</string>
+    <string name="appman_background_unrestricted">Sem restrição</string>
+    <string name="appman_background_unrestricted_summary">A economia de bateria não mexe nele</string>
+    <string name="appman_background_never">Nunca</string>
+    <string name="appman_background_never_summary">Só funciona enquanto está aberto. As notificações chegam tarde ou não chegam</string>
+    <string name="appman_background_kept">O Android mantém este app funcionando, seja qual for a escolha</string>
+
+    <string name="appman_network">Rede</string>
+    <string name="appman_network_none">Ele não usa a rede</string>
+    <string name="appman_network_off">Isto ainda não tem efeito</string>
+    <string name="appman_network_off_summary">A proteção de rede está desligada. Toque para ligá-la</string>
+    <string name="appman_android_page">Página do Android para este app</string>
+    <string name="appman_android_page_summary">Armazenamento, notificações e mais. Funciona sem o Shizuku</string>
+    <string name="appman_manage">Gerenciar</string>
+    <string name="appman_gone">Este app não está mais instalado</string>
+    <string name="appman_refused">%1$s precisa continuar ligado</string>
+</resources>

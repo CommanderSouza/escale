@@ -11,6 +11,7 @@ import de.mm20.launcher2.ui.component.preferences.Preference
 import de.mm20.launcher2.ui.component.preferences.PreferenceCategory
 import de.mm20.launcher2.ui.component.preferences.PreferenceScreen
 import de.mm20.launcher2.ui.locals.LocalBackStack
+import de.mm20.launcher2.ui.settings.appmanager.AppManagerRoute
 import de.mm20.launcher2.ui.settings.breezyweather.BreezyWeatherSettingsRoute
 import de.mm20.launcher2.ui.settings.dav.DavSettingsRoute
 import de.mm20.launcher2.ui.settings.feed.FeedSettingsRoute
@@ -164,6 +165,13 @@ fun IntegrationsSettingsScreen() {
         }
         item {
             PreferenceCategory(title = stringResource(R.string.integrations_category_system)) {
+                Preference(
+                    title = stringResource(R.string.appman_name),
+                    icon = R.drawable.apps_24px,
+                    onClick = {
+                        backStack.add(AppManagerRoute)
+                    }
+                )
                 if (isAtLeastApiLevel(31)) Preference(
                     title = stringResource(R.string.light_name),
                     icon = R.drawable.wb_incandescent_24px,
