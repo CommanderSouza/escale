@@ -178,4 +178,10 @@ class ContentTest {
         assertEquals(1, sampleSize(4000, 3000))
         assertEquals(2, sampleSize(8000, 6000))
     }
+
+    @Test
+    fun aWireGuardKeyIsNotKept() {
+        assertTrue(Content.of("[Interface]\nPrivateKey = abc=\nAddress = 10.0.0.2/32\n\n[Peer]\nPublicKey = def=").isSecret)
+        assertFalse(Content.of("[Peer]\nPublicKey = def=").isSecret)
+    }
 }

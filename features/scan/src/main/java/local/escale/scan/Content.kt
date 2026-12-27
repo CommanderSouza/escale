@@ -68,7 +68,7 @@ sealed interface Content {
 
     /** Things that should not be kept in the history. */
     val isSecret: Boolean
-        get() = this is OneTimeCode || this is Wifi && password != null
+        get() = this is OneTimeCode || this is Wifi && password != null || privateKey.containsMatchIn(raw)
 
     companion object {
         /** @param isProduct whether the bars were of a kind used in shops */
@@ -90,6 +90,9 @@ sealed interface Content {
         }
     }
 }
+
+/** The line of a WireGuard configuration that nobody else may see. */
+private val privateKey = """^\s*PrivateKey\s*=""".toRegex(setOf(RegexOption.IGNORE_CASE, RegexOption.MULTILINE))
 
 private fun web(raw: String, text: String): Content? {
     val check = checkUrl(text) ?: return null
