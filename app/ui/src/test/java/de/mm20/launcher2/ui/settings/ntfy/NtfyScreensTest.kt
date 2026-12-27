@@ -46,4 +46,14 @@ class NtfyScreensTest(dark: Boolean, corner: Int) : ScreenTest(dark, corner) {
 
     @Test
     fun empty() = page("ntfy_empty") { TopicPage(backups, emptyList(), Emojis(""), { _, _ -> }, {}, {}, {}) }
+
+    @Test
+    fun icon() = page("ntfy_icon") {
+        val picture = java.io.ByteArrayOutputStream().also { android.graphics.Bitmap.createBitmap(200, 200, android.graphics.Bitmap.Config.ARGB_8888).apply { eraseColor(0xFFCC092F.toInt()) }.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }.toByteArray()
+        val named = backups.copy(label = "My bank", icon = local.escale.ntfy.topicIcon(picture)!!)
+        androidx.compose.material3.Surface { androidx.compose.foundation.layout.Column {
+            IconPreference(backups, {}, {})
+            IconPreference(named, {}, {})
+        } }
+    }
 }

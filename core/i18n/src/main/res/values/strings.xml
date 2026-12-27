@@ -1795,6 +1795,10 @@
     <string name="ntfy_attachment">Attachment</string>
     <string name="ntfy_action_done">%1$s: done</string>
     <string name="ntfy_action_failed">%1$s: did not work</string>
+    <string name="ntfy_icon">Icon</string>
+    <string name="ntfy_icon_summary">A picture for its notifications. A message that brings its own shows that one</string>
+    <string name="ntfy_icon_remove">Remove the icon</string>
+    <string name="ntfy_icon_unreadable">This picture cannot be read</string>
     <string name="ntfy_label">Name</string>
     <string name="ntfy_label_hint">Optional: what to call it here</string>
     <string name="ntfy_address">Address</string>

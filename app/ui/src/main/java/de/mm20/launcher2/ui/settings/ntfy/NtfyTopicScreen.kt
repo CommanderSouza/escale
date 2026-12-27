@@ -1,9 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package de.mm20.launcher2.ui.settings.ntfy
 
+import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.text.format.DateUtils
 import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -30,6 +34,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -50,7 +55,9 @@ import de.mm20.launcher2.ui.component.preferences.SwitchPreference
 import de.mm20.launcher2.ui.component.preferences.TextPreference
 import de.mm20.launcher2.ui.locals.LocalBackStack
 import de.mm20.launcher2.ui.settings.feed.Confirm
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import local.escale.ntfy.Notifications
 import local.escale.ntfy.Ntfy
@@ -60,7 +67,11 @@ import local.escale.ntfy.core.Emojis
 import local.escale.ntfy.core.Message
 import local.escale.ntfy.core.Topic
 import local.escale.ntfy.core.isSafeLink
+import local.escale.ntfy.picture
+import local.escale.ntfy.topicIcon
 import org.koin.compose.koinInject
+import java.io.ByteArrayOutputStream
+import java.io.IOException
 
 /** The messages of a topic, by [Topic.id]. */
 @Serializable
@@ -195,6 +206,42 @@ private fun priorityName(priority: Int) = stringResource(
     },
 )
 
+/** The picture that a topic's notifications and its row in the list have. */
+@Composable
+internal fun IconPreference(topic: Topic, onPick: () -> Unit, onRemove: () -> Unit) {
+    val picture = remember(topic.icon) { topic.picture()?.asImageBitmap() }
+    Preference(
+        title = stringResource(R.string.ntfy_icon), summary = stringResource(R.string.ntfy_icon_summary),
+        icon = {
+            if (picture != null) TopicPicture(picture)
+            else Icon(painterResource(R.drawable.photo_24px), contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+        },
+        controls = if (picture == null) null else {
+            { IconButton(onClick = onRemove) { Icon(painterResource(R.drawable.close_24px), stringResource(R.string.ntfy_icon_remove)) } }
+        },
+        onClick = onPick,
+    )
+}
+
+private const val LARGEST_PICTURE = 20 * 1024 * 1024
+
+private fun readIcon(context: Context, uri: Uri): String? = try {
+    context.contentResolver.openInputStream(uri)?.use { source ->
+        val bytes = ByteArrayOutputStream()
+        val part = ByteArray(64 * 1024)
+        while (bytes.size() <= LARGEST_PICTURE) {
+            val count = source.read(part)
+            if (count < 0) break
+            bytes.write(part, 0, count)
+        }
+        topicIcon(bytes.toByteArray())
+    }
+} catch (_: IOException) {
+    null
+} catch (_: SecurityException) {
+    null
+}
+
 @Composable
 fun NtfyTopicSettingsScreen(id: String) {
     val ntfy: Ntfy = koinInject()
@@ -205,9 +252,21 @@ fun NtfyTopicSettingsScreen(id: String) {
     var clearing by remember { mutableStateOf(false) }
     var leaving by remember { mutableStateOf(false) }
 
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val pick = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        if (uri != null) scope.launch {
+            val icon = withContext(Dispatchers.IO) { readIcon(context, uri) }
+            if (icon == null) Toast.makeText(context, R.string.ntfy_icon_unreadable, Toast.LENGTH_LONG).show()
+            // Its other settings may have changed while the picture was chosen.
+            else ntfy.settings.value?.topics?.find { it.id == id }?.let { ntfy.update(it.copy(icon = icon)) }
+        }
+    }
+
     PreferenceScreen(title = topic.title) {
         item {
             PreferenceCategory {
+                IconPreference(topic, onPick = { pick.launch("image/*") }, onRemove = { ntfy.update(topic.copy(icon = "")) })
                 TextPreference(
                     title = stringResource(R.string.ntfy_label), value = topic.label, summary = topic.title,
                     onValueChanged = { ntfy.update(topic.copy(label = it.trim())) },

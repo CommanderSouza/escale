@@ -140,6 +140,20 @@ class NtfyTest {
     }
 
     @Test
+    @org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE) // the other takes anything for a picture
+    fun `a topic has an icon of its own`() = subscribed { ntfy ->
+        val wide = java.io.ByteArrayOutputStream().also { Bitmap.createBitmap(900, 300, Bitmap.Config.ARGB_8888).compress(Bitmap.CompressFormat.PNG, 100, it) }.toByteArray()
+        val topic = ntfy.settings.value!!.topics.single().copy(icon = topicIcon(wide)!!)
+        assertEquals(144 to 144, topic.picture()!!.run { width to height })
+        assertNull(topicIcon("no picture".toByteArray()))
+        assertNull(topic.copy(icon = "?").picture())
+        ntfy.update(topic)
+        held = event("1", System.currentTimeMillis() / 1000) + "\n"
+        ntfy.catchUp()
+        assertTrue(shown.single().getLargeIcon() != null)
+    }
+
+    @Test
     fun `messages are announced as they arrive, updated and taken back`() = subscribed { ntfy ->
         assertTrue(app.getSystemService(ConnectivityManager::class.java).activeNetwork != null)
         val listening = launch(Dispatchers.Default) { ntfy.listen() }

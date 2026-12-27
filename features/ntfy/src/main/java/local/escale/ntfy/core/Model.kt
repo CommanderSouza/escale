@@ -17,6 +17,8 @@ data class Topic(
     val muted: Boolean = false,
     /** Messages below this priority are not announced either. */
     val least: Int = Message.MIN,
+    /** A small picture for it, as a PNG in Base64: here, so that a backup has it. */
+    val icon: String = "",
 ) {
     val id get() = "$server/$name"
     val title get() = label.ifEmpty { name }

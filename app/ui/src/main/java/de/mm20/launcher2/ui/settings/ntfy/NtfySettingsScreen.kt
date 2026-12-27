@@ -2,16 +2,27 @@
 package de.mm20.launcher2.ui.settings.ntfy
 
 import android.content.Context
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Badge
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavKey
 import de.mm20.launcher2.ui.R
@@ -30,6 +41,7 @@ import local.escale.ntfy.Problem
 import local.escale.ntfy.core.Inbox
 import local.escale.ntfy.core.Settings
 import local.escale.ntfy.core.Topic
+import local.escale.ntfy.picture
 import org.koin.compose.koinInject
 
 @Serializable
@@ -87,10 +99,18 @@ internal fun NtfyPage(
                         broken.status == 401 || broken.status == 403 -> stringResource(R.string.ntfy_login_needed)
                         else -> stringResource(R.string.ntfy_no_connection, topic.server.substringAfter("://"))
                     },
-                    icon = when {
-                        broken != null -> R.drawable.error_24px
-                        topic.muted -> R.drawable.visibility_off_24px
-                        else -> R.drawable.tag_24px
+                    icon = {
+                        val picture = remember(topic.icon) { topic.picture()?.asImageBitmap() }
+                        if (picture != null && broken == null) TopicPicture(picture) else Icon(
+                            painterResource(
+                                when {
+                                    broken != null -> R.drawable.error_24px
+                                    topic.muted -> R.drawable.visibility_off_24px
+                                    else -> R.drawable.tag_24px
+                                },
+                            ),
+                            contentDescription = null, tint = MaterialTheme.colorScheme.primary,
+                        )
                     },
                     controls = if (unread == 0) null else {
                         { Badge { Text("$unread") } }
@@ -102,6 +122,10 @@ internal fun NtfyPage(
         }
     }
 }
+
+@Composable
+internal fun TopicPicture(picture: ImageBitmap) =
+    Image(picture, contentDescription = null, Modifier.size(40.dp).clip(MaterialTheme.shapes.small), contentScale = ContentScale.Crop)
 
 /** Adds a topic, or changes the login of the server of [topic]. */
 @Composable

@@ -28,7 +28,8 @@ curl -d "Backup done" ntfy.sh/your-topic
   **At once**, Escale asks every 15 minutes.
 - Each priority has its own kind of notification. Sounds and vibration are set in Android's settings
   for Escale's notifications.
-- A message sent with an [icon](https://docs.ntfy.sh/publish/#icons) shows it. Escale fetches the picture from its
+- Each topic can have an **Icon**: open the topic, then its settings, and choose a picture.
+- A message sent with an [icon](https://docs.ntfy.sh/publish/#icons) shows that one instead. Escale fetches the picture from its
   address.
 - Tapping a message opens its link, or else its topic. Buttons that open a link, call an address or
   copy a text work; buttons that send a broadcast to other apps do not.

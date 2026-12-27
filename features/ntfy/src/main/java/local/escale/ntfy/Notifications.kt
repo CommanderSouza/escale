@@ -8,6 +8,7 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
+import android.util.Base64
 import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationChannelGroupCompat
 import androidx.core.app.NotificationCompat
@@ -17,6 +18,7 @@ import local.escale.ntfy.core.Emojis
 import local.escale.ntfy.core.Message
 import local.escale.ntfy.core.Topic
 import local.escale.ntfy.core.isSafeLink
+import java.io.ByteArrayOutputStream
 
 /** Shows messages, each priority in a channel of its own, so that Android's settings decide how loud each one is. */
 class Notifications internal constructor(private val context: Context, private val accent: () -> Int) {
@@ -63,6 +65,7 @@ class Notifications internal constructor(private val context: Context, private v
         notify(tag, MESSAGE_ID, build(message, topic).setLargeIcon(icon).setOnlyAlertOnce(true).build())
     }
 
+    /** With the topic's own icon, until the message brings one. */
     private fun build(message: Message, topic: Topic): NotificationCompat.Builder {
         val (emoji, tags) = emojis.split(message.tags)
         // Without a title the emojis go to the text, as in ntfy's own app.
@@ -74,6 +77,7 @@ class Notifications internal constructor(private val context: Context, private v
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
             .setSubText((listOfNotNull(topic.title.takeIf { message.title.isNotEmpty() }) + tags).joinToString(", ").ifEmpty { null })
             .setWhen(message.time * 1000).setShowWhen(true)
+            .setLargeIcon(topic.picture())
             .setAutoCancel(true)
             .setContentIntent(open(message.click?.takeIf(::isSafeLink)?.let(::view) ?: page))
         message.actions.forEachIndexed { i, action -> if (action.works) builder.addAction(button(message, i, action)) }
@@ -117,6 +121,24 @@ class Notifications internal constructor(private val context: Context, private v
         const val SERVICE_ID = 0x5a40
         const val MESSAGE_ID = 0x5a41
     }
+}
+
+private const val ICON_SIZE = 144
+
+/** What to keep of a picture as a topic's icon: its middle, small. Null when it is no picture. */
+fun topicIcon(bytes: ByteArray): String? {
+    val whole = decodeIcon(bytes) ?: return null
+    val side = minOf(whole.width, whole.height)
+    val middle = Bitmap.createBitmap(whole, (whole.width - side) / 2, (whole.height - side) / 2, side, side)
+    val small = if (side > ICON_SIZE) Bitmap.createScaledBitmap(middle, ICON_SIZE, ICON_SIZE, true) else middle
+    return Base64.encodeToString(ByteArrayOutputStream().also { small.compress(Bitmap.CompressFormat.PNG, 100, it) }.toByteArray(), Base64.NO_WRAP)
+}
+
+/** The icon the user gave it. */
+fun Topic.picture(): Bitmap? = if (icon.isEmpty()) null else try {
+    decodeIcon(Base64.decode(icon, Base64.DEFAULT))
+} catch (_: IllegalArgumentException) { // from a damaged backup
+    null
 }
 
 /** A picture no bigger than a notification needs, or null when it is none. */

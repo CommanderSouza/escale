@@ -1620,6 +1620,10 @@
     <string name="ntfy_attachment">Anexo</string>
     <string name="ntfy_action_done">%1$s: feito</string>
     <string name="ntfy_action_failed">%1$s: não funcionou</string>
+    <string name="ntfy_icon">Ícone</string>
+    <string name="ntfy_icon_summary">Uma imagem para as notificações dele. Uma mensagem que traz a sua própria mostra essa</string>
+    <string name="ntfy_icon_remove">Remover o ícone</string>
+    <string name="ntfy_icon_unreadable">Não foi possível ler esta imagem</string>
     <string name="ntfy_label">Nome</string>
     <string name="ntfy_label_hint">Opcional: como chamá-lo aqui</string>
     <string name="ntfy_address">Endereço</string>
