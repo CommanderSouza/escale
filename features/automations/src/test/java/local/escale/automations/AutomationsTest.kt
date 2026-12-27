@@ -158,7 +158,8 @@ class AutomationsTest {
             Automation("n", "Mail", true, listOf(Condition(Condition.NOTIFICATION, mapOf("text" to "code"))), listOf(say("{{event.title}}: {{event.text | upper}}"), Step("set", mapOf("name" to "count", "value" to "{{count | default: 0 | add: 1}}")))),
         )
         arrive("Bank", "your code")
-        until { done == listOf("Bank: YOUR CODE") }
+        until { automations.runs.value.size == 1 && automations.running.value.isEmpty() }
+        assertEquals(listOf("Bank: YOUR CODE"), done)
         // The same again is only an update, another text is not.
         arrive("Bank", "your code")
         arrive("Bank", "nothing")

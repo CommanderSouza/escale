@@ -41,6 +41,7 @@ import android.provider.Settings
 import android.util.Log
 import androidx.core.content.ContextCompat
 import androidx.core.content.IntentCompat
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -49,11 +50,11 @@ import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
@@ -264,12 +265,12 @@ internal class Phone(private val context: Context, private val has: (Need) -> Bo
      * The app on the screen. Android has no message for that, but Escale knows by itself when its own screens are in front,
      * and nothing is in front while the screen is off. So it only asks while another app is used.
      */
-    private fun app(): Flow<String> = flow {
+    private fun app(): Flow<String> = channelFlow {
         if (!has(Need.Usage)) throw SecurityException("No access to the usage data")
         val usage = context.getSystemService(UsageStatsManager::class.java)
         combine(screen(), escaleInFront()) { screen, own -> screen to own }.distinctUntilChanged().collectLatest { (screen, own) ->
-            if (screen == Screen.Off) return@collectLatest emit("")
-            if (own) return@collectLatest emit(context.packageName)
+            if (screen == Screen.Off) return@collectLatest send("")
+            if (own) return@collectLatest send(context.packageName)
             // Far enough back for an app that was opened before Escale looked for the first time.
             var since = System.currentTimeMillis() - 12 * 3_600_000L
             while (true) {
@@ -278,7 +279,7 @@ internal class Phone(private val context: Context, private val has: (Need) -> Bo
                 val event = UsageEvents.Event()
                 var last: String? = null
                 while (events.getNextEvent(event)) if (event.eventType == UsageEvents.Event.MOVE_TO_FOREGROUND) last = event.packageName
-                if (last != null) emit(last)
+                if (last != null) send(last)
                 // Android writes an event down a moment after it happened.
                 since = now - 3000
                 delay(ASK_EVERY)
@@ -451,6 +452,11 @@ internal class Watcher(private val scope: CoroutineScope, private val phone: Pho
                     phone.follow(watch).collect(change)
                 } catch (e: SecurityException) { // not allowed (any more); the automation's page says what is missing
                     Log.i("Escale", "Cannot follow $watch: ${e.message}")
+                    change(phone.forget(watch))
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) { // phones differ, and the home screen must not end because of one of them
+                    Log.e("Escale", "Could not follow $watch", e)
                     change(phone.forget(watch))
                 }
             }
