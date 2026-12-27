@@ -35,6 +35,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -170,7 +171,10 @@ internal fun AppList(
     val ready = state == ShizukuState.Ready && !busy
     BackHandler(chosen != null) { chosen = null }
     PreferenceScreen(
-        title = { Text(if (chosen == null) stringResource(R.string.appman_name) else pluralStringResource(R.plurals.appman_selected, picked.size, picked.size)) },
+        title = {
+            val title = if (chosen == null) stringResource(R.string.appman_name) else pluralStringResource(R.plurals.appman_selected, picked.size, picked.size)
+            Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        },
         topBarActions = {
             MoreMenu { close ->
                 if (chosen == null) {

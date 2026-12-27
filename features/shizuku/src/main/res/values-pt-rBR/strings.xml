@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="appman_name">Gerenciador de apps</string>
+    <string name="appman_name">Gerenciar apps</string>
     <string name="appman_summary">Congele, desinstale e contenha apps</string>
     <string name="appman_own">Seus</string>
     <string name="appman_system">Sistema</string>
@@ -21,7 +21,7 @@
     <string name="appman_freeze">Congelar</string>
     <string name="appman_unfreeze">Descongelar</string>
     <string name="appman_freeze_summary">Desligado, como o “Desativar” do Android. Mantém os dados, mas não funciona, não notifica nem pode ser aberto</string>
-    <string name="appman_frozen_now">%1$s foi congelado. Descongele em Configurações, Integrações, Gerenciador de apps</string>
+    <string name="appman_frozen_now">%1$s foi congelado. Descongele em Configurações, Integrações, Gerenciar apps</string>
     <string name="appman_uninstall">Desinstalar</string>
     <string name="appman_uninstall_summary">Com os dados. O Android pergunta antes</string>
     <string name="appman_uninstall_system_summary">Com os dados. O arquivo dele fica no celular, e você pode trazê-lo de volta aqui</string>
