@@ -140,6 +140,11 @@ internal class Engine(private val host: Host, private val journal: Journal) : Br
         }
     }
 
+    /** Sets up [tunnels] anew at the next [apply]: they look their servers up again and start from zero. */
+    fun forget(tunnels: Collection<Int>) {
+        appliedTunnels -= tunnels.toSet()
+    }
+
     private infix fun <T> Set<T>.xor(other: Set<T>) = (this - other) + (other - this)
 
     private fun applyDns(new: Policy) {

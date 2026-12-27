@@ -1,6 +1,10 @@
 package de.mm20.launcher2.ui.settings
 
 import android.content.Intent
+import de.mm20.launcher2.ui.settings.network.NetworkTile
+import androidx.core.content.IntentCompat
+import android.service.quicksettings.TileService
+import android.content.ComponentName
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.compose.LocalActivity
@@ -617,6 +621,7 @@ class SettingsActivity : BaseActivity() {
 
     private fun getStartRoute(intent: Intent): NavKey? {
         if (intent.action == DavAuthenticatorService.ACTION_SETTINGS) return DavSettingsRoute
+        if (intent.action == TileService.ACTION_QS_TILE_PREFERENCES) return startOfTile(intent)
         val routeName = intent.getStringExtra(EXTRA_ROUTE) ?: return null
         return when (routeName) {
             ROUTE_WEATHER_INTEGRATION -> WeatherIntegrationSettingsRoute
@@ -645,6 +650,12 @@ class SettingsActivity : BaseActivity() {
 
             else -> null
         }
+    }
+
+    /** Where a long press on one of the tiles in Android's quick settings leads. */
+    private fun startOfTile(intent: Intent): NavKey {
+        val tile = IntentCompat.getParcelableExtra(intent, Intent.EXTRA_COMPONENT_NAME, ComponentName::class.java)
+        return if (tile?.className == NetworkTile::class.java.name) NetworkRoute else ScanSettingsRoute
     }
 
     companion object {

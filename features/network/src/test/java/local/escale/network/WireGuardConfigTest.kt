@@ -36,6 +36,31 @@ class WireGuardConfigTest {
     }
 
     @Test
+    fun knowsTheNetworkItLeadsTo() {
+        fun at(vararg addresses: String) = addresses.map { parseAddress(it)!! }
+        val home = WireGuardConfig.parse(Samples.SPLIT)
+        assertTrue(home.leadsTo(at("fd00::5", "192.168.77.30")))
+        assertFalse(home.leadsTo(at("192.168.1.30")))
+        assertFalse(home.leadsTo(emptyList()))
+        // Their traffic must never go out another way.
+        assertFalse(WireGuardConfig.parse(Samples.FULL).leadsTo(at("192.168.77.30")))
+        for (more in listOf("0.0.0.0/1, 128.0.0.0/1", "203.0.113.0/24"))
+            assertFalse(WireGuardConfig.parse(Samples.SPLIT.replace("192.168.77.0/24", "192.168.77.0/24, $more")).leadsTo(at("192.168.77.30")))
+    }
+
+    @Test
+    fun aSummaryNamesWhatIsInUse() {
+        val config = NetworkConfig(tunnels = listOf(Tunnel(1, "Home", Samples.SPLIT, true), Tunnel(2, "VPN", Samples.FULL, true)))
+        val paused = NetworkState(Phase.On, questions = 200, blocked = 50, tunnels = listOf(TunnelState(1, paused = true)))
+        assertEquals(listOf("VPN"), Summary(config, paused).tunnels.map { it.name })
+        assertEquals("VPN", Summary(config, paused).dns)
+        assertEquals(25, Summary(config, paused).blockedShare)
+        assertEquals("Quad9", Summary(config.copy(dns = "https://dns.quad9.net/dns-query"), paused).dns)
+        assertEquals("dns.example.org", Summary(config.copy(dns = "tls://dns.example.org"), paused).dns)
+        assertEquals(null, Summary(NetworkConfig(), NetworkState()).dns)
+    }
+
+    @Test
     fun aFullTunnelKeepsWhatItsFileSays() {
         val vpn = WireGuardConfig.parse(Samples.FULL)
         assertTrue(vpn.isFull && vpn.takesAll(false) && vpn.takesAll(true))

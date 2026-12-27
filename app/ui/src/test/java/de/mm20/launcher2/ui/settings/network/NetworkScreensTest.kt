@@ -8,6 +8,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Surface
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import de.mm20.launcher2.ui.launcher.widgets.companion.NetworkStats
+import org.junit.Assert.assertEquals
 import com.github.takahirom.roborazzi.captureRoboImage
 import de.mm20.launcher2.preferences.preferencesModule
 import de.mm20.launcher2.themes.DefaultThemeId
@@ -159,6 +166,22 @@ class NetworkScreensTest(private val dark: Boolean, private val corner: Int) {
 
     @Test
     fun domain() = shoot("domain") { DomainDialog("ads.example.com", false, {}) { _, _ -> } }
+
+    @Test
+    fun widget() = shoot("widget") {
+        Surface { Column(Modifier.padding(8.dp)) {
+            NetworkStats(true, config.copy(tunnels = listOf(home, travel.copy(enabled = true))), state.copy(since = now - 7_500_000, tunnels = state.tunnels + TunnelState(2, paused = true)), {}, {})
+            NetworkStats(false, config, NetworkState(), {}, {})
+        } }
+    }
+
+    @Test
+    fun tile() {
+        val context = RuntimeEnvironment.getApplication()
+        assertEquals(TileText(true, "Home", "DNS: AdGuard DNS"), networkTile(context, true, config, state))
+        assertEquals(TileText(true, "Protection", "DNS: Automatic"), networkTile(context, true, NetworkConfig(), NetworkState(Phase.On)))
+        assertEquals(TileText(false, "Protection", "Off"), networkTile(context, false, config, NetworkState()))
+    }
 
     @Test
     fun tunnels() = shoot("tunnels") { WireGuardTunnels(config.tunnels, true, state, null, { _, _ -> }, {}, {}, {}, {}) }

@@ -85,6 +85,7 @@ fun CompanionWidget(widget: CompanionWidget) {
             CompanionWidget.Kind.Calls -> CallsContent()
             CompanionWidget.Kind.Messages -> MessagesContent()
             CompanionWidget.Kind.Mail -> MailContent()
+            CompanionWidget.Kind.Network -> NetworkContent()
         }
     }
 }
@@ -576,7 +577,7 @@ private fun MailContent() {
 // The parts they share.
 
 @Composable
-private fun Header(title: String, actions: @Composable () -> Unit) {
+internal fun Header(title: String, actions: @Composable () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(
             title,
@@ -615,7 +616,7 @@ private fun OpenApp(app: CompanionApp) =
     Action(R.drawable.open_in_new_24px, stringResource(R.string.companion_open, app.name), koinInject<Integrations>().open(app))
 
 @Composable
-private fun Tile(
+internal fun Tile(
     color: Color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = MaterialTheme.transparency.surface),
     onClick: (() -> Unit)? = null,
     content: @Composable () -> Unit,
@@ -627,7 +628,7 @@ private fun Tile(
 }
 
 @Composable
-private fun Hint(text: String) = Text(
+internal fun Hint(text: String) = Text(
     text,
     modifier = Modifier.fillMaxWidth().padding(16.dp),
     style = MaterialTheme.typography.bodyMedium,

@@ -152,4 +152,15 @@
     <string name="network_tunnel_delete">Remove the tunnel</string>
     <string name="network_tunnel_discard">Discard your changes?</string>
     <string name="network_tunnel_discard_text">This configuration has not been saved.</string>
+
+    <string name="network_tunnel_paused">Paused: this phone is on its network already</string>
+    <string name="network_tile">Protection</string>
+    <string name="network_tile_summary">Turns protection on and off, and shows the tunnel and the DNS server in use</string>
+    <string name="network_dns_short">DNS: %1$s</string>
+    <string name="network_dns_no_answer">No answer</string>
+    <string name="network_widget_off">Off. Tap for your DNS server, lists and tunnels</string>
+    <string name="network_widget_questions">DNS questions</string>
+    <string name="network_widget_blocked">blocked (%1$d%%)</string>
+    <string name="network_widget_on">turned on</string>
+    <string name="network_widget_time">%1$d h %2$d min</string>
 </resources>

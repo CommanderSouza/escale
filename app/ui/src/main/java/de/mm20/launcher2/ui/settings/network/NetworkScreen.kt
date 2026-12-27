@@ -2,11 +2,15 @@
 package de.mm20.launcher2.ui.settings.network
 
 import android.Manifest
+import android.app.StatusBarManager
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.drawable.Icon
 import android.os.Build
 import android.provider.Settings
+import androidx.annotation.RequiresApi
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.Button
@@ -101,6 +105,11 @@ fun NetworkScreen() {
     )
 }
 
+@RequiresApi(33)
+private fun addTile(context: Context) = context.getSystemService(StatusBarManager::class.java).requestAddTileService(
+    ComponentName(context, NetworkTile::class.java), context.getString(R.string.network_tile), Icon.createWithResource(context, R.drawable.security_24px), context.mainExecutor,
+) {}
+
 private fun granted(context: Context, since: Int, permission: String) =
     Build.VERSION.SDK_INT < since || context.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
 
@@ -174,6 +183,15 @@ internal fun NetworkMain(
             Preference(
                 title = stringResource(R.string.network_always_on), icon = R.drawable.settings_24px, summary = stringResource(R.string.network_always_on_summary),
                 onClick = { onSettings(Settings.ACTION_VPN_SETTINGS) },
+            )
+        }
+    }
+    if (Build.VERSION.SDK_INT >= 33) item {
+        val context = LocalContext.current
+        PreferenceCategory {
+            Preference(
+                title = stringResource(R.string.scan_tile), icon = R.drawable.tune_24px, summary = stringResource(R.string.network_tile_summary),
+                onClick = { addTile(context) },
             )
         }
     }

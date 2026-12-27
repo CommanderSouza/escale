@@ -29,6 +29,7 @@ import androidx.core.content.ContextCompat
 import kotlinx.serialization.builtins.ListSerializer
 import java.io.File
 import java.net.Inet6Address
+import java.net.InetAddress
 import java.net.InetSocketAddress
 
 /** What the VPN interface is made from: when it changes, a new one is needed. */
@@ -52,8 +53,21 @@ class NetworkService : VpnService() {
     private var link: Link? = null
     private var systemDns = FALLBACK_DNS
     private var mtu = Engine.MTU
+
+    /** Where the tunnels were last given a new try. */
+    private var tried: AndroidNetwork? = null
     private var hasV6 = false
     private var below: AndroidNetwork? = null
+
+    /** The phone's own on [below], none on mobile data. */
+    private var addresses = emptySet<InetAddress>()
+
+    /** Tunnels to the network that the phone is on, whose server does not answer from there; see [checkTunnels]. */
+    @Volatile
+    private var paused = emptySet<Int>()
+
+    @Volatile
+    private var since = 0L
 
     @Volatile
     private var lastStart = 0
@@ -92,7 +106,10 @@ class NetworkService : VpnService() {
         if (turnOn && !store.enabled) store.enabled = true
         if (!store.enabled) return shutDown(null)
         try {
-            val policy = NetworkFiles.policy(store)
+            val all = NetworkFiles.policy(store)
+            // One that is turned off and on again gets another try.
+            paused = paused intersect all.tunnels.map { it.id }.toSet()
+            val policy = all.without(paused)
             val lockdown = Build.VERSION.SDK_INT >= 29 && isLockdownEnabled
             val v6 = hasV6 || policy.tunnelRoutes.any { it.isV6 && it.isDefault }
             val wanted = Link(
@@ -103,6 +120,7 @@ class NetworkService : VpnService() {
             if (!engine.isRunning) {
                 if (!guard.starting()) return shutDown(Problem.Crashes)
                 phase = Phase.Starting
+                since = System.currentTimeMillis()
                 val fd = establish(wanted) ?: return shutDown(Problem.NoPermission)
                 fd.use { engine.start(it.fd, systemDns) }
                 worker.postDelayed(settled, StartGuard.WINDOW)
@@ -115,9 +133,29 @@ class NetworkService : VpnService() {
             engine.apply(policy)
             store.problem = null
             phase = Phase.On
+            worker.removeCallbacks(checkTunnels)
+            if (policy.leadingTo(addresses).isNotEmpty()) worker.postDelayed(checkTunnels, TUNNEL_TRIAL)
         } catch (e: Exception) {
             Log.e(TAG, "Cannot start", e)
             shutDown(Problem.Engine)
+        }
+    }
+
+    /**
+     * At home, a tunnel to home often cannot work: many routers do not let their own public address be reached from
+     * inside. It would only cut the phone off from the devices around it, so then they are reached directly, until the
+     * phone is on another network. A foreign network with the same addresses does not count, as the tunnel works there.
+     */
+    private val checkTunnels = object : Runnable {
+        override fun run() {
+            val here = NetworkFiles.policy(store).without(paused).leadingTo(addresses)
+            if (!engine.isRunning || here.isEmpty()) return
+            val silent = engine.state().tunnels.filter { it.id in here && it.received == 0L }
+            val dead = silent.filter { it.sent > 0 }.map { it.id }
+            if (dead.isNotEmpty()) {
+                paused = paused + dead
+                sync()
+            } else if (silent.isNotEmpty()) worker.postDelayed(this, TUNNEL_TRIAL) // nothing was sent yet
         }
     }
 
@@ -149,6 +187,8 @@ class NetworkService : VpnService() {
     /** Lets the phone's traffic go its usual way again. */
     private fun shutDown(problem: Problem?) {
         worker.removeCallbacks(settled)
+        worker.removeCallbacks(checkTunnels)
+        paused = emptySet()
         if (problem == null) guard.settled() else {
             store.enabled = false
             tell(problem)
@@ -208,7 +248,15 @@ class NetworkService : VpnService() {
                 mtu = size
                 engine.networkChanged(servers, size)
             }
-            if (v6 != hasV6) {
+            val own = if (onWifi) properties.linkAddresses.map { it.address }.filterNot { it.isLinkLocalAddress }.toSet() else emptySet()
+            val moved = network != tried || own != addresses
+            if (moved) {
+                tried = network
+                addresses = own
+                paused = emptySet()
+                if (engine.isRunning) engine.forget(NetworkFiles.policy(store).leadingTo(own))
+            }
+            if (moved || v6 != hasV6) {
                 hasV6 = v6
                 if (engine.isRunning) sync()
             }
@@ -256,8 +304,9 @@ class NetworkService : VpnService() {
 
     private val binder = object : INetwork.Stub() {
         override fun state(): String {
-            val state = engine.state().copy(
-                phase = phase, privateDns = privateDns, lockdown = Build.VERSION.SDK_INT >= 29 && isLockdownEnabled,
+            val now = engine.state()
+            val state = now.copy(
+                phase = phase, since = since, tunnels = now.tunnels + paused.map { TunnelState(it, paused = true) }, privateDns = privateDns, lockdown = Build.VERSION.SDK_INT >= 29 && isLockdownEnabled,
             )
             return NetworkStore.json.encodeToString(NetworkState.serializer(), state)
         }
@@ -298,6 +347,9 @@ class NetworkService : VpnService() {
         private const val NOTIFICATION = 0x4e01
         private const val NOTIFICATION_PROBLEM = 0x4e02
         private const val TCP = 6
+
+        /** WireGuard knocks every five seconds. */
+        private const val TUNNEL_TRIAL = 12_000L
         private const val UDP = 17
 
         /** Right after it was opened, Android does not always know yet whose a connection is. */

@@ -45,6 +45,11 @@ class Policy(val config: NetworkConfig, val lists: List<ActiveList> = emptyList(
     /** Which of the VPN's routes are for tunnels. */
     val tunnelRoutes = tunnels.flatMap { it.config.allowedIps }
 
+    /** The tunnels to the network on which the phone has [addresses]. */
+    fun leadingTo(addresses: Collection<InetAddress>): Set<Int> = tunnels.filter { it.config.leadsTo(addresses) }.map { it.id }.toSet()
+
+    fun without(paused: Set<Int>) = if (paused.isEmpty()) this else Policy(config, lists, tunnels.filter { it.id !in paused })
+
     val leftOut = config.apps.filterValues { it == AppRule.LeftOut }.keys
 
     fun question(name: String): Verdict = when (Domains.rule(config.domains, name)) {

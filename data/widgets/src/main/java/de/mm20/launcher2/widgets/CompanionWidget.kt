@@ -5,7 +5,7 @@ import androidx.annotation.StringRes
 import de.mm20.launcher2.database.entities.PartialWidgetEntity
 import java.util.UUID
 
-/** A widget that shows what one of Escale's companion apps shares; there is nothing to configure. */
+/** A widget that shows what one of Escale's companion apps shares, or Escale's own sync and network protection; there is nothing to configure. */
 data class CompanionWidget(
     override val id: UUID,
     val kind: Kind,
@@ -18,7 +18,8 @@ data class CompanionWidget(
         Photos("escale-photos", R.string.widget_name_recent_photos),
         Calls("escale-calls", R.string.widget_name_calls),
         Messages("escale-messages", R.string.widget_name_messages),
-        Mail("escale-mail", R.string.widget_name_mail);
+        Mail("escale-mail", R.string.widget_name_mail),
+        Network("escale-network", R.string.widget_name_network);
 
         companion object {
             fun of(type: String) = entries.firstOrNull { it.type == type }

@@ -58,7 +58,17 @@ Add a tunnel from its `.conf` file, from the `.zip` that the WireGuard app expor
 - A tunnel for everything (`0.0.0.0/0, ::/0`) takes all of it. DNS goes through it as
   well when the file has a `DNS` line or you chose a server; otherwise the network you are on still answers the names.
 
+At home, a tunnel to your home often gets no answer, as many routers do not let their own public address be reached from
+inside. Then Escale pauses it after about 12 seconds and reaches your devices directly, and tries it again on the next
+network. This is only for tunnels that lead to private networks and nowhere else.
+
 Endpoints by name, such as DuckDNS, work. `IncludedApplications` and `ExcludedApplications` count too.
+
+## Widget and tile
+
+The **Network protection** widget shows the DNS questions and how many were blocked, the DNS server, and every tunnel with
+its traffic. The tile for Android's quick settings (**Add to quick settings** on the page) names the tunnel in use and,
+under it, the DNS server. Tap it to turn protection on or off, hold it for the page.
 
 ## Activity
 

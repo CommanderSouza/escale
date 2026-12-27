@@ -41,6 +41,13 @@ class WireGuardConfig(
     /** Takes everything there is, rather than some networks. */
     val isFull get() = takesAll(false) || takesAll(true)
 
+    /**
+     * Whether a phone with these [addresses] is on the network that this tunnel leads to. Never for one that leads
+     * anywhere but to private networks, as its traffic must not go out another way.
+     */
+    fun leadsTo(addresses: Collection<InetAddress>) = allowedIps.isNotEmpty() && allowedIps.all { block -> Routes.local.any { block in it } } &&
+        allowedIps.any { block -> addresses.any { it in block } }
+
     fun isFor(packages: Collection<String>) = when {
         includedApps.isNotEmpty() -> packages.any { it in includedApps }
         else -> packages.none { it in excludedApps }

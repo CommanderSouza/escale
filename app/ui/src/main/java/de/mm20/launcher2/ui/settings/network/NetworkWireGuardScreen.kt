@@ -203,7 +203,7 @@ internal fun TunnelPage(
                     title = stringResource(R.string.network_tunnel_use), icon = R.drawable.key_24px, summary = tunnelStatus(tunnel, protecting, state),
                     value = tunnel.enabled, onValueChanged = onSwitch,
                 )
-                if (now != null && tunnel.enabled) Preference(
+                if (now != null && !now.paused && tunnel.enabled) Preference(
                     title = stringResource(R.string.network_tunnel_traffic_title),
                     summary = stringResource(R.string.network_tunnel_traffic, bytes(context, now.received), bytes(context, now.sent)), iconPadding = true,
                 )

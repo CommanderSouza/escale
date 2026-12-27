@@ -12,6 +12,8 @@ data class NetworkState(
     val phase: Phase = Phase.Off,
     /** What went wrong, in the engine's or Android's words. */
     val error: String = "",
+    /** When it was turned on, in milliseconds since 1970. */
+    val since: Long = 0,
     /** DNS questions since the start, and how many of them were blocked. */
     val questions: Long = 0,
     val blocked: Long = 0,
@@ -34,6 +36,8 @@ data class TunnelState(
     val received: Long = 0,
     val sent: Long = 0,
     val error: String = "",
+    /** Not in use: the phone is on the network it leads to. */
+    val paused: Boolean = false,
 )
 
 /** Something that went out or was kept in. Kept in memory only, and only the last few hundred. */

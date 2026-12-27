@@ -109,6 +109,7 @@ internal fun tunnelStatus(tunnel: Tunnel, protecting: Boolean, state: NetworkSta
     return when {
         !tunnel.enabled || !protecting -> stringResource(R.string.network_tunnel_off)
         state.phase != Phase.On || now == null -> stringResource(R.string.network_starting)
+        now.paused -> stringResource(R.string.network_tunnel_paused)
         now.error.isNotEmpty() -> stringResource(R.string.network_tunnel_error, now.error)
         now.up -> stringResource(R.string.network_tunnel_up)
         now.lastAnswer > 0 -> stringResource(R.string.network_tunnel_idle, ago(now.lastAnswer))

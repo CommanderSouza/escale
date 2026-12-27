@@ -153,4 +153,15 @@
     <string name="network_tunnel_delete">Remover o túnel</string>
     <string name="network_tunnel_discard">Descartar as alterações?</string>
     <string name="network_tunnel_discard_text">Esta configuração não foi salva.</string>
+
+    <string name="network_tunnel_paused">Em pausa: este celular já está na rede dele</string>
+    <string name="network_tile">Proteção</string>
+    <string name="network_tile_summary">Liga e desliga a proteção, e mostra o túnel e o servidor DNS em uso</string>
+    <string name="network_dns_short">DNS: %1$s</string>
+    <string name="network_dns_no_answer">Sem resposta</string>
+    <string name="network_widget_off">Desativada. Toque para ver servidor DNS, listas e túneis</string>
+    <string name="network_widget_questions">consultas DNS</string>
+    <string name="network_widget_blocked">bloqueadas (%1$d%%)</string>
+    <string name="network_widget_on">ativada</string>
+    <string name="network_widget_time">%1$d h %2$d min</string>
 </resources>
