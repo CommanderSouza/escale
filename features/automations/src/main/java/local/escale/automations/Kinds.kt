@@ -58,7 +58,7 @@ enum class ConditionKind(
         Condition.SUN, Group.Moments, R.string.auto_sun, R.drawable.light_mode_24px,
         listOf(
             Choice("which", R.string.auto_sun_which, listOf("set" to R.string.auto_sunset, "rise" to R.string.auto_sunrise)),
-            Number("offset", R.string.auto_offset, -180..180, "0", 5, R.string.auto_offset_minutes), Days, Circle(withRadius = false),
+            Number("offset", R.string.auto_offset, -180..180, "0", 15, R.string.auto_offset_minutes), Days, Circle(withRadius = false),
         ),
     ),
     Every(Condition.EVERY, Group.Moments, R.string.auto_every, R.drawable.autorenew_24px, listOf(Number("minutes", R.string.auto_every_how, Rules.LEAST.toInt()..720, "60", 5, R.string.auto_minutes))),
@@ -94,7 +94,7 @@ enum class ConditionKind(
     ),
     Battery(
         Condition.BATTERY, Group.Phone, R.string.auto_battery, R.drawable.battery_full_24px,
-        listOf(Choice("side", R.string.auto_battery_side, listOf("below" to R.string.auto_below, Rules.ABOVE to R.string.auto_above)), Number("level", R.string.auto_level, 1..100, "20", 1, R.string.auto_percent)),
+        listOf(Choice("side", R.string.auto_battery_side, listOf("below" to R.string.auto_below, Rules.ABOVE to R.string.auto_above)), Number("level", R.string.auto_level, 5..95, "20", 5, R.string.auto_percent)),
     ),
     Screen(
         Condition.SCREEN, Group.Phone, R.string.auto_screen, R.drawable.smartphone_24px,

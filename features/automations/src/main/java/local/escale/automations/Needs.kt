@@ -14,6 +14,7 @@ import android.net.VpnService
 import android.nfc.NfcAdapter
 import android.os.Build
 import android.os.Environment
+import android.os.PowerManager
 import android.os.Process
 import android.provider.Settings
 import androidx.core.app.NotificationManagerCompat
@@ -40,6 +41,7 @@ class Needs(private val context: Context, private val shizuku: ShizukuAccess) {
         Need.LocalNetwork -> Build.VERSION.SDK_INT < 37 || context.checkPermission(Manifest.permission.ACCESS_LOCAL_NETWORK)
         Need.Nfc -> NfcAdapter.getDefaultAdapter(context)?.isEnabled == true
         Need.Vpn -> VpnService.prepare(context) == null
+        Need.Battery -> context.getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(context.packageName)
         Need.Shizuku -> {
             shizuku.refresh()
             shizuku.isReady
@@ -78,6 +80,7 @@ class Needs(private val context: Context, private val shizuku: ShizukuAccess) {
             Need.Settings -> listOf(Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS, own))
             Need.Files -> if (Build.VERSION.SDK_INT >= 30) listOf(Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, own)) else listOf(app)
             Need.Nfc -> listOf(Intent(Settings.ACTION_NFC_SETTINGS))
+            Need.Battery -> listOf(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, own), Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
             Need.Vpn -> listOfNotNull(VpnService.prepare(context))
             else -> listOf(app)
         }
@@ -90,6 +93,7 @@ class Needs(private val context: Context, private val shizuku: ShizukuAccess) {
         Need.DoNotDisturb -> { -> allowQuiet() }
         Need.Settings -> { -> allow("WRITE_SETTINGS") }
         Need.Files if (Build.VERSION.SDK_INT >= 30) -> { -> allow("MANAGE_EXTERNAL_STORAGE") }
+        Need.Battery -> { -> background(context.packageName, true, true) }
         Need.LocationOn -> { -> turn("location", true) }
         Need.Nfc -> { -> turn("nfc", true) }
         else -> permissions(need).takeIf { it.isNotEmpty() }?.let { all -> { -> all.firstNotNullOfOrNull { grant(it) } } }
