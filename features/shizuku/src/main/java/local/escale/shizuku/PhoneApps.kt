@@ -48,6 +48,9 @@ data class PhoneApp(
 ) {
     val isOff get() = frozen || !installed
 
+    /** Also for a part of Android that adb froze: it is better on. What the phone turned off is out of reach. */
+    val mayUnfreeze get() = installed && frozen && keep != Keep.Elsewhere
+
     /** Whether its background work, its permissions and its data are the user's to decide. */
     val isOpen get() = installed && keep !in setOf(Keep.Escale, Keep.Shizuku, Keep.Android, Keep.Elsewhere)
 }
@@ -84,7 +87,7 @@ class PhoneApps(private val context: Context, private val shizuku: ShizukuAccess
     // Each of these gives null, or what went wrong.
 
     /** Turns an app off until it is unfrozen. */
-    suspend fun freeze(name: String, frozen: Boolean) = change(name, { !frozen || it.keep == null }) { freeze(name, frozen) }
+    suspend fun freeze(name: String, frozen: Boolean) = change(name, { if (frozen) it.keep == null else it.mayUnfreeze }) { freeze(name, frozen) }
 
     /** Freezes without waiting. [onDone] gets the answer on the main thread. */
     fun freeze(name: String, onDone: (String?) -> Unit) {

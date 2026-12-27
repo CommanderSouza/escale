@@ -172,7 +172,7 @@ internal fun ManagedApp(
         if (app.installed) {
             item {
                 PreferenceCategory {
-                    if (app.keep == null) SwitchPreference(
+                    if (app.keep == null || app.mayUnfreeze) SwitchPreference(
                         title = stringResource(R.string.appman_freeze), summary = stringResource(R.string.appman_freeze_summary), icon = R.drawable.ac_unit_24px,
                         enabled = ready, value = app.frozen, onValueChanged = { if (it && app.system) question = Question.Freeze else onDeed(Deed.Freeze(it)) },
                     )

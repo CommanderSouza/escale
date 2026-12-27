@@ -30,7 +30,7 @@ internal enum class Batch(
         R.string.appman_freeze, R.drawable.ac_unit_24px, R.string.appman_batch_freeze, R.string.appman_batch_freeze_text,
         fits = { it.isOpen && it.keep == null && !it.frozen }, act = { freeze(it, true) },
     ),
-    Unfreeze(R.string.appman_unfreeze, R.drawable.light_mode_24px, fits = { it.installed && it.keep == null && it.frozen }, act = { freeze(it, false) }),
+    Unfreeze(R.string.appman_unfreeze, R.drawable.light_mode_24px, fits = { it.mayUnfreeze }, act = { freeze(it, false) }),
     Clear(
         R.string.appman_clear, R.drawable.delete_forever_24px, R.string.appman_batch_clear, R.string.appman_batch_clear_text,
         fits = { it.isOpen }, act = { clear(it) },

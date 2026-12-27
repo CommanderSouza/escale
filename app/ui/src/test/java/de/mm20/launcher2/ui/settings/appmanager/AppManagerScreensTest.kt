@@ -73,6 +73,9 @@ class AppManagerScreensTest(dark: Boolean, corner: Int) : ScreenTest(dark, corne
     fun partOfAndroid() = draw("app_kept") { ManagedApp(apps[6], null, protects = true, ShizukuState.Ready) {} }
 
     @Test
+    fun frozenPartOfAndroid() = draw("app_kept_frozen") { ManagedApp(apps[6].copy(frozen = true), null, protects = true, ShizukuState.Ready) {} }
+
+    @Test
     fun uninstalled() = draw("app_removed") { ManagedApp(apps[8], null, protects = true, ShizukuState.Ready) {} }
 
     @Test
@@ -114,6 +117,7 @@ class AppManagerScreensTest(dark: Boolean, corner: Int) : ScreenTest(dark, corne
         assertEquals(emptyList<Batch>(), Batch.entries.filter { it.fits(apps[6]) }) // a part of Android
         assertEquals(listOf(Batch.Stop, Batch.Hold, Batch.Clear), Batch.entries.filter { it.fits(apps[0].copy(keep = Keep.Keyboard)) })
         assertEquals(listOf(Batch.Unfreeze, Batch.Clear, Batch.Uninstall), Batch.entries.filter { it.fits(apps[4]) }) // frozen
+        assertEquals(listOf(Batch.Unfreeze), Batch.entries.filter { it.fits(apps[6].copy(frozen = true)) }) // a part that adb froze
         assertEquals(emptyList<Batch>(), Batch.entries.filter { it.fits(apps[8]) }) // uninstalled
         assertEquals(emptyList<Batch>(), Batch.entries.filter { it.fits(apps[9]) }) // turned off by the phone
     }
