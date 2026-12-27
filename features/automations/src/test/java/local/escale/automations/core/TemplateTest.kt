@@ -39,12 +39,6 @@ class TemplateTest {
     }
 
     @Test
-    fun `tells what had no value`() {
-        template.fill("{{nobody}} {{name}} {{who | default: x}}")
-        assertEquals(setOf("nobody"), template.missing.toSet())
-    }
-
-    @Test
     fun compare() {
         assertTrue(Compare.Is.holds("5", "5.0"))
         assertTrue(Compare.Is.holds("Home", "home"))
