@@ -179,9 +179,30 @@ class AutomationsTest {
     @Test
     fun `an ntfy message starts it`() {
         known(Automation("m", "Script", true, listOf(Condition(Condition.NTFY, mapOf("topic" to "https://ntfy.sh/home"))), listOf(say("{{event.topic}} {{event.text}}"))))
-        messages.tryEmit(Message("1", 0, topic = "other", message = "no", server = "https://ntfy.sh"))
-        messages.tryEmit(Message("2", 0, topic = "home", message = "yes", server = "https://ntfy.sh"))
+        messages.tryEmit(Message("1", System.currentTimeMillis() / 1000, topic = "other", message = "no", server = "https://ntfy.sh"))
+        messages.tryEmit(Message("2", System.currentTimeMillis() / 1000, topic = "home", message = "yes", server = "https://ntfy.sh"))
         until { done == listOf("home yes") }
+    }
+
+    @Test
+    fun `a message that comes hours late starts nothing`() {
+        known(Automation("m", "Script", true, listOf(Condition(Condition.NTFY)), listOf(say("{{event.text}}"))))
+        val now = System.currentTimeMillis() / 1000
+        messages.tryEmit(Message("1", now - 3600, topic = "home", message = "old", server = "https://ntfy.sh"))
+        messages.tryEmit(Message("2", now - 60, topic = "home", message = "new", server = "https://ntfy.sh"))
+        until { done == listOf("new") }
+    }
+
+    @Test
+    fun `many messages at once do not turn it off`() {
+        known(Automation("m", "Script", true, listOf(Condition(Condition.NTFY)), listOf(say("{{event.text}}"))))
+        for (i in 1..30) {
+            messages.tryEmit(Message("$i", System.currentTimeMillis() / 1000, topic = "home", message = "$i", server = "https://ntfy.sh"))
+            runBlocking { delay(30) }
+        }
+        until { automations.runs.value.any { it.outcome == Outcome.Skipped } && automations.running.value.isEmpty() }
+        assertEquals((1..20).map { "$it" }, done)
+        assertTrue(automations.saved.value!!.automations.single().enabled)
     }
 
     @Test

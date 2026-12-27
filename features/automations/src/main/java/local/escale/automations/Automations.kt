@@ -126,6 +126,8 @@ class Automations internal constructor(
         scope.launch {
             messages.collect {
                 happen(Event(Condition.NTFY, mapOf("id" to it.topicId, "topic" to it.topic, "title" to it.title, "text" to it.message)))
+                // After a time without a connection, those that were missed come all at once: too late to act on.
+                if (System.currentTimeMillis() - it.time * 1000 > OLDEST) return@collect
             }
         }
     }
@@ -358,10 +360,10 @@ class Automations internal constructor(
         val now = System.currentTimeMillis()
         val lately = starts[automation.id].orEmpty().filter { now - it in 0 until 60_000 } + now
         starts[automation.id] = lately
-        if (lately.size > MOST_STARTS) {
-            if (!byHand) setEnabled(automation.id, false)
         // Many messages at once are not its fault: the rest is left out, and it stays on.
         if (lately.size > MOST_STARTS && event?.kind in FROM_OUTSIDE) return skipped(automation, R.string.auto_skip_many)
+        if (lately.size > MOST_STARTS) {
+            if (!byHand) setEnabled(automation.id, false)
             jobs[automation.id]?.job?.cancel()
             return log(automation, Outcome.Failed, context.getString(R.string.auto_fail_loop))
         }
