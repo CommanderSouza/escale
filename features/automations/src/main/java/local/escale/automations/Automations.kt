@@ -360,6 +360,8 @@ class Automations internal constructor(
         starts[automation.id] = lately
         if (lately.size > MOST_STARTS) {
             if (!byHand) setEnabled(automation.id, false)
+        // Many messages at once are not its fault: the rest is left out, and it stays on.
+        if (lately.size > MOST_STARTS && event?.kind in FROM_OUTSIDE) return skipped(automation, R.string.auto_skip_many)
             jobs[automation.id]?.job?.cancel()
             return log(automation, Outcome.Failed, context.getString(R.string.auto_fail_loop))
         }
@@ -583,6 +585,12 @@ class Automations internal constructor(
         /** In a minute; more than that is one that starts itself. */
         private const val MOST_STARTS = 20
         private const val LONGEST_QUEUE = 10
+        /** What others send, as often as they like. */
+        private val FROM_OUTSIDE = setOf(Condition.NOTIFICATION, Condition.NTFY, Condition.TAG)
+
+        /** How old a message may be to start something, in milliseconds. */
+        private const val OLDEST = 10 * 60_000L
+
         private const val MOST_RUNS = 200
 
         /** How long a step may keep the phone awake, in milliseconds. */

@@ -1929,6 +1929,7 @@
     <string name="auto_fail_error">Não funcionou: %1$s</string>
     <string name="auto_skip_running">Os passos ainda estavam em execução</string>
     <string name="auto_skip_pause">Cedo demais depois da última vez</string>
+    <string name="auto_skip_many">Vezes demais em um minuto</string>
     <string name="auto_left_out">%1$s: ficou de fora</string>
     <plurals name="auto_watching">
         <item quantity="one">Atento a %1$d automação</item>

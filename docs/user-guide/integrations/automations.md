@@ -76,7 +76,8 @@ If something comes late or not at all, let Escale run without battery limits. Th
 ## When something does not work
 
 The row of an automation shows what went wrong the last time, and **Log** has the last 200 runs, each step with its result. If an automation
-keeps starting itself, Escale turns it off after 20 times in a minute.
+keeps starting itself, Escale turns it off after 20 times in a minute. When it is messages, notifications or tags that start it so often, it
+stays on, and the rest of that minute is left out.
 
 - *Only possible while Escale is your home screen*: Android lets only the home screen open other apps from the background.
 - *Not allowed yet*: open the automation, the button is at the top.

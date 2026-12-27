@@ -2103,6 +2103,7 @@
     <string name="auto_fail_error">Did not work: %1$s</string>
     <string name="auto_skip_running">Its steps were still running</string>
     <string name="auto_skip_pause">Too soon after the last time</string>
+    <string name="auto_skip_many">Too many in one minute</string>
     <string name="auto_left_out">%1$s: left out</string>
     <plurals name="auto_watching">
         <item quantity="one">Watching for %1$d automation</item>
