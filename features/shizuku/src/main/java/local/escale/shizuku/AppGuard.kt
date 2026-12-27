@@ -147,6 +147,8 @@ internal class InUse(
                 Intent(Intent.ACTION_INSTALL_PACKAGE).setDataAndType(Uri.parse("content://com.example/foo.apk"), "application/vnd.android.package-archive"),
                 Intent(Intent.ACTION_UNINSTALL_PACKAGE).setData(Uri.fromParts("package", "foo.bar", null)),
                 Intent("android.intent.action.MANAGE_PERMISSIONS"),
+                // Not at the start, but no app could open or save a file without it.
+                Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"),
             )
             val answers = jobs.flatMap { queryIntentActivities(it, PackageManager.MATCH_SYSTEM_ONLY).map(ResolveInfo::owner) }
             val providers = PROVIDERS.mapNotNull { resolveContentProvider(it, PackageManager.MATCH_SYSTEM_ONLY)?.packageName }

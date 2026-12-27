@@ -49,7 +49,7 @@ for the app does.
 
 Some apps cannot be frozen or uninstalled, and their page says why:
 
-- parts of Android without which the phone does not work or does not start
+- parts of Android without which the phone does not work or does not start, the file picker included
 - Escale, Shizuku, and the home screen in use; also the app that draws Recents and the gestures
 - the keyboard in use, and the only one that can type a password before the phone is unlocked
 - the phone app in use, and device administrators
