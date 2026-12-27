@@ -1,7 +1,7 @@
 package de.mm20.launcher2.ui.settings.homescreen
 
+import de.mm20.launcher2.ui.utils.openWallpaperPicker
 import android.content.Context
-import android.content.Intent
 import android.view.WindowManager
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.getValue
@@ -60,7 +60,7 @@ class HomescreenSettingsScreenVM(
     }
 
     fun openWallpaperChooser(context: AppCompatActivity) {
-        context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SET_WALLPAPER), null))
+        context.openWallpaperPicker()
     }
 
     fun isBlurAvailable(context: Context): Boolean {

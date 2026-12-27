@@ -49,6 +49,7 @@ import de.mm20.launcher2.database.migrations.Migration_30_31
 import de.mm20.launcher2.database.migrations.Migration_31_32
 import de.mm20.launcher2.database.migrations.Migration_32_33
 import de.mm20.launcher2.database.migrations.Migration_33_34
+import de.mm20.launcher2.database.migrations.Migration_34_35
 import de.mm20.launcher2.database.migrations.Migration_6_7
 import de.mm20.launcher2.database.migrations.Migration_7_8
 import de.mm20.launcher2.database.migrations.Migration_8_9
@@ -72,7 +73,7 @@ import java.util.UUID
         ShapesEntity::class,
         TransparenciesEntity::class,
         TypographyEntity::class,
-    ], version = 34, exportSchema = true
+    ], version = 35, exportSchema = true
 )
 @ColumnTypeConverters(ComponentNameConverter::class)
 abstract class AppDatabase : RoomDatabase() {
@@ -111,7 +112,8 @@ abstract class AppDatabase : RoomDatabase() {
                                         "(5, 'timer')," +
                                         "(6, 'calendar')," +
                                         "(7, 'website')," +
-                                        "(8, 'websearch')"
+                                        "(8, 'websearch')," +
+                                        "(-1, 'store')"
                             )
 
                             connection.prepare(
@@ -187,6 +189,7 @@ abstract class AppDatabase : RoomDatabase() {
                         Migration_31_32(),
                         Migration_32_33(),
                         Migration_33_34(),
+                        Migration_34_35(),
                     )
                     .setDriver(AndroidSQLiteDriver())
                     .build()

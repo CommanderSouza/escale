@@ -14,6 +14,12 @@ contacts from Contacts, calls from Phone, messages from Messages, mail from Cour
 The app's side is one file, `features/integrations/client/EscaleProvider.kt`, copied unchanged into
 each app at `local/escale/integration/`. Change every copy together.
 
+## Keyboard
+
+Keyboard is a fork of [FUTO Keyboard](https://github.com/futo-org/android-keyboard). It is an app of its
+own because its license does not mix with Escale's GPL, but it has no icon: Escale leaves it out of the
+apps, and **Settings > Keyboard** opens its settings while it is installed and genuine.
+
 ## Calls
 
 Authority: `<package>.escale`. Every answer has `ready`: false means the app has to be
