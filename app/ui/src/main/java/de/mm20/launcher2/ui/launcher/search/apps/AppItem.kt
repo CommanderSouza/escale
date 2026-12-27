@@ -1,11 +1,14 @@
 package de.mm20.launcher2.ui.launcher.search.apps
 
 import android.widget.Toast
+import de.mm20.launcher2.ui.settings.SettingsActivity
+import local.escale.shizuku.PhoneApps
 import local.escale.shizuku.ShizukuAccess
 import local.escale.shizuku.ShizukuState
 import org.koin.compose.koinInject
 import android.app.PendingIntent
 import android.content.Intent
+import android.os.Process
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.SharedTransitionLayout
@@ -505,17 +508,34 @@ fun AppItem(
                         }
                     }
 
-                    val shizuku: ShizukuAccess = koinInject()
-                    val shizukuState by shizuku.state.collectAsStateWithLifecycle()
-                    if (shizukuState == ShizukuState.Ready && remember(app) { shizuku.mayFreeze(app.componentName.packageName, app.user) }) {
+                    if (app.user == Process.myUserHandle() && app.componentName.packageName != context.packageName) {
                         toolbarActions.add(
                             DefaultToolbarAction(
-                                label = stringResource(R.string.shizuku_freeze),
+                                label = stringResource(R.string.appman_manage),
+                                icon = R.drawable.tune_24px,
+                            ) {
+                                context.startActivity(
+                                    Intent(context, SettingsActivity::class.java)
+                                        .putExtra(SettingsActivity.EXTRA_ROUTE, SettingsActivity.ROUTE_MANAGED_APP)
+                                        .putExtra(SettingsActivity.EXTRA_KEY, app.componentName.packageName)
+                                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                )
+                            }
+                        )
+                    }
+
+                    val shizuku: ShizukuAccess = koinInject()
+                    val phoneApps: PhoneApps = koinInject()
+                    val shizukuState by shizuku.state.collectAsStateWithLifecycle()
+                    if (shizukuState == ShizukuState.Ready && remember(app) { phoneApps.mayFreeze(app.componentName.packageName, app.user) }) {
+                        toolbarActions.add(
+                            DefaultToolbarAction(
+                                label = stringResource(R.string.appman_freeze),
                                 icon = R.drawable.ac_unit_24px,
                             ) {
                                 // Not in this item's scope: the app leaves the list, and its item with it
-                                shizuku.freeze(app.componentName.packageName) { error ->
-                                    val text = error ?: context.getString(R.string.shizuku_frozen_now, app.label)
+                                phoneApps.freeze(app.componentName.packageName) { error ->
+                                    val text = error ?: context.getString(R.string.appman_frozen_now, app.label)
                                     Toast.makeText(context, text, Toast.LENGTH_LONG).show()
                                 }
                                 onBack()

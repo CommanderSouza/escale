@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appman_name">Gerenciar apps</string>
+    <string name="appman_summary">Congele, desinstale e contenha apps</string>
+    <string name="appman_own">Seus</string>
+    <string name="appman_system">Sistema</string>
+    <string name="appman_off">Desligados</string>
+    <string name="appman_search">Buscar apps</string>
+    <string name="appman_empty">Nenhum app encontrado</string>
+    <string name="appman_none">Nenhum app aqui</string>
+    <string name="appman_off_empty">Nenhum app está desligado. Apps congelados, e apps do sistema que você desinstalou, aparecem aqui</string>
+    <string name="appman_without_shizuku">Sem ele você ainda pode desinstalar seus próprios apps e definir o acesso deles à rede. O resto depende dele.</string>
+    <string name="appman_state_frozen">Congelado</string>
+    <string name="appman_state_off">Desligado pelo celular</string>
+    <string name="appman_state_removed">Desinstalado</string>
+    <string name="appman_state_background">Nada em segundo plano</string>
+    <string name="appman_state_network">Sem rede</string>
+    <string name="appman_state_wifi">Rede só no Wi-Fi</string>
+
+    <string name="appman_from_phone">Veio com o celular</string>
+    <string name="appman_freeze">Congelar</string>
+    <string name="appman_unfreeze">Descongelar</string>
+    <string name="appman_freeze_summary">Desligado, como o “Desativar” do Android. Mantém os dados, mas não funciona, não notifica nem pode ser aberto</string>
+    <string name="appman_frozen_now">%1$s foi congelado. Descongele em Configurações, Integrações, Gerenciar apps</string>
+    <string name="appman_uninstall">Desinstalar</string>
+    <string name="appman_uninstall_summary">Com os dados. O Android pergunta antes</string>
+    <string name="appman_uninstall_system_summary">Com os dados. O arquivo dele fica no celular, e você pode trazê-lo de volta aqui</string>
+    <string name="appman_restore">Trazer de volta</string>
+    <string name="appman_restore_summary">Como veio com o celular, sem os dados antigos</string>
+    <string name="appman_freeze_ask">Congelar %1$s?</string>
+    <string name="appman_freeze_ask_text">Ele veio com o celular, e outras partes do celular podem depender dele. Se algo parar de funcionar, descongele aqui, em Desligados.</string>
+    <string name="appman_uninstall_ask">Desinstalar %1$s?</string>
+    <string name="appman_uninstall_ask_text">Ele veio com o celular, e outras partes do celular podem depender dele. Os dados são apagados para sempre. O app em si você pode trazer de volta aqui, em Desligados.</string>
+    <string name="appman_risk_hardware">Ele faz parte do hardware deste celular: ligações, a câmera ou um sensor podem parar de funcionar.</string>
+    <string name="appman_risk_emergency">O Android recorre a este app nas ligações de emergência.</string>
+
+    <string name="appman_keep_shizuku">É este app que dá os direitos ao Escale. Sem ele, nada aqui poderia ser desfeito.</string>
+    <string name="appman_keep_android">Uma parte do Android. O celular pode não funcionar ou não iniciar sem ela, por isso o Escale não mexe nela.</string>
+    <string name="appman_keep_keyboard">Não pode ser desligado: é o teclado em uso, ou o único capaz de digitar uma senha antes de o celular ser desbloqueado.</string>
+    <string name="appman_keep_admin">Não pode ser desligado enquanto for administrador do dispositivo. Isso se encerra nas configurações do Android, em Segurança.</string>
+    <string name="appman_keep_home">Não pode ser desligado: é a tela inicial em uso, ou desenha os Recentes e os gestos.</string>
+    <string name="appman_keep_phone">Não pode ser desligado enquanto for seu app de telefone. Escolha outro nas configurações do Android antes.</string>
+    <string name="appman_keep_elsewhere">O próprio celular desligou este app. O Escale não pode mudar isso.</string>
+
+    <string name="appman_background">Em segundo plano</string>
+    <string name="appman_background_normal">Como o Android decidir</string>
+    <string name="appman_background_normal_summary">Ele economiza bateria nos apps que você usa pouco</string>
+    <string name="appman_background_unrestricted">Sem restrição</string>
+    <string name="appman_background_unrestricted_summary">A economia de bateria não mexe nele</string>
+    <string name="appman_background_never">Nunca</string>
+    <string name="appman_background_never_summary">Só funciona enquanto está aberto. As notificações chegam tarde ou não chegam</string>
+    <string name="appman_background_kept">O Android mantém este app funcionando, seja qual for a escolha</string>
+
+    <string name="appman_stop">Forçar parada</string>
+    <string name="appman_stop_summary">Encerra agora, até que você ou outro app o abra</string>
+    <string name="appman_stopped">%1$s foi encerrado</string>
+    <string name="appman_select">Selecionar apps</string>
+    <plurals name="appman_selected">
+        <item quantity="one">%1$d selecionado</item>
+        <item quantity="many">%1$d selecionados</item>
+        <item quantity="other">%1$d selecionados</item>
+    </plurals>
+    <string name="appman_hold">Nunca em segundo plano</string>
+    <string name="appman_batch_freeze">Congelar estes apps?</string>
+    <string name="appman_batch_freeze_text">Alguns podem ter vindo com o celular, e outras partes dele podem depender deles. Se algo parar de funcionar, descongele aqui, em Desligados.</string>
+    <string name="appman_batch_uninstall">Desinstalar estes apps?</string>
+    <string name="appman_batch_uninstall_text">Os dados deles são apagados para sempre. Os que vieram com o celular podem ser trazidos de volta aqui, em Desligados, sem os dados.</string>
+    <string name="appman_batch_not">Ficam como estão: %1$s</string>
+    <plurals name="appman_batch_done">
+        <item quantity="one">Feito em %1$d app</item>
+        <item quantity="many">Feito em %1$d apps</item>
+        <item quantity="other">Feito em %1$d apps</item>
+    </plurals>
+    <string name="appman_batch_failed">%1$s: %2$s</string>
+
+    <string name="appman_permissions">Permissões</string>
+    <string name="appman_permissions_none">Nenhuma permitida</string>
+    <string name="appman_permissions_empty">Este app não pede nenhuma permissão</string>
+    <string name="appman_permissions_help">Retirar uma delas fecha o app. O app pode pedi-la a você de novo. Outras, como o acesso a todos os arquivos, ficam na página do Android para o app</string>
+    <string name="appman_permission_always">Também enquanto não está aberto</string>
+    <string name="appman_permission_fixed">O Android não deixa mudar esta</string>
+
+    <string name="appman_clear">Limpar dados</string>
+    <string name="appman_clear_summary">Como se tivesse acabado de ser instalado. O Escale pergunta antes</string>
+    <string name="appman_clear_ask">Limpar os dados de %1$s?</string>
+    <string name="appman_clear_ask_text">As contas, as configurações e os arquivos dentro do app são apagados para sempre. Nada pode trazê-los de volta.</string>
+    <string name="appman_cleared">Os dados de %1$s foram apagados</string>
+    <string name="appman_batch_clear">Limpar os dados destes apps?</string>
+    <string name="appman_batch_clear_text">As contas, as configurações e os arquivos dentro dos apps são apagados para sempre. Nada pode trazê-los de volta.</string>
+    <string name="appman_caches">Limpar o cache de todos os apps</string>
+    <string name="appman_caches_cleared">Caches limpos, %1$s liberados</string>
+
+    <string name="appman_network">Rede</string>
+    <string name="appman_network_off">Isto ainda não tem efeito</string>
+    <string name="appman_network_off_summary">A proteção de rede está desligada. Toque para ligá-la</string>
+    <string name="appman_android_page">Página do Android para este app</string>
+    <string name="appman_android_page_summary">O cache dele, notificações e mais. Funciona sem o Shizuku</string>
+    <string name="appman_manage">Gerenciar</string>
+    <string name="appman_gone">Este app não está mais instalado</string>
+    <string name="appman_refused">%1$s precisa continuar ligado</string>
+</resources>

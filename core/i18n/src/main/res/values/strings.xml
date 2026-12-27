@@ -1393,12 +1393,6 @@
     <string name="shizuku_network">Local network</string>
     <string name="shizuku_files">All files</string>
     <string name="shizuku_listener">Read notifications</string>
-    <string name="shizuku_freeze">Freeze</string>
-    <string name="shizuku_frozen">Frozen apps</string>
-    <string name="shizuku_frozen_none">None</string>
-    <string name="shizuku_frozen_help">Freeze is in the menu of an app you installed. A frozen app keeps its data but cannot run</string>
-    <string name="shizuku_frozen_now">%1$s is frozen. Unfreeze it in Settings, Integrations, Shizuku</string>
-    <string name="shizuku_unfreeze">Tap to unfreeze</string>
     <string name="assistant_lost">Android lost half of this setting, so the power button does nothing. Choose the app again</string>
     <string name="openpgp_name" translatable="false">OpenPGP</string>
     <string name="openpgp_use">Use OpenPGP</string>

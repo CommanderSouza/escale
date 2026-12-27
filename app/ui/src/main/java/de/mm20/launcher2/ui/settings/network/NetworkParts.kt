@@ -7,17 +7,23 @@ import android.text.format.Formatter
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.ToggleButton
+import androidx.compose.material3.ToggleButtonDefaults
+import androidx.compose.material3.ToggleButtonShapes
 import androidx.compose.material3.AlertDialog
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
@@ -30,6 +36,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.component.preferences.Preference
@@ -76,6 +83,21 @@ internal fun SearchField(text: String, hint: String, onChange: (String) -> Unit)
             Sym(R.drawable.close_24px, stringResource(R.string.network_search_clear), Modifier.size(24.dp), colors.onSurfaceVariant)
         }
     }
+}
+
+/** One of a few views: the group's outer corners are large, the ones between small, whatever is chosen. */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+internal fun RowScope.ViewButton(text: String, chosen: Boolean, first: Boolean = false, last: Boolean = false, onClick: () -> Unit) {
+    val outer = MaterialTheme.shapes.large as CornerBasedShape
+    val inner = MaterialTheme.shapes.small as CornerBasedShape
+    val start = if (first) outer else inner
+    val end = if (last) outer else inner
+    val shape = inner.copy(topStart = start.topStart, bottomStart = start.bottomStart, topEnd = end.topEnd, bottomEnd = end.bottomEnd)
+    ToggleButton(
+        chosen, { onClick() }, Modifier.weight(1f).height(40.dp), shapes = ToggleButtonShapes(shape, shape, shape),
+        colors = ToggleButtonDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceBright),
+    ) { Text(text, maxLines = 1, overflow = TextOverflow.Ellipsis) }
 }
 
 /** Asks for one line. [use] takes it, or says what is wrong with it. */

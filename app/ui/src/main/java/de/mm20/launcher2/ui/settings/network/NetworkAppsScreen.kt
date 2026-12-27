@@ -132,7 +132,10 @@ internal fun AppIcon(name: String) {
     val context = LocalContext.current
     val icon by produceState<ImageBitmap?>(null, name) {
         value = withContext(Dispatchers.IO) {
-            runCatching { context.packageManager.getApplicationIcon(name).toBitmap(96, 96).asImageBitmap() }.getOrNull()
+            // Also for an app that came with the phone and was uninstalled
+            runCatching {
+                context.packageManager.run { getApplicationInfo(name, PackageManager.MATCH_UNINSTALLED_PACKAGES).loadIcon(this) }.toBitmap(96, 96).asImageBitmap()
+            }.getOrNull()
         }
     }
     Box(Modifier.size(32.dp), contentAlignment = Alignment.Center) {
@@ -140,7 +143,7 @@ internal fun AppIcon(name: String) {
     }
 }
 
-private fun ruleName(rule: AppRule?) = when (rule) {
+internal fun ruleName(rule: AppRule?) = when (rule) {
     null -> R.string.network_rule_allowed
     AppRule.WifiOnly -> R.string.network_rule_wifi
     AppRule.Blocked -> R.string.network_rule_blocked

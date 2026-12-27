@@ -23,13 +23,9 @@ refuse to run while one is on, so it is only asked for by the notification light
 
 To take a permission back, use Android's settings.
 
-## Freezing apps
+## Apps
 
-**Freeze** is in the menu of an app: hold its icon, then the three dots. A frozen app keeps its data
-but cannot run, notify or be opened, and it disappears from Escale. Unfreeze it on the Shizuku page,
-or in Android's settings, where it is called disabled.
-
-System apps, Escale, Shizuku, the keyboard in use and device administrators cannot be frozen.
+Freezing, uninstalling, stopping and holding back apps is in the [App manager](app-manager.md).
 
 ## Also
 
@@ -40,5 +36,6 @@ System apps, Escale, Shizuku, the keyboard in use and device administrators cann
 
 ## What runs
 
-Escale starts a small helper through Shizuku, and that helper only knows the actions on this page.
+Escale starts a small helper through Shizuku, and that helper only knows the actions on this page
+and in the app manager.
 It takes no commands from other apps.

@@ -57,7 +57,10 @@ Tirelire, Coffret, Gallery, Contacts, Phone, Messages and Courrier follow its pa
 - **Codes, scanned and made.** QR codes and barcodes from the camera or a picture, with what to do
   next: join the Wi-Fi, save the contact, check where a link leads, pay a Pix
   ([how](docs/user-guide/integrations/codes.md)).
-- **Shizuku, if you use it.** Escale gives itself the permissions it needs, freezes apps, and sets or
+- **An app manager, without root.** Freeze, uninstall or stop apps, those that came with the phone included, keep them
+  out of the background, block their network and take back their permissions
+  ([how](docs/user-guide/integrations/app-manager.md)).
+- **Shizuku, if you use it.** Escale gives itself the permissions it needs, runs the app manager, and sets or
   repairs the app behind the power button ([how](docs/user-guide/integrations/shizuku.md)).
 - **OpenPGP, if you turn it on.** Escale keeps your keys, and mail apps such as K-9 Mail use them to
   encrypt, sign and decrypt. It opens and makes encrypted files too
@@ -165,6 +168,8 @@ Thanks to these open source projects:
 - [gemoji](https://github.com/wooorm/gemoji) by Titus Wormer (MIT): the emojis behind ntfy's tags.
 - [Shizuku](https://github.com/RikkaApps/Shizuku) and its
   [API](https://github.com/RikkaApps/Shizuku-API) (MIT) by RikkaApps: the Shizuku integration.
+- [App Manager](https://github.com/MuntashirAkon/AppManager) by Muntashir Al-Islam (GPL-3.0-or-later): the model for
+  Escale's app manager, which has none of its code.
 - [PGPainless](https://github.com/pgpainless/pgpainless) (Apache-2.0): OpenPGP.
 - [OpenKeychain](https://github.com/open-keychain/open-keychain) and its
   [API](https://github.com/open-keychain/openpgp-api) (Apache-2.0), in the version of

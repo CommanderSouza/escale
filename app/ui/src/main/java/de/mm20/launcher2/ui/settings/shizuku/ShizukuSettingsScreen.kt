@@ -37,6 +37,8 @@ import de.mm20.launcher2.ui.component.Banner
 import de.mm20.launcher2.ui.component.preferences.Preference
 import de.mm20.launcher2.ui.component.preferences.PreferenceCategory
 import de.mm20.launcher2.ui.component.preferences.PreferenceScreen
+import de.mm20.launcher2.ui.locals.LocalBackStack
+import de.mm20.launcher2.ui.settings.appmanager.AppManagerRoute
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import local.escale.shizuku.IHelper
@@ -57,16 +59,15 @@ private class Right(@StringRes val label: Int, val icon: Int, val has: (Context)
 fun ShizukuSettingsScreen() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    val backStack = LocalBackStack.current
     val shizuku: ShizukuAccess = koinInject()
     val permissions: PermissionsManager = koinInject()
     val state by shizuku.state.collectAsStateWithLifecycle()
     val all = remember { rights(context) }
     var missing by remember { mutableStateOf(all.filterNot { it.has(context) }) }
-    var frozen by remember { mutableStateOf(frozenApps(context)) }
     val update = {
         permissions.onResume()
         missing = all.filterNot { it.has(context) }
-        frozen = frozenApps(context)
     }
     LifecycleResumeEffect(Unit) {
         shizuku.refresh()
@@ -81,39 +82,7 @@ fun ShizukuSettingsScreen() {
     }
 
     PreferenceScreen(title = stringResource(R.string.shizuku_name), helpUrl = HELP) {
-        if (state != ShizukuState.Ready) item {
-            Banner(
-                modifier = Modifier.fillMaxWidth(),
-                icon = R.drawable.security_24px,
-                text = stringResource(
-                    when (state) {
-                        ShizukuState.NotInstalled -> R.string.shizuku_not_installed
-                        ShizukuState.NotRunning -> R.string.shizuku_not_running
-                        else -> R.string.shizuku_not_allowed
-                    }
-                ),
-                primaryAction = {
-                    TextButton({
-                        val manager = shizuku.manager()
-                        when {
-                            manager == null -> context.tryStartActivity(Intent(Intent.ACTION_VIEW, WEBSITE.toUri()))
-                            state == ShizukuState.NotAllowed && shizuku.request() -> {}
-                            else -> context.packageManager.getLaunchIntentForPackage(manager)?.let { context.tryStartActivity(it) }
-                        }
-                    }) {
-                        Text(
-                            stringResource(
-                                when (state) {
-                                    ShizukuState.NotInstalled -> R.string.shizuku_get
-                                    ShizukuState.NotRunning -> R.string.shizuku_open
-                                    else -> R.string.shizuku_allow
-                                }
-                            )
-                        )
-                    }
-                },
-            )
-        }
+        if (state != ShizukuState.Ready) item { ShizukuBanner(state) }
         item {
             PreferenceCategory(title = stringResource(R.string.shizuku_permissions)) {
                 if (missing.size > 1) Preference(
@@ -142,22 +111,55 @@ fun ShizukuSettingsScreen() {
             }
         }
         item {
-            PreferenceCategory(title = stringResource(R.string.shizuku_frozen)) {
-                if (frozen.isEmpty()) Preference(
-                    title = stringResource(R.string.shizuku_frozen_none),
-                    summary = stringResource(R.string.shizuku_frozen_help),
-                    icon = R.drawable.ac_unit_24px,
-                )
-                for ((name, label) in frozen) Preference(
-                    title = label,
-                    summary = stringResource(R.string.shizuku_unfreeze),
-                    icon = R.drawable.ac_unit_24px,
-                    enabled = state == ShizukuState.Ready,
-                    onClick = { run { freeze(name, false) } },
+            PreferenceCategory {
+                Preference(
+                    title = stringResource(R.string.appman_name),
+                    summary = stringResource(R.string.appman_summary),
+                    icon = R.drawable.apps_24px,
+                    onClick = { backStack.add(AppManagerRoute) },
                 )
             }
         }
     }
+}
+
+/** Says why Shizuku cannot be used, with the step that changes it. [more] is what that means for the page. */
+@Composable
+internal fun ShizukuBanner(state: ShizukuState, more: String? = null) {
+    val context = LocalContext.current
+    val shizuku: ShizukuAccess = koinInject()
+    val text = stringResource(
+        when (state) {
+            ShizukuState.NotInstalled -> R.string.shizuku_not_installed
+            ShizukuState.NotRunning -> R.string.shizuku_not_running
+            else -> R.string.shizuku_not_allowed
+        }
+    )
+    Banner(
+        modifier = Modifier.fillMaxWidth(),
+        icon = R.drawable.security_24px,
+        text = if (more == null) text else "$text. $more",
+        primaryAction = {
+            TextButton({
+                val manager = shizuku.manager()
+                when {
+                    manager == null -> context.tryStartActivity(Intent(Intent.ACTION_VIEW, WEBSITE.toUri()))
+                    state == ShizukuState.NotAllowed && shizuku.request() -> {}
+                    else -> context.packageManager.getLaunchIntentForPackage(manager)?.let { context.tryStartActivity(it) }
+                }
+            }) {
+                Text(
+                    stringResource(
+                        when (state) {
+                            ShizukuState.NotInstalled -> R.string.shizuku_get
+                            ShizukuState.NotRunning -> R.string.shizuku_open
+                            else -> R.string.shizuku_allow
+                        }
+                    )
+                )
+            }
+        },
+    )
 }
 
 private fun rights(context: Context): List<Right> {
@@ -188,11 +190,3 @@ private fun rights(context: Context): List<Right> {
 
 private fun Context.lists(setting: String, service: ComponentName) =
     Settings.Secure.getString(contentResolver, setting).orEmpty().split(':').any { ComponentName.unflattenFromString(it) == service }
-
-/** The apps that are turned off, by Escale or in Android's settings: package and name. */
-private fun frozenApps(context: Context) = context.packageManager.run {
-    getInstalledApplications(PackageManager.MATCH_DISABLED_COMPONENTS)
-        .filter { getApplicationEnabledSetting(it.packageName) == PackageManager.COMPONENT_ENABLED_STATE_DISABLED_USER }
-        .map { it.packageName to getApplicationLabel(it).toString() }
-        .sortedBy { it.second.lowercase() }
-}
