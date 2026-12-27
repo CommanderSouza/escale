@@ -8,7 +8,7 @@
     <string name="appman_search">Search apps</string>
     <string name="appman_empty">No app matches</string>
     <string name="appman_off_empty">No app is turned off. Frozen apps, and system apps you uninstalled, show up here</string>
-    <string name="appman_without_shizuku">Without it you can still uninstall your own apps and set their network access. Freezing, system apps and background use need it.</string>
+    <string name="appman_without_shizuku">Without it you can still uninstall your own apps and set their network access. The rest needs it.</string>
     <string name="appman_state_frozen">Frozen</string>
     <string name="appman_state_off">Turned off by the phone</string>
     <string name="appman_state_removed">Uninstalled</string>
@@ -77,12 +77,22 @@
     <string name="appman_permission_always">Also while it is not open</string>
     <string name="appman_permission_fixed">Android does not let this one be changed</string>
 
+    <string name="appman_clear">Clear data</string>
+    <string name="appman_clear_summary">As if it was just installed. Escale asks first</string>
+    <string name="appman_clear_ask">Clear the data of %1$s?</string>
+    <string name="appman_clear_ask_text">Its accounts, settings and the files inside the app are deleted for good. Nothing can bring them back.</string>
+    <string name="appman_cleared">The data of %1$s was cleared</string>
+    <string name="appman_batch_clear">Clear the data of these apps?</string>
+    <string name="appman_batch_clear_text">Their accounts, settings and the files inside the apps are deleted for good. Nothing can bring them back.</string>
+    <string name="appman_caches">Clear the cache of all apps</string>
+    <string name="appman_caches_cleared">Caches cleared, %1$s freed</string>
+
     <string name="appman_network">Network</string>
     <string name="appman_network_none">It does not use the network</string>
     <string name="appman_network_off">This has no effect yet</string>
     <string name="appman_network_off_summary">Network protection is off. Tap to turn it on</string>
     <string name="appman_android_page">Android\'s page for this app</string>
-    <string name="appman_android_page_summary">Storage, notifications and more. It works without Shizuku</string>
+    <string name="appman_android_page_summary">Its cache, notifications and more. It works without Shizuku</string>
     <string name="appman_manage">Manage</string>
     <string name="appman_gone">This app is not installed any more</string>
     <string name="appman_refused">%1$s has to stay on</string>

@@ -31,6 +31,10 @@ internal enum class Batch(
         fits = { it.isOpen && it.keep == null && !it.frozen }, act = { freeze(it, true) },
     ),
     Unfreeze(R.string.appman_unfreeze, R.drawable.light_mode_24px, fits = { it.installed && it.keep == null && it.frozen }, act = { freeze(it, false) }),
+    Clear(
+        R.string.appman_clear, R.drawable.delete_forever_24px, R.string.appman_batch_clear, R.string.appman_batch_clear_text,
+        fits = { it.isOpen }, act = { clear(it) },
+    ),
     Uninstall(
         R.string.appman_uninstall, R.drawable.delete_24px, R.string.appman_batch_uninstall, R.string.appman_batch_uninstall_text,
         fits = { it.installed && it.keep == null }, act = { remove(it) },

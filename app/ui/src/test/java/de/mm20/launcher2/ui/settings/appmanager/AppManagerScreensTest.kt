@@ -81,6 +81,9 @@ class AppManagerScreensTest(dark: Boolean, corner: Int) : ScreenTest(dark, corne
     }
 
     @Test
+    fun askClear() = draw("ask_clear") { Ask(R.string.appman_clear_ask, R.string.appman_clear_ask_text, R.string.appman_clear, podcasts, {}, {}) }
+
+    @Test
     fun background() = draw("background") { BackgroundDialog("Podcasts", Background.Never, {}) {} }
 
     @Test
@@ -109,8 +112,8 @@ class AppManagerScreensTest(dark: Boolean, corner: Int) : ScreenTest(dark, corne
     @Test
     fun aBatchLeavesTheRestAlone() {
         assertEquals(emptyList<Batch>(), Batch.entries.filter { it.fits(apps[6]) }) // a part of Android
-        assertEquals(listOf(Batch.Stop, Batch.Hold), Batch.entries.filter { it.fits(apps[0].copy(keep = Keep.Keyboard)) })
-        assertEquals(listOf(Batch.Unfreeze, Batch.Uninstall), Batch.entries.filter { it.fits(apps[4]) }) // frozen
+        assertEquals(listOf(Batch.Stop, Batch.Hold, Batch.Clear), Batch.entries.filter { it.fits(apps[0].copy(keep = Keep.Keyboard)) })
+        assertEquals(listOf(Batch.Unfreeze, Batch.Clear, Batch.Uninstall), Batch.entries.filter { it.fits(apps[4]) }) // frozen
         assertEquals(emptyList<Batch>(), Batch.entries.filter { it.fits(apps[8]) }) // uninstalled
         assertEquals(emptyList<Batch>(), Batch.entries.filter { it.fits(apps[9]) }) // turned off by the phone
     }

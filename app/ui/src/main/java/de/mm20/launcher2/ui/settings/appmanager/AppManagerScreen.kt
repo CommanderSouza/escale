@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package de.mm20.launcher2.ui.settings.appmanager
 
+import android.text.format.Formatter
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
@@ -95,6 +96,16 @@ fun AppManagerScreen() {
                 tick++
             }
         },
+        onCaches = {
+            scope.launch {
+                busy = true
+                var freed = 0L
+                val error = apps.clearCaches { freed = it }
+                val text = error ?: context.getString(R.string.appman_caches_cleared, Formatter.formatShortFileSize(context, freed))
+                Toast.makeText(context, text, Toast.LENGTH_LONG).show()
+                busy = false
+            }
+        },
     ) { backStack.add(ManagedAppRoute(it.name)) }
 }
 
@@ -112,7 +123,7 @@ internal enum class AppView(val label: Int) {
 @Composable
 internal fun AppList(
     all: List<PhoneApp>?, rules: Map<String, AppRule>, state: ShizukuState, start: AppView = AppView.Own, startChosen: Set<String>? = null,
-    busy: Boolean = false, onBatch: (Batch, List<PhoneApp>) -> Unit = { _, _ -> }, onOpen: (PhoneApp) -> Unit,
+    busy: Boolean = false, onBatch: (Batch, List<PhoneApp>) -> Unit = { _, _ -> }, onCaches: () -> Unit = {}, onOpen: (PhoneApp) -> Unit,
 ) {
     var search by rememberSaveable { mutableStateOf("") }
     var view by rememberSaveable { mutableStateOf(start) }
@@ -136,9 +147,15 @@ internal fun AppList(
         title = { Text(if (chosen == null) stringResource(R.string.appman_name) else pluralStringResource(R.plurals.appman_selected, picked.size, picked.size)) },
         topBarActions = {
             MoreMenu { close ->
-                if (chosen == null) MenuItem(stringResource(R.string.appman_select), R.drawable.check_circle_24px, enabled = ready) {
-                    close()
-                    chosen = emptySet()
+                if (chosen == null) {
+                    MenuItem(stringResource(R.string.appman_select), R.drawable.check_circle_24px, enabled = ready) {
+                        close()
+                        chosen = emptySet()
+                    }
+                    MenuItem(stringResource(R.string.appman_caches), R.drawable.storage_24px, enabled = ready) {
+                        close()
+                        onCaches()
+                    }
                 } else for (batch in Batch.entries) MenuItem(stringResource(batch.label), batch.icon, enabled = ready && picked.any(batch.fits)) {
                     close()
                     if (batch.question != null) asking = batch else finish(batch)

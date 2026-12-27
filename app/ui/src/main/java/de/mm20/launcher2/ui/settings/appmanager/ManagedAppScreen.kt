@@ -74,6 +74,7 @@ internal sealed interface Deed {
     data class Hold(val use: Background) : Deed
     data object Stop : Deed
     data class Reach(val rule: AppRule?) : Deed
+    data object Clear : Deed
     data object Permissions : Deed
     data object NetworkProtection : Deed
     data object AndroidPage : Deed
@@ -108,10 +109,12 @@ fun ManagedAppScreen(name: String) {
     }
     val exempted by produceState(emptySet<String>(), state) { value = apps.exempted() }
 
-    val change: (suspend () -> String?) -> Unit = { action ->
+    // [done] says what happened where the page does not show it.
+    fun change(@StringRes done: Int? = null, action: suspend () -> String?) {
         scope.launch {
             busy = true
-            action()?.let { Toast.makeText(context, it, Toast.LENGTH_LONG).show() }
+            val text = action() ?: done?.let { context.getString(it, app?.label ?: name) }
+            if (text != null) Toast.makeText(context, text, Toast.LENGTH_LONG).show()
             busy = false
             tick++
         }
@@ -124,9 +127,8 @@ fun ManagedAppScreen(name: String) {
             Deed.Uninstall -> if (now.system) change { apps.remove(name) } else open(context, Intent(Intent.ACTION_DELETE, page))
             Deed.Restore -> change { apps.restore(name) }
             is Deed.Hold -> change { apps.background(name, deed.use) }
-            Deed.Stop -> change {
-                apps.stop(name).also { if (it == null) Toast.makeText(context, context.getString(R.string.appman_stopped, now.label), Toast.LENGTH_SHORT).show() }
-            }
+            Deed.Stop -> change(R.string.appman_stopped) { apps.stop(name) }
+            Deed.Clear -> change(R.string.appman_cleared) { apps.clear(name) }
             is Deed.Reach -> network.change { it.copy(apps = it.apps.with(name, deed.rule)) }
             Deed.Permissions -> backStack.add(AppPermissionsRoute(name))
             Deed.NetworkProtection -> backStack.add(NetworkRoute)
@@ -136,7 +138,7 @@ fun ManagedAppScreen(name: String) {
 }
 
 /** A question the page asks before it goes on. */
-private enum class Question { Freeze, Uninstall, Background, Network }
+private enum class Question { Freeze, Uninstall, Clear, Background, Network }
 
 @Composable
 internal fun ManagedApp(
@@ -190,12 +192,16 @@ internal fun ManagedApp(
                     )
                 }
             }
-            if (permissions.isNotEmpty()) item {
+            if (permissions.isNotEmpty() || app.isOpen) item {
                 PreferenceCategory {
-                    Preference(
+                    if (permissions.isNotEmpty()) Preference(
                         title = stringResource(R.string.appman_permissions), icon = R.drawable.lock_24px,
                         summary = permissions.filter { it.granted }.joinToString { it.label }.ifEmpty { stringResource(R.string.appman_permissions_none) },
                         onClick = { onDeed(Deed.Permissions) },
+                    )
+                    if (app.isOpen) Preference(
+                        title = stringResource(R.string.appman_clear), icon = R.drawable.delete_forever_24px, summary = stringResource(R.string.appman_clear_summary),
+                        enabled = ready, onClick = { question = Question.Clear },
                     )
                 }
             }
@@ -226,12 +232,13 @@ internal fun ManagedApp(
         null -> {}
         Question.Freeze -> Ask(R.string.appman_freeze_ask, R.string.appman_freeze_ask_text, R.string.appman_freeze, app, close) { onDeed(Deed.Freeze(true)) }
         Question.Uninstall -> Ask(R.string.appman_uninstall_ask, R.string.appman_uninstall_ask_text, R.string.appman_uninstall, app, close) { onDeed(Deed.Uninstall) }
+        Question.Clear -> Ask(R.string.appman_clear_ask, R.string.appman_clear_ask_text, R.string.appman_clear, app.copy(risk = null), close) { onDeed(Deed.Clear) }
         Question.Background -> BackgroundDialog(app.label, app.background, close) { onDeed(Deed.Hold(it)) }
         Question.Network -> AppRuleDialog(app.label, rule, close) { onDeed(Deed.Reach(it)) }
     }
 }
 
-/** Asks before something is done to an app that came with the phone. */
+/** Asks before something is done that a tap cannot take back, or that others may notice. */
 @Composable
 internal fun Ask(@StringRes title: Int, @StringRes text: Int, @StringRes yes: Int, app: PhoneApp, onDismiss: () -> Unit, onYes: () -> Unit) = AlertDialog(
     onDismissRequest = onDismiss,

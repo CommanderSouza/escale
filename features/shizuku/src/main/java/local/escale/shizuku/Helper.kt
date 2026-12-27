@@ -61,6 +61,12 @@ class Helper(context: Context) : IHelper.Stub() {
         checked(permission) { run("pm", if (granted) "grant" else "revoke", "--user", user, packageName, permission) }
     }
 
+    override fun clear(packageName: String) = checked(packageName) { run("pm", "clear", "--user", user, packageName) }
+
+    // Asks for more space than there is. The cache of one app is out of adb's reach: "pm clear --cache-only" needs a
+    // right that adb does not have, and Android then never answers.
+    override fun clearCaches() = run("pm", "trim-caches", Long.MAX_VALUE.toString())
+
     override fun exempted() = output("cmd", "deviceidle", "whitelist").second.lines()
         .filter { it.startsWith("system") }.mapNotNull { it.split(',').getOrNull(1) }.distinct().joinToString("\n")
 

@@ -8,7 +8,7 @@
     <string name="appman_search">Buscar apps</string>
     <string name="appman_empty">Nenhum app encontrado</string>
     <string name="appman_off_empty">Nenhum app está desligado. Apps congelados, e apps do sistema que você desinstalou, aparecem aqui</string>
-    <string name="appman_without_shizuku">Sem ele você ainda pode desinstalar seus próprios apps e definir o acesso deles à rede. Congelar, mexer em apps do sistema e no segundo plano dependem dele.</string>
+    <string name="appman_without_shizuku">Sem ele você ainda pode desinstalar seus próprios apps e definir o acesso deles à rede. O resto depende dele.</string>
     <string name="appman_state_frozen">Congelado</string>
     <string name="appman_state_off">Desligado pelo celular</string>
     <string name="appman_state_removed">Desinstalado</string>
@@ -79,12 +79,22 @@
     <string name="appman_permission_always">Também enquanto não está aberto</string>
     <string name="appman_permission_fixed">O Android não deixa mudar esta</string>
 
+    <string name="appman_clear">Limpar dados</string>
+    <string name="appman_clear_summary">Como se tivesse acabado de ser instalado. O Escale pergunta antes</string>
+    <string name="appman_clear_ask">Limpar os dados de %1$s?</string>
+    <string name="appman_clear_ask_text">As contas, as configurações e os arquivos dentro do app são apagados para sempre. Nada pode trazê-los de volta.</string>
+    <string name="appman_cleared">Os dados de %1$s foram apagados</string>
+    <string name="appman_batch_clear">Limpar os dados destes apps?</string>
+    <string name="appman_batch_clear_text">As contas, as configurações e os arquivos dentro dos apps são apagados para sempre. Nada pode trazê-los de volta.</string>
+    <string name="appman_caches">Limpar o cache de todos os apps</string>
+    <string name="appman_caches_cleared">Caches limpos, %1$s liberados</string>
+
     <string name="appman_network">Rede</string>
     <string name="appman_network_none">Ele não usa a rede</string>
     <string name="appman_network_off">Isto ainda não tem efeito</string>
     <string name="appman_network_off_summary">A proteção de rede está desligada. Toque para ligá-la</string>
     <string name="appman_android_page">Página do Android para este app</string>
-    <string name="appman_android_page_summary">Armazenamento, notificações e mais. Funciona sem o Shizuku</string>
+    <string name="appman_android_page_summary">O cache dele, notificações e mais. Funciona sem o Shizuku</string>
     <string name="appman_manage">Gerenciar</string>
     <string name="appman_gone">Este app não está mais instalado</string>
     <string name="appman_refused">%1$s precisa continuar ligado</string>

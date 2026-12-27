@@ -23,6 +23,10 @@ interface IHelper {
     String stop(String packageName) = 13;
     /** Like grant, for another app. Android says nothing when it keeps a permission as it is. */
     String permit(String packageName, String permission, boolean granted) = 14;
+    /** Deletes what an app keeps: accounts, settings, files of its own. */
+    String clear(String packageName) = 15;
+    /** Empties the caches of all apps. */
+    String clearCaches() = 16;
     /** Answers with the apps that Android itself keeps out of battery saving, one a line. */
     String exempted() = 12;
 }

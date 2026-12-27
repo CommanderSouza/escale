@@ -48,8 +48,8 @@ data class PhoneApp(
 ) {
     val isOff get() = frozen || !installed
 
-    /** Whether its background work and its data are the user's to decide. */
-    val isOpen get() = installed && keep != Keep.Escale && keep != Keep.Shizuku && keep != Keep.Android
+    /** Whether its background work, its permissions and its data are the user's to decide. */
+    val isOpen get() = installed && keep !in setOf(Keep.Escale, Keep.Shizuku, Keep.Android, Keep.Elsewhere)
 }
 
 /** The apps of this phone, and what adb's rights can change about them. Work profiles are left alone. */
@@ -103,6 +103,17 @@ class PhoneApps(private val context: Context, private val shizuku: ShizukuAccess
         change(name, { it.isOpen }) { background(name, use != Background.Never, use == Background.Unrestricted) }
 
     suspend fun stop(name: String) = change(name, { it.isOpen }) { stop(name) }
+
+    /** Deletes everything the app keeps. Nothing brings that back. */
+    suspend fun clear(name: String) = change(name, { it.isOpen }) { clear(name) }
+
+    /** Empties the caches of all apps, and tells how much space that made in [onFreed]. */
+    suspend fun clearCaches(onFreed: (Long) -> Unit): String? {
+        val before = context.dataDir.usableSpace
+        val error = shizuku.use { clearCaches() }
+        if (error == null) onFreed((context.dataDir.usableSpace - before).coerceAtLeast(0))
+        return error
+    }
 
     /** What the app may see and do beyond itself, as far as Android asks the user about it. */
     suspend fun permissions(name: String): List<AppPermission> = withContext(Dispatchers.IO) { find(name)?.let(packages::permissionsOf).orEmpty() }
