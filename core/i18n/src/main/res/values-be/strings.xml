@@ -783,7 +783,6 @@
     <string name="action_install">Усталяваць</string>
     <string name="preference_colors_high_contrast">Высокі кантраст</string>
     <string name="music_widget_interactive_progress_bar">Інтэрактыўная панэль выканання</string>
-    <string name="missing_permission_tasks_integration">Для інтэграцыі з задачамі патрэбны доступ да заданняў</string>
     <string name="preference_shapes_default">Прадвызначаныя</string>
     <string name="preference_grid_list_style">Паказваць праграмы спісам</string>
     <string name="preference_transparencies_default">Прадвызначана</string>
@@ -797,7 +796,6 @@
         <item quantity="many">+%1$d незавершаных задач</item>
         <item quantity="other">+%1$d незавершаных задач</item>
     </plurals>
-    <string name="missing_permission_tasks_search_settings">Для пошуку праз праграму «Tasks» патрэбны доступ да заданняў</string>
     <string name="preference_screen_typography">Тыпаграфія</string>
     <string name="preference_grid_list_icons">Паказваць значкі праграм спісам</string>
     <string name="preference_grid_list_style_summary">Паказваць праграмы спісам замест сеткі</string>
@@ -806,7 +804,6 @@
     <string name="departure_time_now">зараз</string>
     <string name="import_theme_contents">Змесціва</string>
     <string name="preference_launch_breezyweather_app">Адкрыць Breezy Weather</string>
-    <string name="preference_launch_tasks_app">Адкрыць Tasks</string>
     <string name="plugin_type_contacts">Кантакты</string>
     <string name="bad_configuration_title">Віншую, вы закрылі самі сябе!</string>
     <string name="preference_breezyweather_integration_description">Breezy Weather — гэта бясплатная праграма з адкрытым зыходным кодам для паказу надвор\'я. Калі яна ўсталяваная, %1$s можа выкарыстоўваць Breezy Weather як крыніцу даных аб надвор\'і.</string>
@@ -817,8 +814,6 @@
         <item quantity="other">праз %1$d хвілін</item>
     </plurals>
     <string name="preference_search_tasks">Задачы</string>
-    <string name="preference_tasks_integration_ready">Інтэграцыя з Tasks поўнасцю наладжаная і гатовая да выкарыстання.</string>
-    <string name="preference_search_tasks_summary">Шукаць задачы ў праграме «Tasks»</string>
     <string name="clock_variant_analog_ticks">Цікі</string>
     <string name="departure_time_departed">адправіўся</string>
     <string name="preference_search_local_calendar_summary">Пошук праз календары на гэтай прыладзе</string>
@@ -832,8 +827,6 @@
     <string name="import_theme_exists">Тэма ўжо існуе, таму будзе абноўлена</string>
     <string name="theme_import_title">Імпартаваць тэму</string>
     <string name="preference_breezyweather_integration_instructions">Каб выкарыстоўваць Breezy Weather як пастаўшчыка дадзеных аб надвор\'і:\n\n1. Перайдзіце ў Breezy Weather &gt; Налады &gt; Віджэты і жывыя шпалеры &gt; Адпраўляць даныя пра надвор’е ў Gadgetbridge &gt; Уключыце %1$s\n\n2. Выберыце Breezy Weather як пастаўшчыка надвор\'я ў %1$s</string>
-    <string name="preference_tasks_integration">Tasks</string>
-    <string name="preference_tasks_integration_description">Tasks — гэта бясплатная праграма з адкрытым зыходным кодам для вядзення спіса задач і стварэння напамінаў. Калі яна ўсталяваная, %1$s можа паказваць задачы адтуль у пошуку.</string>
     <string name="confirmation_delete_shapes_scheme">Вы сапраўды хочаце выдаліць схему фігур «%1$s»?</string>
     <string name="confirmation_delete_typography_scheme">Вы сапраўды хочаце выдаліць схему тыпаграфіі «%1$s»?</string>
     <string name="font_name_device_headline">Стандартны шрыфт загалоўкаў</string>

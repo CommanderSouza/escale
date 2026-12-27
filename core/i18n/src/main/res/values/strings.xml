@@ -370,8 +370,6 @@
     <string name="missing_permission_call_contacts_settings">Phone permission is required to start calls</string>
     <!-- Missing calendar permission in search settings screen -->
     <string name="missing_permission_calendar_search_settings">Calendar permission is required to search calendar</string>
-    <string name="missing_permission_tasks_search_settings">Tasks permission is required to search tasks in the Tasks app</string>
-    <string name="missing_permission_tasks_integration">Tasks permission is required to use the Tasks integration</string>
     <!-- Missing calendar permission in calendar widget settings screen -->
     <string name="missing_permission_calendar_widget_settings">This widget requires the calendar permission</string>
     <string name="widget_config_calendar_missing_calendars_hint">Can\'t find your calendars?</string>
@@ -609,7 +607,7 @@
     <string name="preference_search_calendar_summary">Search upcoming appointments and events</string>
     <string name="preference_search_local_calendar_summary">Search calendars on this device</string>
     <string name="preference_search_tasks">Tasks</string>
-    <string name="preference_search_tasks_summary">Search tasks in the Tasks app</string>
+    <string name="preference_search_tasks_summary">Search the tasks in Calendar</string>
     <string name="preference_search_appshortcuts">App shortcuts</string>
     <string name="preference_search_appshortcuts_summary">Search app shortcuts</string>
     <string name="preference_search_calculator">Calculator</string>
@@ -667,11 +665,7 @@
     <string name="preference_screen_icons_summary">Grid size, icons, badges</string>
     <string name="preference_weather_integration">Weather</string>
     <string name="preference_media_integration">Media control</string>
-    <string name="preference_tasks_integration">Tasks</string>
     <!-- %1$s: app name (Escale) -->
-    <string name="preference_tasks_integration_description">Tasks is a free and open source to-do list and reminders app. If installed, %1$s can display and search your tasks from the Tasks app.</string>
-    <string name="preference_tasks_integration_ready">Tasks integration is fully set up and ready to use.</string>
-    <string name="preference_launch_tasks_app">Open Tasks app</string>
     <string name="preference_breezyweather_integration">Breezy Weather</string>
     <string name="preference_breezyweather_integration_description">Breezy Weather is a free and open source weather app. If installed, %1$s can use Breezy Weather as a data source for weather data.</string>
     <string name="preference_breezyweather_integration_instructions">To use Breezy Weather as weather provider:\n\n1. Go to Breezy Weather &gt; Settings &gt; Widgets &amp; Live wallpaper &gt; Send Gadgetbridge data &gt; Enable %1$s\n\n2. In %1$s, select Breezy Weather as weather provider</string>
@@ -1289,9 +1283,7 @@
     <string name="dav_problem_not_found">Nothing was found at this address</string>
     <string name="dav_problem_not_a_calendar">This is not a calendar file</string>
     <string name="dav_problem_storage">Android\'s storage refused it</string>
-    <string name="dav_problem_tasks_missing">Needs the Tasks.org app, 15.12 or newer</string>
-    <string name="dav_problem_tasks_local">Tasks.org has no local lists yet. Add one there first</string>
-    <string name="dav_problem_tasks_twice">Tasks.org already has this list from another account. Remove it there first</string>
+    <string name="dav_problem_tasks_missing">Needs the Calendar app, 0.4.0 or newer</string>
     <string name="dav_accounts">Accounts</string>
     <string name="dav_add_account">Add an account</string>
     <string name="dav_add_account_summary">CalDAV and CardDAV, as in Nextcloud</string>
@@ -1317,8 +1309,8 @@
     <string name="dav_address_books">Address books</string>
     <string name="dav_task_lists">Task lists</string>
     <string name="dav_untitled">Untitled</string>
-    <string name="dav_tasks_app">Install Tasks.org</string>
-    <string name="dav_tasks_app_summary">The tasks are kept in the Tasks.org app, 15.12 or newer</string>
+    <string name="dav_tasks_app">Install Calendar</string>
+    <string name="dav_tasks_app_summary">The tasks are kept in Calendar, 0.4.0 or newer</string>
     <string name="dav_read_only">Read-only</string>
     <string name="dav_choose">Choose what to sync</string>
     <string name="dav_past">Past events</string>

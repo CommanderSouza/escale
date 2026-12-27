@@ -35,7 +35,8 @@ Tirelire, Coffret, Gallery, Contacts, Phone, Messages and Courrier follow its pa
 - **Calendar, contact and task sync built in.** CalDAV and CardDAV accounts from
   [DAVx5](https://github.com/bitfireAT/davx5-ose) and webcal subscriptions from
   [ICSx5](https://github.com/bitfireAT/icsx5), in one place in the settings, syncing into
-  Android's own calendar and contacts. Task lists go into [Tasks.org](https://tasks.org).
+  Android's own calendar and contacts. Task lists go into
+  [Calendar](https://github.com/CommanderSouza/calendar-android), its companion app.
 - **Network shares built in.** Folders on a computer in your network (SMB) appear in the Files app
   and wherever an app opens or saves a file.
 - **Files on a WebDAV server in search.** One folder on Nextcloud, ownCloud, copyparty or any other
@@ -139,7 +140,6 @@ Thanks to these open source projects:
   by bitfire web engineering (GPL-3.0), with synctools and
   [dav4jvm](https://github.com/bitfireAT/dav4jvm) (MPL-2.0): calendar and contact sync and
   webcal subscriptions.
-- [Tasks.org](https://github.com/tasks/tasks) by Alex Baker (GPL-3.0): keeps the synced tasks, through its interface for other apps.
 - [iCal4j](https://github.com/ical4j/ical4j) and [ez-vcard](https://github.com/mangstadt/ez-vcard)
   (BSD): reading and writing calendars and contacts.
 - [OkHttp](https://github.com/square/okhttp) (Apache-2.0): folder sync's WebDAV client, from Navette.

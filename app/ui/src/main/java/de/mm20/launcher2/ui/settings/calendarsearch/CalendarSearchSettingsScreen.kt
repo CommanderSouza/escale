@@ -32,8 +32,7 @@ fun CalendarSearchSettingsScreen() {
     val backStack = LocalBackStack.current
 
     val hasCalendarPermission by viewModel.hasCalendarPermission.collectAsState(null)
-    val hasTasksPermission by viewModel.hasTasksPermission.collectAsState(null)
-    val isTasksAppInstalled by viewModel.isTasksAppInstalled.collectAsStateWithLifecycle(false)
+    val hasTasks by viewModel.hasTasks.collectAsStateWithLifecycle(false)
     val plugins by viewModel.availablePlugins.collectAsStateWithLifecycle(
         emptyList(),
         minActiveState = Lifecycle.State.RESUMED
@@ -63,27 +62,18 @@ fun CalendarSearchSettingsScreen() {
                         }
                     )
                 }
-                if (isTasksAppInstalled) {
-                    GuardedPreference(
-                        locked = hasTasksPermission == false,
-                        onUnlock = {
-                            viewModel.requestTasksPermission(context as AppCompatActivity)
+                if (hasTasks) {
+                    PreferenceWithSwitch(
+                        title = stringResource(R.string.preference_search_tasks),
+                        summary = stringResource(R.string.preference_search_tasks_summary),
+                        switchValue = enabledProviders.contains("tasks"),
+                        onSwitchChanged = {
+                            viewModel.setProviderEnabled("tasks", it)
                         },
-                        description = stringResource(R.string.missing_permission_tasks_search_settings),
-                    ) {
-                        PreferenceWithSwitch(
-                            title = stringResource(R.string.preference_search_tasks),
-                            summary = stringResource(R.string.preference_search_tasks_summary),
-                            switchValue = enabledProviders.contains("tasks.org") && hasTasksPermission == true,
-                            onSwitchChanged = {
-                                viewModel.setProviderEnabled("tasks.org", it)
-                            },
-                            enabled = hasTasksPermission == true,
-                            onClick = {
-                                backStack.add(CalendarProviderSettingsRoute(providerId = "tasks.org"))
-                            }
-                        )
-                    }
+                        onClick = {
+                            backStack.add(CalendarProviderSettingsRoute(providerId = "tasks"))
+                        }
+                    )
                 }
                 for (plugin in plugins) {
                     val state = plugin.state

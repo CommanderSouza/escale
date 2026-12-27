@@ -215,8 +215,6 @@
     <string name="missing_permission_contact_search_settings">נדרשת הרשאה לאנשי הקשר כדי לחפש</string>
     <string name="missing_permission_call_contacts_settings">נדרשת הרשאת שיחה כדי להתקשר</string>
     <string name="missing_permission_calendar_search_settings">נדרשת הרשאה ללוח השנה כדי לחפש בלוח השנה</string>
-    <string name="missing_permission_tasks_search_settings">נדרשת הרשאה למשימות כדי לחפש משימות ביישום</string>
-    <string name="missing_permission_tasks_integration">נדרשת הרשאה למטלות כדי להשתמש באינטגרציית המטלות</string>
     <string name="missing_permission_calendar_widget_settings">יישומון זה מחייב הרשאה ללוח השנה</string>
     <string name="widget_config_calendar_missing_calendars_hint">לא מצליחים למצוא את לוח השנה שלכם?</string>
     <string name="missing_permission_file_search_settings">נדרשת הרשאה לאחסון החיצוני כדי לחפש קבצים במכשיר זה</string>
@@ -360,7 +358,6 @@
     <string name="preference_search_local_calendar_summary">חיפוש בלוחות השנה במכשיר זה</string>
     <string name="preference_search_tasks">מטלות</string>
     <string name="preference_search_calendar">לוח שנה</string>
-    <string name="preference_search_tasks_summary">חיפוש מטלות ביישום המטלות</string>
     <string name="preference_search_calculator">מחשבון</string>
     <string name="preference_search_calculator_summary">אומדן ביטויים מתמטיים</string>
     <string name="preference_search_appshortcuts">קיצורי דרך ליישומים</string>
@@ -393,7 +390,6 @@
     <string name="preference_widgets_on_home_screen_summary">הצגת יישומונים במסך הבית במקום בעמוד נפרד</string>
     <string name="preference_media_integration">בקרת מדיה</string>
     <string name="preference_screen_homescreen">מסך הבית</string>
-    <string name="preference_tasks_integration">Tasks</string>
     <string name="preference_screen_homescreen_summary">שעון, שורת החיפוש, רקע, סרגלי מערכת</string>
     <string name="preference_screen_icons">רשת וסמלים</string>
     <string name="preference_screen_icons_summary">גודל הרשת, סמלים, תגים</string>
@@ -404,9 +400,6 @@
     <string name="preference_launch_breezyweather_app">פתיחת Breezy Weather</string>
     <string name="preference_contacts_call_on_tap">לחצו כדי להתקשר</string>
     <string name="preference_contacts_call_on_tap_summary">התחלת שיחה ללא בקשת אישור בעת לחיצה על מספר טלפון</string>
-    <string name="preference_tasks_integration_description">היישום Tasks הוא יישום חופשי בקוד פתוח המשמש לרשימת מטלות ותזכורות. אם היישום מותקן, %1$s יכול להציג ולחפש את המטלות שלך מתוך היישום Tasks.</string>
-    <string name="preference_tasks_integration_ready">אינטגרציית Tasks הוגדרה במלואה ומוכנה לשימוש.</string>
-    <string name="preference_launch_tasks_app">פתיחת היישום Tasks</string>
     <string name="preference_breezyweather_integration">Breezy Weather</string>
     <string name="preference_breezyweather_integration_description">יישומון Breezy Weather הינו יישומון מזג אוויר חופשי בקוד פתוח. אם מותקן, %1$s יכול להשתמש ב-Breezy Weather כמקור נתונים לנתוני מזג אוויר.</string>
     <string name="battery_part_charging">טעינה</string>

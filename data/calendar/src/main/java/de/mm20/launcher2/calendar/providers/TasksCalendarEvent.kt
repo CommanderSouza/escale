@@ -1,15 +1,12 @@
 package de.mm20.launcher2.calendar.providers
 
-import android.content.ContentUris
 import android.content.Context
-import android.content.Intent
 import android.os.Bundle
-import android.provider.CalendarContract
-import androidx.core.net.toUri
 import de.mm20.launcher2.calendar.TasksCalendarEventSerializer
 import de.mm20.launcher2.ktx.tryStartActivity
 import de.mm20.launcher2.search.CalendarEvent
 import de.mm20.launcher2.search.SearchableSerializer
+import local.escale.integrations.Companions
 
 data class TasksCalendarEvent(
     override val label: String,
@@ -37,10 +34,7 @@ data class TasksCalendarEvent(
     }
 
     override fun launch(context: Context, options: Bundle?): Boolean {
-        val uri = ContentUris.withAppendedId("content://org.tasks/tasks".toUri(), id)
-        val intent = Intent(Intent.ACTION_VIEW).setData(uri).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK).setPackage("org.tasks")
-
-        return context.tryStartActivity(intent, options)
+        return context.tryStartActivity(Companions(context).openTask(id), options)
     }
 
     override fun getSerializer(): SearchableSerializer {
@@ -49,6 +43,6 @@ data class TasksCalendarEvent(
 
 
     companion object {
-        const val Domain = "tasks.org"
+        const val Domain = "tasks"
     }
 }

@@ -213,8 +213,6 @@ import de.mm20.launcher2.ui.settings.smartspacer.SmartspacerSettingsRoute
 import de.mm20.launcher2.ui.settings.smartspacer.SmartspacerSettingsScreen
 import de.mm20.launcher2.ui.settings.tags.TagsSettingsRoute
 import de.mm20.launcher2.ui.settings.tags.TagsSettingsScreen
-import de.mm20.launcher2.ui.settings.tasks.TasksIntegrationSettingsRoute
-import de.mm20.launcher2.ui.settings.tasks.TasksIntegrationSettingsScreen
 import de.mm20.launcher2.ui.settings.transparencies.TransparencySchemeSettingsRoute
 import de.mm20.launcher2.ui.settings.transparencies.TransparencySchemeSettingsScreen
 import de.mm20.launcher2.ui.settings.transparencies.TransparencySchemesSettingsRoute
@@ -359,9 +357,6 @@ class SettingsActivity : BaseActivity() {
             }
             entry<WebDavSettingsRoute> {
                 WebDavSettingsScreen()
-            }
-            entry<TasksIntegrationSettingsRoute> {
-                TasksIntegrationSettingsScreen()
             }
             entry<BreezyWeatherSettingsRoute> {
                 BreezyWeatherSettingsScreen()

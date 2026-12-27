@@ -796,10 +796,6 @@
     <string name="theme_bundle_name">Nom</string>
     <string name="action_install">Instal·la</string>
     <string name="preference_colors_high_contrast">Alt contrast</string>
-    <string name="missing_permission_tasks_integration">Cal permís de Tasks per utilitzar la integració de Tasks</string>
-    <string name="missing_permission_tasks_search_settings">Cal permís de Tasques per cercar tasques a l\'aplicació Tasques</string>
-    <string name="preference_tasks_integration_description">Tasks és una aplicació gratuïta i de codi obert de llistes de tasques pendents i recordatoris. Si està instal·lada, %1$s pot mostrar i cercar les teves tasques des de l\'aplicació Tasks.</string>
-    <string name="preference_tasks_integration_ready">La integració de tasques està completament configurada i llesta per utilitzar.</string>
     <string name="music_widget_interactive_progress_bar">Barra de progrés interactiva</string>
     <string name="preference_grid_list_icons_summary">Mostra les icones a la vista de llista</string>
     <string name="preference_search_tasks">Tasques</string>
@@ -811,7 +807,6 @@
     <string name="preference_grid_list_style_summary">Mostra les aplicacions en una llista en comptes d\'una quadrícula</string>
     <string name="save_as_file">Desa com a fitxer</string>
     <string name="no_selection">Sense selecció</string>
-    <string name="preference_search_tasks_summary">Cercar tasques a l\'aplicació Tasques</string>
     <string name="import_theme_exists">El tema ja existeix i s\'actualitzarà</string>
     <plurals name="calendar_widget_running_tasks">
         <item quantity="one">+%1$d tasca inacabada</item>
@@ -819,7 +814,6 @@
         <item quantity="other">+%1$d tasques inacabades</item>
     </plurals>
     <string name="preference_screen_typography">Tipografia</string>
-    <string name="preference_tasks_integration">Tasques</string>
     <string name="preference_breezyweather_integration_instructions">Per utilitzar Breezy Weather com a proveïdor meteorològic:\n\n1. Aneu a Breezy Weather &gt; Configuració &gt; Widgets i fons de pantalla animats &gt; Envia dades de Gadgetbridge &gt; Activa %1$s\n\n2. A %1$s, seleccioneu Breezy Weather com a proveïdor meteorològic</string>
     <string name="confirmation_delete_typography_scheme">De veritat voleu suprimir l\'esquema tipogràfic %1$s?</string>
     <string name="confirmation_delete_transparencies_scheme">De veritat voleu suprimir l\'esquema de transparència %1$s?</string>
@@ -844,7 +838,6 @@
     <string name="preference_search_bar_style_transparent">Transparent</string>
     <string name="preference_search_bar_style_solid">Sòlid</string>
     <string name="preference_search_bar_style_hidden">Ocult</string>
-    <string name="preference_launch_tasks_app">Obre l\'aplicació Tasques</string>
     <string name="poi_category_stationery">Papereria</string>
     <string name="poi_category_climbing_gym">Gimnàs d\'escalada</string>
     <string name="poi_category_hackerspace">Espai hacker</string>

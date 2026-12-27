@@ -58,6 +58,7 @@ dependencies {
     implementation(project(":core:i18n"))
     implementation(project(":core:theme-contract"))
     implementation(project(":core:preferences"))
+    implementation(project(":features:integrations"))
 
     constraints {
         // dav4jvm asks for the desktop variant

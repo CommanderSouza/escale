@@ -46,6 +46,7 @@ import local.escale.dav.CollectionKind
 import local.escale.dav.ContactGroups
 import local.escale.dav.DavCollection
 import local.escale.dav.DavRepository
+import local.escale.integrations.Companions
 import local.escale.dav.DavState
 import local.escale.dav.Problem
 import local.escale.dav.text
@@ -200,11 +201,11 @@ fun DavAccountScreen(id: String) {
 @Composable
 private fun TasksAppPreference() {
     val context = LocalContext.current
-    var missing by remember { mutableStateOf(!DavRepository.hasTasksApp(context)) }
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { missing = !DavRepository.hasTasksApp(context) }
-    if (missing) Preference(
+    val companions: Companions = koinInject()
+    val there by companions.hasTasks.collectAsStateWithLifecycle(true)
+    if (!there) Preference(
         title = stringResource(R.string.dav_tasks_app), summary = stringResource(R.string.dav_tasks_app_summary), icon = R.drawable.info_24px,
-        onClick = { context.tryStartActivity(Intent(Intent.ACTION_VIEW, "market://details?id=org.tasks".toUri())) },
+        onClick = { context.tryStartActivity(Intent(Intent.ACTION_VIEW, "https://github.com/CommanderSouza/calendar-android/releases".toUri())) },
     )
 }
 
@@ -243,8 +244,7 @@ internal fun PermissionBanner(kinds: List<CollectionKind>) {
     val context = LocalContext.current
     val dav: DavRepository = koinInject()
     val permissions: PermissionsManager = koinInject()
-    // Without Tasks.org, Android does not know its permissions.
-    val needed = kinds.filter { it != CollectionKind.TaskList || DavRepository.hasTasksApp(context) }.flatMap { DavRepository.permissions(it) }
+    val needed = kinds.flatMap { DavRepository.permissions(it) }
     fun missing() = needed.any { context.checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
     var missing by remember(needed) { mutableStateOf(missing()) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { missing = missing() }

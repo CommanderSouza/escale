@@ -25,7 +25,6 @@ import de.mm20.launcher2.ui.settings.network.NetworkRoute
 import de.mm20.launcher2.ui.settings.openpgp.OpenPgpSettingsRoute
 import de.mm20.launcher2.ui.settings.shizuku.ShizukuSettingsRoute
 import de.mm20.launcher2.ui.settings.smartspacer.SmartspacerSettingsRoute
-import de.mm20.launcher2.ui.settings.tasks.TasksIntegrationSettingsRoute
 import de.mm20.launcher2.ui.settings.weather.WeatherIntegrationSettingsRoute
 import de.mm20.launcher2.ui.settings.sync.FolderSyncSettingsRoute
 import de.mm20.launcher2.ui.settings.syncthing.SyncthingRoute
@@ -88,13 +87,6 @@ fun IntegrationsSettingsScreen() {
                     icon = R.drawable.event_24px,
                     onClick = {
                         backStack.add(DavSettingsRoute)
-                    }
-                )
-                Preference(
-                    title = stringResource(R.string.preference_tasks_integration),
-                    icon = R.drawable.check_24px_sharp,
-                    onClick = {
-                        backStack.add(TasksIntegrationSettingsRoute)
                     }
                 )
             }

@@ -241,9 +241,7 @@
     <string name="missing_permission_appshortcuts_search">Встановіть %1$s як застосунок головного екрана, щоби шукати застосунки.</string>
     <string name="preference_clockwidget_favorites_part">Док-панель</string>
     <string name="wind_west_north_west">Західно-північно-західний</string>
-    <string name="missing_permission_tasks_search_settings">Для пошуку завдань у Tasks потрібен дозвіл</string>
     <string name="missing_permission_calendar_widget">Для відображення майбутніх подій потрібен доступ до календаря</string>
-    <string name="missing_permission_tasks_integration">Для інтеграції Tasks потрібен дозвіл</string>
     <string name="preference_colors_default">За замовчуванням</string>
     <string name="missing_permission_file_search_settings_android10">Для пошуку локальних файлів потрібен доступ до всіх файлів</string>
     <string name="missing_permission_calendar_search">Для пошуку в календарі потрібен дозвіл</string>

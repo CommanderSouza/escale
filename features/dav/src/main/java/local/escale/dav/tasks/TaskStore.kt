@@ -12,18 +12,18 @@ import kotlinx.serialization.json.Json
  * What Android's calendar storage does for events, for tasks: which file on the server each task is, and what it
  * said when it was last synced. A task that says something else now was changed here.
  */
-internal class TaskStore(context: Context, name: String? = "tasks.db") : SQLiteOpenHelper(context, name, null, 1), AutoCloseable {
+internal class TaskStore(context: Context, name: String? = "tasks.db") : SQLiteOpenHelper(context, name, null, 2), AutoCloseable {
     private val json = Json { ignoreUnknownKeys = true }
 
-    /** A list that is synced. [id] is Tasks.org's. */
-    class ListRow(val account: String, val url: String, val id: Long, val title: String, val state: String?)
+    /** A list that is synced. [id] is Calendar's. */
+    class ListRow(val account: String, val url: String, val id: Long, val state: String?)
 
     /**
-     * @param task the id in Tasks.org; null while it is being added
-     * @param created when Tasks.org says that it was created, as an id can be given again after Tasks.org lost its data
+     * @param task the id in Calendar; null while it is being added
+     * @param created when Calendar says that it was created, as an id can be given again after Calendar lost its data
      * @param file its name on the server; null until it is there
      * @param text the server's file
-     * @param synced what Tasks.org said after the last sync
+     * @param synced what Calendar said after the last sync
      */
     data class TaskRow(
         val id: Long,
@@ -39,7 +39,7 @@ internal class TaskStore(context: Context, name: String? = "tasks.db") : SQLiteO
     )
 
     override fun onCreate(db: SQLiteDatabase) {
-        db.execSQL("CREATE TABLE lists (account TEXT NOT NULL, url TEXT NOT NULL, list INTEGER NOT NULL, title TEXT NOT NULL, state TEXT, PRIMARY KEY (account, url))")
+        db.execSQL("CREATE TABLE lists (account TEXT NOT NULL, url TEXT NOT NULL, list INTEGER NOT NULL, state TEXT, PRIMARY KEY (account, url))")
         db.execSQL(
             "CREATE TABLE tasks (id INTEGER PRIMARY KEY AUTOINCREMENT, account TEXT NOT NULL, url TEXT NOT NULL, task INTEGER, created INTEGER NOT NULL, " +
                 "uid TEXT NOT NULL, file TEXT, etag TEXT, flags INTEGER NOT NULL, text TEXT, parent TEXT, synced TEXT NOT NULL)"
@@ -48,7 +48,12 @@ internal class TaskStore(context: Context, name: String? = "tasks.db") : SQLiteO
         db.execSQL("CREATE INDEX tasks_task ON tasks (task)")
     }
 
-    override fun onUpgrade(db: SQLiteDatabase, old: Int, new: Int) {}
+    /** The first version was about lists in Tasks.org. */
+    override fun onUpgrade(db: SQLiteDatabase, old: Int, new: Int) {
+        db.execSQL("DROP TABLE lists")
+        db.execSQL("DROP TABLE tasks")
+        onCreate(db)
+    }
 
     // ---- Lists ----
 
@@ -56,12 +61,12 @@ internal class TaskStore(context: Context, name: String? = "tasks.db") : SQLiteO
 
     fun allLists(): List<ListRow> = readableDatabase.query("lists", null, null, null, null, null, null).use { it.all { listRow() } }
 
-    private fun Cursor.listRow() = ListRow(text("account")!!, text("url")!!, long("list")!!, text("title")!!, text("state"))
+    private fun Cursor.listRow() = ListRow(text("account")!!, text("url")!!, long("list")!!, text("state"))
 
     fun put(list: ListRow) {
         writableDatabase.insertWithOnConflict(
             "lists", null,
-            contentValuesOf("account" to list.account, "url" to list.url, "list" to list.id, "title" to list.title, "state" to list.state),
+            contentValuesOf("account" to list.account, "url" to list.url, "list" to list.id, "state" to list.state),
             SQLiteDatabase.CONFLICT_REPLACE,
         )
     }

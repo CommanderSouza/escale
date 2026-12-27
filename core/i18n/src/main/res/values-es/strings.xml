@@ -647,9 +647,7 @@
     <string name="poi_category_tennis">Cancha de tenis</string>
     <string name="weather_condition_thunder">Trueno</string>
     <string name="weather_condition_haze">Bruma</string>
-    <string name="preference_search_tasks_summary">Buscar tareas en la aplicación Tasks</string>
     <string name="action_install">Instalar</string>
-    <string name="preference_tasks_integration_ready">Integración con Tasks está completamente configurada y lista para usarse.</string>
     <string name="preference_search_local_calendar_summary">Buscar calendarios en este dispositivo</string>
     <string name="preference_grid_list_style">Mostrar aplicaciones en una lista</string>
     <string name="preference_grid_list_icons">Mostrar íconos de aplicaciones en lista</string>
@@ -672,7 +670,6 @@
     <string name="preference_search_supportedunits">Unidades soportadas</string>
     <string name="preference_contacts_call_on_tap">Toca para llamar</string>
     <string name="widget_removed">Widget eliminado</string>
-    <string name="preference_launch_tasks_app">Abrir aplicación Tasks</string>
     <string name="action_done">Hecho</string>
     <string name="missing_permission_call_contacts_settings">Se requiere el permiso de teléfono para marcar</string>
     <string name="preference_breezyweather_integration_instructions">Para usar Breezy Weather como un proveedor de clima:\n\n1. Abre Breezy Weather &gt; Configuración &gt; Complementos y fondos de pantalla animados &gt; Enviar los datos meteorológicos a GadgetBridge &gt; Habilita %1$s\n\n2. En %1$s, selecciona Breezy Weather como proveedor de clima</string>
@@ -698,8 +695,6 @@
     <string name="poi_category_martial_arts">Artes marciales</string>
     <string name="calendar_widget_previous_day">Día anterior</string>
     <string name="departure_time_departed">partida</string>
-    <string name="missing_permission_tasks_search_settings">Se requiere permiso de Tasks para buscar tareas en la aplicación Tasks</string>
-    <string name="missing_permission_tasks_integration">Se requiere permiso de Tasks para utilizar la integración con Tasks</string>
     <string name="poi_category_swimming">Alberca</string>
     <string name="poi_category_soup_restaurant">Restaurante de sopa</string>
     <string name="poi_category_car_wash">Lavado de autos</string>
@@ -789,8 +784,6 @@
     <string name="plugin_type_contacts">Contactos</string>
     <string name="preference_breezyweather_integration_description">Breezy Weather es una aplicación meteorológica gratuita y de código abierto. Si está instalada, %1$s puede usar Breezy Weather como una fuente de datos para información meteorológica.</string>
     <string name="poi_category_casino">Casino</string>
-    <string name="preference_tasks_integration">Tasks</string>
-    <string name="preference_tasks_integration_description">Tasks es una aplicación de listas de tareas y recordatorios gratuita y de código abierto. Si está instalada, %1$s puede mostrar y buscar tus tareas de la aplicación Tasks.</string>
     <string name="poi_category_synagogue">Sinagoga</string>
     <string name="poi_category_pizza_restaurant">Pizzería</string>
     <string name="poi_category_stadium">Estadio</string>

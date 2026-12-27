@@ -58,7 +58,7 @@ Not now: the "Veilleuse" light app, new features.
 
 ## Where it stopped
 
-- Duet's three branches (the notes widget, codes, ntfy and feeds; task sync with Tasks.org; network protection with
+- Duet's three branches (the notes widget, codes, ntfy and feeds; task sync; network protection with
   WireGuard) are reviewed and merged in 0.22.0. Tests and pictures pass; none of it has run on a phone yet.
 - Next: Ricardo tries them on the phone. Open question: whether a tunnel for everything should carry DNS when its file
   names no DNS server. Now those questions go to the network's own server, outside the tunnel.

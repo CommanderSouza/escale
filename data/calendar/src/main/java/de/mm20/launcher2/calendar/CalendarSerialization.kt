@@ -25,6 +25,7 @@ import kotlinx.collections.immutable.toImmutableMap
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
+import local.escale.integrations.Companions
 import org.json.JSONObject
 
 class AndroidCalendarEventSerializer: SearchableSerializer {
@@ -60,12 +61,11 @@ class TasksCalendarEventSerializer: SearchableSerializer {
         get() = TasksCalendarEvent.Domain
 }
 
-class TasksCalendarEventDeserializer(val context: Context): SearchableDeserializer {
+class TasksCalendarEventDeserializer(val context: Context, private val companions: Companions): SearchableDeserializer {
     override suspend fun deserialize(serialized: String): SavableSearchable? {
-        if (ContextCompat.checkSelfPermission(context, "org.tasks.permission.READ_TASKS") != PackageManager.PERMISSION_GRANTED) return null
         val json = JSONObject(serialized)
         val id = json.getLong("id")
-        return TasksCalendarProvider(context).get(id)
+        return TasksCalendarProvider(context, companions).get(id)
     }
 }
 

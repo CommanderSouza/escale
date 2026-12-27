@@ -10,10 +10,9 @@ import local.escale.dav.local.LocalResource
 import local.escale.dav.local.SyncState
 import java.util.Optional
 import java.util.UUID
-import java.util.logging.Logger
 
 /**
- * One of our lists in Tasks.org. Tasks.org does not tell what was changed in it, so [scan] compares it with what
+ * One of our lists in Calendar. Calendar does not tell what was changed in it, so [scan] compares it with what
  * [TaskStore] remembers.
  *
  * What was changed here is never overwritten or deleted by a sync, only merged: a task has no other copy.
@@ -25,7 +24,6 @@ internal class LocalTaskList(
     override val readOnly: Boolean,
     private val untitled: String,
 ) : LocalCollection<LocalTask> {
-    private val logger get() = Logger.getLogger(javaClass.name)
     private val tasks = linkedMapOf<Long, LocalTask>()
 
     override var lastSyncState: SyncState? = SyncState.fromString(list.state)
@@ -43,7 +41,7 @@ internal class LocalTaskList(
     /** Deletes the tasks that the server has too, and leaves the others. */
     fun keepChanged() = tasks.values.filter { !it.dirty && !it.deleted }.forEach { app.delete(it.row.task!!) }
 
-    /** Finds what was added, changed and deleted in Tasks.org. */
+    /** Finds what was added, changed and deleted in Calendar. */
     fun scan() {
         val live = app.tasks(list.id).associateBy { it.id }.toMutableMap()
         tasks.clear()
@@ -123,71 +121,39 @@ internal class LocalTaskList(
         if (known == null) {
             // Remembered first: if this is cut off, the task must not count as one that was made here.
             val pending = store.add(list.account, list.url, row)
-            val id = safely(fields) { app.create(list.id, it) }
+            val id = app.create(list.id, fields)
             val added = app.task(id) ?: throw IllegalStateException("The task is gone")
             add(LocalTask(pending, added.fields).also { it.put(pending.copy(task = id, created = added.created, synced = added.fields)) })
         } else {
             val now = known.now!!
             val changedHere = now.changes(row.synced)
-            safely(fields.with(changedHere, now)) { app.update(row.task!!, now, it) }
+            app.update(row.task!!, now, fields.with(changedHere, now))
             known.refresh()
             val after = known.now ?: return@withContext
-            if ((after.completed > 0) != (now.completed > 0)) known.completedBySync = true
-            // What Tasks.org made of it, except for what was changed here: that still has to go up.
+            // Except for what was changed here: that still has to go up.
             known.put(row.copy(synced = after.with(changedHere, fields)))
         }
     }
 
-    /** Tasks.org refuses a few things that a server takes, as an RRULE that is not valid. The rest is stored without them. */
-    private fun <T> safely(fields: TaskFields, write: (TaskFields) -> T): T = try {
-        write(fields)
-    } catch (e: IllegalArgumentException) {
-        logger.warning("Tasks.org refused a task, leaving out how it repeats and reminds: $e")
-        write(fields.copy(recurrence = "", reminders = emptySet()))
-    }
-
-    /**
-     * After the server's tasks are here: puts subtasks under tasks that came later. And accepts what Tasks.org did by
-     * itself, as completing a task completes its subtasks: only what someone did here goes up.
-     */
+    /** After the server's tasks are here: puts subtasks under tasks that came later. */
     fun settle() {
         val live = app.tasks(list.id).associateBy { it.id }
         for (task in tasks.values.filter { !it.deleted }) {
             val now = live[task.row.task]?.fields ?: continue
-            val before = task.now
             task.now = now
             if (task.row.file == null) continue
-            var synced = task.row.synced
-            if (before != null && (before.completed > 0) != (now.completed > 0) && family(task).any { it.completedBySync }) synced = synced.copy(completed = now.completed)
             val parent = byUid(task.row.parentUid)?.row?.task ?: 0
-            if (parent != 0L && parent != now.parent && now.parent == synced.parent && parent != task.row.task) {
-                app.update(task.row.task!!, now, now.copy(parent = parent))
-                task.now = app.task(task.row.task!!)?.fields ?: continue
-                synced = synced.copy(parent = task.now!!.parent)
-            }
-            if (synced != task.row.synced) task.put(task.row.copy(synced = synced))
+            if (parent == 0L || parent == now.parent || now.parent != task.row.synced.parent || parent == task.row.task) continue
+            app.update(task.row.task!!, now, now.copy(parent = parent))
+            task.now = now.copy(parent = parent)
+            task.put(task.row.copy(synced = task.row.synced.copy(parent = parent)))
         }
     }
 
-    /** The tasks above and below [task]. */
-    private fun family(task: LocalTask): List<LocalTask> {
-        val up = generateSequence(task) { byTask(it.now?.parent ?: 0) }.drop(1).take(50).toList()
-        val down = mutableListOf<LocalTask>()
-        var level = listOf(task)
-        repeat(50) {
-            level = tasks.values.filter { child -> level.any { it.row.task == child.now?.parent } && child !in down }
-            down += level
-        }
-        return up + down
-    }
-
-    /** @param now what Tasks.org says; null when it was deleted there */
+    /** @param now what Calendar says; null when it was deleted there */
     inner class LocalTask(row: TaskStore.TaskRow, var now: TaskFields?, var deleted: Boolean = false) : LocalResource {
         var row = row
             private set
-
-        /** Whether this sync completed it, or opened it again. */
-        var completedBySync = false
 
         val dirty get() = !deleted && (row.file == null || now?.changes(row.synced)?.isNotEmpty() == true)
 
@@ -226,11 +192,8 @@ internal class LocalTaskList(
         override suspend fun clearDirty(fileName: Optional<String>, eTag: String?, scheduleTag: String?) = withContext(Dispatchers.IO) {
             val (fields, file) = sent ?: (row.synced to null)
             when {
-                fileName.isPresent && file != null -> {
-                    // One that repeats does not say so while it is completed. Read again, it does.
-                    val again = file.repeats && fields.completed > 0 != row.synced.completed > 0
-                    put(row.copy(file = fileName.get(), etag = eTag.takeUnless { again }, flags = LocalResource.FLAG_REMOTELY_PRESENT, text = file.text, parentUid = file.parentUid, synced = fields))
-                }
+                fileName.isPresent && file != null ->
+                    put(row.copy(file = fileName.get(), etag = eTag, flags = LocalResource.FLAG_REMOTELY_PRESENT, text = file.text, parentUid = file.parentUid, synced = fields))
                 // The server does not take the change: its version replaces this one. One that it never had stays.
                 row.file != null -> put(row.copy(etag = null, synced = now ?: row.synced))
                 else -> {}

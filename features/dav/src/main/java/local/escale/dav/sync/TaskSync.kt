@@ -15,7 +15,7 @@ import local.escale.dav.tasks.RemoteTask
 import java.util.logging.Level
 
 /**
- * Syncs a task list with one in Tasks.org, which was [scanned][LocalTaskList.scan] before.
+ * Syncs a task list with one in Calendar, which was [scanned][LocalTaskList.scan] before.
  *
  * Other than for events, a change here is not given up when the server has another one: the server's version is merged
  * into the task, and the result goes up at the end.

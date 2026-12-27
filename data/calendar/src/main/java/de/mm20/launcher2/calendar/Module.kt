@@ -12,8 +12,8 @@ import org.koin.dsl.module
 
 val calendarModule = module {
     factory<SearchableRepository<CalendarEvent>>(named<CalendarEvent>()) { get<CalendarRepository>() }
-    factory<CalendarRepository> { CalendarRepositoryImpl(androidContext(), get(), get(), get()) }
+    factory<CalendarRepository> { CalendarRepositoryImpl(androidContext(), get(), get(), get(), get()) }
     factory<SearchableDeserializer>(named(AndroidCalendarEvent.Domain)) { AndroidCalendarEventDeserializer(androidContext()) }
-    factory<SearchableDeserializer>(named(TasksCalendarEvent.Domain)) { TasksCalendarEventDeserializer(androidContext()) }
+    factory<SearchableDeserializer>(named(TasksCalendarEvent.Domain)) { TasksCalendarEventDeserializer(androidContext(), get()) }
     factory<SearchableDeserializer>(named(PluginCalendarEvent.Domain)) { PluginCalendarEventDeserializer(androidContext(), get()) }
 }

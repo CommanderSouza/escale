@@ -59,7 +59,6 @@ interface PermissionsManager {
 
 enum class PermissionGroup {
     Calendar,
-    Tasks,
     Location,
     Contacts,
     ExternalStorage,
@@ -80,9 +79,6 @@ internal class PermissionsManagerImpl(
 
     private val calendarPermissionState = MutableStateFlow(
         checkPermissionOnce(PermissionGroup.Calendar)
-    )
-    private val tasksPermissionState = MutableStateFlow(
-        checkPermissionOnce(PermissionGroup.Tasks)
     )
     private val contactsPermissionState = MutableStateFlow(
         checkPermissionOnce(PermissionGroup.Contacts)
@@ -117,14 +113,6 @@ internal class PermissionsManagerImpl(
                 ActivityCompat.requestPermissions(
                     context,
                     calendarPermissions,
-                    permissionGroup.ordinal
-                )
-            }
-
-            PermissionGroup.Tasks -> {
-                ActivityCompat.requestPermissions(
-                    context,
-                    taskPermissions,
                     permissionGroup.ordinal
                 )
             }
@@ -218,10 +206,6 @@ internal class PermissionsManagerImpl(
                 calendarPermissions.all { context.checkPermission(it) }
             }
 
-            PermissionGroup.Tasks -> {
-                taskPermissions.all { context.checkPermission(it) }
-            }
-
             PermissionGroup.Location -> {
                 locationPermissions.any { context.checkPermission(it) }
             }
@@ -274,7 +258,6 @@ internal class PermissionsManagerImpl(
     override fun hasPermission(permissionGroup: PermissionGroup): Flow<Boolean> {
         return when (permissionGroup) {
             PermissionGroup.Calendar -> calendarPermissionState
-            PermissionGroup.Tasks -> tasksPermissionState
             PermissionGroup.Location -> locationPermissionState
             PermissionGroup.Contacts -> contactsPermissionState
             PermissionGroup.ExternalStorage -> externalStoragePermissionState
@@ -297,7 +280,6 @@ internal class PermissionsManagerImpl(
         val granted = grantResults.all { it == PackageManager.PERMISSION_GRANTED }
         when (permissionGroup) {
             PermissionGroup.Calendar -> calendarPermissionState.value = granted
-            PermissionGroup.Tasks -> tasksPermissionState.value = granted
             PermissionGroup.Location -> locationPermissionState.value = granted
             PermissionGroup.Contacts -> contactsPermissionState.value = granted
             PermissionGroup.ExternalStorage -> externalStoragePermissionState.value = granted
@@ -314,7 +296,6 @@ internal class PermissionsManagerImpl(
     override fun onResume() {
         // Also those Android asks for in a dialog: they can be granted elsewhere, by Shizuku or in Android's settings
         calendarPermissionState.value = checkPermissionOnce(PermissionGroup.Calendar)
-        tasksPermissionState.value = checkPermissionOnce(PermissionGroup.Tasks)
         locationPermissionState.value = checkPermissionOnce(PermissionGroup.Location)
         contactsPermissionState.value = checkPermissionOnce(PermissionGroup.Contacts)
         callPermissionState.value = checkPermissionOnce(PermissionGroup.Call)
@@ -334,7 +315,6 @@ internal class PermissionsManagerImpl(
 
     companion object {
         private val calendarPermissions = arrayOf(Manifest.permission.READ_CALENDAR)
-        private val taskPermissions = arrayOf("org.tasks.permission.READ_TASKS")
         private val locationPermissions = arrayOf(
             Manifest.permission.ACCESS_COARSE_LOCATION,
             Manifest.permission.ACCESS_FINE_LOCATION

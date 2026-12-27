@@ -809,14 +809,9 @@
     <string name="plugin_type_contacts">Contacts</string>
     <string name="preference_location_breezy">Gestion de l\'emplacement dans Breezy Weather</string>
     <string name="preference_search_tasks">Tâches</string>
-    <string name="preference_search_tasks_summary">Rechercher des tâches dans l\'application Tasks</string>
     <string name="preference_launch_breezyweather_app">Ouvrir Breezy Weather</string>
-    <string name="missing_permission_tasks_integration">L\'autorisation Tâches est nécessaire pour utiliser l\'intégration avec Tasks</string>
-    <string name="missing_permission_tasks_search_settings">L\'autorisation Tâches est nécessaire pour rechercher des tâches dans l’application Tasks</string>
     <string name="preference_clock_widget_time_format">Format de l\'heure</string>
     <string name="preference_grid_list_icons_summary">Afficher les icônes pour l\'affichage en liste</string>
-    <string name="preference_tasks_integration">Tasks</string>
-    <string name="preference_tasks_integration_description">Tasks est application libre et gratuite de liste de tâches et rappels. Si elle est installée, %1$s peut afficher et rechercher vos tâches dans l\'application Tasks.</string>
     <string name="preference_search_local_calendar_summary">Rechercher des agendas sur l\'appareil</string>
     <string name="preference_grid_list_style">Afficher les applications en tant que liste</string>
     <string name="preference_grid_list_icons">Afficher les icônes d\'applications dans la liste</string>
@@ -830,7 +825,6 @@
     <string name="preference_grid_list_style_summary">Afficher les applications en tant que liste plutôt que grille</string>
     <string name="preference_breezyweather_integration_instructions">Pour ouvrir Breezy Weather comme fournisseur météo :\n\n1. Se rendre dans Breezy Weather &gt; Paramètres &gt; Widgets &amp; Fond d\'écran animé &gt; Envoyer des données Gadgetbridge &gt; Activer %1$s\n\n2. Dans %1$s, sélectionner Breezy Weather comme fournisseur météo</string>
     <string name="profile_work_profile_state_locked">Les applications professionnelles sont en pause</string>
-    <string name="preference_tasks_integration_ready">L\'intégration avec Tasks est entièrement configurée et est prête à l\'usage.</string>
     <string name="preference_contacts_call_on_tap">Appuyer pour appeler</string>
     <string name="preference_widgets_on_home_screen">Widgets sur l\'écran d\'accueil</string>
     <string name="preference_widgets_on_home_screen_summary">Afficher les widgets sur l\'écran d\'accueil plutôt que sur une page supplémentaire</string>
@@ -838,7 +832,6 @@
     <string name="gesture_action_widgets">Widgets</string>
     <string name="bad_configuration_title">Félicitations, vous ne pouvez plus accéder au lanceur !</string>
     <string name="bad_configuration_summary">Vous avez découvert une combinaison de paramètres qui rendent à la fois la recherche et les paramètres inaccessibles — vous empêchant ainsi d’accéder au lanceur</string>
-    <string name="preference_launch_tasks_app">Ouvrir l\'application Tasks</string>
     <string name="import_theme_contents">Contenus</string>
     <string name="preference_shapes_default">Par défaut</string>
     <string name="preference_screen_shapes">Formes</string>

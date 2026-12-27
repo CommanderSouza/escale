@@ -60,8 +60,6 @@ internal class RemoteTask(val text: String, private val parts: AssociatedCompone
     /** The UID of the task that this one is a subtask of. */
     val parentUid: String? get() = todo.getProperties<RelatedTo>(Property.RELATED_TO).firstOrNull { it.isParent() }?.value?.takeIf { it.isNotBlank() }
 
-    val repeats: Boolean get() = todo.getProperty<RRule<*>>(Property.RRULE).isPresent
-
     /** @param parent the id here of the task with [parentUid], or 0 */
     fun fields(parent: Long): TaskFields {
         val completedAt = todo.getProperty<Completed>(Property.COMPLETED).getOrNull()
@@ -85,8 +83,7 @@ internal class RemoteTask(val text: String, private val parts: AssociatedCompone
             due = due,
             start = start,
             completed = completed,
-            // Completing a repeating task moves it to its next date, so one that is over must not repeat here.
-            recurrence = if (completed > 0) "" else todo.value<RRule<*>>(Property.RRULE).orEmpty(),
+            recurrence = todo.value<RRule<*>>(Property.RRULE).orEmpty(),
             parent = parent,
             tags = todo.getProperties<Categories>(Property.CATEGORIES).flatMap { it.categories.texts }.map { it.trim() }.filter { it.isNotEmpty() }.toSet(),
             reminders = todo.alarms.mapNotNull { reminder(it) }.filter {
@@ -103,7 +100,7 @@ internal class RemoteTask(val text: String, private val parts: AssociatedCompone
     private fun endOf(start: TaskDate?): TaskDate? {
         val duration = todo.getProperty<Duration>(Property.DURATION).getOrNull()?.duration ?: return null
         if (start == null) return null
-        return runCatching { TaskDate((Instant.ofEpochMilli(start.millis).atZone(ZoneId.systemDefault()) + duration).toInstant().toEpochMilli(), start.allDay) }.getOrNull()
+        return runCatching { TaskDate((Instant.ofEpochMilli(start.millis).atZone(if (start.allDay) ZoneOffset.UTC else ZoneId.systemDefault()) + duration).toInstant().toEpochMilli(), start.allDay) }.getOrNull()
     }
 
     /** The file with the [changed] fields of [to]. Everything else in it stays as it is. */
@@ -159,7 +156,7 @@ internal class RemoteTask(val text: String, private val parts: AssociatedCompone
                 if (to.tags.isNotEmpty()) todo += Categories(TextList(to.tags.toList()))
             }
             TaskFields.Field.Reminders -> {
-                // Alarms of kinds that Tasks.org does not know stay.
+                // Alarms of kinds that Calendar does not know stay.
                 before.filter { (_, reminder) -> reminder != null && reminder !in to.reminders }.keys.forEach { todo.remove<ComponentContainer<Component>>(it) }
                 (to.reminders - before.values.filterNotNull().toSet()).forEach { todo += alarm(it, to.title) }
             }
@@ -209,13 +206,13 @@ internal class RemoteTask(val text: String, private val parts: AssociatedCompone
         private fun DateProperty<*>.toTaskDate(): TaskDate? = runCatching {
             val allDay = isAllDay()
             val date = normalizedDate()
-            TaskDate(if (date is LocalDate) date.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli() else date.toZonedDateTime().toInstant().toEpochMilli(), allDay)
+            TaskDate(if (date is LocalDate) date.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli() else date.toZonedDateTime().toInstant().toEpochMilli(), allDay)
         }.getOrNull()
 
         /** Written as [like] was: in its time zone or in UTC. Otherwise in the device's time zone. */
         private fun TaskDate.toTemporal(like: DateProperty<*>?): Temporal {
             val instant = Instant.ofEpochMilli(millis)
-            if (allDay) return instant.atZone(ZoneId.systemDefault()).toLocalDate()
+            if (allDay) return instant.atZone(ZoneOffset.UTC).toLocalDate()
             val date = like?.takeUnless { it.isAllDay() }?.let { runCatching { it.normalizedDate() }.getOrNull() }
             val zone = when (date) {
                 is Instant -> return instant
@@ -233,7 +230,6 @@ internal class RemoteTask(val text: String, private val parts: AssociatedCompone
             val offset = trigger.duration
             val repeat = alarm.getProperty<Repeat>(Property.REPEAT).getOrNull()?.count ?: 0
             val interval = alarm.getProperty<Duration>(Property.DURATION).getOrNull()?.duration?.let { millis(it) } ?: 0
-            // Tasks.org wants at least a minute between two of them.
             val (times, gap) = if (repeat > 0 && interval >= 60_000) repeat to interval else 0 to 0L
             return if (offset != null) {
                 val end = trigger.getParameter<Related>(Parameter.RELATED).getOrNull()?.value.equals("END", ignoreCase = true)

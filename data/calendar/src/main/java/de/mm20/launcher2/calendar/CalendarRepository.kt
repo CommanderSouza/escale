@@ -28,6 +28,7 @@ import kotlinx.coroutines.flow.transform
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.supervisorScope
+import local.escale.integrations.Companions
 import kotlin.time.Duration.Companion.days
 
 interface CalendarRepository : SearchableRepository<CalendarEvent> {
@@ -46,6 +47,7 @@ internal class CalendarRepositoryImpl(
     private val permissionsManager: PermissionsManager,
     private val pluginRepository: PluginRepository,
     private val settings: CalendarSearchSettings,
+    private val companions: Companions,
 ) : CalendarRepository {
 
     override fun search(query: String, allowNetwork: Boolean): Flow<ImmutableList<CalendarEvent>> {
@@ -56,20 +58,20 @@ internal class CalendarRepositoryImpl(
         }
 
         val hasCalendarPermission = permissionsManager.hasPermission(PermissionGroup.Calendar)
-        val hasTasksPermission = permissionsManager.hasPermission(PermissionGroup.Tasks)
+        val hasTasks = companions.hasTasks
         val providerIds = settings.providers
         val excludedCalendars = settings.excludedCalendars
 
         return combineTransform(
             hasCalendarPermission,
-            hasTasksPermission,
+            hasTasks,
             providerIds,
             excludedCalendars
-        ) { calPerm, taskPerm, providerIds, excludedCalendars ->
+        ) { calPerm, tasks, providerIds, excludedCalendars ->
             val providers = providerIds.mapNotNull {
                 when (it) {
                     "local" -> if (calPerm) AndroidCalendarProvider(context) else null
-                    "tasks.org" -> if (taskPerm) TasksCalendarProvider(context) else null
+                    TasksCalendarProvider.PROVIDER_ID -> if (tasks) TasksCalendarProvider(context, companions) else null
                     else -> PluginCalendarProvider(context, it)
                 }
             }
@@ -96,15 +98,15 @@ internal class CalendarRepositoryImpl(
         excludeAllDayEvents: Boolean,
     ): Flow<ImmutableList<CalendarEvent>> {
         val hasCalendarPermission = permissionsManager.hasPermission(PermissionGroup.Calendar)
-        val hasTasksPermission = permissionsManager.hasPermission(PermissionGroup.Tasks)
+        val hasTasks = companions.hasTasks
         val plugins = pluginRepository.findMany(
             type = PluginType.Calendar,
             enabled = true,
         )
-        return combineTransform(hasCalendarPermission, hasTasksPermission, plugins) { calPerm, taskPerm, plugins ->
+        return combineTransform(hasCalendarPermission, hasTasks, plugins) { calPerm, tasks, plugins ->
             val providers = buildList {
                 if (calPerm) add(AndroidCalendarProvider(context)) else null
-                if (taskPerm) add(TasksCalendarProvider(context)) else null
+                if (tasks) add(TasksCalendarProvider(context, companions)) else null
                 addAll(
                     plugins.map {
                         PluginCalendarProvider(context, it.authority)
@@ -164,7 +166,7 @@ internal class CalendarRepositoryImpl(
 
     override fun getCalendars(providerId: String?): Flow<List<CalendarList>> {
         val hasCalendarPermission = permissionsManager.hasPermission(PermissionGroup.Calendar)
-        val hasTaskPermission = permissionsManager.hasPermission(PermissionGroup.Tasks)
+        val hasTasks = companions.hasTasks
 
         val providers: Flow<List<CalendarProvider>> = if (providerId != null) {
             when (providerId) {
@@ -176,7 +178,7 @@ internal class CalendarRepositoryImpl(
                     ) else emptyList()
                 }
 
-                "tasks.org" -> hasTaskPermission.map { if (it) listOf(TasksCalendarProvider(context)) else emptyList() }
+                TasksCalendarProvider.PROVIDER_ID -> hasTasks.map { if (it) listOf(TasksCalendarProvider(context, companions)) else emptyList() }
                 else -> pluginRepository.get(providerId).map {
                     if (it?.enabled == true) listOf(
                         PluginCalendarProvider(
@@ -193,12 +195,12 @@ internal class CalendarRepositoryImpl(
             )
             combine(
                 hasCalendarPermission,
-                hasTaskPermission,
+                hasTasks,
                 plugins
-            ) { calPerm, tasksPerm, plugins ->
+            ) { calPerm, tasks, plugins ->
                 buildList {
                     if (calPerm) add(AndroidCalendarProvider(context))
-                    if (tasksPerm) add(TasksCalendarProvider(context))
+                    if (tasks) add(TasksCalendarProvider(context, companions))
                     addAll(plugins.map { PluginCalendarProvider(context, it.authority) })
                 }
             }

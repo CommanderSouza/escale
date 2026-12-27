@@ -220,7 +220,6 @@
     <string name="preference_search_favorites_summary">Näita kinnitatud ja sageli kasutatud rakendusi rakenduste võrgustiku kohal</string>
     <string name="preference_search_local_calendar_summary">Otsi selle seadme kalendritest</string>
     <string name="preference_search_tasks">Ülesanded</string>
-    <string name="preference_search_tasks_summary">Otsi ülesandeid rakenduses Tasks</string>
     <string name="preference_search_appshortcuts">Rakenduste otseteed</string>
     <string name="preference_search_appshortcuts_summary">Otsi rakenduste otseteid</string>
     <string name="preference_search_calculator">Kalkulaator</string>
@@ -250,8 +249,6 @@
     <string name="preference_screen_icons">Võrgustik ja ikoonid</string>
     <string name="preference_screen_icons_summary">Võrgustik, ikooni suurus, ikoonipakid, embleemid</string>
     <string name="preference_media_integration">Multimeedia</string>
-    <string name="preference_tasks_integration">Ülesanded</string>
-    <string name="preference_launch_tasks_app">Ava rakendus Tasks</string>
     <string name="preference_launch_breezyweather_app">Ava Breezy Weather</string>
     <string name="battery_part_charging">Laadimine</string>
     <string name="backup_complete">Varukoopia loomine on tehtud.</string>

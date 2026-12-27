@@ -38,6 +38,17 @@ android {
             jvmTarget.set(JvmTarget.JVM_11)
         }
     }
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true
+            all {
+                it.jvmArgs(
+                    "--add-exports=java.base/jdk.internal.access=ALL-UNNAMED",
+                    "--add-opens=java.base/java.io=ALL-UNNAMED",
+                )
+            }
+        }
+    }
     namespace = "de.mm20.launcher2.calendar"
 }
 
@@ -53,6 +64,10 @@ dependencies {
     implementation(project(":core:base"))
     implementation(project(":core:permissions"))
     implementation(project(":core:preferences"))
+    implementation(project(":features:integrations"))
     implementation(project(":libs:material-color-utilities"))
 
+    testImplementation(libs.junit)
+    testImplementation(libs.androidx.junit)
+    testImplementation(libs.robolectric)
 }

@@ -732,6 +732,4 @@
     <string name="weather_condition_thunder">Sấm sét</string>
     <string name="weather_condition_haze">Sương mù</string>
     <string name="missing_permission_call_contacts_settings">Cần có quyền truy cập điện thoại để thực hiện cuộc gọi</string>
-    <string name="missing_permission_tasks_search_settings">Cần có quyền truy cập vào ứng dụng Tasks để tìm kiếm các công việc trong ứng dụng này</string>
-    <string name="missing_permission_tasks_integration">Cần có quyền truy cập vào tính năng Tasks để sử dụng tích hợp Tasks</string>
 </resources>

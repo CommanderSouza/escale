@@ -364,8 +364,6 @@
     <string name="missing_permission_call_contacts_settings">Arama başlatmak için çağrı izni gereklidir</string>
     <!-- Missing calendar permission in search settings screen -->
     <string name="missing_permission_calendar_search_settings">Takvimi aramak için takvim izni gereklidir</string>
-    <string name="missing_permission_tasks_search_settings">Görevler uygulamasında görevleri aramak için görevler izni gereklidir</string>
-    <string name="missing_permission_tasks_integration">Görevler entegrasyonunu kullanmak için görevler izni gereklidir</string>
     <!-- Missing calendar permission in calendar widget settings screen -->
     <string name="missing_permission_calendar_widget_settings">Bu araç takvim izni gerektirir</string>
     <string name="widget_config_calendar_missing_calendars_hint">Takvimlerinizi bulamıyor musunuz?</string>
@@ -586,7 +584,6 @@
     <string name="preference_search_calendar_summary">Yaklaşan randevuları ve etkinlikleri ara</string>
     <string name="preference_search_local_calendar_summary">Bu cihazdaki takvimleri ara</string>
     <string name="preference_search_tasks">Görevler</string>
-    <string name="preference_search_tasks_summary">Görevler uygulamasındaki görevleri ara</string>
     <string name="preference_search_appshortcuts">Uygulama kısayolları</string>
     <string name="preference_search_appshortcuts_summary">Uygulama kısayollarını ara</string>
     <string name="preference_search_calculator">Hesap makinesi</string>
@@ -640,11 +637,7 @@
     <string name="preference_screen_icons_summary">Izgara boyutu, simgeler, rozetler</string>
     <string name="preference_weather_integration">Hava Durumu</string>
     <string name="preference_media_integration">Medya kontrolü</string>
-    <string name="preference_tasks_integration">Görevler</string>
     <!-- %1$s: app name (Escale) -->
-    <string name="preference_tasks_integration_description">Tasks, ücretsiz ve açık kaynaklı bir yapılacaklar listesi ve hatırlatıcı uygulamasıdır. Yüklüyse, %1$s görevlerinizi Tasks uygulamasından görüntüleyebilir ve arayabilir.</string>
-    <string name="preference_tasks_integration_ready">Görevler entegrasyonu tamamen kuruldu ve kullanıma hazır.</string>
-    <string name="preference_launch_tasks_app">Tasks uygulamasını aç</string>
     <string name="preference_breezyweather_integration">Breezy Weather</string>
     <string name="preference_breezyweather_integration_description">Breezy Weather, ücretsiz ve açık kaynaklı bir hava durumu uygulamasıdır. Yüklüyse, %1$s Breezy Weather\'ı hava durumu verileri için bir veri kaynağı olarak kullanabilir.</string>
     <string name="preference_breezyweather_integration_instructions">Breezy Weather\'ı hava durumu sağlayıcısı olarak kullanmak için:\n\n1. Breezy Weather &gt; Ayarlar &gt; Araçlar &amp; Canlı duvar kağıdı &gt; Gadgetbridge verisi gönder &gt; %1$s\'i Etkinleştir\'e gidin\n\n2. %1$s\'te, hava durumu sağlayıcısı olarak Breezy Weather\'ı seçin</string>

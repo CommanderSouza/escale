@@ -475,7 +475,6 @@
     <string name="weather_condition_thunder">Βροντή</string>
     <string name="weather_condition_haze">Ομίχλη</string>
     <string name="missing_permission_call_contacts_settings">Απαιτείται άδεια πρόσβασης στο τηλέφωνο για πραγματοποίηση κλήσεων</string>
-    <string name="missing_permission_tasks_search_settings">Απαιτείται άδεια πρόσβασης στις εργασίες για την αναζήτησή τους στην εφαρμογή Εργασίες</string>
     <string name="missing_permission_location_search">Απαιτείται άδεια πρόσβασης στην τοποθεσία για αναζήτηση γειτονικών τοποθεσιών</string>
     <string name="preference_create_colors">Νέος συνδυασμός χρωμάτων</string>
     <string name="preference_colors_high_contrast">Υψηλή αντίθεση</string>
@@ -523,7 +522,6 @@
     <string name="preference_search_apps_show_details_summary">Εμφάνιση έκδοσης και ονόματος πακέτου μιας εφαρμογής στο μενού περιβάλλοντός του</string>
     <string name="preference_search_local_calendar_summary">Αναζήτηση ημερολογίων σε αυτήν τη συσκευή</string>
     <string name="preference_search_tasks">Εργασίες</string>
-    <string name="preference_search_tasks_summary">Αναζήτηση εργασιών στην εφαρμογή Εργασίες</string>
     <string name="preference_search_supportedunits">Υποστηριζόμενες μονάδες</string>
     <string name="preference_currency_settings">Ρυθμίσεις νομίσματος</string>
     <string name="preference_calendar_hide_completed">Απόκρυψη ολοκληρωμένων εργασιών</string>
@@ -531,8 +529,6 @@
     <string name="preference_search_bar_style_hidden">Κρυφό</string>
     <string name="preference_widgets_on_home_screen">Τα widget στην αρχική οθόνη</string>
     <string name="preference_widgets_on_home_screen_summary">Εμφάνιση των widget στην αρχική οθόνη αντί σε ξεχωριστή σελίδα</string>
-    <string name="preference_tasks_integration">Εργασίες</string>
-    <string name="preference_launch_tasks_app">Άνοιγμα εφαρμογής Tasks</string>
     <string name="preference_breezyweather_integration">Breezy Weather</string>
     <string name="preference_launch_breezyweather_app">Άνοιγμα Breezy Weather</string>
     <string name="preference_smartspacer_integration">Smartspacer</string>

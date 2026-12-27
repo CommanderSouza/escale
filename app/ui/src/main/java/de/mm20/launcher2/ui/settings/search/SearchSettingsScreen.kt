@@ -66,7 +66,7 @@ fun SearchSettingsScreen() {
     val hasCalendarPlugins by remember { derivedStateOf { plugins?.any { it.plugin.type == PluginType.Calendar } } }
     val hasLocationPlugins by remember { derivedStateOf { plugins?.any { it.plugin.type == PluginType.LocationSearch } } }
     val hasContactPlugins by remember { derivedStateOf { plugins?.any { it.plugin.type == PluginType.ContactSearch } } }
-    val isTasksAppInstalled by viewModel.isTasksAppInstalled.collectAsStateWithLifecycle()
+    val hasTasks by viewModel.hasTasks.collectAsStateWithLifecycle()
 
     val hasAppShortcutsPermission by viewModel.hasAppShortcutPermission.collectAsStateWithLifecycle(
         null
@@ -166,7 +166,7 @@ fun SearchSettingsScreen() {
                     }
                 }
 
-                if (hasCalendarPlugins != false || isTasksAppInstalled != false) {
+                if (hasCalendarPlugins != false || hasTasks != false) {
                     Preference(
                         title = stringResource(R.string.preference_search_calendar),
                         summary = stringResource(R.string.preference_search_calendar_summary),

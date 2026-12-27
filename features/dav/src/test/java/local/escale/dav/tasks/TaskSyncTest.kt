@@ -10,7 +10,6 @@ import kotlinx.coroutines.runBlocking
 import local.escale.dav.CollectionKind
 import local.escale.dav.DavAccount
 import local.escale.dav.DavCollection
-import local.escale.dav.Problem
 import local.escale.dav.sync.TaskSync
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -23,16 +22,14 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.shadows.ShadowContentResolver
 import java.time.LocalDate
-import java.time.ZoneId
+import java.time.ZoneOffset
 
-/** Whole syncs between a stand-in for Tasks.org and one for the server. */
+/** Whole syncs between a stand-in for Calendar and one for the server. */
 @RunWith(AndroidJUnit4::class)
 class TaskSyncTest {
-    private val tasks = FakeTasksOrg()
+    private val tasks = FakeCalendar()
     private val context: Context = ApplicationProvider.getApplicationContext()
-    private val app = object : TasksApp(context) {
-        override val isUsable = true
-    }
+    private val app = TasksApp(context) { FakeCalendar.CONTENT }
     private val store = TaskStore(context, name = null)
     private val lists = TaskLists(context, app, store)
     private val home = list("home", "Home")
@@ -45,8 +42,8 @@ class TaskSyncTest {
 
     @Before
     fun setUp() {
-        tasks.attachInfo(context, ProviderInfo().apply { authority = TasksApp.AUTHORITY })
-        ShadowContentResolver.registerProviderInternal(TasksApp.AUTHORITY, tasks)
+        tasks.attachInfo(context, ProviderInfo().apply { authority = FakeCalendar.CONTENT.authority })
+        ShadowContentResolver.registerProviderInternal(FakeCalendar.CONTENT.authority, tasks)
     }
 
     @After
@@ -59,20 +56,19 @@ class TaskSyncTest {
         for ((collection, list) in open) TaskSync(list, servers.getValue(collection.url), full).run()
     }
 
-    private fun task(title: String) = tasks.find(title) ?: throw AssertionError("No task $title among ${tasks.table("tasks").values.map { it["title"] }}")
+    private fun task(title: String) = tasks.find(title) ?: throw AssertionError("No task $title among ${tasks.tasks.values.map { it["title"] }}")
 
     /** Another sync finds nothing left to do on either side. */
     private fun assertSettled() {
         val before = server.requests.toMap()
-        val phone = tasks.table("tasks").toMap()
+        val phone = tasks.tasks.toMap()
         assertFalse(lists.hasChanges(account, account.taskLists))
         sync(full = true)
         for (kind in listOf("create", "update", "delete", "get")) assertEquals(kind, before[kind], server.requests[kind])
-        assertEquals(phone, tasks.table("tasks").toMap())
+        assertEquals(phone, tasks.tasks.toMap())
     }
 
-    private fun add(title: String, vararg values: Pair<String, Any>, list: String = "Home") =
-        tasks.insert(TasksApp.CONTENT.buildUpon().appendPath("tasks").build(), androidx.core.content.contentValuesOf("title" to title, "list_id" to tasks.list(list), *values))
+    private fun add(title: String, vararg values: Pair<String, Any>, list: String = "Home") = tasks.add(title, list, *values)
 
     // ---- From the server ----
 
@@ -84,13 +80,15 @@ class TaskSyncTest {
         sync()
         assertEquals(setOf("Buy milk", "Call", "Untitled"), tasks.titles("Home"))
         val milk = task("Buy milk")
-        assertEquals("high", milk.values["priority"])
-        assertEquals(LocalDate.parse("2026-12-24").atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli(), milk.values["due_date"])
+        assertEquals(3L, milk.values["priority"])
+        assertEquals(LocalDate.parse("2026-12-24").atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli(), milk.values["due"])
         assertEquals(1L, milk.values["due_all_day"])
-        assertEquals(setOf("food"), tasks.tagsOf(milk.id))
-        assertEquals(-900_000L, tasks.table("reminders").values.single()["offset_ms"])
-        assertTrue(task("Call").values["completed_at"] as Long > 0)
-        assertEquals(0xFF00897B.toInt(), (tasks.table("lists")[tasks.list("Home")]!!["color"] as Long).toInt())
+        assertEquals("[\"food\"]", milk.values["tags"])
+        assertEquals("""[{"kind":"FromDue","value":-900000,"repeat":0,"interval":0}]""", milk.values["reminders"])
+        assertTrue(task("Call").values["completed"] as Long > 0)
+        assertEquals("FREQ=DAILY", task("Call").values["recurrence"])
+        assertEquals("me", tasks.lists[tasks.list("Home")]!!["account"])
+        assertEquals(0xFF00897B.toInt(), (tasks.lists[tasks.list("Home")]!!["color"] as Long).toInt())
         assertSettled()
     }
 
@@ -133,10 +131,11 @@ class TaskSyncTest {
         server.todo("a", "SUMMARY:Child", "RELATED-TO:z")
         server.todo("z", "SUMMARY:Parent")
         sync()
-        // Another app completes the parent only. Tasks.org completes the subtask with it, but nobody did that here.
+        // Another app completes the parent only.
         server.edit("z.ics") { it.replace("SUMMARY:Parent", "SUMMARY:Parent\nSTATUS:COMPLETED\nCOMPLETED:20261224T100000Z") }
         sync()
-        assertTrue(task("Parent").values["completed_at"] as Long > 0)
+        assertTrue(task("Parent").values["completed"] as Long > 0)
+        assertEquals(0L, task("Child").values["completed"])
         assertFalse("COMPLETED" in server.text("a.ics"))
         assertSettled()
     }
@@ -146,32 +145,24 @@ class TaskSyncTest {
         server.todo("a", "SUMMARY:Water", "DUE:20261224T100000Z", "RRULE:FREQ=DAILY")
         sync()
         assertEquals("FREQ=DAILY", task("Water").values["recurrence"])
-        val due = task("Water").values["due_date"] as Long
+        val due = task("Water").values["due"] as Long
         // Completed here: it moves to its next date, and stays open.
-        tasks.change("Water", "completed_at" to 1L)
+        tasks.change("Water", "due" to due + 86_400_000L)
         sync()
-        assertEquals(due + 86_400_000L, task("Water").values["due_date"])
+        assertEquals(due + 86_400_000L, task("Water").values["due"])
         assertTrue("DUE:20261225T100000Z" in server.text("a.ics"))
         assertFalse("COMPLETED" in server.text("a.ics"))
         assertSettled()
         // Completed for good on the server, and opened again.
         server.edit("a.ics") { it.replace("SUMMARY:Water", "SUMMARY:Water\nSTATUS:COMPLETED") }
         sync()
-        assertTrue(task("Water").values["completed_at"] as Long > 0)
+        assertTrue(task("Water").values["completed"] as Long > 0)
         assertSettled()
-        tasks.change("Water", "completed_at" to 0L)
+        tasks.change("Water", "completed" to 0L)
         sync()
         assertTrue("RRULE:FREQ=DAILY" in server.text("a.ics") && "STATUS:NEEDS-ACTION" in server.text("a.ics"))
         assertEquals("FREQ=DAILY", task("Water").values["recurrence"])
         assertSettled()
-    }
-
-    @Test
-    fun ruleThatTasksOrgRefuses() {
-        server.todo("a", "SUMMARY:Odd", "RRULE:X-WHAT=1;COUNT=2", "DUE:20261224T100000Z")
-        runCatching { sync() }
-        // Whether it is left out or stored without the rule, the server keeps it, and the rest goes on.
-        assertTrue("RRULE" in server.text("a.ics"))
     }
 
     @Test
@@ -197,10 +188,9 @@ class TaskSyncTest {
     @Test
     fun addedHere() {
         sync()
-        add("Parent", "due_date" to 1_800_000_000_000L, "priority" to "medium", "notes" to "Text")
+        add("Parent", "due" to 1_800_000_000_000L, "priority" to 2L, "notes" to "Text")
         add("Child", "parent_id" to task("Parent").id)
-        val tag = tasks.add("tags", mapOf("name" to "home", "color" to 0L, "icon" to "", "order" to 0L))
-        tasks.add("task_tags", mapOf("task_id" to task("Child").id, "tag_id" to tag))
+        tasks.change("Child", "tags" to """["home"]""")
         assertTrue(lists.hasChanges(account, account.taskLists))
         sync()
         val parent = server.text(server.name("SUMMARY:Parent"))
@@ -216,9 +206,8 @@ class TaskSyncTest {
         server.todo("a", "SUMMARY:One", "X-OTHER:kept", "CATEGORIES:x")
         server.todo("b", "SUMMARY:Two")
         sync()
-        tasks.change("One", "title" to "Uno", "completed_at" to 1_800_000_000_000L)
-        tasks.table("task_tags").clear()
-        tasks.delete(TasksApp.CONTENT.buildUpon().appendPath("tasks").appendPath(task("Two").id.toString()).build(), null, null)
+        tasks.change("One", "title" to "Uno", "completed" to 1_800_000_000_000L, "tags" to "[]")
+        tasks.remove("Two")
         sync()
         val text = server.text("a.ics")
         assertTrue("SUMMARY:Uno" in text && "X-OTHER:kept" in text && "STATUS:COMPLETED" in text)
@@ -232,10 +221,11 @@ class TaskSyncTest {
         server.todo("a", "SUMMARY:Child", "RELATED-TO:z")
         server.todo("z", "SUMMARY:Parent")
         sync()
-        // Tasks.org deletes the subtasks too, and so does the server then.
-        tasks.delete(TasksApp.CONTENT.buildUpon().appendPath("tasks").appendPath(task("Parent").id.toString()).build(), null, null)
+        // The subtask becomes a task of its own, on both sides.
+        tasks.remove("Parent")
         sync()
-        assertTrue(server.files.isEmpty())
+        assertEquals(setOf("a.ics"), server.files.keys.toSet())
+        assertFalse("RELATED-TO" in server.text("a.ics"))
         assertSettled()
     }
 
@@ -258,7 +248,7 @@ class TaskSyncTest {
     fun bothChanged() {
         server.todo("a", "SUMMARY:One", "PRIORITY:9")
         sync()
-        tasks.change("One", "title" to "Here", "due_date" to 1_800_000_000_000L)
+        tasks.change("One", "title" to "Here", "due" to 1_800_000_000_000L)
         server.edit("a.ics") { it.replace("SUMMARY:One", "SUMMARY:There\nDESCRIPTION:Text") }
         sync()
         // The same field: this side's. Others: from the side that changed them.
@@ -285,7 +275,7 @@ class TaskSyncTest {
     fun deletedHereChangedThere() {
         server.todo("a", "SUMMARY:One")
         sync()
-        tasks.delete(TasksApp.CONTENT.buildUpon().appendPath("tasks").appendPath(task("One").id.toString()).build(), null, null)
+        tasks.remove("One")
         server.edit("a.ics") { it.replace("SUMMARY:One", "SUMMARY:There") }
         sync()
         assertEquals(setOf("There"), tasks.titles("Home"))
@@ -307,7 +297,7 @@ class TaskSyncTest {
         assertTrue(runCatching { sync() }.isFailure)
         sync()
         assertEquals(1, server.files.size)
-        assertEquals(1, tasks.table("tasks").size)
+        assertEquals(1, tasks.tasks.size)
         assertSettled()
     }
 
@@ -320,17 +310,17 @@ class TaskSyncTest {
         assertTrue(runCatching { sync() }.isFailure)
         tasks.beforeInsert = {}
         sync()
-        assertEquals(2, tasks.table("tasks").size)
+        assertEquals(2, tasks.tasks.size)
         assertEquals(setOf("a.ics", "b.ics"), server.files.keys.toSet())
         assertSettled()
     }
 
     @Test
-    fun tasksOrgInstalledAgain() {
+    fun installedAgain() {
         repeat(3) { server.todo("t$it", "SUMMARY:Task $it") }
         sync()
         tasks.reset(startAt = 1_790_000_000_000L)
-        add("Something else", list = "Default list")
+        add("Something else", list = "My tasks")
         sync()
         assertEquals(3, server.files.size)
         assertEquals(3, tasks.titles("Home").size)
@@ -338,15 +328,16 @@ class TaskSyncTest {
     }
 
     @Test
-    fun tasksOrgInstalledAgainWithTheSameList() {
+    fun escaleLostItsData() {
         repeat(3) { server.todo("t$it", "SUMMARY:Task $it") }
         sync()
-        tasks.reset(startAt = 1_790_000_000_000L)
-        tasks.add("lists", mapOf("title" to "Home", "color" to 0L, "icon" to "", "order" to 0L, "access" to "owner", "account_id" to 1L))
-        add("Mine")
+        store.writableDatabase.execSQL("DELETE FROM lists")
+        store.writableDatabase.execSQL("DELETE FROM tasks")
         sync()
-        assertEquals(4, server.files.size)
-        assertEquals(setOf("Task 0", "Task 1", "Task 2", "Mine"), tasks.titles("Home"))
+        // Nothing is lost: what was there stays as a list of its own.
+        assertEquals(3, server.files.size)
+        assertEquals(listOf(0, 3, 3), tasks.lists.keys.map { list -> tasks.tasks.values.count { it["list_id"] == list } })
+        assertEquals(1, tasks.lists.values.count { it["key"] != "" })
     }
 
     @Test
@@ -354,7 +345,7 @@ class TaskSyncTest {
         server.todo("a", "SUMMARY:One")
         server.todo("b", "SUMMARY:Two")
         sync()
-        for (title in listOf("One", "Two")) tasks.delete(TasksApp.CONTENT.buildUpon().appendPath("tasks").appendPath(task(title).id.toString()).build(), null, null)
+        for (title in listOf("One", "Two")) tasks.remove(title)
         sync()
         assertTrue(server.files.isEmpty())
         assertSettled()
@@ -364,7 +355,7 @@ class TaskSyncTest {
     fun listDeletedHere() {
         server.todo("a", "SUMMARY:One")
         sync()
-        tasks.delete(TasksApp.CONTENT.buildUpon().appendPath("lists").appendPath(tasks.list("Home").toString()).build(), null, null)
+        tasks.delete(FakeCalendar.CONTENT.buildUpon().appendPath("lists").appendPath(tasks.list("Home").toString()).build(), null, null)
         sync()
         // It is still turned on in Escale, where it can be turned off: it comes back.
         assertEquals(setOf("One"), tasks.titles("Home"))
@@ -394,7 +385,7 @@ class TaskSyncTest {
         server.todo("b", "SUMMARY:Two")
         sync(shared)
         tasks.change("One", "title" to "Uno")
-        tasks.delete(TasksApp.CONTENT.buildUpon().appendPath("tasks").appendPath(task("Two").id.toString()).build(), null, null)
+        tasks.remove("Two")
         add("Mine")
         sync(shared)
         assertEquals(setOf("One", "Two", "Mine"), tasks.titles("Home"))
@@ -409,7 +400,7 @@ class TaskSyncTest {
         sync()
         sync(wanted = emptyArray())
         assertNull(tasks.find("One"))
-        assertTrue(tasks.table("lists").values.none { it["title"] == "Home" })
+        assertTrue(tasks.lists.values.none { it["title"] == "Home" })
         assertEquals(1, server.files.size)
         assertFalse(lists.has(account.id))
         sync()
@@ -423,9 +414,12 @@ class TaskSyncTest {
         add("Not sent yet")
         sync(wanted = emptyArray())
         assertEquals(setOf("Not sent yet"), tasks.titles("Home"))
-        // Turned on again, both are there.
-        server.todo("b", "SUMMARY:Two")
+        assertEquals("", tasks.lists[tasks.list("Home")]!!["key"])
+        // Turned on again, the server's list is another one.
+        sync()
         assertNotNull(tasks.find("Not sent yet"))
+        assertNotNull(tasks.find("One"))
+        assertEquals(1, server.files.size)
     }
 
     @Test
@@ -439,16 +433,8 @@ class TaskSyncTest {
     }
 
     @Test
-    fun sameListFromTasksOrgsOwnSync() {
-        val caldav = tasks.add("accounts", mapOf("type" to "caldav", "url" to "https://dav.example.org/", "name" to "me"))
-        tasks.add("lists", mapOf("title" to "Home", "color" to 0L, "icon" to "", "order" to 0L, "access" to "owner", "account_id" to caldav))
-        val problem = runCatching { sync() }.exceptionOrNull() as TaskLists.Refused
-        assertEquals(Problem.Kind.TasksTwice, problem.kind)
-    }
-
-    @Test
-    fun noLocalLists() {
-        tasks.table("accounts").clear()
-        assertEquals(Problem.Kind.TasksLocal, (runCatching { sync() }.exceptionOrNull() as TaskLists.Refused).kind)
+    fun calendarIsNotThere() {
+        val none = TaskLists(context, TasksApp(context) { null }, store)
+        assertTrue(runCatching { none.list(account, home) }.exceptionOrNull() is java.io.IOException)
     }
 }

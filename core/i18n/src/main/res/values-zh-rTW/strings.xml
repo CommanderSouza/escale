@@ -780,7 +780,6 @@
     <string name="preference_screen_transparencies">透明度</string>
     <string name="preference_transparencies_default">預設</string>
     <string name="preference_transparencies_semi_transparent">半透明</string>
-    <string name="preference_tasks_integration">Tasks</string>
     <string name="confirmation_delete_transparencies_scheme">確定要刪除透明度設定「%1$s」嗎？</string>
     <string name="new_theme_name">（無標題）</string>
     <string name="weather_condition_haze">陰霾</string>
@@ -794,7 +793,6 @@
     <string name="preference_breezyweather_integration_instructions">若要將 Breezy Weather 設為天氣資訊提供者：\n\n1. 開啟 Breezy Weather &gt; 設定 &gt; 小工具與動態桌布 &gt; 傳送天氣資料到 Gadgetbridge &gt; 開啟 %1$s\n\n2. 在 %1$s 中選擇 Breezy Weather 當作天氣資訊提供者</string>
     <string name="preference_launch_breezyweather_app">開啟 Breezy Weather</string>
     <string name="action_install">安裝</string>
-    <string name="preference_search_tasks_summary">於 Tasks 應用程式搜尋任務</string>
     <string name="preference_search_tasks">Tasks</string>
     <string name="preference_typography_fonts">字體</string>
     <string name="font_category_device_default">裝置預設</string>
@@ -804,17 +802,12 @@
     <plurals name="calendar_widget_running_tasks">
         <item quantity="other">%1$d 個未完成任務</item>
     </plurals>
-    <string name="missing_permission_tasks_integration">需要 Tasks 權限以與 Escale 啟動器整合</string>
-    <string name="missing_permission_tasks_search_settings">需要 Tasks 權限以搜尋任務</string>
-    <string name="preference_tasks_integration_description">Tasks 是一個開源待辦事項與備忘錄應用程式。若已安裝，%1$s 可以顯示並從 Tasks 應用程式中搜尋任務。</string>
-    <string name="preference_tasks_integration_ready">已將 Tasks 整合並可供使用。</string>
     <string name="preference_screen_typography">字體</string>
     <string name="confirmation_delete_typography_scheme">確定要刪除字體設定「%1$s」嗎？</string>
     <string name="preference_widgets_on_home_screen">在主畫面上顯示小工具</string>
     <string name="preference_widgets_on_home_screen_summary">直接於主畫面顯示小工具而不放置於另一個頁面</string>
     <string name="preference_gesture_swipe_up">向上滑動</string>
     <string name="gesture_action_widgets">小工具</string>
-    <string name="preference_launch_tasks_app">開啟 Tasks 應用程式</string>
     <string name="preference_search_bar_style_solid">不透明</string>
     <string name="preference_search_bar_style_hidden">隱藏</string>
     <string name="preference_search_bar_style_transparent">透明</string>

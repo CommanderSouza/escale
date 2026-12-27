@@ -766,7 +766,6 @@
     <string name="missing_permission_call_contacts_settings">คุณต้องอนุญาตให้แอปเข้าถึงโทรศัพท์เพื่อเริ่มการโทรฯ</string>
     <string name="import_theme_exists">ธีมนี้ถูกติดตั้งไว้แล้วและจะถูกอัปเดต</string>
     <string name="import_theme_contents">รายการการปรับแต่ง</string>
-    <string name="preference_tasks_integration_description">Tasks คือแอปเสรีและโอเพนซอร์สสำหรับการจดบันทึกและแจ้งเตือนรายการสิ่งที่ต้องทำ คุณสามารถติดตั้งแอป Tasks เพื่อให้ %1$s แสดงและค้นหางานของคุณได้</string>
     <string name="preference_breezyweather_integration_instructions">ขั้นตอนการตั้งแอป Breezy Weather เป็นแหล่งข้อมูลสภาพอากาศ\n\n1. เปิดแอป Breezy Weather &gt; การตั้งค่า &gt; วิดเจ็ตและภาพพื้นหลังแบบเคลื่อนไหว &gt; ส่งข้อมูล Gadgetbridge &gt; เปิดใช้งาน %1$s \n\n2. เปิดการตั้งค่า %1$s และเลือก Breezy Weather เป็นผู้ให้บริการข้อมูลสภาพอากาศ</string>
     <string name="theme_import_title">นำเข้าธีม</string>
     <string name="preference_screen_shapes">รูปร่าง</string>
@@ -778,7 +777,6 @@
     <string name="bad_configuration_title">ยินดีด้วย คุณใช้งานแอปนี้ไม่ได้แล้ว!</string>
     <string name="bad_configuration_summary">คุณได้ค้นพบวิธีการตั้งค่าที่ทำให้ทั้งการค้นหาและการตั้งค่าของแอปใช้งานไม่ได้ ทำให้คุณไม่สามารถใช้งานแอปนี้ได้อีกต่อไป</string>
     <string name="weather_condition_thunder">ท้องฟ้าคำราม</string>
-    <string name="missing_permission_tasks_integration">คุณต้องอนุญาตให้เข้าถึง Tasks เพื่อใช้งานตัวเชื่อมต่อ Tasks</string>
     <string name="provider_breezy">Breezy Weather</string>
     <string name="preference_location_breezy">จัดการตำแหน่งที่อยู่ใน Breezy Weather</string>
     <string name="preference_launch_breezyweather_app">เปิด Breezy Weather</string>
@@ -789,20 +787,15 @@
     <string name="theme_bundle_name">ชื่อ</string>
     <string name="theme_bundle_author">ผู้สร้าง</string>
     <string name="action_install">ติดตั้ง</string>
-    <string name="preference_tasks_integration">Tasks</string>
-    <string name="preference_tasks_integration_ready">การตั้งค่าตัวเชื่อมต่อ Tasks เสร็จสมบูรณ์และพร้อมใช้งาน</string>
     <plurals name="calendar_widget_running_tasks">
         <item quantity="other">+ อีก %1$d งานที่ยังไม่เสร็จ</item>
     </plurals>
-    <string name="missing_permission_tasks_search_settings">คุณต้องอนุญาตให้เข้าถึง Tasks เพื่อค้นหางาน</string>
     <string name="preference_search_tasks">งาน</string>
-    <string name="preference_search_tasks_summary">ค้นหางานในแอป Tasks</string>
     <string name="preference_breezyweather_integration">Breezy Weather</string>
     <string name="preference_widgets_on_home_screen">วิดเจ็ตบนหน้าจอหลัก</string>
     <string name="preference_widgets_on_home_screen_summary">แสดงวิดเจ็ตบนหน้าจอหลักแทนการใช้อีกหน้าหนึ่ง</string>
     <string name="preference_gesture_swipe_up">ปัดขึ้น</string>
     <string name="gesture_action_widgets">วิดเจ็ต</string>
-    <string name="preference_launch_tasks_app">เปิดแอป Tasks</string>
     <string name="weather_condition_haze">มีฝุ่นควัน</string>
     <string name="preference_colors_high_contrast">คมชัดสูง</string>
     <string name="preference_transparencies_default">ค่าเริ่มต้น</string>

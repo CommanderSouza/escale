@@ -1,7 +1,7 @@
 # Integrations
 
 How Escale shows notes from Carnet, the month from Tirelire, photos from Gallery, private
-contacts from Contacts, calls from Phone, messages from Messages and mail from Courrier, and copies from the vault in Coffret.
+contacts from Contacts, calls from Phone, messages from Messages and mail from Courrier, copies from the vault in Coffret and tasks from Calendar.
 
 ## Trust
 
@@ -57,6 +57,21 @@ Courrier is not `ready` until it has an account. It searches only what it has do
 
 An app says its data changed with `notifyChange` on `content://<package>.escale`; Escale asks again. New photos are seen
 in Android's own media store, as Gallery need not be running then.
+
+## Tasks
+
+Calendar has no `<package>.escale`. It keeps the tasks, which Escale both shows and syncs, behind a content provider with
+rows: `<package>.tasks`, for Escale only. `Companions.tasks()` finds it. Null values and SQL are refused; writing changes
+just what is written.
+
+- `lists` and `lists/<id>`: `title`, `color`, `account`, `key` (which list on a server it is, empty for one that is only in
+  Calendar) and `read_only`.
+- `tasks` and `tasks/<id>`: `list_id`, `created` and `modified` (ms, not writable), `title`, `notes`, `priority` (0 none to
+  3 high), `due` and `start` (ms, 0 for none) with `due_all_day` and `start_all_day` (then the start of the day in UTC),
+  `completed` (ms or 0), `recurrence` (an RRULE), `parent_id`, `tags` (a JSON array) and `reminders` (a JSON array of
+  `kind`, `value`, `repeat` and `interval`). Parameters: `list_id`, `parent_id`, `due_from`, `due_until`, `completed` and
+  `search`.
+- `local.escale.tasks.TaskEditActivity` with `content://<package>.tasks/tasks/<id>` opens a task.
 
 ## Screens
 

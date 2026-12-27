@@ -55,7 +55,5 @@ fun Problem.text(context: Context): String = context.getString(
         Problem.Kind.NotACalendar -> R.string.dav_problem_not_a_calendar
         Problem.Kind.Storage -> R.string.dav_problem_storage
         Problem.Kind.TasksMissing -> R.string.dav_problem_tasks_missing
-        Problem.Kind.TasksLocal -> R.string.dav_problem_tasks_local
-        Problem.Kind.TasksTwice -> R.string.dav_problem_tasks_twice
     }
 ).let { if (detail.isNullOrBlank() || kind == Problem.Kind.Login) it else "$it ($detail)" }

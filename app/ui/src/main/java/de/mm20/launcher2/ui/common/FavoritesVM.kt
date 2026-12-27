@@ -64,7 +64,7 @@ abstract class FavoritesVM : ViewModel(), KoinComponent {
                     val pinned = favoritesService.getFavorites(
                         excludeTypes = if (excludeCalendar) listOf(
                             "calendar",
-                            "tasks.org",
+                            "tasks",
                             "tag",
                             "plugin.calendar"
                         ) else listOf("tag"),
@@ -76,7 +76,7 @@ abstract class FavoritesVM : ViewModel(), KoinComponent {
                             favoritesService.getFavorites(
                                 excludeTypes = if (excludeCalendar) listOf(
                                     "calendar",
-                                    "tasks.org",
+                                    "tasks",
                                     "tag",
                                     "plugin.calendar"
                                 ) else listOf("tag"),

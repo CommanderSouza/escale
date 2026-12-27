@@ -217,8 +217,6 @@
     <string name="missing_permission_contact_search_settings">Requírese o permiso de contactos para buscar contactos</string>
     <string name="missing_permission_call_contacts_settings">Requírese permiso de teléfono para iniciar chamadas</string>
     <string name="missing_permission_calendar_search_settings">Necesítase permiso de calendario para buscar no calendario</string>
-    <string name="missing_permission_tasks_search_settings">Requírese permiso de acceso ás tarefas para buscalas na aplicación Tarefas</string>
-    <string name="missing_permission_tasks_integration">Requírese permiso para tarefas para utilizar a integración de tarefas</string>
     <string name="missing_permission_calendar_widget_settings">Este widget precisa o permiso de calendario</string>
     <string name="widget_config_calendar_missing_calendars_hint">Non atopas os teus calendarios?</string>
     <string name="missing_permission_appshortcuts_search_settings">%1$s ten que establecerse como a aplicación de inicio predeterminada para buscar atallos de aplicacións</string>
@@ -437,7 +435,6 @@
     <string name="preference_search_calendar_summary">Buscar próximas citas e eventos</string>
     <string name="preference_search_local_calendar_summary">Buscar calendarios neste dispositivo</string>
     <string name="preference_search_tasks">Tarefas</string>
-    <string name="preference_search_tasks_summary">Buscar tarefas na aplicación Tarefas</string>
     <string name="preference_search_appshortcuts">Atallos de aplicacións</string>
     <string name="preference_search_appshortcuts_summary">Buscar atallos de aplicacións</string>
     <string name="preference_search_calculator">Calculadora</string>
@@ -495,10 +492,6 @@
     <string name="preference_screen_icons_summary">Tamaño da grella, iconas, indicadores</string>
     <string name="preference_weather_integration">O tempo</string>
     <string name="preference_media_integration">Control multimedia</string>
-    <string name="preference_tasks_integration">Tarefas</string>
-    <string name="preference_tasks_integration_description">Tasks é unha aplicación gratuíta e de código aberto para xestionar listas de tarefas e recordatorios. Se está instalada, %1$s pode amosar e buscar as túas tarefas da aplicación Tasks.</string>
-    <string name="preference_tasks_integration_ready">A integración de tarefas está totalmente configurada e lista para usar.</string>
-    <string name="preference_launch_tasks_app">Abrir a aplicación Tasks</string>
     <string name="preference_breezyweather_integration">Breezy Weather</string>
     <string name="preference_breezyweather_integration_description">Breezy Weather é unha aplicación meteorolóxica gratuíta e de código aberto. Se está instalada, %1$s pode utilizar Breezy Weather como fonte de datos meteorolóxicos.</string>
     <string name="preference_breezyweather_integration_instructions">Para usar Breezy Weather como provedor da información meteorolóxica:\n\n1. Vai a Breezy Weather &gt; Configuración &gt; Widgets e fondo da pantalla animado &gt; Enviar datos a Gadgetbridge &gt; Activar %1$s\n\n2. En %1$s, selecciona Breezy Weather como provedor da información meteorolóxica</string>

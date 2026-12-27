@@ -85,18 +85,12 @@ data class Subscription(
 
 /** Why a sync failed. */
 @Serializable
-data class Problem(val kind: Kind, val detail: String? = null) {
+data class Problem(val kind: Kind = Kind.Storage, val detail: String? = null) {
     enum class Kind {
         Network, Login, Server, Permission, NotFound, NotACalendar, Storage,
 
-        /** Tasks.org is not there, or it is too old. */
+        /** Calendar, which keeps the tasks, is not there or too old. */
         TasksMissing,
-
-        /** Tasks.org has no local lists yet, where ours would go. */
-        TasksLocal,
-
-        /** Tasks.org has the same list from somewhere else. */
-        TasksTwice,
     }
 
     /** Whether trying again later can help without anyone doing something. */

@@ -66,13 +66,15 @@ import java.time.temporal.ChronoUnit
 import java.util.UUID
 import java.util.concurrent.TimeUnit
 
-/** The calendar, contact and task accounts and the subscriptions, and their sync into Android's own storage and Tasks.org. */
+/** The calendar, contact and task accounts and the subscriptions, and their sync into Android's own storage and Calendar's tasks. */
 class DavRepository internal constructor(private val context: Context, themes: ThemePublisher) : Backupable {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val accounts = Accounts(context)
     private val notifications = Notifications(context, themes)
-    private val taskLists by lazy { TaskLists(context) }
-    private val json = Json { ignoreUnknownKeys = true }
+    private val tasksApp by lazy { TasksApp(context) }
+    private val taskLists by lazy { TaskLists(context, tasksApp) }
+    /** A kind of problem that is not known any more becomes the usual one. */
+    private val json = Json { ignoreUnknownKeys = true; coerceInputValues = true }
     private val file = AtomicFile(File(context.filesDir, "dav.json"))
 
     private val _state = MutableStateFlow<DavState?>(null)
@@ -147,7 +149,7 @@ class DavRepository internal constructor(private val context: Context, themes: T
         releaseTasks()
     }
 
-    /** Takes the lists of accounts that are gone out of Tasks.org. */
+    /** Takes the lists of accounts that are gone out of Calendar. */
     private suspend fun releaseTasks() = withContext(Dispatchers.IO) {
         val present = state.filterNotNull().first().accounts.map { it.id }
         if (context.getDatabasePath("tasks.db").exists()) (taskLists.owners - present.toSet()).forEach { id ->
@@ -310,9 +312,10 @@ class DavRepository internal constructor(private val context: Context, themes: T
     private var watching = false
     private var tasksChanged: Job? = null
 
-    /** Sends what was changed in Tasks.org soon after. Android has no sync adapter for that, but Escale is running anyway. */
+    /** Sends what was changed in Calendar soon after. Android has no sync adapter for that, but Escale is running anyway. */
     private fun watchTasks() {
-        if (watching || !TasksApp.isInstalled(context)) return
+        if (watching) return
+        val tasks = tasksApp.content ?: return
         val observer = object : ContentObserver(null) {
             override fun onChange(self: Boolean) = synchronized(this@DavRepository) {
                 tasksChanged?.cancel()
@@ -323,10 +326,10 @@ class DavRepository internal constructor(private val context: Context, themes: T
                 }
             }
         }
-        watching = runCatching { context.contentResolver.registerContentObserver(TasksApp.CONTENT, true, observer) }.isSuccess
+        watching = runCatching { context.contentResolver.registerContentObserver(tasks, true, observer) }.isSuccess
     }
 
-    /** A sync changes Tasks.org too, so first see whether there is anything to send. */
+    /** A sync changes Calendar too, so first see whether there is anything to send. */
     private suspend fun syncChangedTasks() {
         val state = state.filterNotNull().first()
         if (!canUse(CollectionKind.TaskList) || !mayUseNetwork(state)) return
@@ -401,7 +404,7 @@ class DavRepository internal constructor(private val context: Context, themes: T
 
     private suspend fun syncKind(account: DavAccount, kind: CollectionKind, client: HttpClient, full: Boolean) {
         val wanted = account.collections.filter { it.kind == kind && it.sync }
-        if (kind == CollectionKind.TaskList && !TasksApp.isInstalled(context)) {
+        if (kind == CollectionKind.TaskList && !tasksApp.isUsable) {
             wanted.forEach { report(account, it, Problem(Problem.Kind.TasksMissing)) }
             return
         }
@@ -502,7 +505,7 @@ class DavRepository internal constructor(private val context: Context, themes: T
 
     // ---- Helpers ----
 
-    private fun canUse(kind: CollectionKind) = (kind != CollectionKind.TaskList || TasksApp.isInstalled(context)) && permissions(kind).all { context.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }
+    private fun canUse(kind: CollectionKind) = (kind != CollectionKind.TaskList || tasksApp.isUsable) && permissions(kind).all { context.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }
 
     private fun problem(e: Exception): Problem {
         if (e is CancellationException) throw e
@@ -515,7 +518,6 @@ class DavRepository internal constructor(private val context: Context, themes: T
             is InvalidResourceException -> Problem(Problem.Kind.NotACalendar)
             is IOException -> Problem(Problem.Kind.Network, e.localizedMessage)
             is SecurityException -> Problem(Problem.Kind.Permission)
-            is TaskLists.Refused -> Problem(e.kind)
             else -> Problem(Problem.Kind.Storage, e.localizedMessage ?: e.javaClass.simpleName)
         }
     }
@@ -546,18 +548,15 @@ class DavRepository internal constructor(private val context: Context, themes: T
         fun permissions(kind: CollectionKind) = when (kind) {
             CollectionKind.Calendar -> listOf(Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR)
             CollectionKind.AddressBook -> listOf(Manifest.permission.READ_CONTACTS, Manifest.permission.WRITE_CONTACTS)
-            CollectionKind.TaskList -> TasksApp.PERMISSIONS
+            CollectionKind.TaskList -> emptyList()
         }
-
-        /** Whether the app that keeps the tasks is there. */
-        fun hasTasksApp(context: Context) = TasksApp.isInstalled(context)
 
         private const val TAG = "Escale"
         private const val WORK = "dav"
         private const val BACKUP = "dav.0000"
         private const val LIST_AGE = 24 * 60 * 60_000L
 
-        /** After an edit in Tasks.org, as others may follow. */
+        /** After an edit in Calendar, as others may follow. */
         private const val TASKS_SETTLE = 15_000L
     }
 }

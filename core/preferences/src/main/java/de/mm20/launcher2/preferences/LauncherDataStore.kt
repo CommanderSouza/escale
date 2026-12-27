@@ -8,6 +8,7 @@ import de.mm20.launcher2.preferences.migrations.Migration3
 import de.mm20.launcher2.preferences.migrations.Migration4
 import de.mm20.launcher2.preferences.migrations.Migration5
 import de.mm20.launcher2.preferences.migrations.Migration6
+import de.mm20.launcher2.preferences.migrations.TasksMigration
 import de.mm20.launcher2.preferences.migrations.WebDavMigration
 import de.mm20.launcher2.settings.BaseSettings
 
@@ -25,6 +26,7 @@ internal class LauncherDataStore(
         Migration6(),
         FeedMigration(),
         WebDavMigration(),
+        TasksMigration(),
     ),
     corruptionHandler = ReplaceFileCorruptionHandler { LauncherSettingsData() }
 ) {

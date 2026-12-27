@@ -36,8 +36,8 @@ class Companions(private val context: Context) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO.limitedParallelism(4))
     private val debug = context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
 
-    /** The apps that are here and genuine, kept current as apps come and go. */
-    val installed: Flow<Set<CompanionApp>> = callbackFlow {
+    /** Emits at once, and again when an app comes, goes or is updated. */
+    private val packages: Flow<Unit> = callbackFlow {
         val receiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) {
                 trySend(Unit)
@@ -51,10 +51,34 @@ class Companions(private val context: Context) {
         })
         trySend(Unit)
         awaitClose { context.unregisterReceiver(receiver) }
-    }.conflate().map { CompanionApp.entries.filter(::isInstalled).toSet() }
+    }.conflate()
+
+    /** The apps that are here and genuine, kept current as apps come and go. */
+    val installed: Flow<Set<CompanionApp>> = packages.map { CompanionApp.entries.filter(::isInstalled).toSet() }
         .distinctUntilChanged()
         .flowOn(Dispatchers.IO)
         .shareIn(scope, SharingStarted.WhileSubscribed(5000), 1)
+
+    /** Whether Calendar is here, and new enough to keep tasks. */
+    val hasTasks: Flow<Boolean> = packages.map { tasks() != null }.distinctUntilChanged().flowOn(Dispatchers.IO)
+
+    /**
+     * Calendar's tasks: a content provider that answers only Escale (docs/integrations.md). Null when Calendar is not
+     * here, or too old.
+     */
+    fun tasks(): Uri? {
+        if (!isInstalled(CompanionApp.Calendar)) return null
+        val authority = "${packageOf(CompanionApp.Calendar)}.tasks"
+        if (context.packageManager.resolveContentProvider(authority, 0)?.packageName != packageOf(CompanionApp.Calendar)) return null
+        return Uri.parse("content://$authority")
+    }
+
+    /** Opens the task with [id] in Calendar. */
+    fun openTask(id: Long): Intent {
+        val name = packageOf(CompanionApp.Calendar)
+        return Intent(Intent.ACTION_EDIT, Uri.parse("content://$name.tasks/tasks/$id")).setClassName(name, "local.escale.tasks.TaskEditActivity")
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    }
 
     fun packageOf(app: CompanionApp) = if (debug) app.packageName + ".debug" else app.packageName
 

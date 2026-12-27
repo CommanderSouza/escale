@@ -851,8 +851,6 @@
     <string name="gesture_action_widgets">الأدوات الذكية</string>
     <string name="import_theme_contents">المحتويات</string>
     <string name="import_theme_exists">المظهر موجود. سيتم استبداله</string>
-    <string name="missing_permission_tasks_integration">يتطلب إذن الوصول لتطبيق المهام</string>
-    <string name="missing_permission_tasks_search_settings">يتطلب إذن الوصول للبحث في المهام</string>
     <string name="music_widget_interactive_progress_bar">شريط التقدم القابل للتفاعل</string>
     <string name="new_theme_name">(بدون اسم)</string>
     <string name="poi_category_climbing_gym">صالة تسلق جبال</string>
@@ -876,7 +874,6 @@
     <string name="preference_language">لغة التطبيق</string>
     <string name="preference_launch_breezyweather_app">تشغيل Breezy Weather</string>
     <string name="preference_launch_smartspacer_app">تشغيل Smartspacer</string>
-    <string name="preference_launch_tasks_app">تشغيل تطبيق المهام</string>
     <string name="preference_location_breezy">تعديل الموقع من Breezy Weather</string>
     <string name="preference_measurement_system">وحدات القياس</string>
     <string name="preference_measurement_system_metric">كيلومتر وكيلوجرام</string>
@@ -890,13 +887,9 @@
     <string name="preference_search_bar_style_solid">معتم</string>
     <string name="preference_search_bar_style_transparent">شفاف</string>
     <string name="preference_search_tasks">البحث في المهام</string>
-    <string name="preference_search_tasks_summary">إظهار المهام من تطبيق المهام</string>
     <string name="preference_smartspacer_enable">تفعيل Smartspacer</string>
     <string name="preference_smartspacer_integration">Smartspacer</string>
     <string name="preference_smartspacer_integration_description">Smartspacer أداة معلومات مجانية ومفتوحة المصدر. إن وُجدت، يمكن دمجها مع أداة الساعة</string>
-    <string name="preference_tasks_integration">تطبيق المهام</string>
-    <string name="preference_tasks_integration_description">تطبيق المهام مجاني ومفتوح المصدر. إن وُجد، يمكن عرض مهامك فيه من خلال %1$s.</string>
-    <string name="preference_tasks_integration_ready">تم الربط بنجاح. التطبيق جاهز للاستخدام.</string>
     <string name="preference_transliteration">طريقة كتابة الأحرف</string>
     <string name="preference_transliteration_auto">تلقائي</string>
     <string name="preference_value_disabled">معطل</string>

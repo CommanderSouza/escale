@@ -725,11 +725,8 @@
     <string name="poi_category_american_football">Campo de futebol americano</string>
     <string name="music_widget_pause">Pausar</string>
     <string name="music_widget_open_player">Abrir reprodutor</string>
-    <string name="missing_permission_tasks_search_settings">Permissão para o Tasks é necessária para procurar tarefas</string>
-    <string name="missing_permission_tasks_integration">Permissão para o Tasks é necessária para usar integração com Tasks</string>
     <string name="preference_clock_widget_time_format_12h">12-horas</string>
-    <string name="preference_search_tasks_summary">Procurar tarefas no aplicativo Tasks</string>
-    <string name="preference_tasks_integration_ready">A integração com Tasks está totalmente configurada e pronta para uso.</string>
+    <string name="preference_search_tasks_summary">Procurar tarefas no Calendar</string>
     <string name="preference_contacts_call_on_tap_summary">Iniciar a chamada imediatamente ao tocar em um número de telefone</string>
     <string name="poi_category_mobile_phone">Loja de celulares</string>
     <string name="poi_category_florist">Floricultura</string>
@@ -780,7 +777,6 @@
         <item quantity="many">+%1$d tarefas inacabadas</item>
         <item quantity="other">+%1$d tarefas inacabadas</item>
     </plurals>
-    <string name="preference_tasks_integration_description">Tasks é um aplicativo gratuito e open source de lista de tarefas e lembretes. Se instalado, %1$s poderá exibir e procurar suas tarefas do aplicativo Tasks.</string>
     <string name="preference_contacts_call_on_tap">Toque para chamar</string>
     <string name="preference_breezyweather_integration_description">Breezy Weather é um aplicativo de clima gratuito e open source. Se instalado, %1$s poderá usar Breezy Weather como uma fonte de dados para dados de clima.</string>
     <string name="poi_category_optician">Oftalmologista</string>
@@ -810,7 +806,6 @@
     <string name="preference_gesture_swipe_up">Deslize para cima</string>
     <string name="poi_category_asian_restaurant">Restaurante asiático</string>
     <string name="calendar_widget_next_day">Próximo dia</string>
-    <string name="preference_launch_tasks_app">Abrir aplicativo Tasks</string>
     <string name="poi_category_gallery">Galeria</string>
     <string name="weather_forecast_precipitation">Chuva</string>
     <string name="poi_category_charging_station">Estação de recarga</string>
@@ -850,7 +845,6 @@
     <string name="new_theme_name">(sem título)</string>
     <string name="theme_bundle_name">Nome</string>
     <string name="preference_breezyweather_integration">Breezy Weather</string>
-    <string name="preference_tasks_integration">Tasks</string>
     <plurals name="contact_phone_numbers">
         <item quantity="one">%1$s número de telefone</item>
         <item quantity="many">%1$s números de telefone</item>
@@ -1111,9 +1105,7 @@
     <string name="dav_problem_not_found">Nada foi encontrado neste endereço</string>
     <string name="dav_problem_not_a_calendar">Isto não é um arquivo de agenda</string>
     <string name="dav_problem_storage">O armazenamento do Android recusou</string>
-    <string name="dav_problem_tasks_missing">Precisa do aplicativo Tasks.org, 15.12 ou mais novo</string>
-    <string name="dav_problem_tasks_local">O Tasks.org ainda não tem listas locais. Adicione uma lá primeiro</string>
-    <string name="dav_problem_tasks_twice">O Tasks.org já tem esta lista por outra conta. Remova-a lá primeiro</string>
+    <string name="dav_problem_tasks_missing">Precisa do aplicativo Calendar, 0.4.0 ou mais novo</string>
     <string name="dav_accounts">Contas</string>
     <string name="dav_add_account">Adicionar uma conta</string>
     <string name="dav_add_account_summary">CalDAV e CardDAV, como no Nextcloud</string>
@@ -1139,8 +1131,8 @@
     <string name="dav_address_books">Listas de contatos</string>
     <string name="dav_task_lists">Listas de tarefas</string>
     <string name="dav_untitled">Sem título</string>
-    <string name="dav_tasks_app">Instalar o Tasks.org</string>
-    <string name="dav_tasks_app_summary">As tarefas ficam no aplicativo Tasks.org, 15.12 ou mais novo</string>
+    <string name="dav_tasks_app">Instalar o Calendar</string>
+    <string name="dav_tasks_app_summary">As tarefas ficam no Calendar, 0.4.0 ou mais novo</string>
     <string name="dav_read_only">Somente leitura</string>
     <string name="dav_choose">Escolha o que sincronizar</string>
     <string name="dav_past">Eventos passados</string>

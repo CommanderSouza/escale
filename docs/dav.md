@@ -26,28 +26,25 @@ under `ui/settings/dav`. What it does for the user:
 
 ## Tasks
 
-- **Where they are kept:** Android has no storage for tasks, so they go into
-  [Tasks.org](https://tasks.org), through
-  [the interface it has for other apps](https://github.com/tasks/tasks/blob/main/CONTENT_PROVIDER.md)
-  since 15.12 (`tasks/TasksApp.kt`). DAVx5 uses the OpenTasks store in Tasks.org instead, but
-  Tasks.org shows only the lists there whose account type it knows, and Escale's is not among them.
-  The interface is `v0` and may change with a Tasks.org update.
-- **Lists:** each task list on the server is a local list in Tasks.org. A calendar that takes both
-  events and tasks is offered twice, as a calendar and as a task list.
-- **What changed:** Tasks.org cannot tell, so `tasks/TaskStore.kt` (`tasks.db`) remembers each task
+- **Where they are kept:** Android has no storage for tasks, so they go into Calendar, Escale's
+  companion app, which keeps tasks of its own. Its content provider answers only Escale
+  (`tasks/TasksApp.kt`, [integrations.md](integrations.md#tasks)).
+- **Lists:** each task list on the server is a list in Calendar with a `key` that says which one it
+  is. A calendar that takes both events and tasks is offered twice, as a calendar and as a task list.
+- **What changed:** Calendar does not tell, so `tasks/TaskStore.kt` (`tasks.db`) remembers each task
   as it was after the last sync, and the server's file. A list is scanned and compared with that
-  before a sync. Only the fields that changed are written into the server's file, so what Tasks.org
+  before a sync. Only the fields that changed are written into the server's file, so what Calendar
   does not know stays in it.
 - **Where both changed**, each side's changes are kept. Where both changed the same field, the
   phone's stays. A task changed on one side and deleted on the other comes back.
-- **What Tasks.org does by itself** is told apart from what someone did: completing a task completes
-  its subtasks, and completing one that repeats moves it to its next date.
-- **When Tasks.org was installed again** or lost its data, its lists are filled again from the
-  server. Missing tasks then do not count as deleted (`TaskLists.isOurs`).
-- **When:** as the others, and about 15 seconds after an edit in Tasks.org while Escale runs, as
+- **Writing only writes:** completing a task through the provider neither completes its subtasks nor
+  moves one that repeats to its next date. Calendar does that for what someone does in it.
+- **When Calendar was installed again** or lost its data, its lists are filled again from the
+  server. Missing tasks then do not count as deleted: the list has to have the known id and key.
+  When Escale lost its data instead, the old list stays in Calendar as one of its own.
+- **When:** as the others, and about 15 seconds after an edit in Calendar while Escale runs, as
   Android has no sync adapter there.
-- **Not synced:** places, the manual order, collapsed subtasks, random and snoozed reminders, and
-  repeating from the completion date. They stay as they are on their side. Only the task itself is
+- **Not synced:** places, the manual order and snoozed reminders. They stay as they are on their side. Only the task itself is
   synced, not changed single occurrences of one that repeats.
 
 Left out of DAVx5: journals, OAuth logins, client certificates, WebDAV files, push and

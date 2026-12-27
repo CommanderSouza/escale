@@ -12,9 +12,10 @@ import org.junit.Test
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneId
+import java.time.ZoneOffset
 import java.util.TimeZone
 
-/** Tasks between iCalendar and Tasks.org's terms. */
+/** Tasks between iCalendar and Calendar's terms. */
 class RemoteTaskTest {
     private val before = TimeZone.getDefault()
     private val zone = ZoneId.of("America/Sao_Paulo")
@@ -25,7 +26,7 @@ class RemoteTaskTest {
     @After
     fun tearDown() = TimeZone.setDefault(before)
 
-    private fun day(date: String) = TaskDate(LocalDate.parse(date).atStartOfDay(zone).toInstant().toEpochMilli(), allDay = true)
+    private fun day(date: String) = TaskDate(LocalDate.parse(date).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli(), allDay = true)
     private fun time(date: String) = TaskDate(LocalDateTime.parse(date).atZone(zone).toInstant().toEpochMilli(), allDay = false)
     private fun parse(vararg lines: String) = RemoteTask.parse(vcalendar("BEGIN:VTODO", "UID:a", "DTSTAMP:20261201T080000Z", *lines, "END:VTODO").replace("\n", "\r\n"))!!
     private fun RemoteTask.lines() = text.replace("\r\n ", "").split("\r\n")
@@ -59,8 +60,7 @@ class RemoteTaskTest {
     fun readsCompleted() {
         assertTrue(parse("STATUS:COMPLETED").fields(0).completed > 0)
         assertEquals(time("2026-12-24T07:00:00").millis, parse("COMPLETED:20261224T100000Z").fields(0).completed)
-        // It must not go on to its next date in Tasks.org.
-        assertEquals("", parse("RRULE:FREQ=DAILY", "COMPLETED:20261224T100000Z").fields(0).recurrence)
+        assertEquals("FREQ=DAILY", parse("RRULE:FREQ=DAILY", "COMPLETED:20261224T100000Z").fields(0).recurrence)
     }
 
     @Test
