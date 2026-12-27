@@ -509,7 +509,7 @@
     <string name="preference_system_bar_icons_dark">Dark</string>
     <string name="preference_hide_status_bar">Hide status bar</string>
     <string name="preference_hide_nav_bar">Hide navigation bar</string>
-    <string name="preference_screen_integrations_summary">Manage connected accounts and services</string>
+    <string name="preference_screen_integrations_summary">Accounts, sync, other apps</string>
     <string name="preference_signout">Sign out</string>
     <string name="preference_summary_not_logged_in">You are not logged in</string>
     <string name="preference_icon_shape_pentagon">Pentagon</string>
@@ -660,7 +660,7 @@
     <string name="preference_widgets_on_home_screen">Widgets on home screen</string>
     <string name="preference_widgets_on_home_screen_summary">Show widgets on the home screen instead of a separate page</string>
     <string name="preference_screen_homescreen">Home screen</string>
-    <string name="preference_screen_homescreen_summary">Clock, search bar, wallpaper, system bars</string>
+    <string name="preference_screen_homescreen_summary">Clock, feed, search bar, wallpaper</string>
     <string name="preference_screen_icons">Grid and icons</string>
     <string name="preference_screen_icons_summary">Grid size, icons, badges</string>
     <string name="preference_weather_integration">Weather</string>
@@ -1619,10 +1619,10 @@
     <string name="scan_warn_damaged">The check digits are wrong: the code is damaged or was changed. Do not pay with it.</string>
     <!-- WebDAV: the folder that file search looks in -->
     <string name="integrations_category_sync">Sync and sharing</string>
-    <string name="integrations_category_organizer">Calendar, contacts and tasks</string>
-    <string name="integrations_category_home">Home screen</string>
-    <string name="integrations_category_search">Search and tools</string>
-    <string name="integrations_category_system">Security and system</string>
+    <string name="integrations_category_apps">Apps and services</string>
+    <string name="preference_screen_tools">Tools</string>
+    <string name="preference_screen_tools_summary">Apps, automations, network protection</string>
+    <string name="tools_category_security">Security</string>
     <string name="webdav_name">WebDAV</string>
     <string name="webdav_summary">Search the files in a folder on a WebDAV server, such as Nextcloud, ownCloud or copyparty. Servers that cannot search get an index of names, renewed every 6 hours.</string>
     <string name="webdav_signed_in">Signed in as %1$s at %2$s</string>

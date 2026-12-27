@@ -4,7 +4,7 @@ Escale can be the phone's VPN, one that stays on the phone. All traffic passes t
 server you choose, block ads and trackers in every app, keep single apps or domains off the network, and connect
 to WireGuard. It is off until you turn it on.
 
-Everything is under Settings > Integrations > Network protection.
+Everything is under Settings > Tools > Network protection.
 
 ## Start
 

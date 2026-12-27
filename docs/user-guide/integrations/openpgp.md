@@ -2,7 +2,7 @@
 
 Escale can keep your OpenPGP keys and use them for other apps, as OpenKeychain does. Mail apps that
 know OpenKeychain's interface, such as K-9 Mail, can then encrypt, sign and decrypt with Escale. It is
-off until you turn it on under Settings > Integrations > OpenPGP.
+off until you turn it on under Settings > Tools > OpenPGP.
 
 ## Your key
 

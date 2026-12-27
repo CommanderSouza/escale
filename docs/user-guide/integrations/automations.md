@@ -3,7 +3,7 @@
 Escale can do things by itself: Do Not Disturb at night, a WireGuard tunnel away from home, the ringer on vibrate during
 meetings, a message from a script read out loud. Nothing leaves the phone for it, and while no automation is on, nothing runs.
 
-Under Settings > Integrations > Automations.
+Under Settings > Tools > Automations.
 
 ## Start with an example
 

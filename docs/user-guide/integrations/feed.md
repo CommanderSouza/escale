@@ -6,7 +6,7 @@ device.
 
 ## Add feeds
 
-Under Settings > Integrations > Feed > Feeds:
+Under Settings > Home screen > Feed > Feeds:
 
 - **Add a feed**: the address of a feed, or of a site. Escale looks for the site's feed.
 - **Import from a file**: an OPML list from any feed reader, or a backup from Nunti. OPML folders

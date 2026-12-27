@@ -1,7 +1,7 @@
 # App manager
 
 Every app of the phone in one place: freeze it, uninstall it, end it, keep it out of the background, block its network,
-take back its permissions or clear its data. No root is needed. Everything is under Settings > Integrations > App
+take back its permissions or clear its data. No root is needed. Everything is under Settings > Tools > App
 manager, and **Manage** in the menu of an app (hold its icon, then the three dots) opens its page.
 
 ## With and without Shizuku
