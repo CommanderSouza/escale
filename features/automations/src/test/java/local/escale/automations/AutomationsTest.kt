@@ -10,6 +10,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.BatteryManager
 import android.os.Bundle
+import android.provider.Settings
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.filterNotNull
@@ -276,6 +277,7 @@ class AutomationsTest {
 
     @Test
     fun `a tag and a start of the phone`() {
+        Settings.Global.putInt(app.contentResolver, Settings.Global.BOOT_COUNT, 7)
         known(
             Automation("t", "Door", true, listOf(Condition(Condition.TAG, mapOf("tag" to "04AB"))), listOf(say("door"))),
             Automation("b", "Boot", true, listOf(Condition(Condition.BOOT)), listOf(say("boot"))),
@@ -286,8 +288,14 @@ class AutomationsTest {
             automations.happen(Event(Condition.TAG, mapOf("tag" to "04ab")))
         }
         until { done == listOf("door") }
-        runBlocking { automations.happen(Event(Condition.BOOT)) }
+        // Android also says this after Escale was stopped in the settings, but then the phone was not started.
+        runBlocking { automations.booted() }
+        assertEquals(listOf("door"), done)
+        Settings.Global.putInt(app.contentResolver, Settings.Global.BOOT_COUNT, 8)
+        runBlocking { automations.booted() }
         until { done == listOf("door", "boot") }
+        runBlocking { automations.booted() }
+        assertEquals(listOf("door", "boot"), done)
         assertNull(automations.service.value)
     }
 }
