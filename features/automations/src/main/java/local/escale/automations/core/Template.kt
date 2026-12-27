@@ -8,8 +8,50 @@ import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import java.net.URLEncoder
 import kotlin.math.floor
 import kotlin.math.roundToLong
+
+/** Makes a value fit where it is put, so that a message from someone else cannot change what is around it. */
+enum class Fit {
+    Plain {
+        override fun fit(value: String, isFromOutside: Boolean, before: CharSequence) = value
+    },
+
+    /** Encoded after the "?", and wherever it comes from outside, but not when it begins the link: then it is the link. */
+    Link {
+        override fun fit(value: String, isFromOutside: Boolean, before: CharSequence) =
+            if (before.isBlank() || !isFromOutside && '?' !in before) value else URLEncoder.encode(value, "UTF-8").replace("+", "%20")
+    },
+
+    /** Escaped inside quotes. Without quotes, what comes from outside is a number, true, false, null, or else a text. */
+    Json {
+        override fun fit(value: String, isFromOutside: Boolean, before: CharSequence): String {
+            val quoted = JsonPrimitive(value).toString()
+            return if (inQuotes(before)) quoted.substring(1, quoted.length - 1) else if (!isFromOutside || PLAIN.matches(value)) value else quoted
+        }
+
+        private fun inQuotes(text: CharSequence): Boolean {
+            var inside = false
+            var at = 0
+            while (at < text.length) {
+                if (inside && text[at] == '\\') at++ else if (text[at] == '"') inside = !inside
+                at++
+            }
+            return inside
+        }
+    };
+
+    /** [value] as it goes behind what is there [before] it. */
+    abstract fun fit(value: String, isFromOutside: Boolean, before: CharSequence): String
+
+    companion object {
+        private val PLAIN = Regex("""-?(0|[1-9]\d{0,30})(\.\d{1,30})?|true|false|null""")
+
+        /** For a text to send: JSON, unless it is something else or a value is all of it. */
+        fun of(body: String): Fit = body.trimStart().let { if (it.startsWith("[") || it.startsWith("{") && !it.startsWith("{{")) Json else Plain }
+    }
+}
 
 /**
  * Fills values into a text.
@@ -22,7 +64,7 @@ import kotlin.math.roundToLong
  * A name without a value becomes nothing. What cannot be read stays as it is.
  */
 class Template(private val value: (String) -> String?) {
-    fun fill(text: String): String {
+    fun fill(text: String, fit: Fit = Fit.Plain): String {
         if (OPEN !in text) return text
         val out = StringBuilder()
         var at = 0
@@ -34,7 +76,9 @@ class Template(private val value: (String) -> String?) {
                 break
             }
             out.append(text, at, open)
-            out.append(evaluate(text.substring(open + 2, close)) ?: text.substring(open, close + 2))
+            val expression = text.substring(open + 2, close)
+            val value = evaluate(expression)
+            out.append(if (value == null) text.substring(open, close + 2) else fit.fit(value, isFromOutside = expression.trim().removePrefix("%").startsWith("event."), before = out))
             at = close + 2
         }
         return out.toString().take(LONGEST)

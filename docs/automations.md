@@ -21,6 +21,7 @@ How Escale does things by itself. The module is `features/automations` (`local.e
   each. Close and freeze go through `PhoneApps`, with the app manager's rules.
 - **From outside:** nothing takes orders. `TagActivity` has to be open to everyone, as NFC starts it; it only passes on a tag's number.
   `RunActivity`, behind the icons on the home screen, is not exported. The "intent" step never reaches Escale itself.
+- **Texts from outside** go through `Template`'s `Fit` in links and JSON, so a message cannot change the request around it.
 - **Storage:** `files/automations/automations.json` (with the variables), `memory.json`, and `log.json` with the last 200 runs. Access tokens are
   encrypted by `core/base`'s `Secrets`. Backups hold `automations.0000`.
 - **While its page is open** an automation is held back (`Automations.hold`), so nothing starts from half a condition.

@@ -43,6 +43,7 @@ import local.escale.automations.core.Condition
 import local.escale.automations.core.Decision
 import local.escale.automations.core.Event
 import local.escale.automations.core.Facts
+import local.escale.automations.core.Fit
 import local.escale.automations.core.Judge
 import local.escale.automations.core.Memory
 import local.escale.automations.core.Outcome
@@ -125,9 +126,9 @@ class Automations internal constructor(
         scope.launch { notifications.collect(::arrived) }
         scope.launch {
             messages.collect {
-                happen(Event(Condition.NTFY, mapOf("id" to it.topicId, "topic" to it.topic, "title" to it.title, "text" to it.message)))
                 // After a time without a connection, those that were missed come all at once: too late to act on.
                 if (System.currentTimeMillis() - it.time * 1000 > OLDEST) return@collect
+                happen(Event(Condition.NTFY, mapOf("id" to it.topicId, "topic" to it.topic, "title" to it.title, "text" to it.message)))
             }
         }
     }
@@ -359,9 +360,9 @@ class Automations internal constructor(
     private fun start(automation: Automation, event: Event?, byHand: Boolean = false) {
         val now = System.currentTimeMillis()
         val lately = starts[automation.id].orEmpty().filter { now - it in 0 until 60_000 } + now
-        starts[automation.id] = lately
         // Many messages at once are not its fault: the rest is left out, and it stays on.
         if (lately.size > MOST_STARTS && event?.kind in FROM_OUTSIDE) return skipped(automation, R.string.auto_skip_many)
+        starts[automation.id] = lately
         if (lately.size > MOST_STARTS) {
             if (!byHand) setEnabled(automation.id, false)
             jobs[automation.id]?.job?.cancel()
@@ -463,7 +464,7 @@ class Automations internal constructor(
         override val id get() = automation.id
         override val name get() = title(automation)
 
-        override fun fill(text: String) = Template(::value).fill(text)
+        override fun fill(text: String, fit: Fit) = Template(::value).fill(text, fit)
 
         private fun value(name: String): String? = when {
             name.startsWith("event.") -> event?.values?.get(name.removePrefix("event."))
@@ -584,15 +585,15 @@ class Automations internal constructor(
         private const val LOG = "log.json"
         private const val BACKUP = "automations.0000"
 
-        /** In a minute; more than that is one that starts itself. */
-        private const val MOST_STARTS = 20
-        private const val LONGEST_QUEUE = 10
         /** What others send, as often as they like. */
         private val FROM_OUTSIDE = setOf(Condition.NOTIFICATION, Condition.NTFY, Condition.TAG)
 
         /** How old a message may be to start something, in milliseconds. */
         private const val OLDEST = 10 * 60_000L
 
+        /** In a minute; more than that is one that starts itself. */
+        private const val MOST_STARTS = 20
+        private const val LONGEST_QUEUE = 10
         private const val MOST_RUNS = 200
 
         /** How long a step may keep the phone awake, in milliseconds. */

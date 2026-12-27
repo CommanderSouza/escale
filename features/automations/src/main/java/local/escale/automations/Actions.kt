@@ -42,6 +42,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import local.escale.automations.core.Fit
 import local.escale.automations.core.Step
 import local.escale.automations.core.Template
 import local.escale.automations.core.entries
@@ -77,7 +78,7 @@ internal interface Here {
     val id: String
 
     /** Puts the values into a text. */
-    fun fill(text: String): String
+    fun fill(text: String, fit: Fit = Fit.Plain): String
 
     /** Keeps a value; an empty one is none. */
     fun set(variable: String, value: String)
@@ -104,10 +105,10 @@ internal class Actions(
     override suspend fun run(step: Step, here: Here) {
         val kind = StepKind.of(step) ?: fail(R.string.auto_fail_unknown)
         if (step.isIncomplete()) fail(R.string.auto_fail_incomplete)
-        fun text(key: String) = here.fill(step[key])
+        fun text(key: String, fit: Fit = Fit.Plain) = here.fill(step[key], fit)
 
         /** For what must not lose its end without a word. */
-        fun whole(key: String) = text(key).also { if (it.length >= Template.LONGEST) fail(R.string.auto_fail_big) }
+        fun whole(key: String, fit: Fit = Fit.Plain) = text(key, fit).also { if (it.length >= Template.LONGEST) fail(R.string.auto_fail_big) }
         when (kind) {
             StepKind.Notify -> {
                 need(Need.Notify)
@@ -181,7 +182,7 @@ internal class Actions(
                 awaitShizuku()
                 apps.freeze(step["app"], step["state"] != "off")?.let { throw Failed(it) }
             }
-            StepKind.Link -> open(Intent(Intent.ACTION_VIEW, link(text("link")).toUri()))
+            StepKind.Link -> open(Intent(Intent.ACTION_VIEW, link(text("link", Fit.Link)).toUri()))
             StepKind.Home -> open(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME))
             StepKind.Intent -> intent(step, here)
 
@@ -206,7 +207,7 @@ internal class Actions(
             StepKind.Other -> here.other(step["automation"], step["do"])
 
             StepKind.Web -> {
-                val answer = ask(step, link(text("link")), whole("body"))
+                val answer = ask(step, link(text("link", Fit.Link)), whole("body", Fit.of(step["body"])))
                 if (step["into"].isNotEmpty()) here.set(step["into"], answer)
             }
             StepKind.Read -> onFile(text("file")) { file ->
@@ -418,7 +419,7 @@ internal class Actions(
         val intent = Intent().setPackage(app)
         step["action"].trim().takeIf { it.isNotEmpty() }?.let(intent::setAction)
         step["class"].trim().takeIf { it.isNotEmpty() }?.let { intent.setClassName(app, if (it.startsWith('.')) app + it else it) }
-        here.fill(step["data"]).takeIf { it.isNotBlank() }?.let { intent.data = link(it).toUri() }
+        here.fill(step["data"], Fit.Link).takeIf { it.isNotBlank() }?.let { intent.data = link(it).toUri() }
         // Filled in one by one, so that a value from outside cannot bring another extra along.
         for (line in step["extras"].entries()) if ('=' in line) intent.putExtra(line.substringBefore('=').trim(), here.fill(line.substringAfter('=').trim()))
         if (step["to"] == "activity") return open(intent)

@@ -51,6 +51,8 @@ are values of your own: a step sets them, and any text or condition can use them
   (the number of characters).
 - `{{answer.rooms[0].name}}` reads a part of a variable that holds JSON, such as the answer to **Call a web address**.
   `{{answer.rooms[#]}}` is how many there are.
+- In a link, what a message says is encoded, and so is every value after the `?`. In JSON to send, values are escaped. Only a value
+  that begins the link, or is all of the text, is used as it is.
 
 ## Your scripts can start one
 
@@ -60,10 +62,10 @@ Let an automation wait for a message of an [ntfy topic](ntfy.md). Then, on a com
 curl -d "Backup done" ntfy.sh/your-topic
 ```
 
-Whoever knows the name of the topic can do the same, so choose one that is hard to guess, or use a server with a login.
-An automation that waits for a notification starts with any that fits, and other people can bring those about, as with a chat
 A message that comes more than ten minutes late, as after a time without a connection, starts nothing.
 
+Whoever knows the name of the topic can do the same, so choose one that is hard to guess, or use a server with a login.
+An automation that waits for a notification starts with any that fits, and other people can bring those about, as with a chat
 message. Beyond that, no other app can start or change an automation.
 
 ## Battery

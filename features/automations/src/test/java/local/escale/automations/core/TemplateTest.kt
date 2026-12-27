@@ -48,6 +48,29 @@ class TemplateTest {
     fun `a whole variable fits`() = assertEquals(100_000, Template { "a".repeat(100_000) }.fill("{{long}}").length)
 
     @Test
+    fun `a value cannot change the link around it`() {
+        val all = Template(mapOf("event.text" to "a&b=1#é /..", "host" to "http://192.168.1.2:81/x", "q" to "a b")::get)
+        fun check(expected: String, text: String) = assertEquals(expected, all.fill(text, Fit.Link))
+        check("https://x.org/a%26b%3D1%23%C3%A9%20%2F..?q=a%20b", "https://x.org/{{event.text}}?q={{q}}")
+        check("http://192.168.1.2:81/x/on", "{{host}}/on")
+        check("a&b=1#é /..", "{{event.text}}")
+    }
+
+    @Test
+    fun `a value cannot change the JSON around it`() {
+        val text = "\",\"door\":\"open\\\n"
+        val all = Template(mapOf("event.text" to text, "event.n" to "21.5", "answer" to "[1]")::get)
+        val body = """{"a\"":"{{event.text}}","b":{{event.text}},"n":{{event.n}},"c":{{answer}}}"""
+        val read = StoreJson.parseToJsonElement(all.fill(body, Fit.of(body))) as kotlinx.serialization.json.JsonObject
+        assertEquals(setOf("a\"", "b", "n", "c"), read.keys)
+        for (key in listOf("a\"", "b")) assertEquals(text, (read[key] as kotlinx.serialization.json.JsonPrimitive).content)
+        assertEquals("21.5", "${read["n"]}")
+        assertEquals("[1]", "${read["c"]}")
+        assertEquals(Fit.Plain, Fit.of("{{event.text}}"))
+        assertEquals(Fit.Plain, Fit.of("Hello"))
+    }
+
+    @Test
     fun compare() {
         assertTrue(Compare.Is.holds("5", "5.0"))
         assertTrue(Compare.Is.holds("Home", "home"))
