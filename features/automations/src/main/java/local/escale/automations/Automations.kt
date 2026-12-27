@@ -100,18 +100,19 @@ class Automations internal constructor(
                 memory = read(MEMORY) ?: Memory()
                 _runs.value = read(LOG) ?: emptyList()
             }
-            _saved.value = withContext(Dispatchers.IO) { read(AUTOMATIONS) } ?: Saved()
-            var before: Saved? = null
+            var before = withContext(Dispatchers.IO) { read(AUTOMATIONS) } ?: Saved()
+            _saved.value = before
+            facts = facts.copy(variables = before.variables)
+            tick(before.automations)
+            arrange()
+            look()
             saved.filterNotNull().collect { now ->
+                if (now === before) return@collect
                 // What the clock brought until here is for those that were there; a new one waits for the next time.
-                val old = before
-                if (old != null) {
-                    tick(old.automations.filter { it.id !in pages })
-                    write(AUTOMATIONS, StoreJson.encodeToString(now))
-                }
-                facts = facts.copy(variables = now.variables)
-                if (old == null) tick(waiting)
+                tick(before.automations.filter { it.id !in pages })
                 before = now
+                write(AUTOMATIONS, StoreJson.encodeToString(now))
+                facts = facts.copy(variables = now.variables)
                 arrange()
                 look()
             }

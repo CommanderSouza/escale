@@ -109,10 +109,10 @@ class RulesTest {
 
     @Test
     fun `sunrise and sunset`() {
-        // From the almanac: Sao Paulo on 27 December 2026, 05:21 and 18:55; Berlin on 21 June 2026, 04:43 and 21:33.
+        // By the equations of NOAA's solar calculator: Sao Paulo on 27 December 2026, 05:20 and 18:55; Berlin on 21 June 2026, 04:43 and 21:33.
         fun near(expected: String, found: ZonedDateTime?) =
             assertTrue("$found", found != null && abs(java.time.Duration.between(java.time.LocalTime.parse(expected), found.toLocalTime()).toMinutes()) <= 3)
-        near("05:21", Sun.rise(LocalDate.of(2026, 12, 27), -23.55, -46.63, zone))
+        near("05:20", Sun.rise(LocalDate.of(2026, 12, 27), -23.55, -46.63, zone))
         near("18:55", Sun.set(LocalDate.of(2026, 12, 27), -23.55, -46.63, zone))
         val berlin = ZoneId.of("Europe/Berlin")
         near("04:43", Sun.rise(LocalDate.of(2026, 6, 21), 52.52, 13.40, berlin))

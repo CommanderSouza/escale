@@ -68,6 +68,13 @@ class JudgeTest {
     }
 
     @Test
+    fun `one that is held stays as it is`() {
+        val on = Memory(active = mapOf("a" to true))
+        assertEquals(on to emptyList<Decision>(), Judge.look(listOf(charging), unplugged, on, now, setOf("a")).let { it.memory to it.decisions })
+        assertTrue(Judge.look(listOf(charging), plugged, Memory(), now, setOf("a")).decisions.isEmpty())
+    }
+
+    @Test
     fun `by hand only without conditions`() = assertTrue(Judge.look(listOf(charging.copy(conditions = emptyList())), plugged, Memory(), now).decisions.isEmpty())
 
     @Test

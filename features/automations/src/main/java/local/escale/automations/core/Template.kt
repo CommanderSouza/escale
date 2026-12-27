@@ -22,9 +22,6 @@ import kotlin.math.roundToLong
  * A name without a value becomes nothing. What cannot be read stays as it is.
  */
 class Template(private val value: (String) -> String?) {
-    /** The names that had no value, for the log. */
-    val missing = linkedSetOf<String>()
-
     fun fill(text: String): String {
         if (OPEN !in text) return text
         val out = StringBuilder()
@@ -48,10 +45,8 @@ class Template(private val value: (String) -> String?) {
         val parts = split(expression)
         val name = parts.first().removePrefix("%")
         if (name.isEmpty()) return null
-        val first = lookUp(name)
-        var now = first.orEmpty()
+        var now = lookUp(name).orEmpty()
         for (part in parts.drop(1)) now = change(now, part.substringBefore(':').trim().lowercase(), unquote(part.substringAfter(':', "").trim())) ?: return null
-        if (first == null && parts.drop(1).none { it.substringBefore(':').trim().equals("default", ignoreCase = true) }) missing += name
         return now
     }
 
