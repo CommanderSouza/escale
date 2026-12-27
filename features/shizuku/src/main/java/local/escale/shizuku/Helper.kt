@@ -5,7 +5,9 @@ import android.content.Context
 import android.os.Build
 import android.os.Process
 import androidx.annotation.Keep
+import java.io.IOException
 import java.util.concurrent.TimeUnit
+import kotlin.concurrent.thread
 import kotlin.system.exitProcess
 
 /**
@@ -81,15 +83,20 @@ class Helper(context: Context) : IHelper.Stub() {
         return if (code == 0) null else complaint(text).ifEmpty { "${command[0]}: $code" }
     }
 
-    private fun output(vararg command: String): Pair<Int, String> {
-        val process = ProcessBuilder(*command).redirectErrorStream(true).start()
-        process.outputStream.close()
-        val text = process.inputStream.bufferedReader().readText()
-        if (!process.waitFor(10, TimeUnit.SECONDS)) process.destroy()
-        return process.waitFor() to text
-    }
-
     internal companion object {
+        /** What a command answers. One that hangs is ended after [seconds]; its text only ends with it. */
+        fun output(vararg command: String, seconds: Long = 120): Pair<Int, String> {
+            val process = ProcessBuilder(*command).redirectErrorStream(true).start()
+            process.outputStream.close()
+            thread(isDaemon = true) { if (!process.waitFor(seconds, TimeUnit.SECONDS)) process.destroyForcibly() }
+            val text = try {
+                process.inputStream.bufferedReader().readText()
+            } catch (_: IOException) { // ended while it was read
+                ""
+            }
+            return process.waitFor() to text
+        }
+
         /** The line of a command's answer that says what went wrong, without the name of the exception. */
         fun complaint(answer: String): String {
             val lines = answer.trim().lines()

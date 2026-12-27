@@ -2,6 +2,8 @@
 package local.escale.shizuku
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** With answers of Android 16. */
@@ -17,5 +19,13 @@ class HelperTest {
             ),
         )
         assertEquals("", Helper.complaint(""))
+    }
+
+    @Test
+    fun endsWhatHangs() {
+        assertEquals(0 to "ok\n", Helper.output("echo", "ok"))
+        val start = System.nanoTime()
+        assertNotEquals(0, Helper.output("sleep", "30", seconds = 1).first)
+        assertTrue(System.nanoTime() - start < 10_000_000_000)
     }
 }
