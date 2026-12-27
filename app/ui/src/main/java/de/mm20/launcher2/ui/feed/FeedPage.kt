@@ -147,7 +147,8 @@ fun FeedPage(listState: LazyListState, insets: PaddingValues, modifier: Modifier
             }
         } else {
             item(key = "header") {
-                Header(tags, filter, refreshing, onFilter = { filter = it }, onRefresh = { scope.launch { refresh() } })
+                // After a pull, its own indicator turns already.
+                Header(tags, filter, refreshing && !pulled, onFilter = { filter = it }, onRefresh = { scope.launch { refresh() } })
             }
             if (shown != null && shown.isEmpty() && !refreshing) item(key = "nothing") {
                 if (filter == SAVED) Message(R.drawable.news_48px, stringResource(R.string.feed_saved_none))
