@@ -72,6 +72,12 @@ import de.mm20.launcher2.ui.settings.easteregg.EasterEggSettingsRoute
 import de.mm20.launcher2.ui.settings.easteregg.EasterEggSettingsScreen
 import de.mm20.launcher2.ui.settings.favorites.FavoritesSettingsRoute
 import de.mm20.launcher2.ui.settings.favorites.FavoritesSettingsScreen
+import de.mm20.launcher2.ui.settings.ntfy.NtfySettingsRoute
+import de.mm20.launcher2.ui.settings.ntfy.NtfySettingsScreen
+import de.mm20.launcher2.ui.settings.ntfy.NtfyTopicRoute
+import de.mm20.launcher2.ui.settings.ntfy.NtfyTopicScreen
+import de.mm20.launcher2.ui.settings.ntfy.NtfyTopicSettingsRoute
+import de.mm20.launcher2.ui.settings.ntfy.NtfyTopicSettingsScreen
 import local.escale.dav.DavAuthenticatorService
 import de.mm20.launcher2.ui.settings.dav.CalendarSubscriptionRoute
 import de.mm20.launcher2.ui.settings.dav.CalendarSubscriptionScreen
@@ -89,6 +95,7 @@ import de.mm20.launcher2.ui.settings.sync.SyncPairEditRoute
 import de.mm20.launcher2.ui.settings.sync.SyncPairEditScreen
 import de.mm20.launcher2.ui.settings.sync.SyncPairRoute
 import de.mm20.launcher2.ui.settings.sync.SyncPairScreen
+import local.escale.ntfy.NtfyScreens
 import local.escale.sync.FolderSyncScreens
 import de.mm20.launcher2.ui.settings.syncthing.SyncthingAdvancedRoute
 import de.mm20.launcher2.ui.settings.syncthing.SyncthingAdvancedScreen
@@ -472,6 +479,15 @@ class SettingsActivity : BaseActivity() {
             entry<ShareRoute> {
                 ShareScreen(it.id)
             }
+            entry<NtfySettingsRoute> {
+                NtfySettingsScreen()
+            }
+            entry<NtfyTopicRoute> {
+                NtfyTopicScreen(it.id)
+            }
+            entry<NtfyTopicSettingsRoute> {
+                NtfyTopicSettingsScreen(it.id)
+            }
             entry<FeedSettingsRoute> {
                 FeedSettingsScreen()
             }
@@ -576,6 +592,8 @@ class SettingsActivity : BaseActivity() {
             ROUTE_OPENPGP -> OpenPgpSettingsRoute
             ROUTE_OPENPGP_KEY -> OpenPgpKeyRoute(intent.getStringExtra(EXTRA_KEY).orEmpty())
             ROUTE_FEED -> FeedSettingsRoute
+            NtfyScreens.ROUTE -> NtfySettingsRoute
+            NtfyScreens.ROUTE_TOPIC -> NtfyTopicRoute(intent.getStringExtra(EXTRA_KEY).orEmpty())
             ROUTE_SUBSCRIPTIONS -> SubscriptionsRoute
             ROUTE_SEARCH_ACTIONS -> SearchActionsSettingsRoute
             ROUTE_HIDDEN_ITEMS -> HiddenItemsSettingsRoute

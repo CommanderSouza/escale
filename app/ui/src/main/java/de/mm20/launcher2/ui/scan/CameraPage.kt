@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
@@ -117,38 +118,55 @@ internal fun CameraPage(
                 Frame()
             }
         }
-        Column(
-            Modifier.fillMaxSize().safeDrawingPadding().padding(16.dp),
-            verticalArrangement = Arrangement.SpaceBetween,
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Control(R.drawable.arrow_back_24px, R.string.menu_back, Modifier.align(Alignment.Start), onBack)
-            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                if (onHistory != null) Control(R.drawable.history_24px, R.string.scan_history, onClick = onHistory)
-                Control(R.drawable.photo_library_24px, R.string.scan_from_image, onClick = onImage)
-                if (camera?.cameraInfo?.hasFlashUnit() == true) FilledIconToggleButton(
-                    checked = torch,
-                    onCheckedChange = {
-                        torch = it
-                        camera?.cameraControl?.enableTorch(it)
-                    },
-                    shapes = IconButtonDefaults.toggleableShapes(),
-                    modifier = Modifier.size(56.dp),
-                ) {
-                    Icon(
-                        painterResource(if (torch) R.drawable.flashlight_off_24px else R.drawable.flashlight_on_24px),
-                        stringResource(R.string.scan_torch),
-                    )
-                }
-                if (onMake != null) Control(R.drawable.qr_code_2_24px, R.string.scan_make, onClick = onMake)
+        CameraControls(
+            onBack, onImage, torch,
+            onTorch = if (camera?.cameraInfo?.hasFlashUnit() != true) null else { on ->
+                torch = on
+                camera?.cameraControl?.enableTorch(on)
+            },
+            onHistory, onMake,
+        )
+    }
+}
+
+/** The buttons over the picture; those that are null are left out. */
+@Composable
+internal fun CameraControls(
+    onBack: () -> Unit,
+    onImage: () -> Unit,
+    torch: Boolean,
+    onTorch: ((Boolean) -> Unit)?,
+    onHistory: (() -> Unit)?,
+    onMake: (() -> Unit)?,
+) {
+    Column(
+        Modifier.fillMaxSize().safeDrawingPadding().padding(16.dp),
+        verticalArrangement = Arrangement.SpaceBetween,
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Control(R.drawable.arrow_back_24px, R.string.menu_back, Modifier.align(Alignment.Start), onBack)
+        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            if (onHistory != null) Control(R.drawable.history_24px, R.string.scan_history, onClick = onHistory)
+            Control(R.drawable.photo_library_24px, R.string.scan_from_image, onClick = onImage)
+            if (onTorch != null) FilledIconToggleButton(
+                checked = torch,
+                onCheckedChange = onTorch,
+                shapes = IconButtonDefaults.toggleableShapes(MaterialTheme.shapes.medium, MaterialTheme.shapes.small, MaterialTheme.shapes.medium),
+                modifier = Modifier.size(56.dp),
+            ) {
+                Icon(
+                    painterResource(if (torch) R.drawable.flashlight_off_24px else R.drawable.flashlight_on_24px),
+                    stringResource(R.string.scan_torch),
+                )
             }
+            if (onMake != null) Control(R.drawable.qr_code_2_24px, R.string.scan_make, onClick = onMake)
         }
     }
 }
 
 @Composable
 private fun Control(icon: Int, label: Int, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    FilledTonalIconButton(onClick, shapes = IconButtonDefaults.shapes(), modifier = modifier.size(56.dp)) {
+    FilledTonalIconButton(onClick, shapes = IconButtonDefaults.shapes(MaterialTheme.shapes.medium, MaterialTheme.shapes.small), modifier = modifier.size(56.dp)) {
         Icon(painterResource(icon), stringResource(label))
     }
 }
@@ -166,7 +184,7 @@ private fun Notice(text: Int, button: Int? = null, onClick: () -> Unit = {}) {
             color = MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center,
         )
-        if (button != null) Button(onClick) { Text(stringResource(button)) }
+        if (button != null) Button(onClick, Modifier.heightIn(min = 48.dp), shape = MaterialTheme.shapes.medium) { Text(stringResource(button)) }
     }
 }
 

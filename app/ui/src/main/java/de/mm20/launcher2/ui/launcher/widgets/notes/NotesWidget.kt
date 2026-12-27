@@ -2,17 +2,19 @@ package de.mm20.launcher2.ui.launcher.widgets.notes
 
 import android.content.Context
 import android.content.Intent
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.AnimatedVisibility
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -27,6 +29,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.DropdownMenuPopup
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -43,17 +46,22 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.component.Banner
@@ -65,10 +73,13 @@ import de.mm20.launcher2.ui.locals.LocalSnackbarHostState
 import de.mm20.launcher2.widgets.NotesWidget
 import de.mm20.launcher2.widgets.NotesWidgetConfig
 import de.mm20.launcher2.widgets.Widget
-import kotlinx.coroutines.launch
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.util.UUID
+import kotlinx.coroutines.launch
+
+/** Longer notes are cut here until they are opened up or edited. */
+private val CollapsedHeight = 280.dp
 
 @Composable
 fun NotesWidget(
@@ -82,316 +93,254 @@ fun NotesWidget(
     var showConflictResolveSheet by remember { mutableStateOf(false) }
     var readWriteErrorSheetText by remember { mutableStateOf<String?>(null) }
 
-    var focused by remember { mutableStateOf(false) }
-
     val viewModel: NotesWidgetVM =
         viewModel(key = "notes-widget-${widget.id}", factory = NotesWidgetVM.Factory)
 
     val isLastWidget by viewModel.isLastNoteWidget.collectAsState(null)
 
     LaunchedEffect(widget) {
-        viewModel.updateWidget(context, widget)
+        viewModel.updateWidget(widget)
     }
-    LaunchedEffect(Unit) {
-        lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-            viewModel.onResume(context)
-        }
+    LifecycleResumeEffect(Unit) {
+        viewModel.onResume()
+        onPauseOrDispose { viewModel.onPause() }
     }
 
     val exportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("text/markdown"),
         onResult = {
-            if (it != null) viewModel.exportNote(context, it)
+            if (it != null) viewModel.exportNote(it)
+        }
+    )
+    val notePicker = rememberNotePicker {
+        if (!viewModel.linkFile(it)) Toast.makeText(context, R.string.note_widget_link_failed, Toast.LENGTH_LONG).show()
+    }
+
+    val state by viewModel.state.collectAsState()
+    val text by viewModel.noteText
+    val linked = state.config.linkedFile != null
+
+    Column {
+        NoteHeader(
+            title = viewModel.title.value ?: stringResource(R.string.widget_name_notes),
+            linked = linked,
+            onLink = { notePicker.launch(NoteFileTypes) },
+        ) { close ->
+            val items = buildList {
+                add(NoteAction(R.string.notes_widget_action_new, R.drawable.add_24px) {
+                    onWidgetAdd(NotesWidget(id = UUID.randomUUID()), 1)
+                })
+                if (text.text.isNotBlank()) {
+                    add(NoteAction(R.string.menu_share, R.drawable.share_24px) {
+                        val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text.text)
+                        context.startActivity(Intent.createChooser(send, null))
+                    })
+                    add(NoteAction(R.string.notes_widget_action_save, R.drawable.file_save_24px) {
+                        exportLauncher.launch(getDefaultNoteFileName(context))
+                    })
+                }
+                add(NoteAction(if (linked) R.string.note_widget_action_relink_file else R.string.note_widget_link_file, R.drawable.link_24px) {
+                    notePicker.launch(NoteFileTypes)
+                })
+                if (linked) add(NoteAction(R.string.note_widget_action_unlink_file, R.drawable.link_off_24px) {
+                    viewModel.unlinkFile()
+                })
+                add(NoteAction(R.string.notes_widget_action_dismiss, R.drawable.delete_24px) {
+                    val wasLast = isLastWidget != false
+                    val dismissed = state.config.copy(storedText = text.text)
+
+                    if (wasLast) viewModel.replaceNote(NotesWidgetConfig())
+                    else viewModel.dismissWidget(widget)
+
+                    lifecycleOwner.lifecycleScope.launch {
+                        val result = snackbarHostState.showSnackbar(
+                            message = context.getString(R.string.notes_widget_dismissed),
+                            actionLabel = context.getString(R.string.action_undo),
+                            duration = SnackbarDuration.Short,
+                        )
+                        if (result == SnackbarResult.ActionPerformed) {
+                            if (wasLast) viewModel.replaceNote(dismissed)
+                            else onWidgetAdd(widget.copy(config = dismissed), 0)
+                        }
+                    }
+                })
+            }
+            items.forEachIndexed { i, item ->
+                DropdownMenuItem(
+                    shape = when (i) {
+                        0 -> MenuDefaults.leadingItemShape
+                        items.lastIndex -> MenuDefaults.trailingItemShape
+                        else -> MenuDefaults.middleItemShape
+                    },
+                    text = { Text(stringResource(item.label)) },
+                    leadingIcon = { Icon(painterResource(item.icon), null) },
+                    onClick = {
+                        close()
+                        item.run()
+                    },
+                )
+            }
+        }
+
+        if (state.conflict != null) {
+            Banner(
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+                text = stringResource(R.string.note_widget_conflict),
+                icon = R.drawable.error_24px,
+                primaryAction = {
+                    Button(onClick = { showConflictResolveSheet = true }) {
+                        Text(stringResource(R.string.note_widget_conflict_action_resolve))
+                    }
+                },
+            )
+        } else {
+            NoteBody(text, viewModel::setText)
+            when (state.problem) {
+                NoteSession.Problem.Write -> NoteProblem(R.string.note_widget_file_write_error) {
+                    readWriteErrorSheetText = context.getString(R.string.note_widget_file_write_error_description)
+                }
+                NoteSession.Problem.Read -> NoteProblem(R.string.note_widget_file_read_error) {
+                    readWriteErrorSheetText = context.getString(R.string.note_widget_file_read_error_description)
+                }
+                null -> {}
+            }
+        }
+    }
+
+    NoteWidgetConflictResolveSheet(
+        expanded = showConflictResolveSheet && state.conflict != null,
+        localContent = state.text,
+        fileContent = state.conflict.orEmpty(),
+        onResolve = {
+            viewModel.resolveConflict(it)
+            showConflictResolveSheet = false
+        },
+        onDismissRequest = {
+            showConflictResolveSheet = false
         }
     )
 
-    val linkFileLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.CreateDocument("text/markdown")
-    ) {
-        it ?: return@rememberLauncherForActivityResult
-        viewModel.linkFile(context, it)
-    }
+    NoteReadWriteErrorSheet(
+        message = readWriteErrorSheetText,
+        onDismiss = { readWriteErrorSheetText = null },
+        onRelink = { notePicker.launch(NoteFileTypes) },
+        onUnlink = { viewModel.unlinkFile() }
+    )
+}
 
-    val text by viewModel.noteText
-    if (viewModel.linkedFileConflict.value) {
-        Banner(
-            modifier = Modifier.padding(16.dp),
-            text = stringResource(R.string.note_widget_conflict),
-            icon = R.drawable.error_24px,
-            primaryAction = {
-                Button(onClick = { showConflictResolveSheet = true }) {
-                    Text(stringResource(R.string.note_widget_conflict_action_resolve))
-                }
-            },
+private class NoteAction(@param:StringRes val label: Int, @param:DrawableRes val icon: Int, val run: () -> Unit)
+
+/** The title of the note, a button to link one, and the menu. */
+@Composable
+internal fun NoteHeader(
+    title: String,
+    linked: Boolean,
+    onLink: () -> Unit,
+    menu: @Composable ColumnScope.(close: () -> Unit) -> Unit,
+) {
+    var showMenu by remember { mutableStateOf(false) }
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 16.dp, end = 4.dp, top = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(
+            painterResource(if (linked) R.drawable.notes_24px else R.drawable.sticky_note_2_24px),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary,
         )
-        NoteWidgetConflictResolveSheet(
-            expanded = showConflictResolveSheet,
-            localContent = widget.config.storedText,
-            fileContent = text.text,
-            onResolve = {
-                viewModel.resolveFileContentConflict(context, it)
-                showConflictResolveSheet = false
-            },
-            onDismissRequest = {
-                showConflictResolveSheet = false
-            }
-        )
-        return
-    }
-    Column {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
+        Text(
+            title,
             modifier = Modifier
-                .heightIn(min = 64.dp)
-                .animateContentSize(),
-        ) {
+                .weight(1f)
+                .padding(horizontal = 12.dp),
+            style = MaterialTheme.typography.titleMedium,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        if (!linked) Tooltip(tooltipText = stringResource(R.string.note_widget_link_file)) {
+            IconButton(onClick = onLink) {
+                Icon(painterResource(R.drawable.link_24px), stringResource(R.string.note_widget_link_file))
+            }
+        }
+        Box {
+            Tooltip(tooltipText = stringResource(R.string.action_more_actions)) {
+                IconButton(onClick = { showMenu = true }) {
+                    Icon(painterResource(R.drawable.more_vert_24px), stringResource(R.string.action_more_actions))
+                }
+            }
+            DropdownMenuPopup(expanded = showMenu, onDismissRequest = { showMenu = false }) {
+                DropdownMenuGroup(
+                    shapes = MenuDefaults.groupShapes(),
+                    modifier = Modifier.verticalScroll(rememberScrollState()),
+                ) {
+                    menu { showMenu = false }
+                }
+            }
+        }
+    }
+}
+
+/** The text, shown as Markdown; a tap edits it. A long one is cut, with a button to open it up. */
+@Composable
+internal fun NoteBody(text: TextFieldValue, onChange: (TextFieldValue) -> Unit) {
+    var focused by remember { mutableStateOf(false) }
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    var isLong by remember { mutableStateOf(false) }
+    val limit = with(LocalDensity.current) { CollapsedHeight.roundToPx() }
+    val cut = !focused && !expanded
+    Column(Modifier.animateContentSize()) {
+        Box(if (cut) Modifier.heightIn(max = CollapsedHeight).clipToBounds() else Modifier) {
             MarkdownEditor(
                 value = text,
-                onValueChange = { viewModel.setText(context, it) },
+                onValueChange = onChange,
                 focus = focused,
                 onFocusChange = { focused = it },
                 modifier = Modifier
-                    .weight(1f)
-                    .padding(16.dp),
+                    .fillMaxWidth()
+                    .wrapContentHeight(align = Alignment.Top, unbounded = cut)
+                    .onSizeChanged { isLong = it.height > limit }
+                    .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp),
                 placeholder = {
                     Text(
                         stringResource(R.string.notes_widget_placeholder),
                     )
                 }
             )
-            AnimatedVisibility(text.text.isBlank()) {
-                Row(
-                    modifier = Modifier.padding(8.dp),
-                ) {
-                    Tooltip(
-                        tooltipText = stringResource(
-                            if (widget.config.linkedFile == null) R.string.note_widget_link_file
-                            else R.string.note_widget_action_unlink_file
-                        ),
-                    ) {
-                        IconButton(
-                            onClick = {
-                                if (widget.config.linkedFile == null) {
-                                    linkFileLauncher.launch(
-                                        getDefaultNoteFileName(context)
-                                    )
-                                } else {
-                                    viewModel.unlinkFile(context)
-                                }
-                            },
-                        ) {
-                            Icon(
-                                painterResource(
-                                    if (widget.config.linkedFile == null) R.drawable.link_24px
-                                    else R.drawable.link_off_24px,
-                                ),
-                                stringResource(
-                                    if (widget.config.linkedFile == null) R.string.note_widget_link_file
-                                    else R.string.note_widget_action_unlink_file
-                                )
-                            )
-                        }
-                    }
-                    if (isLastWidget == false) {
-                        Tooltip(
-                            tooltipText = stringResource(R.string.notes_widget_action_dismiss)
-                        ) {
-                            IconButton(
-                                onClick = {
-                                    viewModel.dismissNote()
-                                },
-                            ) {
-                                Icon(painterResource(R.drawable.delete_24px), null)
-                            }
-                        }
-                    }
-                }
-            }
         }
-
-        AnimatedVisibility(text.text.isNotBlank()) {
-            var showMenu by remember { mutableStateOf(false) }
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(start = 4.dp, end = 4.dp, bottom = 4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                if (viewModel.linkedFileSavingState.value == LinkedFileSavingState.Error) {
-                    TextButton(
-                        colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
-                        onClick = {
-                            readWriteErrorSheetText =
-                                context.getString(R.string.note_widget_file_write_error_description)
-                        }) {
-                        Icon(
-                            modifier = Modifier
-                                .padding(end = ButtonDefaults.IconSpacing)
-                                .size(ButtonDefaults.IconSize),
-                            painter = painterResource(R.drawable.error_20px),
-                            contentDescription = null,
-                        )
-                        Text(stringResource(R.string.note_widget_file_write_error))
-                    }
-                } else if (viewModel.linkedFileReadError.value) {
-                    TextButton(
-                        colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
-                        onClick = {
-                            readWriteErrorSheetText =
-                                context.getString(R.string.note_widget_file_read_error_description)
-                        }) {
-                        Icon(
-                            modifier = Modifier
-                                .padding(end = ButtonDefaults.IconSpacing)
-                                .size(ButtonDefaults.IconSize),
-                            painter = painterResource(R.drawable.error_20px),
-                            contentDescription = null,
-                        )
-                        Text(stringResource(R.string.note_widget_file_read_error))
-                    }
-                }
-                Spacer(modifier = Modifier.weight(1f))
-                Box {
-                    Tooltip(
-                        tooltipText = stringResource(R.string.action_more_actions)
-                    ) {
-                        IconButton(onClick = { showMenu = true }) {
-                            Icon(
-                                painterResource(R.drawable.more_vert_24px),
-                                stringResource(R.string.action_more_actions)
-                            )
-                        }
-                    }
-                    DropdownMenuPopup(
-                        expanded = showMenu,
-                        onDismissRequest = { showMenu = false }) {
-                        DropdownMenuGroup(
-                            shapes = MenuDefaults.groupShapes(),
-                            modifier = Modifier.verticalScroll(rememberScrollState()),
-                        ) {
-                            DropdownMenuItem(
-                                shape = MenuDefaults.leadingItemShape,
-                                text = { Text(stringResource(R.string.notes_widget_action_new)) },
-                                leadingIcon = {
-                                    Icon(painterResource(R.drawable.add_24px), null)
-                                },
-                                onClick = {
-                                    val newWidget = NotesWidget(
-                                        id = UUID.randomUUID(),
-                                    )
-                                    onWidgetAdd(newWidget, 1)
-                                    showMenu = false
-                                },
-                            )
-                            DropdownMenuItem(
-                                shape = MenuDefaults.middleItemShape,
-                                text = { Text(stringResource(R.string.menu_share)) },
-                                leadingIcon = {
-                                    Icon(painterResource(R.drawable.share_24px), null)
-                                },
-                                onClick = {
-                                    Intent(Intent.ACTION_SEND).apply {
-                                        type = "text/plain"
-                                        putExtra(Intent.EXTRA_TEXT, text.text)
-                                        context.startActivity(Intent.createChooser(this, null))
-                                    }
-                                    showMenu = false
-                                },
-                            )
-                            DropdownMenuItem(
-                                shape = MenuDefaults.middleItemShape,
-                                text = { Text(stringResource(R.string.notes_widget_action_save)) },
-                                leadingIcon = {
-                                    Icon(painterResource(R.drawable.file_save_24px), null)
-                                },
-                                onClick = {
-                                    val fileName = getDefaultNoteFileName(context)
-                                    exportLauncher.launch(fileName)
-                                    showMenu = false
-                                },
-                            )
-                            if (widget.config.linkedFile == null) {
-                                DropdownMenuItem(
-                                    shape = MenuDefaults.middleItemShape,
-                                    text = { Text(stringResource(R.string.note_widget_link_file)) },
-                                    leadingIcon = {
-                                        Icon(painterResource(R.drawable.link_24px), null)
-                                    },
-                                    onClick = {
-                                        linkFileLauncher.launch(getDefaultNoteFileName(context))
-                                        showMenu = false
-                                    },
-                                )
-                            } else {
-                                DropdownMenuItem(
-                                    shape = MenuDefaults.middleItemShape,
-                                    text = { Text(stringResource(R.string.note_widget_action_unlink_file)) },
-                                    leadingIcon = {
-                                        Icon(painterResource(R.drawable.link_off_24px), null)
-                                    },
-                                    onClick = {
-                                        viewModel.unlinkFile(context)
-                                        showMenu = false
-                                    },
-                                )
-                            }
-                            DropdownMenuItem(
-                                shape = MenuDefaults.trailingItemShape,
-                                text = { Text(stringResource(R.string.notes_widget_action_dismiss)) },
-                                leadingIcon = {
-                                    Icon(painterResource(R.drawable.delete_24px), null)
-                                },
-                                onClick = {
-                                    val wasLast = isLastWidget != false
-
-                                    if (wasLast) {
-                                        viewModel.updateWidgetContent(NotesWidgetConfig())
-                                    } else {
-                                        viewModel.dismissWidget(widget)
-                                    }
-
-                                    lifecycleOwner.lifecycleScope.launch {
-                                        val result = snackbarHostState.showSnackbar(
-                                            message = context.getString(R.string.notes_widget_dismissed),
-                                            actionLabel = context.getString(R.string.action_undo),
-                                            duration = SnackbarDuration.Short,
-                                        )
-                                        if (result == SnackbarResult.ActionPerformed) {
-                                            if (wasLast) {
-                                                viewModel.updateWidgetContent(widget.config)
-                                            } else {
-                                                onWidgetAdd(widget, 0)
-                                            }
-                                        }
-                                    }
-
-                                    showMenu = false
-                                },
-                            )
-                        }
-                    }
-                }
-            }
+        if (isLong && !focused) TextButton(
+            onClick = { expanded = !expanded },
+            modifier = Modifier.padding(start = 4.dp, bottom = 4.dp),
+            shape = MaterialTheme.shapes.small,
+        ) {
+            Icon(
+                painterResource(if (expanded) R.drawable.keyboard_arrow_up_24px else R.drawable.keyboard_arrow_down_24px),
+                contentDescription = null,
+                modifier = Modifier.padding(end = ButtonDefaults.IconSpacing).size(ButtonDefaults.IconSize),
+            )
+            Text(stringResource(if (expanded) R.string.note_widget_show_less else R.string.note_widget_show_more))
         }
     }
+}
 
-    NoteReadWriteErrorSheet(
-        message = readWriteErrorSheetText,
-        onDismiss = { readWriteErrorSheetText = null },
-        onRelink = {
-            linkFileLauncher.launch(
-                context.getString(
-                    R.string.notes_widget_export_filename,
-                    ZonedDateTime.now().format(
-                        DateTimeFormatter.ISO_INSTANT
-                    )
-                )
-            )
-        },
-        onUnlink = {
-            viewModel.unlinkFile(context)
-        }
-    )
+@Composable
+private fun NoteProblem(@StringRes text: Int, onClick: () -> Unit) {
+    TextButton(
+        modifier = Modifier.padding(start = 4.dp, bottom = 4.dp),
+        colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
+        shape = MaterialTheme.shapes.small,
+        onClick = onClick,
+    ) {
+        Icon(
+            modifier = Modifier
+                .padding(end = ButtonDefaults.IconSpacing)
+                .size(ButtonDefaults.IconSize),
+            painter = painterResource(R.drawable.error_20px),
+            contentDescription = null,
+        )
+        Text(stringResource(text))
+    }
 }
 
 @Composable
@@ -457,6 +406,19 @@ fun NoteWidgetConflictResolveSheet(
                             .size(ButtonDefaults.IconSize)
                     )
                     Text(stringResource(R.string.note_widget_action_unlink_file))
+                }
+                FilledTonalButton(
+                    onClick = { onResolve(LinkedFileConflictStrategy.KeepBoth) },
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Icon(
+                        painterResource(R.drawable.add_24px),
+                        null,
+                        modifier = Modifier
+                            .padding(end = ButtonDefaults.IconSpacing)
+                            .size(ButtonDefaults.IconSize)
+                    )
+                    Text(stringResource(R.string.note_widget_conflict_keep_both))
                 }
                 Button(
                     onClick = { onResolve(selectedStrategy ?: return@Button) },

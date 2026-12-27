@@ -20,8 +20,8 @@ a WebDAV server (once the [Navette](https://github.com/CommanderSouza/navette-an
 Tirelire, Coffret, Gallery, Contacts, Phone, Messages and Courrier follow its palette and roundness
 ([the contract](docs/theme-contract.md)) and show up in its search and widgets ([integrations](docs/integrations.md)). [LocalSend](docs/localsend.md), the
 [feed](docs/feed.md), [calendar and contact sync](docs/dav.md),
-[network shares](docs/shares.md), [folder sync](docs/sync.md), [Syncthing](docs/syncthing.md), the [notification light](docs/light.md) and a
-[code scanner](docs/scan.md) are built in.
+[network shares](docs/shares.md), [folder sync](docs/sync.md), [Syncthing](docs/syncthing.md), the [notification light](docs/light.md), a
+[code scanner](docs/scan.md) and [ntfy](docs/ntfy.md) are built in.
 
 ## What it will be
 
@@ -46,6 +46,8 @@ Tirelire, Coffret, Gallery, Contacts, Phone, Messages and Courrier follow its pa
 - **Syncthing built in, if you turn it on.** Folders kept the same on all your devices, directly
   between them and without a server. Run conditions, versioning, conflicts, the web GUI, and an
   import that keeps the device ID ([how](docs/user-guide/integrations/syncthing.md)).
+- **ntfy built in.** Notifications from your own scripts, servers and apps, from ntfy.sh or your own
+  server, without another app ([how](docs/user-guide/integrations/ntfy.md)).
 - **Claude, or another assistant.** Holding the power button opens it, and the search bar can hand it
   what you typed ([how](docs/user-guide/integrations/assistant.md)).
 - **Codes, scanned and made.** QR codes and barcodes from the camera or a picture, with what to do
@@ -99,7 +101,7 @@ Each phase ends in a release.
 
 New work lives in its own modules (`core/theme-contract`, `features/integrations`,
 `features/localsend`, `features/feed`, `features/dav`, `features/shares`, `features/sync`, `features/syncthing`, `features/light`, `features/shizuku`,
-`features/openpgp`). Escale goes its own way from
+`features/openpgp`, `features/ntfy`). Escale goes its own way from
 Kvaesitso and picks up upstream fixes from new releases.
 
 ## Build
@@ -152,6 +154,9 @@ Thanks to these open source projects:
   scanner, and its checks for misleading web addresses.
 - [zxing-cpp](https://github.com/zxing-cpp/zxing-cpp) and [ZXing](https://github.com/zxing/zxing)
   (Apache-2.0): reading and making codes.
+- [ntfy](https://github.com/binwiederhier/ntfy) by Philipp C. Heckel (Apache-2.0, GPL-2.0): the protocol
+  and server behind the messages from topics.
+- [gemoji](https://github.com/wooorm/gemoji) by Titus Wormer (MIT): the emojis behind ntfy's tags.
 - [Shizuku](https://github.com/RikkaApps/Shizuku) and its
   [API](https://github.com/RikkaApps/Shizuku-API) (MIT) by RikkaApps: the Shizuku integration.
 - [PGPainless](https://github.com/pgpainless/pgpainless) (Apache-2.0): OpenPGP.

@@ -10,6 +10,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -33,6 +34,9 @@ import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
+import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -44,6 +48,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -58,25 +63,20 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import coil.compose.AsyncImagePainter
 import de.mm20.launcher2.ktx.tryStartActivity
-import de.mm20.launcher2.preferences.feed.FeedCard
 import de.mm20.launcher2.preferences.feed.FeedOptions
 import de.mm20.launcher2.preferences.feed.FeedSettings
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.component.LargeMessage
 import de.mm20.launcher2.ui.component.LauncherCard
-import de.mm20.launcher2.ui.launcher.widgets.calendar.CalendarWidget
-import de.mm20.launcher2.ui.launcher.widgets.companion.CompanionWidget
 import de.mm20.launcher2.ui.locals.LocalSnackbarHostState
 import de.mm20.launcher2.ui.settings.SettingsActivity
-import de.mm20.launcher2.widgets.CalendarWidget
-import de.mm20.launcher2.widgets.CompanionWidget
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import local.escale.feed.FeedRepository
 import local.escale.feed.core.Article
 import local.escale.feed.core.Learning
 import local.escale.feed.core.Story
 import org.koin.compose.koinInject
-import java.util.UUID
 
 /** The filter that shows the saved articles; any other is a tag, and null is everything. */
 private const val SAVED = "\u0000saved"
@@ -119,25 +119,35 @@ fun FeedPage(listState: LazyListState, insets: PaddingValues, modifier: Modifier
         }
     }
 
-    LazyColumn(
+    suspend fun refresh() {
+        if (!feeds.refresh()) Toast.makeText(context, R.string.feed_offline, Toast.LENGTH_SHORT).show()
+    }
+    var pulled by remember { mutableStateOf(false) }
+    PullToRefresh(pulled, onRefresh = {
+        scope.launch {
+            pulled = true
+            try {
+                refresh()
+                // Drawn at least once as refreshing, or the indicator would not know to leave.
+                delay(300)
+            } finally {
+                pulled = false
+            }
+        }
+    }, insets, modifier) { LazyColumn(
         state = listState,
-        modifier = modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = 8.dp, end = 8.dp, top = insets.calculateTopPadding(), bottom = insets.calculateBottomPadding() + 8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        items(FeedCard.entries.filter { it in shownOptions.cards }, key = { it.name }) { card ->
-            LauncherCard(Modifier.widthIn(max = MaxWidth)) { Card(card) }
-        }
         if (known.feeds.isEmpty() && known.saved.isEmpty()) item(key = "empty") {
             Message(R.drawable.news_48px, stringResource(R.string.feed_empty)) {
                 Button(onClick = { openSettings(context, SettingsActivity.ROUTE_SUBSCRIPTIONS) }) { Text(stringResource(R.string.feed_add_feeds)) }
             }
         } else {
             item(key = "header") {
-                Header(tags, filter, refreshing, onFilter = { filter = it }, onRefresh = {
-                    scope.launch { if (!feeds.refresh()) Toast.makeText(context, R.string.feed_offline, Toast.LENGTH_SHORT).show() }
-                })
+                Header(tags, filter, refreshing, onFilter = { filter = it }, onRefresh = { scope.launch { refresh() } })
             }
             if (shown != null && shown.isEmpty() && !refreshing) item(key = "nothing") {
                 if (filter == SAVED) Message(R.drawable.news_48px, stringResource(R.string.feed_saved_none))
@@ -160,21 +170,45 @@ fun FeedPage(listState: LazyListState, insets: PaddingValues, modifier: Modifier
                 }
             }
         }
-    }
+    } }
+}
+
+/** Pulling down at the top of [content] refreshes it. The indicator has the corners of the theme, as any button. */
+@Composable
+internal fun PullToRefresh(refreshing: Boolean, onRefresh: () -> Unit, insets: PaddingValues, modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
+    val state = rememberPullToRefreshState()
+    PullToRefreshBox(
+        isRefreshing = refreshing,
+        onRefresh = onRefresh,
+        modifier = modifier.fillMaxSize(),
+        state = state,
+        indicator = {
+            PullToRefreshDefaults.IndicatorBox(
+                state = state,
+                isRefreshing = refreshing,
+                modifier = Modifier.align(Alignment.TopCenter).padding(top = insets.calculateTopPadding()),
+                shape = MaterialTheme.shapes.medium,
+                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            ) {
+                if (refreshing) CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 3.dp)
+                else Icon(
+                    painterResource(R.drawable.refresh_24px), contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.graphicsLayer {
+                        alpha = state.distanceFraction.coerceIn(0f, 1f)
+                        rotationZ = state.distanceFraction * 180f
+                    },
+                )
+            }
+        },
+        content = content,
+    )
 }
 
 private val MaxWidth = 640.dp
 
 private fun openSettings(context: Context, route: String) {
     context.tryStartActivity(Intent(context, SettingsActivity::class.java).putExtra(SettingsActivity.EXTRA_ROUTE, route))
-}
-
-/** The same widgets as on the widgets page, with ids of their own. */
-@Composable
-private fun Card(card: FeedCard) = when (card) {
-    FeedCard.Calendar -> CalendarWidget(remember { CalendarWidget(id = UUID.nameUUIDFromBytes("feed-calendar".toByteArray())) })
-    FeedCard.Month -> CompanionWidget(remember { CompanionWidget(id = UUID.nameUUIDFromBytes("feed-month".toByteArray()), kind = CompanionWidget.Kind.Month) })
-    FeedCard.Sync -> CompanionWidget(remember { CompanionWidget(id = UUID.nameUUIDFromBytes("feed-sync".toByteArray()), kind = CompanionWidget.Kind.Sync) })
 }
 
 @Composable

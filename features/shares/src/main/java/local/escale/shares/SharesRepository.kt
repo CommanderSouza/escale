@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
+import local.escale.secrets.Secrets
 import local.escale.theme.ThemePublisher
 import java.io.File
 import java.io.IOException

@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
@@ -119,7 +120,7 @@ internal fun MakePage(page: Page.Make, onBack: () -> Unit) {
         }
     }
 
-    Bar(stringResource(R.string.scan_make), onBack) {
+    ColumnPage(stringResource(R.string.scan_make), onBack) {
         Row(Modifier.horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) {
             for (entry in Form.entries) FilterChip(form == entry, { form = entry }, { Text(stringResource(entry.label)) })
         }
@@ -174,7 +175,7 @@ internal fun MakePage(page: Page.Make, onBack: () -> Unit) {
             for (entry in Kind.entries) FilterChip(kind == entry, { kind = entry }, { Text(entry.label) })
         }
         if (modules != null) {
-            Box(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.large).background(light).padding(24.dp), Alignment.Center) {
+            Box(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).background(light).padding(24.dp), Alignment.Center) {
                 Canvas(Modifier.fillMaxWidth().aspectRatio(modules.ratio)) {
                     // Whole pixels, so no hairlines show between the modules.
                     for (y in 0 until modules.height) for (x in 0 until modules.width) if (modules.isDark(x, y)) {
@@ -186,12 +187,12 @@ internal fun MakePage(page: Page.Make, onBack: () -> Unit) {
                     }
                 }
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                Button({ scope.launch { share(context, withContext(Dispatchers.Default) { picture(modules, dark, light) }) } }, Modifier.weight(1f)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button({ scope.launch { share(context, withContext(Dispatchers.Default) { picture(modules, dark, light) }) } }, Modifier.weight(1f).heightIn(min = 48.dp), shape = MaterialTheme.shapes.medium) {
                     Icon(painterResource(R.drawable.share_24px), null, Modifier.padding(end = 8.dp))
                     Text(stringResource(R.string.menu_share))
                 }
-                FilledTonalButton({ save.launch("code.png") }, Modifier.weight(1f)) {
+                FilledTonalButton({ save.launch("code.png") }, Modifier.weight(1f).heightIn(min = 48.dp), shape = MaterialTheme.shapes.medium) {
                     Icon(painterResource(R.drawable.save_24px), null, Modifier.padding(end = 8.dp))
                     Text(stringResource(R.string.save))
                 }

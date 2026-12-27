@@ -4,6 +4,7 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -21,9 +22,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -77,10 +80,11 @@ internal fun ResultPage(code: Code, onBack: () -> Unit, onShow: () -> Unit) {
     val context = LocalContext.current
     val content = code.content
     val (kind, icon) = content.kind()
-    Bar(stringResource(kind), onBack) {
+    ColumnPage(stringResource(kind), onBack) {
         Card(
             Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+            shape = MaterialTheme.shapes.medium,
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceBright),
         ) {
             Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 Icon(painterResource(icon), null, tint = MaterialTheme.colorScheme.primary)
@@ -111,6 +115,7 @@ internal fun ResultPage(code: Code, onBack: () -> Unit, onShow: () -> Unit) {
         val warnings = warnings(content)
         if (warnings.isNotEmpty()) Card(
             Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.medium,
             colors = CardDefaults.cardColors(MaterialTheme.colorScheme.errorContainer, MaterialTheme.colorScheme.onErrorContainer),
         ) {
             Row(Modifier.padding(16.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
@@ -131,16 +136,18 @@ internal fun ResultPage(code: Code, onBack: () -> Unit, onShow: () -> Unit) {
 private fun Action(@DrawableRes icon: Int, @StringRes label: Int, onClick: () -> Unit) =
     Preference(title = stringResource(label), icon = icon, onClick = onClick)
 
-/** A page with a title, a way back and a column that scrolls. */
+/** A page with a title and a way back, with the colours of Escale's settings. */
 @Composable
 internal fun Bar(
     title: String,
     onBack: () -> Unit,
     actions: @Composable () -> Unit = {},
-    content: @Composable () -> Unit,
+    content: @Composable (PaddingValues) -> Unit,
 ) {
+    val scrolling = TopAppBarDefaults.pinnedScrollBehavior()
     Scaffold(
-        containerColor = MaterialTheme.colorScheme.surface,
+        modifier = Modifier.nestedScroll(scrolling.nestedScrollConnection),
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
         topBar = {
             TopAppBar(
                 title = { Text(title) },
@@ -148,15 +155,25 @@ internal fun Bar(
                     IconButton(onBack) { Icon(painterResource(R.drawable.arrow_back_24px), stringResource(R.string.menu_back)) }
                 },
                 actions = { actions() },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                ),
+                scrollBehavior = scrolling,
             )
         },
-    ) { padding ->
-        Column(
-            Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).imePadding()
-                .verticalScroll(rememberScrollState()).padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-        ) { content() }
-    }
+        content = content,
+    )
+}
+
+/** A [Bar] over a column that scrolls. */
+@Composable
+internal fun ColumnPage(title: String, onBack: () -> Unit, content: @Composable () -> Unit) = Bar(title, onBack) { padding ->
+    Column(
+        Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).imePadding()
+            .verticalScroll(rememberScrollState()).padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) { content() }
 }
 
 @Composable

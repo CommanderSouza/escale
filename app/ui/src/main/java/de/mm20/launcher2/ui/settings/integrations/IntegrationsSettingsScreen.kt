@@ -18,6 +18,7 @@ import de.mm20.launcher2.ui.settings.assistant.AssistantSettingsRoute
 import de.mm20.launcher2.ui.settings.light.LightSettingsRoute
 import de.mm20.launcher2.ui.settings.localsend.LocalSendSettingsRoute
 import de.mm20.launcher2.ui.settings.media.MediaIntegrationSettingsRoute
+import de.mm20.launcher2.ui.settings.ntfy.NtfySettingsRoute
 import de.mm20.launcher2.ui.settings.scan.ScanSettingsRoute
 import de.mm20.launcher2.ui.settings.shares.SharesSettingsRoute
 import de.mm20.launcher2.ui.settings.openpgp.OpenPgpSettingsRoute
@@ -125,6 +126,13 @@ fun IntegrationsSettingsScreen() {
                     icon = R.drawable.news_24px,
                     onClick = {
                         backStack.add(FeedSettingsRoute)
+                    }
+                )
+                Preference(
+                    title = stringResource(R.string.ntfy_name),
+                    icon = R.drawable.notifications_24px,
+                    onClick = {
+                        backStack.add(NtfySettingsRoute)
                     }
                 )
                 if (isAtLeastApiLevel(29) && FeatureFlags.smartspacerIntegration) Preference(

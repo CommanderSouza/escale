@@ -1,4 +1,4 @@
-package local.escale.shares
+package local.escale.secrets
 
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
@@ -11,9 +11,9 @@ import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
 /** Encrypts passwords with a key that cannot leave the phone. */
-internal object Secrets {
+object Secrets {
     private const val STORE = "AndroidKeyStore"
-    private const val ALIAS = "escale.shares"
+    private const val ALIAS = "escale.shares" // who used it first; another name would lose their passwords
     private const val IV = 12
 
     private fun key(): SecretKey = (KeyStore.getInstance(STORE).apply { load(null) }.getKey(ALIAS, null) as? SecretKey)

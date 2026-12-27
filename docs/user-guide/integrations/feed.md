@@ -18,6 +18,9 @@ with certain words.
 
 ## Read
 
+New articles are fetched when the page opens after an hour or more. To fetch them now, pull the page down at
+the top, or tap the refresh button.
+
 Tap an article to open it in the reader, which shows only the text and pictures. The button at the
 top right opens its page in the browser. With **Reader view** off, articles always open there.
 
@@ -35,7 +38,3 @@ With **Best first**, articles are ordered by what you open, like and dislike. Un
 opened or rated there is too little to learn from. **Start learning again** forgets the tastes.
 
 **Group similar articles** shows one card for a story that several feeds tell.
-
-## Cards
-
-The calendar, Tirelire's month and the sync status can be shown above the articles.

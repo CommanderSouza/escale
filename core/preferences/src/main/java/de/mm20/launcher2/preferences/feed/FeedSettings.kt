@@ -4,7 +4,6 @@ import de.mm20.launcher2.preferences.GestureAction
 import de.mm20.launcher2.preferences.LauncherDataStore
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
-import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 /** What the feed page and its updates do. The subscriptions themselves are in `features/feed`. */
@@ -22,16 +21,7 @@ data class FeedOptions(
     val offline: Boolean = false,
     /** Nothing is fetched on its own over mobile data. */
     val unmeteredOnly: Boolean = false,
-    /** The cards above the articles. */
-    val cards: Set<FeedCard> = emptySet(),
 )
-
-@Serializable
-enum class FeedCard {
-    @SerialName("calendar") Calendar,
-    @SerialName("month") Month,
-    @SerialName("sync") Sync,
-}
 
 class FeedSettings internal constructor(
     private val launcherDataStore: LauncherDataStore,
