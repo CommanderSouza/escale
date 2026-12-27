@@ -1,6 +1,7 @@
 # Handoff: automations
 
-For Claude Code on Ricardo's machine. Branch `duet/automations`, from `main` at `30cd1aad9` (0.25.0). Written 2026-12-27 by a
+For Claude Code on Ricardo's machine. Branch `duet/automations`, from `main` at `30cd1aad9` (0.25.0), with 0.25.1 merged in
+afterwards. Written 2026-12-27 by a
 Duet session. What the user sees is in [the guide](user-guide/integrations/automations.md), how it works in [automations.md](automations.md).
 
 ## What was asked, and what became of it
@@ -62,7 +63,7 @@ credited (`LICENSE-OpenTasker`, README, licences page). The original repository,
 
 - Unit tests: `:features:automations` (rules, sun against another calculation, engine, templates, forms, what Android tells), `:features:shizuku`, `:features:ntfy`.
   The pages as pictures, in English and Portuguese, light and dark, roundness 0 and 24 (`AutomationsScreensTest`).
-- The **minified release** on an emulator with Android 16 (no Play services), Escale as the home app:
+- The **minified release** (before 0.25.1 was merged in; tests and builds ran again after) on an emulator with Android 16 (no Play services), Escale as the home app:
   - These started, and ended where they last: every so often, charging, battery level, screen, airplane mode, battery saver, Do Not Disturb, a notification,
     an app on the screen, a place, a calendar event, the phone's start (as a broadcast with a new count of starts, not a real restart).
   - These steps did what they say: variable, log, wait of 70 s, volume, brightness, screen timeout, rotation, Do Not Disturb, vibration, copy, toast, notification, write and read
@@ -79,7 +80,7 @@ credited (`LICENSE-OpenTasker`, README, licences page). The original repository,
 - **Shizuku itself**, so every step that needs it has only been seen refusing without it. Mobile data, NFC and battery saver by command could not be tried at all.
 - NFC tags, Bluetooth devices, headphones, Wi-Fi as a trigger, internet as a trigger, text-to-speech with a voice, ntfy from a real server, folder sync and the tunnel as steps.
 - A real restart of the phone, a night in deep sleep, battery use over a day, LineageOS.
-- An update from 0.25.0 with his data. Nothing existing is stored in another way; the new files are in `files/automations`.
+- An update from 0.25.1 with his data. Nothing existing is stored in another way; the new files are in `files/automations`.
 
 ## To test on the phone (Nothing Phone 2, LineageOS 23.2, release build)
 
