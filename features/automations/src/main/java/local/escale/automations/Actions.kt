@@ -38,6 +38,7 @@ import androidx.core.location.LocationManagerCompat
 import androidx.core.net.toUri
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
@@ -178,7 +179,7 @@ internal class Actions(
             }
             StepKind.Link -> open(Intent(Intent.ACTION_VIEW, link(text("link")).toUri()))
             StepKind.Home -> open(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME))
-            StepKind.Intent -> intent(step, text("data"), text("extras"))
+            StepKind.Intent -> intent(step, here)
 
             StepKind.Protection -> {
                 val on = wanted(step) { network.enabled.value }
@@ -262,6 +263,12 @@ internal class Actions(
     private suspend inline fun turn(part: String, step: Step, isOn: () -> Boolean) {
         val on = wanted(step, isOn)
         helper { turn(part, on) }
+        // Some of the commands say nothing when they do nothing, as without a SIM or while the phone charges.
+        repeat(20) {
+            if (isOn() == on) return
+            delay(250)
+        }
+        fail(R.string.auto_fail_kept)
     }
 
     @SuppressLint("MissingPermission") // ACCESS_NETWORK_STATE is enough
@@ -401,14 +408,15 @@ internal class Actions(
     }
 
     /** Only to one app that was chosen, and never to Escale, whose own parts take no orders. */
-    private fun intent(step: Step, data: String, extras: String) {
+    private fun intent(step: Step, here: Here) {
         val app = step["app"]
         if (app == context.packageName) fail(R.string.auto_fail_refused)
         val intent = Intent().setPackage(app)
         step["action"].trim().takeIf { it.isNotEmpty() }?.let(intent::setAction)
         step["class"].trim().takeIf { it.isNotEmpty() }?.let { intent.setClassName(app, if (it.startsWith('.')) app + it else it) }
-        if (data.isNotBlank()) intent.data = link(data).toUri()
-        for (line in extras.entries()) if ('=' in line) intent.putExtra(line.substringBefore('=').trim(), line.substringAfter('=').trim())
+        here.fill(step["data"]).takeIf { it.isNotBlank() }?.let { intent.data = link(it).toUri() }
+        // Filled in one by one, so that a value from outside cannot bring another extra along.
+        for (line in step["extras"].entries()) if ('=' in line) intent.putExtra(line.substringBefore('=').trim(), here.fill(line.substringAfter('=').trim()))
         if (step["to"] == "activity") return open(intent)
         try {
             context.sendBroadcast(intent.addFlags(Intent.FLAG_INCLUDE_STOPPED_PACKAGES))

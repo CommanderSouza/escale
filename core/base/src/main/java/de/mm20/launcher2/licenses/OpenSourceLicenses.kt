@@ -363,4 +363,12 @@ val OpenSourceLicenses = arrayOf(
         url = "https://github.com/jeremyh/jBCrypt",
         copyrightNote = "Copyright (c) 2006 Damien Miller",
     ),
+    OpenSourceLibrary(
+        name = "OpenTasker",
+        description = "Automation for Android: the templates and the sunrise calculation of Escale's automations",
+        licenseName = R.string.mit_license_name,
+        licenseText = R.raw.license_mit,
+        url = "https://github.com/SysAdminDoc/OpenTasker",
+        copyrightNote = "Copyright (c) 2026 SysAdminDoc",
+    ),
 )

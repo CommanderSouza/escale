@@ -62,7 +62,8 @@ class Automations internal constructor(
     private val context: Context, phone: Phone, private val doer: Doer, notifications: Flow<Notification>, messages: Flow<Message>,
 ) : Backupable {
     /** Everything below that is not a flow is only touched by one thread at a time. */
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default.limitedParallelism(1))
+    private val one = Dispatchers.Default.limitedParallelism(1)
+    private val scope = CoroutineScope(SupervisorJob() + one)
     private val folder = File(context.filesDir, "automations")
 
     /** Null until read from the disk. */
@@ -152,7 +153,7 @@ class Automations internal constructor(
     }
 
     /** Runs a single step, to see what it does. Answers with what went wrong. */
-    suspend fun attempt(automation: Automation, step: Step): String? = withContext(scope.coroutineContext) {
+    suspend fun attempt(automation: Automation, step: Step): String? = withContext(one) {
         val lines = mutableListOf<Run.Line>()
         withContext(Dispatchers.IO) { act(step.copy(only = null), Scene(automation, null, lines)) }
         lines.lastOrNull { !it.ok }?.text
@@ -206,7 +207,7 @@ class Automations internal constructor(
 
     /** The clock went on, or was changed. */
     private suspend fun wake() {
-        withContext(scope.coroutineContext) {
+        withContext(one) {
             awaitSaved()
             tick(waiting)
             val now = System.currentTimeMillis()
@@ -216,7 +217,7 @@ class Automations internal constructor(
     }
 
     internal suspend fun happen(event: Event) {
-        withContext(scope.coroutineContext) {
+        withContext(one) {
             awaitSaved()
             if (waiting.none { automation -> automation.conditions.any { it.kind == event.kind } }) return@withContext
             settle(Judge.happen(waiting, facts, memory, event, now()))
@@ -305,7 +306,7 @@ class Automations internal constructor(
 
     /** The alarm rang, or Android forgot it. */
     internal suspend fun ring() {
-        withContext(scope.coroutineContext) { alarm = null }
+        withContext(one) { alarm = null }
         wake()
     }
 
@@ -454,7 +455,7 @@ class Automations internal constructor(
             // The phone may sleep meanwhile; an alarm wakes it.
             val wait = Wait(System.currentTimeMillis() + millis)
             try {
-                withContext(scope.coroutineContext) {
+                withContext(one) {
                     waits += wait
                     schedule()
                 }
@@ -462,7 +463,7 @@ class Automations internal constructor(
                 withTimeoutOrNull(millis) { wait.over.await() }
             } finally {
                 lock?.acquire(LONGEST_STEP)
-                withContext(NonCancellable + scope.coroutineContext) {
+                withContext(NonCancellable + one) {
                     waits -= wait
                     schedule()
                 }
@@ -540,7 +541,7 @@ class Automations internal constructor(
         val file = File(fromDir, BACKUP)
         if (!file.exists()) return // from before there were automations, or from Kvaesitso
         val restored = withContext(Dispatchers.IO) { runCatching { StoreJson.decodeFromString<Saved>(file.readText()) } }.getOrNull() ?: return
-        withContext(scope.coroutineContext) {
+        withContext(one) {
             for (going in jobs.values) going.job.cancel()
             memory = Memory(checked = System.currentTimeMillis())
             _saved.value = restored

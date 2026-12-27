@@ -22,7 +22,8 @@ Tirelire, Coffret, Gallery, Contacts, Phone, Messages, Courrier and Echoppe foll
 ([the contract](docs/theme-contract.md)) and show up in its search and widgets ([integrations](docs/integrations.md)). [LocalSend](docs/localsend.md), the
 [feed](docs/feed.md), [calendar, contact and task sync](docs/dav.md),
 [network shares](docs/shares.md), [folder sync](docs/sync.md), [Syncthing](docs/syncthing.md), [network protection](docs/network.md), the
-[notification light](docs/light.md), a [code scanner](docs/scan.md) and [ntfy](docs/ntfy.md) are built in.
+[notification light](docs/light.md), a [code scanner](docs/scan.md), [ntfy](docs/ntfy.md) and
+[automations](docs/automations.md) are built in.
 
 ## What it will be
 
@@ -63,6 +64,9 @@ Tirelire, Coffret, Gallery, Contacts, Phone, Messages, Courrier and Echoppe foll
   ([how](docs/user-guide/integrations/app-manager.md)).
 - **Shizuku, if you use it.** Escale gives itself the permissions it needs, runs the app manager, and sets or
   repairs the app behind the power button ([how](docs/user-guide/integrations/shizuku.md)).
+- **Automations.** What the phone does by itself, when: at a time, on a charger, in a Wi-Fi, at a place, during a
+  meeting, after a notification or a message from your scripts. With examples to start from, and without another app
+  ([how](docs/user-guide/integrations/automations.md)).
 - **OpenPGP, if you turn it on.** Escale keeps your keys, and mail apps such as K-9 Mail use them to
   encrypt, sign and decrypt. It opens and makes encrypted files too
   ([how](docs/user-guide/integrations/openpgp.md)).
@@ -110,7 +114,7 @@ Each phase ends in a release.
 
 New work lives in its own modules (`core/theme-contract`, `features/integrations`,
 `features/localsend`, `features/feed`, `features/dav`, `features/shares`, `features/sync`, `features/syncthing`, `features/network`, `features/light`, `features/shizuku`,
-`features/openpgp`, `features/ntfy`). Escale goes its own way from
+`features/openpgp`, `features/ntfy`, `features/automations`). Escale goes its own way from
 Kvaesitso and picks up upstream fixes from new releases.
 
 ## Build
@@ -172,6 +176,8 @@ Thanks to these open source projects:
   [API](https://github.com/RikkaApps/Shizuku-API) (MIT) by RikkaApps: the Shizuku integration.
 - [App Manager](https://github.com/MuntashirAkon/AppManager) by Muntashir Al-Islam (GPL-3.0-or-later): the model for
   Escale's app manager, which has none of its code.
+- [OpenTasker](https://github.com/SysAdminDoc/OpenTasker) by SysAdminDoc (MIT): what the automations started from, and their
+  templates and sunrise calculation.
 - [PGPainless](https://github.com/pgpainless/pgpainless) (Apache-2.0): OpenPGP.
 - [OpenKeychain](https://github.com/open-keychain/open-keychain) and its
   [API](https://github.com/open-keychain/openpgp-api) (Apache-2.0), in the version of
