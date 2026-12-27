@@ -276,6 +276,22 @@ class AutomationsTest {
     }
 
     @Test
+    fun `what was active before a backup came back does not end later`() {
+        val desk = Automation("a", "Desk", false, listOf(Condition(Condition.POWER)), listOf(say("on")), listOf(say("off")))
+        known(desk)
+        val folder = File(app.cacheDir, "off").apply { mkdirs() }
+        runBlocking { automations.backup(folder) }
+        automations.setEnabled("a", true)
+        power(BatteryManager.BATTERY_PLUGGED_USB)
+        until { done == listOf("on") }
+        runBlocking { automations.restore(folder); delay(300) }
+        val next = make()
+        until { next.saved.value != null }
+        runBlocking { delay(300) }
+        assertEquals(listOf("on"), done)
+    }
+
+    @Test
     fun `a tag and a start of the phone`() {
         Settings.Global.putInt(app.contentResolver, Settings.Global.BOOT_COUNT, 7)
         known(

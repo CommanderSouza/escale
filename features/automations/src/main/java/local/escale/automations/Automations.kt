@@ -565,7 +565,8 @@ class Automations internal constructor(
         val restored = withContext(Dispatchers.IO) { runCatching { StoreJson.decodeFromString<Saved>(file.readText()) } }.getOrNull() ?: return
         withContext(one) {
             for (going in jobs.values) going.job.cancel()
-            memory = Memory(checked = System.currentTimeMillis())
+            // Written too: what was active before must not come to its end when Escale starts the next time.
+            remember(Memory(checked = System.currentTimeMillis()))
             _saved.value = restored
         }
     }
