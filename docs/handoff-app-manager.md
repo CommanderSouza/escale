@@ -44,19 +44,23 @@ A built-in app manager like App Manager 4.1.1, with the basics only and without 
 
 ## Checked here
 
-- Debug build; the unit tests of `features/shizuku`; the screens as pictures in light and dark at roundness 0 and 24, some in pt-BR.
+- Debug build, and the release variant through R8; the unit tests of `features/shizuku`, `features/network` and `app/ui`; the screens as pictures in light and dark at roundness 0 and 24, some in pt-BR.
 - **On an Android 16 emulator** (API 36, AOSP, no Google apps, very slow):
-  - Escale's own `Helper` class, run with adb's rights but without Shizuku: every command did what it says, and the errors read well.
-  - Escale's debug build: the pages open, and it read uninstalled, frozen, held back and unrestricted system apps correctly after adb changed them.
-    Of its 99 apps it keeps about half on as parts of Android.
+  - Escale's own `Helper` class ran with adb's rights: every command did what it says, and the errors read well.
+  - Escale's debug build, with a small program in Shizuku's place that handed its calls to that `Helper` (not in the branch): freeze and unfreeze,
+    background, force stop, permissions, clear data, uninstall and bring back were tapped on the pages, and two system apps frozen
+    at once. The questions, the calls and the pages afterwards were right.
+  - It read uninstalled, frozen, held back and unrestricted system apps correctly after adb changed them. Of the 99 apps there
+    it keeps about half on as parts of Android.
   - `appops … default` for `RUN_ANY_IN_BACKGROUND` counts as **restricted** on Android 16, so the helper sets `allow`.
   - `pm revoke` of a permission fixed by the system answers "ok" and does nothing, so `PhoneApps.permit` looks again.
 - LineageOS 23.2's source was read for each command, since the emulator is not LineageOS.
 
 ## Not checked
 
-- **Never together with a real Shizuku**, so no switch was tapped with its effect behind it. The parts on both sides of Shizuku ran, the join did not.
-- Nothing ran on a phone, on LineageOS, or on the Nothing Phone's own system apps. The release build was not made.
+- **Never with the real Shizuku.** Only the connection to it is untested, and that code is as before.
+- Nothing ran on a phone, on LineageOS, or on the Nothing Phone's own system apps. The release build was never signed or run.
+- On the emulator, "Clear the cache of all apps", network rules and uninstalling an app in Android's own dialog were not tapped.
 - Whether freezing any particular system app is harmless there.
 
 ## To test on the phone
