@@ -95,6 +95,8 @@ data class Message(
     val tags: List<String> = emptyList(),
     val priority: Int = 3,
     val click: String? = null,
+    /** The address of a picture that says who it is from. */
+    val icon: String? = null,
     val actions: List<Action> = emptyList(),
     val attachment: Attachment? = null,
     @SerialName("content_type") val contentType: String? = null,

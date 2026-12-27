@@ -1768,6 +1768,7 @@
     <string name="ntfy_topics">Topics</string>
     <string name="ntfy_add">Add a topic</string>
     <string name="ntfy_topic">Topic</string>
+    <string name="ntfy_topic_hint">Exactly as the sender has it, capitals too</string>
     <string name="ntfy_server">Server</string>
     <string name="ntfy_user">User name</string>
     <string name="ntfy_user_hint">Only if the server wants a login. Leave it empty for an access token</string>
@@ -1794,6 +1795,7 @@
     <string name="ntfy_action_done">%1$s: done</string>
     <string name="ntfy_action_failed">%1$s: did not work</string>
     <string name="ntfy_label">Name</string>
+    <string name="ntfy_label_hint">Optional: what to call it here</string>
     <string name="ntfy_address">Address</string>
     <string name="ntfy_mute">Mute</string>
     <string name="ntfy_mute_summary">Messages are kept, without a notification</string>

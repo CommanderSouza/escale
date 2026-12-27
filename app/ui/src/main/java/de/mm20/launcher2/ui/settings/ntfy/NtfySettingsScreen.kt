@@ -109,6 +109,7 @@ internal fun TopicDialog(topic: Topic?, onDismiss: () -> Unit) {
     val context = LocalContext.current
     val ntfy: Ntfy = koinInject()
     var name by remember { mutableStateOf(topic?.name.orEmpty()) }
+    var label by remember { mutableStateOf("") }
     var server by remember { mutableStateOf(topic?.server ?: Topic.PUBLIC_SERVER) }
     var user by remember { mutableStateOf("") }
     var secret by remember { mutableStateOf("") }
@@ -116,14 +117,15 @@ internal fun TopicDialog(topic: Topic?, onDismiss: () -> Unit) {
         title = stringResource(if (topic == null) R.string.ntfy_add else R.string.ntfy_login),
         ready = name.isNotBlank() && (topic == null || secret.isNotEmpty()), address = server, onDismiss = onDismiss,
         work = {
-            val problem = ntfy.add(server, name, user, secret)
+            val problem = ntfy.add(server, name, user, secret, label)
             if (problem == null) onDismiss()
             problem?.text(context)
         },
     ) { enabled ->
         if (topic == null) {
-            WorkField(name, { name = it }, R.string.ntfy_topic, enabled, KeyboardType.Uri)
+            WorkField(name, { name = it }, R.string.ntfy_topic, enabled, KeyboardType.Uri, hint = R.string.ntfy_topic_hint)
             WorkField(server, { server = it }, R.string.ntfy_server, enabled, KeyboardType.Uri)
+            WorkField(label, { label = it }, R.string.ntfy_label, enabled, KeyboardType.Text, hint = R.string.ntfy_label_hint)
         }
         WorkField(user, { user = it }, R.string.ntfy_user, enabled, KeyboardType.Email, hint = R.string.ntfy_user_hint)
         WorkField(secret, { secret = it }, R.string.ntfy_secret, enabled, KeyboardType.Password)

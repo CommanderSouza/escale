@@ -27,6 +27,7 @@ user: [the guide](user-guide/integrations/ntfy.md).
   Passwords and tokens are encrypted by a key in the Android Keystore (`core/base`, `Secrets.kt`,
   shared with network shares). Backups hold the topics; the logins in them only open on the phone
   they were made on.
+- **Icons:** a message's `icon` is fetched after its notification is shown, up to 1 MB, and added to it.
 
 Left out of ntfy's own app: **UnifiedPush** (receiving push messages for other apps), pictures inside
 notifications, a sound for each topic, and `ntfy://` links.

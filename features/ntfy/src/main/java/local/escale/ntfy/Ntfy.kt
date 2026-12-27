@@ -3,11 +3,13 @@ package local.escale.ntfy
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
 import android.net.ConnectivityManager
 import android.net.Network
 import android.os.PowerManager
 import android.util.AtomicFile
 import android.util.Log
+import android.util.LruCache
 import androidx.core.content.ContextCompat
 import androidx.work.Constraints
 import androidx.work.ExistingPeriodicWorkPolicy
@@ -46,6 +48,7 @@ import local.escale.ntfy.core.Message
 import local.escale.ntfy.core.Settings
 import local.escale.ntfy.core.Topic
 import local.escale.ntfy.core.Wire
+import local.escale.ntfy.core.isWebLink
 import local.escale.secrets.Secrets
 import java.io.File
 import java.io.IOException
@@ -185,7 +188,22 @@ class Ntfy internal constructor(
         for (message in received.gone) notifications.cancel(message)
         val message = received.new ?: return
         val topic = settings.topics.find { it.id == message.topicId } ?: return
-        if (topic.announces(message)) notifications.show(message, topic) else notifications.cancel(message)
+        if (!topic.announces(message)) return notifications.cancel(message)
+        notifications.show(message, topic)
+        // Not waited for: the message matters more than its picture.
+        message.icon?.takeIf(::isWebLink)?.let { address -> scope.launch { icon(address)?.let { notifications.addIcon(message, topic, it) } } }
+    }
+
+    /** Most messages of a topic come with the same few icons. */
+    private val icons = LruCache<String, Bitmap>(16)
+
+    private suspend fun icon(address: String): Bitmap? = icons[address] ?: try {
+        client.picture(address)?.let(::decodeIcon)?.also { icons.put(address, it) }
+    } catch (e: IOException) {
+        Log.i(TAG, "No icon for a message: ${e.javaClass.simpleName}")
+        null
+    } catch (_: IllegalArgumentException) { // an address that cannot be
+        null
     }
 
     /** Asks once for what is new on the servers there is no connection to. */
@@ -214,9 +232,22 @@ class Ntfy internal constructor(
     /**
      * Adds the topic once its server lets it be read, or changes the login of its server. A [user] without a
      * [secret], or neither, is no login. Answers with what went wrong.
+     *
+     * [server] may also be the topic's whole address. Then [name] is what to call it here, if there is no [label].
      */
-    suspend fun add(server: String, name: String, user: String, secret: String): Problem? {
-        val topic = Topic.parse(server, name) ?: return Problem.Address
+    suspend fun add(server: String, name: String, user: String, secret: String, label: String = ""): Problem? {
+        val asked = Topic.parse(server, name)
+        val whole = Topic.parse("", server).takeIf { '/' in server.substringAfter("://").trimEnd('/') }?.copy(label = label.ifBlank { name }.trim())
+        val topic = if (asked != null) {
+            // A server can also be at such an address.
+            val there = attempt { if (!client.isServer(asked.server)) return if (whole == null) Problem.NoServer else add(whole, user, secret) }
+            if (there != null) return there
+            asked.copy(label = label.trim())
+        } else whole ?: return Problem.Address
+        return add(topic, user, secret)
+    }
+
+    private suspend fun add(topic: Topic, user: String, secret: String): Problem? {
         val before = settings.filterNotNull().first()
         val login = if (secret.isEmpty()) before.logins[topic.server] else Login(user.trim(), Secrets.encrypt(secret))
         val access = if (secret.isEmpty()) access(before, topic.server) else Client.Access(user.trim(), secret)
@@ -225,7 +256,7 @@ class Ntfy internal constructor(
             val old = client.poll(topic.server, listOf(topic), null, access)
             change { it.fill(topic.server, old, now()) }
             set { settings ->
-                val known = settings.topics.find { it.id == topic.id } ?: topic
+                val known = settings.topics.find { it.id == topic.id }?.let { if (topic.label.isEmpty()) it else it.copy(label = topic.label) } ?: topic
                 settings.with(known).copy(enabled = true, logins = if (login == null) settings.logins else settings.logins + (topic.server to login))
             }
         }

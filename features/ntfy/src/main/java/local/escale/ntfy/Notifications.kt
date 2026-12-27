@@ -5,6 +5,8 @@ import android.app.Notification
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.net.Uri
 import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationChannelGroupCompat
@@ -50,7 +52,18 @@ class Notifications internal constructor(private val context: Context, private v
 
     internal fun showService(text: String) = notify(null, SERVICE_ID, service(text))
 
-    internal fun show(message: Message, topic: Topic) {
+    internal fun show(message: Message, topic: Topic) = notify(tag(message), MESSAGE_ID, build(message, topic).build())
+
+    /** Shows [icon] on the notification of [message], unless that is gone by now. */
+    internal fun addIcon(message: Message, topic: Topic, icon: Bitmap) {
+        val tag = tag(message)
+        val shown = manager.activeNotifications.find { it.tag == tag && it.id == MESSAGE_ID } ?: return
+        // Or it is about a newer version of the message.
+        if (shown.notification.`when` != message.time * 1000) return
+        notify(tag, MESSAGE_ID, build(message, topic).setLargeIcon(icon).setOnlyAlertOnce(true).build())
+    }
+
+    private fun build(message: Message, topic: Topic): NotificationCompat.Builder {
         val (emoji, tags) = emojis.split(message.tags)
         // Without a title the emojis go to the text, as in ntfy's own app.
         val title = if (message.title.isEmpty()) topic.title else listOf(emoji, message.title).filter { it.isNotEmpty() }.joinToString(" ")
@@ -67,7 +80,7 @@ class Notifications internal constructor(private val context: Context, private v
         message.attachment?.url?.takeIf { isSafeLink(it) && message.actions.count { action -> action.works } < 3 }?.let {
             builder.addAction(0, message.attachment.name.ifEmpty { context.getString(R.string.ntfy_attachment) }, open(view(it)))
         }
-        notify(tag(message), MESSAGE_ID, builder.build())
+        return builder
     }
 
     private fun button(message: Message, i: Int, action: Action): NotificationCompat.Action {
@@ -104,6 +117,18 @@ class Notifications internal constructor(private val context: Context, private v
         const val SERVICE_ID = 0x5a40
         const val MESSAGE_ID = 0x5a41
     }
+}
+
+/** A picture no bigger than a notification needs, or null when it is none. */
+internal fun decodeIcon(bytes: ByteArray): Bitmap? {
+    val size = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    BitmapFactory.decodeByteArray(bytes, 0, bytes.size, size)
+    if (size.outWidth <= 0 || size.outHeight <= 0) return null
+    val options = BitmapFactory.Options().apply {
+        inSampleSize = 1
+        while (maxOf(size.outWidth, size.outHeight) / inSampleSize > 512) inSampleSize *= 2
+    }
+    return BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)
 }
 
 /** Where the notifications lead: Escale's settings, which live in another module. */

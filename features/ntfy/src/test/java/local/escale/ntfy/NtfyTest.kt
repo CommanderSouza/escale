@@ -4,6 +4,7 @@ package local.escale.ntfy
 import android.app.Application
 import android.app.Notification
 import android.app.NotificationManager
+import android.graphics.Bitmap
 import android.net.ConnectivityManager
 import com.sun.net.httpserver.HttpServer
 import kotlinx.coroutines.CoroutineScope
@@ -16,6 +17,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import local.escale.ntfy.core.Inbox
 import local.escale.ntfy.core.Message
+import local.escale.ntfy.core.Topic
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -103,9 +105,38 @@ class NtfyTest {
     fun `nothing is added when the address is wrong or nobody answers`() = runBlocking {
         val ntfy = Ntfy(app, Notifications(app) { 0 })
         assertEquals(Problem.Address, ntfy.add(address, "two words", "", ""))
-        assertEquals(Problem.NoServer, ntfy.add("$address/elsewhere", "a", "", ""))
+        assertEquals(Problem.NoServer, ntfy.add("$address/else.where", "a", "", ""))
         assertEquals(Problem.NoConnection, ntfy.add("http://127.0.0.1:1", "a", "", ""))
         assertTrue(ntfy.settings.value!!.topics.isEmpty())
+    }
+
+    @Test
+    fun `the whole address may be in the server's place, with a name of its own`() = runBlocking {
+        val ntfy = Ntfy(app, Notifications(app) { 0 })
+        assertNull(ntfy.add("$address/a", "My bank", "", ""))
+        assertEquals(Topic(address, "a", "My bank"), ntfy.settings.value!!.topics.single())
+        assertNull(ntfy.add("$address/a/", "Bank", "", ""))
+        assertEquals(Topic(address, "a", "Bank"), ntfy.settings.value!!.topics.single())
+        assertNull(ntfy.add(address, "a", "", "", "Named"))
+        assertEquals(Topic(address, "a", "Named"), ntfy.settings.value!!.topics.single())
+    }
+
+    @Test
+    fun `an icon comes after its message, and only while that is there`() = subscribed { ntfy ->
+        val png = java.io.ByteArrayOutputStream().also { Bitmap.createBitmap(8, 8, Bitmap.Config.ARGB_8888).compress(Bitmap.CompressFormat.PNG, 100, it) }.toByteArray()
+        server.createContext("/icon.png") { it.sendResponseHeaders(200, 0); it.responseBody.use { out -> out.write(png) } }
+        server.createContext("/big.png") { it.sendResponseHeaders(200, 0); it.responseBody.use { out -> out.write(ByteArray(2 * 1024 * 1024)) } }
+        val time = System.currentTimeMillis() / 1000
+        held = event("1", time, ""","icon":"$address/icon.png"""") + "\n"
+        ntfy.catchUp()
+        settle { shown.single().getLargeIcon() != null }
+        assertEquals("text of 1", shown.single().text)
+        assertNull(Client().picture("$address/big.png"))
+        // One that was put away does not come back for its icon.
+        val message = ntfy.inbox.value!!.messages.single()
+        ntfy.markRead(ntfy.settings.value!!.topics.single())
+        Notifications(app) { 0 }.addIcon(message, ntfy.settings.value!!.topics.single(), Bitmap.createBitmap(8, 8, Bitmap.Config.ARGB_8888))
+        assertEquals(0, shown.size)
     }
 
     @Test

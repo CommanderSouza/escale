@@ -65,6 +65,13 @@ internal class Client {
     suspend fun send(topic: Topic, text: String, access: Access?) =
         http.newCall(request(topic.server, topic.name, access).post(text.toRequestBody()).build()).read {}
 
+    /** The picture at [address], or null when it is too big to be an icon. */
+    suspend fun picture(address: String): ByteArray? =
+        http.newCall(Request.Builder().url(address).header("User-Agent", "Escale").build()).read { answer ->
+            val source = answer.body.source()
+            if (source.request(MAX_PICTURE + 1)) null else source.readByteArray()
+        }
+
     /** Does what an "http" button asks for. */
     suspend fun act(action: Action) {
         val body = action.body.toRequestBody()
@@ -105,5 +112,6 @@ internal class Client {
 
     private companion object {
         const val MAX_LINE = 1024L * 1024
+        const val MAX_PICTURE = 1024L * 1024
     }
 }

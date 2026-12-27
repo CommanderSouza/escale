@@ -1593,6 +1593,7 @@
     <string name="ntfy_topics">Tópicos</string>
     <string name="ntfy_add">Adicionar um tópico</string>
     <string name="ntfy_topic">Tópico</string>
+    <string name="ntfy_topic_hint">Exatamente como em quem envia, com as maiúsculas</string>
     <string name="ntfy_server">Servidor</string>
     <string name="ntfy_user">Nome de usuário</string>
     <string name="ntfy_user_hint">Só se o servidor pedir login. Deixe vazio para usar um token de acesso</string>
@@ -1619,6 +1620,7 @@
     <string name="ntfy_action_done">%1$s: feito</string>
     <string name="ntfy_action_failed">%1$s: não funcionou</string>
     <string name="ntfy_label">Nome</string>
+    <string name="ntfy_label_hint">Opcional: como chamá-lo aqui</string>
     <string name="ntfy_address">Endereço</string>
     <string name="ntfy_mute">Silenciar</string>
     <string name="ntfy_mute_summary">As mensagens são guardadas, sem notificação</string>
