@@ -63,5 +63,3 @@ Not now: the "Veilleuse" light app, new features.
 - 0.23.0 keeps synced tasks in Calendar (0.4.0 or newer) instead of Tasks.org, and adds a widget and a tile for network
   protection. Open question: whether a tunnel for everything should carry DNS when its file
   names no DNS server. Now those questions go to the network's own server, outside the tunnel.
-- The app manager (`duet/app-manager`, from 0.23.0) is finished and waits for a test on the phone:
-  [handoff-app-manager.md](handoff-app-manager.md).
