@@ -69,6 +69,18 @@ class Helper(context: Context) : IHelper.Stub() {
     // right that adb does not have, and Android then never answers.
     override fun clearCaches() = run("pm", "trim-caches", Long.MAX_VALUE.toString())
 
+    override fun turn(part: String, on: Boolean): String? = switches(on)[part].let { if (it == null) "Not a part of the phone: $part" else run(*it) }
+
+    // Unlike the power key it never turns the screen off
+    override fun wake() = run("input", "keyevent", "KEYCODE_WAKEUP")
+
+    override fun screenshot(file: String) =
+        if (file.matches(SCREENSHOT)) run("mkdir", "-p", file.substringBeforeLast('/')) ?: run("screencap", "-p", file) else "Not a picture: $file"
+
+    override fun restart(off: Boolean) = run("svc", "power", if (off) "shutdown" else "reboot")
+
+    override fun allowQuiet() = run("cmd", "notification", "allow_dnd", escale, user)
+
     override fun exempted() = output("cmd", "deviceidle", "whitelist").second.lines()
         .filter { it.startsWith("system") }.mapNotNull { it.split(',').getOrNull(1) }.distinct().joinToString("\n")
 
@@ -102,6 +114,23 @@ class Helper(context: Context) : IHelper.Stub() {
             val lines = answer.trim().lines()
             return if (lines.first().startsWith("Exception occurred")) lines.getOrElse(1) { "" }.substringAfter("Exception: ") else lines.first()
         }
+
+        /** The command for each part that [turn] knows. */
+        internal fun switches(on: Boolean): Map<String, Array<String>> {
+            val able = if (on) "enable" else "disable"
+            return mapOf(
+                "wifi" to arrayOf("svc", "wifi", able),
+                "mobile" to arrayOf("svc", "data", able),
+                "bluetooth" to arrayOf("svc", "bluetooth", able),
+                "nfc" to arrayOf("svc", "nfc", able),
+                "airplane" to arrayOf("cmd", "connectivity", "airplane-mode", able),
+                "location" to arrayOf("cmd", "location", "set-location-enabled", "$on"),
+                "saver" to arrayOf("cmd", "power", "set-mode", if (on) "1" else "0"),
+                "night" to arrayOf("cmd", "uimode", "night", if (on) "yes" else "no"),
+            )
+        }
+
+        private val SCREENSHOT = Regex("/storage/emulated/\\d+/Pictures/Screenshots/[A-Za-z0-9_-]+\\.png")
 
         private const val RESTRICTED = "ACCESS_RESTRICTED_SETTINGS"
         private const val ASSISTANT = "android.app.role.ASSISTANT"

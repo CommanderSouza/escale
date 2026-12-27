@@ -102,6 +102,6 @@ class ShizukuAccess(private val context: Context) {
 
     private companion object {
         /** To be raised with every change of [Helper], or an old one may answer. */
-        const val VERSION = 3
+        const val VERSION = 4
     }
 }

@@ -3,8 +3,11 @@ package de.mm20.launcher2.notifications
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 
 
 class NotificationRepository {
@@ -16,6 +19,11 @@ class NotificationRepository {
 
     val notifications: Flow<List<Notification>> = _notifications
 
+    private val _posted = MutableSharedFlow<Notification>(extraBufferCapacity = 32, onBufferOverflow = BufferOverflow.DROP_OLDEST)
+
+    /** Each notification as it arrives or changes, but not those that were there before Escale looked. */
+    val posted: SharedFlow<Notification> = _posted
+
     internal fun setNotifications(notifications: List<Notification>) {
         _notifications.value = notifications
     }
@@ -24,6 +32,7 @@ class NotificationRepository {
 
     internal fun onNotificationPosted(notification: Notification) {
         _notifications.value = _notifications.value.filter { !isEqual(it, notification) } + notification
+        _posted.tryEmit(notification)
     }
 
     internal fun onNotificationRemoved(key: String) {

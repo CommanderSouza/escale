@@ -3,6 +3,7 @@ package local.escale.shizuku
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -19,6 +20,13 @@ class HelperTest {
             ),
         )
         assertEquals("", Helper.complaint(""))
+    }
+
+    @Test
+    fun turnsWhatItKnows() {
+        assertEquals("svc wifi disable", Helper.switches(false)["wifi"]?.joinToString(" "))
+        assertEquals("cmd power set-mode 1", Helper.switches(true)["saver"]?.joinToString(" "))
+        assertNull(Helper.switches(true)["wifi enable; reboot"])
     }
 
     @Test

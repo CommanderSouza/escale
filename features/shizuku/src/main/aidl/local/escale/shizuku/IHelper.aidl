@@ -27,6 +27,16 @@ interface IHelper {
     String clear(String packageName) = 15;
     /** Empties the caches of all apps. */
     String clearCaches() = 16;
+    /** Turns a part of the phone on or off: wifi, mobile, bluetooth, airplane, nfc, location, saver or night. */
+    String turn(String part, boolean on) = 17;
+    /** Turns the screen on. */
+    String wake() = 18;
+    /** Saves a picture of the screen, as a new file in a folder that everyone can see. */
+    String screenshot(String file) = 19;
+    /** Restarts the phone, or turns it off. */
+    String restart(boolean off) = 20;
+    /** Lets Escale change Do Not Disturb. */
+    String allowQuiet() = 21;
     /** Answers with the apps that Android itself keeps out of battery saving, one a line. */
     String exempted() = 12;
 }
