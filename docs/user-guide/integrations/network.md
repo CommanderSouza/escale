@@ -1,0 +1,70 @@
+# Network protection
+
+Escale can be the phone's VPN, one that stays on the phone. All traffic passes through it, so it can use the DNS
+server you choose, block ads and trackers in every app, keep single apps or domains off the network, and connect
+to WireGuard. It is off until you turn it on.
+
+Everything is under Settings > Integrations > Network protection.
+
+## Start
+
+1. Turn on **Protect this phone**. Android asks whether Escale may set up a VPN.
+2. Choose a **DNS server**, or leave it on Automatic.
+
+Android allows one VPN at a time: this one ends when you turn on RethinkDNS, the WireGuard app or a VPN provider's app, and
+the other way round. Set your tunnels up in Escale instead.
+
+## DNS server
+
+AdGuard, Quad9, Mullvad and Cloudflare are one tap away. **Another server** takes:
+
+- `https://…` for DNS over HTTPS, such as `https://dns.adguard-dns.com/dns-query` or your private AdGuard address
+- `tls://…` for DNS over TLS
+- an IP address for plain DNS
+
+If the server does not answer, no website opens: Escale never quietly asks another one. The page says so.
+
+**Automatic** is the server of the WireGuard tunnel if its file names one, or else the network's own.
+
+## Blocklists
+
+A list blocks the domains of ads and trackers, in browsers and apps alike. HaGeZi Light is on at first; Normal and Pro
+block more, and sometimes something you need. **Add a list** takes the address of any list in the hosts, Adblock or
+plain format. Lists are looked at once a day on Wi-Fi.
+
+Lists cannot remove ads that come from the same domain as the content, as on YouTube.
+
+## Apps
+
+Tap an app to choose:
+
+- **Allowed:** with your DNS server, lists and tunnels
+- **Only on Wi-Fi:** not over mobile data
+- **Blocked:** no network at all
+- **Left out:** goes around Escale, for apps that refuse to work with a VPN, such as some banks
+
+The ⋮ menu shows system apps.
+
+## Domains
+
+Your own rules, stronger than the lists. A rule covers the domain and everything under it; the one closest to
+the name wins.
+
+## WireGuard
+
+Add a tunnel from its `.conf` file, from its QR code or by hand, then turn it on. Several can run at once:
+
+- A tunnel for some networks (`AllowedIPs = 192.168.1.0/24`) leads only those through it. The rest goes out directly.
+- A tunnel for everything (`0.0.0.0/0, ::/0`) takes all of it, and DNS as well.
+
+Endpoints by name, such as DuckDNS, work. `IncludedApplications` and `ExcludedApplications` count too.
+
+## Activity
+
+The last 300 connections and blocked questions, in memory only. If an app or a page stops working, look under **Blocked** and
+tap the domain to let it through.
+
+## The local network
+
+**Leave the local network alone** lets printers, casting and other devices be reached directly. Tunnels still get the
+networks they name.

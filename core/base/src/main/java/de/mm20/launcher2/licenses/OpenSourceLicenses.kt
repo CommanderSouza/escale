@@ -327,6 +327,14 @@ val OpenSourceLicenses = arrayOf(
         copyrightNote = "Copyright (C) the Syncthing-Fork and syncthing-android contributors",
     ),
     OpenSourceLibrary(
+        name = "Firestack",
+        description = "The network engine of RethinkDNS: DNS, firewall and WireGuard",
+        licenseName = R.string.mpl_2_name,
+        licenseText = R.raw.license_mpl_2,
+        url = "https://github.com/celzero/firestack",
+        copyrightNote = "Copyright (c) RethinkDNS and its authors",
+    ),
+    OpenSourceLibrary(
         name = "Zip4j",
         description = "A Java library for zip files, with encryption",
         licenseName = R.string.apache_license_name,

@@ -21,6 +21,7 @@ import de.mm20.launcher2.ui.settings.media.MediaIntegrationSettingsRoute
 import de.mm20.launcher2.ui.settings.ntfy.NtfySettingsRoute
 import de.mm20.launcher2.ui.settings.scan.ScanSettingsRoute
 import de.mm20.launcher2.ui.settings.shares.SharesSettingsRoute
+import de.mm20.launcher2.ui.settings.network.NetworkRoute
 import de.mm20.launcher2.ui.settings.openpgp.OpenPgpSettingsRoute
 import de.mm20.launcher2.ui.settings.shizuku.ShizukuSettingsRoute
 import de.mm20.launcher2.ui.settings.smartspacer.SmartspacerSettingsRoute
@@ -176,6 +177,13 @@ fun IntegrationsSettingsScreen() {
                     icon = R.drawable.wb_incandescent_24px,
                     onClick = {
                         backStack.add(LightSettingsRoute)
+                    }
+                )
+                Preference(
+                    title = stringResource(R.string.network_name),
+                    icon = R.drawable.public_24px,
+                    onClick = {
+                        backStack.add(NetworkRoute)
                     }
                 )
                 Preference(
