@@ -52,6 +52,7 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import local.escale.network.AppRule
 import local.escale.network.Network
+import local.escale.shizuku.AppPermission
 import local.escale.shizuku.Background
 import local.escale.shizuku.Keep
 import local.escale.shizuku.PhoneApp
@@ -73,6 +74,7 @@ internal sealed interface Deed {
     data class Hold(val use: Background) : Deed
     data object Stop : Deed
     data class Reach(val rule: AppRule?) : Deed
+    data object Permissions : Deed
     data object NetworkProtection : Deed
     data object AndroidPage : Deed
 }
@@ -89,6 +91,7 @@ fun ManagedAppScreen(name: String) {
     val config by network.config.collectAsStateWithLifecycle()
     val protects by network.enabled.collectAsStateWithLifecycle()
     var app by remember { mutableStateOf<PhoneApp?>(null) }
+    var permissions by remember { mutableStateOf(emptyList<AppPermission>()) }
     var busy by remember { mutableStateOf(false) }
     var tick by remember { mutableIntStateOf(0) }
     LifecycleResumeEffect(Unit) {
@@ -98,6 +101,7 @@ fun ManagedAppScreen(name: String) {
         onPauseOrDispose {}
     }
     LaunchedEffect(tick) {
+        permissions = apps.permissions(name)
         app = apps.one(name)
         // Uninstalled in Android's dialog, or meanwhile
         if (app == null && backStack.lastOrNull() == ManagedAppRoute(name)) backStack.removeLastOrNull()
@@ -113,7 +117,7 @@ fun ManagedAppScreen(name: String) {
         }
     }
     val now = app ?: return PreferenceScreen(title = { Text("") }) { item { LinearProgressIndicator(Modifier.fillMaxWidth()) } }
-    ManagedApp(now, config.apps[name], protects, state, exempted = name in exempted, busy = busy) { deed ->
+    ManagedApp(now, config.apps[name], protects, state, permissions, exempted = name in exempted, busy = busy) { deed ->
         val page = Uri.fromParts("package", name, null)
         when (deed) {
             is Deed.Freeze -> change { apps.freeze(name, deed.frozen) }
@@ -124,6 +128,7 @@ fun ManagedAppScreen(name: String) {
                 apps.stop(name).also { if (it == null) Toast.makeText(context, context.getString(R.string.appman_stopped, now.label), Toast.LENGTH_SHORT).show() }
             }
             is Deed.Reach -> network.change { it.copy(apps = it.apps.with(name, deed.rule)) }
+            Deed.Permissions -> backStack.add(AppPermissionsRoute(name))
             Deed.NetworkProtection -> backStack.add(NetworkRoute)
             Deed.AndroidPage -> open(context, Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, page))
         }
@@ -135,7 +140,8 @@ private enum class Question { Freeze, Uninstall, Background, Network }
 
 @Composable
 internal fun ManagedApp(
-    app: PhoneApp, rule: AppRule?, protects: Boolean, state: ShizukuState, exempted: Boolean = false, busy: Boolean = false, onDeed: (Deed) -> Unit,
+    app: PhoneApp, rule: AppRule?, protects: Boolean, state: ShizukuState, permissions: List<AppPermission> = emptyList(),
+    exempted: Boolean = false, busy: Boolean = false, onDeed: (Deed) -> Unit,
 ) {
     var question by remember { mutableStateOf<Question?>(null) }
     val ready = state == ShizukuState.Ready && !busy
@@ -181,6 +187,15 @@ internal fun ManagedApp(
                     if (app.isOpen && !app.frozen) Preference(
                         title = stringResource(R.string.appman_stop), summary = stringResource(R.string.appman_stop_summary), icon = R.drawable.close_24px,
                         enabled = ready, onClick = { onDeed(Deed.Stop) },
+                    )
+                }
+            }
+            if (permissions.isNotEmpty()) item {
+                PreferenceCategory {
+                    Preference(
+                        title = stringResource(R.string.appman_permissions), icon = R.drawable.lock_24px,
+                        summary = permissions.filter { it.granted }.joinToString { it.label }.ifEmpty { stringResource(R.string.appman_permissions_none) },
+                        onClick = { onDeed(Deed.Permissions) },
                     )
                 }
             }

@@ -9,6 +9,7 @@ import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.ScreenTest
 import de.mm20.launcher2.ui.locals.LocalBackStack
 import local.escale.network.AppRule
+import local.escale.shizuku.AppPermission
 import local.escale.shizuku.Background
 import local.escale.shizuku.Keep
 import local.escale.shizuku.PhoneApp
@@ -89,6 +90,21 @@ class AppManagerScreensTest(dark: Boolean, corner: Int) : ScreenTest(dark, corne
 
     @Test
     fun askForSeveral() = draw("ask_several") { BatchDialog(Batch.Uninstall, listOf(podcasts, radio, apps[6]), {}, {}) }
+
+    private val permissions = listOf(
+        AppPermission("android.permission-group.CAMERA", "Camera", listOf("android.permission.CAMERA"), granted = false),
+        AppPermission("android.permission-group.LOCATION", "Location", listOf("android.permission.ACCESS_FINE_LOCATION"), granted = true, always = true),
+        AppPermission("android.permission-group.NOTIFICATIONS", "Notifications", listOf("android.permission.POST_NOTIFICATIONS"), granted = true),
+    )
+
+    @Test
+    fun appWithPermissions() = draw("app_permissions") { ManagedApp(podcasts, null, protects = true, ShizukuState.Ready, permissions) {} }
+
+    @Test
+    fun permissions() = draw("permissions") { Permissions(permissions, ShizukuState.Ready, enabled = true) { _, _ -> } }
+
+    @Test
+    fun permissionsWithoutShizuku() = draw("permissions_no_shizuku") { Permissions(permissions, ShizukuState.NotAllowed, enabled = true) { _, _ -> } }
 
     @Test
     fun aBatchLeavesTheRestAlone() {

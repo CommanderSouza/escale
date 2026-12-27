@@ -46,6 +46,8 @@ import de.mm20.launcher2.ui.settings.appearance.ImportThemeSettingsRoute
 import de.mm20.launcher2.ui.settings.appearance.ImportThemeSettingsScreen
 import de.mm20.launcher2.ui.settings.appmanager.AppManagerRoute
 import de.mm20.launcher2.ui.settings.appmanager.AppManagerScreen
+import de.mm20.launcher2.ui.settings.appmanager.AppPermissionsRoute
+import de.mm20.launcher2.ui.settings.appmanager.AppPermissionsScreen
 import de.mm20.launcher2.ui.settings.appmanager.ManagedAppRoute
 import de.mm20.launcher2.ui.settings.appmanager.ManagedAppScreen
 import de.mm20.launcher2.ui.settings.apps.AppSearchSettingsRoute
@@ -449,6 +451,9 @@ class SettingsActivity : BaseActivity() {
             }
             entry<ManagedAppRoute> {
                 ManagedAppScreen(it.name)
+            }
+            entry<AppPermissionsRoute> {
+                AppPermissionsScreen(it.name)
             }
             entry<LightSettingsRoute> {
                 if (Build.VERSION.SDK_INT >= 31) LightSettingsScreen()

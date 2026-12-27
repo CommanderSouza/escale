@@ -104,6 +104,17 @@ class PhoneApps(private val context: Context, private val shizuku: ShizukuAccess
 
     suspend fun stop(name: String) = change(name, { it.isOpen }) { stop(name) }
 
+    /** What the app may see and do beyond itself, as far as Android asks the user about it. */
+    suspend fun permissions(name: String): List<AppPermission> = withContext(Dispatchers.IO) { find(name)?.let(packages::permissionsOf).orEmpty() }
+
+    /** Takes a permission back or gives it. Android keeps some as they are and does not say so, hence the second look. */
+    suspend fun permit(name: String, permission: AppPermission, granted: Boolean): String? {
+        val names = if (granted) permission.basic else permission.names
+        change(name, { it.isOpen }) { names.firstNotNullOfOrNull { permit(name, it, granted) } }?.let { return it }
+        val now = permissions(name).firstOrNull { it.group == permission.group }?.granted
+        return if (now == granted) null else context.getString(R.string.appman_permission_fixed)
+    }
+
     /** Looks again first: since the page was drawn, the app may have become the keyboard in use. */
     private suspend fun change(name: String, may: (PhoneApp) -> Boolean, action: IHelper.() -> String?): String? {
         val app = one(name) ?: return context.getString(R.string.appman_gone)

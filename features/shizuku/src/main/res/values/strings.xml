@@ -70,6 +70,13 @@
     </plurals>
     <string name="appman_batch_failed">%1$s: %2$s</string>
 
+    <string name="appman_permissions">Permissions</string>
+    <string name="appman_permissions_none">None allowed</string>
+    <string name="appman_permissions_empty">This app does not ask for any permission</string>
+    <string name="appman_permissions_help">Taking one back closes the app. The app can ask you for it again. Others, such as access to all files, are on Android\'s page for the app</string>
+    <string name="appman_permission_always">Also while it is not open</string>
+    <string name="appman_permission_fixed">Android does not let this one be changed</string>
+
     <string name="appman_network">Network</string>
     <string name="appman_network_none">It does not use the network</string>
     <string name="appman_network_off">This has no effect yet</string>

@@ -21,6 +21,8 @@ interface IHelper {
     String background(String packageName, boolean allowed, boolean unrestricted) = 11;
     /** Ends an app and all it is doing, until something opens it again. */
     String stop(String packageName) = 13;
+    /** Like grant, for another app. Android says nothing when it keeps a permission as it is. */
+    String permit(String packageName, String permission, boolean granted) = 14;
     /** Answers with the apps that Android itself keeps out of battery saving, one a line. */
     String exempted() = 12;
 }

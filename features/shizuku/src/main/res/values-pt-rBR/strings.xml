@@ -72,6 +72,13 @@
     </plurals>
     <string name="appman_batch_failed">%1$s: %2$s</string>
 
+    <string name="appman_permissions">Permissões</string>
+    <string name="appman_permissions_none">Nenhuma permitida</string>
+    <string name="appman_permissions_empty">Este app não pede nenhuma permissão</string>
+    <string name="appman_permissions_help">Retirar uma delas fecha o app. O app pode pedi-la a você de novo. Outras, como o acesso a todos os arquivos, ficam na página do Android para o app</string>
+    <string name="appman_permission_always">Também enquanto não está aberto</string>
+    <string name="appman_permission_fixed">O Android não deixa mudar esta</string>
+
     <string name="appman_network">Rede</string>
     <string name="appman_network_none">Ele não usa a rede</string>
     <string name="appman_network_off">Isto ainda não tem efeito</string>

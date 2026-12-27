@@ -57,14 +57,18 @@ class Helper(context: Context) : IHelper.Stub() {
 
     override fun stop(packageName: String) = checked(packageName) { run("am", "force-stop", "--user", user, packageName) }
 
+    override fun permit(packageName: String, permission: String, granted: Boolean) = checked(packageName) {
+        checked(permission) { run("pm", if (granted) "grant" else "revoke", "--user", user, packageName, permission) }
+    }
+
     override fun exempted() = output("cmd", "deviceidle", "whitelist").second.lines()
         .filter { it.startsWith("system") }.mapNotNull { it.split(',').getOrNull(1) }.distinct().joinToString("\n")
 
     private fun own(service: String, action: () -> String?) =
         if (service.startsWith("$escale/")) action() else "Not a service of Escale: $service"
 
-    private fun checked(packageName: String, action: () -> String?) =
-        if (packageName.matches(Regex("[A-Za-z0-9_.]+"))) action() else "Not a package: $packageName"
+    private fun checked(name: String, action: () -> String?) =
+        if (name.matches(Regex("[A-Za-z0-9_.]+"))) action() else "Not a name: $name"
 
     private fun run(vararg command: String): String? {
         val (code, text) = output(*command)
