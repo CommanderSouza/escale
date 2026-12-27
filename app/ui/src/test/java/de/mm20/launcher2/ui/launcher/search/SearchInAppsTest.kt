@@ -2,6 +2,7 @@
 package de.mm20.launcher2.ui.launcher.search
 
 import android.app.Application
+import android.app.SearchManager
 import android.content.ComponentName
 import android.content.Intent
 import android.content.IntentFilter
@@ -52,6 +53,16 @@ class SearchInAppsTest {
         assertEquals("com.metrolist.music", search.`package`)
         assertEquals("/search", search.data!!.path)
         assertEquals("lo-fi & chill", search.data!!.getQueryParameter("q"))
+    }
+
+    @Test
+    fun `Store gets Android's own search`() {
+        install(ComponentName("local.echoppe.android", "local.echoppe.android.MainActivity"))
+        SearchInAppAction(SearchableApp.Store, "maps & more").start(app)
+        val search = started().single()
+        assertEquals(Intent.ACTION_SEARCH, search.action)
+        assertEquals("local.echoppe.android.MainActivity", search.component!!.className)
+        assertEquals("maps & more", search.getStringExtra(SearchManager.QUERY))
     }
 
     @Test

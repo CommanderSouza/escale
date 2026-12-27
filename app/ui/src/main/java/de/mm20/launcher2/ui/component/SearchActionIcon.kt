@@ -124,6 +124,7 @@ fun getSearchActionIconVector(icon: SearchActionIcon): Int {
         SearchActionIcon.SearchList -> R.drawable.manage_search_24px
         SearchActionIcon.ImageSearch -> R.drawable.image_search_24px
         SearchActionIcon.Location -> R.drawable.location_on_24px
+        SearchActionIcon.Shopping -> R.drawable.shopping_bag_24px
         SearchActionIcon.Movie -> R.drawable.movie_24px
         SearchActionIcon.Music -> R.drawable.music_note_24px
         SearchActionIcon.Game -> R.drawable.sports_esports_24px
