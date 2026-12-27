@@ -41,8 +41,8 @@ android {
         applicationId = "local.escale.android"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 32
-        versionName = "0.24.0"
+        versionCode = 33
+        versionName = "0.25.0"
     }
 
     signingConfigs {
