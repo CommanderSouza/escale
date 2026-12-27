@@ -89,7 +89,6 @@
     <string name="appman_caches_cleared">Caches cleared, %1$s freed</string>
 
     <string name="appman_network">Network</string>
-    <string name="appman_network_none">It does not use the network</string>
     <string name="appman_network_off">This has no effect yet</string>
     <string name="appman_network_off_summary">Network protection is off. Tap to turn it on</string>
     <string name="appman_android_page">Android\'s page for this app</string>
