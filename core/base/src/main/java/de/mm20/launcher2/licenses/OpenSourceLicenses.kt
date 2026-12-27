@@ -368,7 +368,7 @@ val OpenSourceLicenses = arrayOf(
         description = "Automation for Android: the templates and the sunrise calculation of Escale's automations",
         licenseName = R.string.mit_license_name,
         licenseText = R.raw.license_mit,
-        url = "https://github.com/SysAdminDoc/OpenTasker",
+        url = "https://github.com/vaimalaviya1233/OpenTasker",
         copyrightNote = "Copyright (c) 2026 SysAdminDoc",
     ),
 )

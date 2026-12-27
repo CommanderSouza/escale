@@ -61,7 +61,8 @@ curl -d "Backup done" ntfy.sh/your-topic
 ```
 
 Whoever knows the name of the topic can do the same, so choose one that is hard to guess, or use a server with a login.
-Apart from this and NFC tags, no other app can start or change an automation.
+An automation that waits for a notification starts with any that fits, and other people can bring those about, as with a chat
+message. Beyond that, no other app can start or change an automation.
 
 ## Battery
 

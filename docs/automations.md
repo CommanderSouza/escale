@@ -3,7 +3,7 @@
 How Escale does things by itself. The module is `features/automations` (`local.escale.automations`); its pages are in `app/ui`, under
 `ui/settings/automations`. What it does for the user: [the guide](user-guide/integrations/automations.md).
 
-- **Origin:** made in place of [OpenTasker](https://github.com/SysAdminDoc/OpenTasker) (MIT). `core/Template.kt` and `core/Sun.kt` are
+- **Origin:** made in place of [OpenTasker](https://github.com/vaimalaviya1233/OpenTasker) (MIT). `core/Template.kt` and `core/Sun.kt` are
   after it; the rest is written for Escale.
 - **Model** (`core/Model.kt`): an `Automation` has conditions, steps, and steps for the end. A `Condition` or `Step` is a `kind` with
   text `values`, so what a newer version adds survives an older one. `Kinds.kt` lists every kind with its fields and what it needs; the

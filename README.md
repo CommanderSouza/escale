@@ -176,7 +176,7 @@ Thanks to these open source projects:
   [API](https://github.com/RikkaApps/Shizuku-API) (MIT) by RikkaApps: the Shizuku integration.
 - [App Manager](https://github.com/MuntashirAkon/AppManager) by Muntashir Al-Islam (GPL-3.0-or-later): the model for
   Escale's app manager, which has none of its code.
-- [OpenTasker](https://github.com/SysAdminDoc/OpenTasker) by SysAdminDoc (MIT): what the automations started from, and their
+- [OpenTasker](https://github.com/vaimalaviya1233/OpenTasker) by SysAdminDoc (MIT): what the automations started from, and their
   templates and sunrise calculation.
 - [PGPainless](https://github.com/pgpainless/pgpainless) (Apache-2.0): OpenPGP.
 - [OpenKeychain](https://github.com/open-keychain/open-keychain) and its
