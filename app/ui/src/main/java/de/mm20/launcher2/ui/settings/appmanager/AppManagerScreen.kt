@@ -53,6 +53,7 @@ import de.mm20.launcher2.ui.settings.shizuku.ShizukuBanner
 import de.mm20.launcher2.ui.settings.syncthing.MenuItem
 import de.mm20.launcher2.ui.settings.syncthing.MoreMenu
 import de.mm20.launcher2.ui.settings.syncthing.rowShape
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import local.escale.network.AppRule
@@ -94,9 +95,9 @@ fun AppManagerScreen() {
     AppList(
         all, config.apps, state, busy = busy,
         onBatch = { batch, chosen ->
-            scope.launch {
+            scope.launch(NonCancellable) {
                 busy = true
-                // All of them, whatever happens to one
+                // All of them, whatever happens to one, and also when the page is left meanwhile
                 val failed = chosen.mapNotNull { app -> batch.act(apps, app.name)?.let { app to it } }
                 val text = if (failed.isEmpty()) context.resources.getQuantityString(R.plurals.appman_batch_done, chosen.size, chosen.size)
                 else failed.joinToString("\n") { (app, error) -> context.getString(R.string.appman_batch_failed, app.label, error) }
