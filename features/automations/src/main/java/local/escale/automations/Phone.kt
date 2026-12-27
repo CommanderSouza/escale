@@ -59,6 +59,7 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import local.escale.automations.core.Appointment
 import local.escale.automations.core.Condition
 import local.escale.automations.core.Facts
@@ -232,9 +233,9 @@ internal class Phone(private val context: Context, private val has: (Need) -> Bo
 
     @SuppressLint("MissingPermission")
     private fun bluetooth(): Flow<Set<String>> = callbackFlow {
-        val adapter = context.getSystemService(BluetoothManager::class.java)?.adapter ?: return@callbackFlow awaitClose()
         // Without it, Android's answer about the connected devices is an error on the main thread, and the home screen would end.
         if (!has(Need.Bluetooth)) throw SecurityException("No access to Bluetooth")
+        val adapter = context.getSystemService(BluetoothManager::class.java)?.adapter ?: return@callbackFlow awaitClose()
         val connected = mutableSetOf<String>()
         fun tell() = trySend(connected.toSet())
         // Only audio devices and the like can be asked for; the others are known from when they come.
@@ -270,18 +271,21 @@ internal class Phone(private val context: Context, private val has: (Need) -> Bo
     private fun app(): Flow<String> = channelFlow {
         if (!has(Need.Usage)) throw SecurityException("No access to the usage data")
         val usage = context.getSystemService(UsageStatsManager::class.java)
+        // Far enough back for an app that was opened before Escale looked for the first time.
+        var since = System.currentTimeMillis() - 12 * 3_600_000L
+        var last: String? = null
         combine(screen(), escaleInFront()) { screen, own -> screen to own }.distinctUntilChanged().collectLatest { (screen, own) ->
             if (screen == Screen.Off) return@collectLatest send("")
             if (own) return@collectLatest send(context.packageName)
-            // Far enough back for an app that was opened before Escale looked for the first time.
-            var since = System.currentTimeMillis() - 12 * 3_600_000L
             while (true) {
                 val now = System.currentTimeMillis()
-                val events = usage.queryEvents(since, now + 1000)
-                val event = UsageEvents.Event()
-                var last: String? = null
-                while (events.getNextEvent(event)) if (event.eventType == UsageEvents.Event.MOVE_TO_FOREGROUND) last = event.packageName
-                if (last != null) send(last)
+                // Half a day of events is too much for the main thread.
+                withContext(Dispatchers.IO) {
+                    val events = usage.queryEvents(since, now + 1000)
+                    val event = UsageEvents.Event()
+                    while (events.getNextEvent(event)) if (event.eventType == UsageEvents.Event.MOVE_TO_FOREGROUND) last = event.packageName
+                }
+                last?.let { send(it) }
                 // Android writes an event down a moment after it happened.
                 since = now - 3000
                 delay(ASK_EVERY)
