@@ -77,10 +77,7 @@ class ClockReceiver : BroadcastReceiver(), KoinComponent {
     private val automations: Automations by inject()
 
     override fun onReceive(context: Context, intent: Intent) = when (intent.action) {
-        Intent.ACTION_BOOT_COMPLETED -> after {
-            automations.ring()
-            automations.happen(Event(Condition.BOOT))
-        }
+        Intent.ACTION_BOOT_COMPLETED -> after { automations.booted() }
         Intent.ACTION_MY_PACKAGE_REPLACED, Intent.ACTION_TIME_CHANGED, Intent.ACTION_TIMEZONE_CHANGED -> after { automations.ring() }
         else -> Unit
     }

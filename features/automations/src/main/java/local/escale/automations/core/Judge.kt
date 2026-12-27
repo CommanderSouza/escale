@@ -13,6 +13,8 @@ data class Memory(
     val started: Map<String, Long> = emptyMap(),
     /** Until when the clock's moments have been dealt with. */
     val checked: Long = 0,
+    /** How often the phone had started when Escale last heard of it. */
+    val boots: Int? = null,
 )
 
 sealed interface Decision {

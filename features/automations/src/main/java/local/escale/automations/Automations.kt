@@ -9,6 +9,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.BatteryManager
 import android.os.Build
+import android.provider.Settings
 import android.os.PowerManager
 import android.util.AtomicFile
 import android.util.Log
@@ -251,12 +252,15 @@ class Automations internal constructor(
         app
     }
 
+    private fun remember(now: Memory) {
+        if (now == memory) return
+        memory = now
+        _active.value = memory.active.keys
+        write(MEMORY, StoreJson.encodeToString(memory))
+    }
+
     private fun settle(verdict: Judge.Verdict) {
-        if (verdict.memory != memory) {
-            memory = verdict.memory
-            _active.value = memory.active.keys
-            write(MEMORY, StoreJson.encodeToString(memory))
-        }
+        remember(verdict.memory)
         for (decision in verdict.decisions) when (decision) {
             is Decision.Start -> start(decision.automation, decision.event)
             is Decision.End -> end(decision.automation)
@@ -282,6 +286,7 @@ class Automations internal constructor(
             Log.i(TAG, "Not allowed to start the automations' service now", e)
         }
         turn(ClockReceiver::class.java, enabled.isNotEmpty())
+        remember(memory.copy(boots = if (enabled.isEmpty()) null else memory.boots ?: boots()))
         turn(TagActivity::class.java, enabled.any { automation -> automation.conditions.any { it.kind == Condition.TAG } })
         schedule()
     }
@@ -313,6 +318,18 @@ class Automations internal constructor(
     internal suspend fun ring() {
         withContext(one) { alarm = null }
         wake()
+    }
+
+    private fun boots() = Settings.Global.getInt(context.contentResolver, Settings.Global.BOOT_COUNT, 0)
+
+    /** Android says that it has started. Newer ones also say so after Escale was stopped in the settings; their count tells which it is. */
+    internal suspend fun booted() {
+        ring()
+        val really = withContext(one) {
+            val count = boots()
+            (count == 0 || count != memory.boots).also { remember(memory.copy(boots = count)) }
+        }
+        if (really) happen(Event(Condition.BOOT))
     }
 
     // ---- Running ----
