@@ -31,6 +31,9 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
+/** The family's keyboard, which is no app to open. */
+private const val KEYBOARD = "local.keyboard.android"
+
 interface AppRepository : SearchableRepository<Application> {
     fun findOne(
         packageName: String,
@@ -141,6 +144,8 @@ internal class AppRepositoryImpl(
                 ".debug"
             )
         ) return null
+        // Android lists an app without an icon as a shortcut to its app info; Keyboard is reached from the settings.
+        if (launcherActivityInfo.applicationInfo.packageName.removeSuffix(".debug") == KEYBOARD) return null
         return LauncherApp(context, launcherActivityInfo)
     }
 

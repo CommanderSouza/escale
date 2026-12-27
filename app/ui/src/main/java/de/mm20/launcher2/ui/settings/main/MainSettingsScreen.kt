@@ -1,8 +1,13 @@
 package de.mm20.launcher2.ui.settings.main
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavKey
+import de.mm20.launcher2.ktx.tryStartActivity
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.component.preferences.Preference
 import de.mm20.launcher2.ui.component.preferences.PreferenceCategory
@@ -20,6 +25,9 @@ import de.mm20.launcher2.ui.settings.locale.LocaleSettingsRoute
 import de.mm20.launcher2.ui.settings.plugins.PluginsSettingsRoute
 import de.mm20.launcher2.ui.settings.search.SearchSettingsRoute
 import kotlinx.serialization.Serializable
+import local.escale.integrations.CompanionApp
+import local.escale.integrations.Companions
+import org.koin.compose.koinInject
 
 @Serializable
 data object MainRoute: NavKey
@@ -27,6 +35,9 @@ data object MainRoute: NavKey
 @Composable
 fun MainSettingsScreen() {
     val backStack = LocalBackStack.current
+    val context = LocalContext.current
+    val companions: Companions = koinInject()
+    val installed by remember { companions.installed }.collectAsStateWithLifecycle(emptySet())
     PreferenceScreen(
         title = stringResource(R.string.settings),
     ) {
@@ -72,6 +83,16 @@ fun MainSettingsScreen() {
                         backStack.add(GesturesSettingsRoute)
                     }
                 )
+                if (CompanionApp.Keyboard in installed) {
+                    Preference(
+                        icon = R.drawable.keyboard_24px,
+                        title = stringResource(id = R.string.preference_screen_keyboard),
+                        summary = stringResource(id = R.string.preference_screen_keyboard_summary),
+                        onClick = {
+                            context.tryStartActivity(companions.keyboardSettings())
+                        }
+                    )
+                }
                 Preference(
                     icon = R.drawable.power_24px,
                     title = stringResource(id = R.string.preference_screen_integrations),

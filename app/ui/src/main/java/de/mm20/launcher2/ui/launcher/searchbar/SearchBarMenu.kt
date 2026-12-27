@@ -1,5 +1,6 @@
 package de.mm20.launcher2.ui.launcher.searchbar
 
+import de.mm20.launcher2.ui.utils.openWallpaperPicker
 import android.content.Intent
 import android.net.Uri
 import androidx.browser.customtabs.CustomTabColorSchemeParams
@@ -75,12 +76,7 @@ fun RowScope.SearchBarMenu(
                 DropdownMenuItem(
                     shape = MenuDefaults.leadingItemShape,
                     onClick = {
-                        context.startActivity(
-                            Intent.createChooser(
-                                Intent(Intent.ACTION_SET_WALLPAPER),
-                                null
-                            )
-                        )
+                        context.openWallpaperPicker()
                         showOverflowMenu = false
                     },
                     text = {

@@ -140,6 +140,10 @@ class Companions(private val context: Context) {
         Intent(action).setClassName(packageOf(app), "${app.packageName}.MainActivity")
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
 
+    /** Keyboard's settings. It has no entry among the apps: Escale's settings lead to it. */
+    fun keyboardSettings(): Intent = Intent(Intent.ACTION_MAIN)
+        .setClassName(packageOf(CompanionApp.Keyboard), "org.futo.inputmethod.latin.uix.settings.SettingsActivity")
+
     private companion object {
         const val TIMEOUT = 5000L
     }

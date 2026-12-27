@@ -766,6 +766,8 @@
     <string name="preference_layout_fixed_rotation_summary">Lock screen rotation to portrait mode</string>
     <string name="preference_screen_gestures">Gestures</string>
     <string name="preference_screen_gestures_summary">Gestures and gesture actions</string>
+    <string name="preference_screen_keyboard">Keyboard</string>
+    <string name="preference_screen_keyboard_summary">Languages, typing, suggestions and actions</string>
     <string name="preference_gesture_swipe_down">Swipe down</string>
     <string name="preference_gesture_swipe_left">Swipe left</string>
     <string name="preference_gesture_swipe_right">Swipe right</string>
