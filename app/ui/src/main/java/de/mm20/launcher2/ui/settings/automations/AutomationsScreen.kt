@@ -82,7 +82,7 @@ internal fun AutomationsPage(
     all: List<Automation>, runs: List<Run>, running: Set<String>, active: Set<String>, words: Words, banners: @Composable () -> Unit,
     onOpen: (Automation) -> Unit, onRun: (Automation) -> Unit, onEnabled: (Automation, Boolean) -> Unit, onNew: () -> Unit, onExample: (Example) -> Unit, onExamples: () -> Unit, onVariables: () -> Unit, onLog: () -> Unit,
 ) = PreferenceScreen(title = stringResource(R.string.auto_name), helpUrl = HELP) {
-    item {
+    if (all.isNotEmpty()) item {
         banners()
         PreferenceCategory {
             for (automation in all) {
