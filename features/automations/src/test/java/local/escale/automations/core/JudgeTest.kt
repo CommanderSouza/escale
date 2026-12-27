@@ -92,6 +92,14 @@ class JudgeTest {
     }
 
     @Test
+    fun `next to a moment, a window wakes nobody`() {
+        val window = Condition(Condition.TIME, mapOf("from" to "22:00", "to" to "23:00"))
+        val seven = now.withHour(7)
+        assertEquals(22, Judge.next(listOf(Automation("w", enabled = true, conditions = listOf(window))), Facts(), seven)!!.hour)
+        assertEquals(null, Judge.next(listOf(Automation("w", enabled = true, conditions = listOf(window, Condition(Condition.NTFY)))), Facts(), seven))
+    }
+
+    @Test
     fun `a clock that was set back does not hold up a pause`() {
         val rarely = charging.copy(pause = 60)
         val memory = Memory(started = mapOf("a" to now.plusHours(5).millis))

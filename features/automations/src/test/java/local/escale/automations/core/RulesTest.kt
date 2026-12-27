@@ -102,9 +102,10 @@ class RulesTest {
     fun `the clock's next changes`() {
         val night = condition(Condition.TIME, "from" to "22:00", "to" to "07:00")
         assertEquals(at("22:00"), Rules.nextChange(night, Facts(), at("12:00")))
-        // A day of the week may begin or end at midnight.
-        assertEquals(at("00:00", 28), Rules.nextChange(night, Facts(), at("22:00")))
-        assertEquals(at("07:00", 28), Rules.nextChange(night, Facts(), at("00:00", 28)))
+        // Nothing changes at midnight, but for whole days.
+        assertEquals(at("07:00", 28), Rules.nextChange(night, Facts(), at("22:00")))
+        assertEquals(at("00:00", 28), Rules.nextChange(condition(Condition.TIME, "from" to "08:00", "to" to "08:00", "days" to "12345"), Facts(), at("12:00")))
+        assertNull(Rules.nextChange(condition(Condition.TIME, "from" to "08:00", "to" to "08:00"), Facts(), at("12:00")))
     }
 
     @Test

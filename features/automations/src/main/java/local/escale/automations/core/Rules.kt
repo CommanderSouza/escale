@@ -102,7 +102,9 @@ object Rules {
     /** The first time after [after] at which a lasting condition may change by the clock alone. */
     fun nextChange(condition: Condition, facts: Facts, after: ZonedDateTime): ZonedDateTime? = when (condition.kind) {
         Condition.TIME -> window(condition)?.let { window ->
-            dates(after).take(3).flatMap { date -> listOf(date.atStartOfDay(after.zone), date.at(window.from, after), date.at(window.to, after)) }.filter { it > after }.minOrNull()
+            // Midnight only matters to whole days, and not when all of them count.
+            val times = if (window.from != window.to) listOf(window.from, window.to) else if (window.days.size < 7) listOf(LocalTime.MIDNIGHT) else emptyList()
+            dates(after).take(3).flatMap { date -> times.map { date.at(it, after) } }.filter { it > after }.minOrNull()
         }
         Condition.DARK -> Place.of(condition.values)?.let { place ->
             dates(after).take(3).flatMap { date ->

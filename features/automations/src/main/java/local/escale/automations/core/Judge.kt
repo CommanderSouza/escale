@@ -94,7 +94,10 @@ object Judge {
 
     /** When the clock could next matter to any of them; null when it never does. */
     fun next(automations: List<Automation>, facts: Facts, now: ZonedDateTime): ZonedDateTime? =
-        automations.filter { it.enabled }.flatMap { it.conditions }.mapNotNull { Rules.nextMoment(it, now) ?: Rules.nextChange(it, facts, now) }.minOrNull()
+        automations.filter { it.enabled }.flatMap { automation ->
+            // Next to a moment, what lasts only counts when the moment comes: its own changes need not wake the phone.
+            automation.conditions.mapNotNull { if (automation.lasts) Rules.nextChange(it, facts, now) else Rules.nextMoment(it, now) }
+        }.minOrNull()
 
     /** One that does not hold settles it, even if others are not known. */
     private fun all(conditions: List<Condition>, facts: Facts, now: ZonedDateTime): Boolean? {
