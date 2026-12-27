@@ -17,6 +17,7 @@ import de.mm20.launcher2.backup.Backupable
 import de.mm20.launcher2.notifications.Notification
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
@@ -63,7 +64,10 @@ class Automations internal constructor(
 ) : Backupable {
     /** Everything below that is not a flow is only touched by one thread at a time. */
     private val one = Dispatchers.Default.limitedParallelism(1)
-    private val scope = CoroutineScope(SupervisorJob() + one)
+    private val scope = CoroutineScope(SupervisorJob() + one + CoroutineExceptionHandler { _, e ->
+        // Whatever goes wrong here, the home screen stays.
+        Log.e(TAG, "Something went wrong with the automations", e)
+    })
     private val folder = File(context.filesDir, "automations")
 
     /** Null until read from the disk. */
