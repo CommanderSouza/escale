@@ -1917,6 +1917,7 @@
     <string name="auto_fail_no_torch">Este celular não tem lanterna</string>
     <string name="auto_fail_torch_used">A câmera está em uso</string>
     <string name="auto_fail_refused">O Android recusou</string>
+    <string name="auto_fail_kept">O celular manteve como estava</string>
     <string name="auto_fail_not_home">Só é possível enquanto o Escale é sua tela inicial</string>
     <string name="auto_fail_link">Isto não é um link que possa ser aberto</string>
     <string name="auto_fail_token">O token de acesso foi guardado em outro celular. Digite-o de novo</string>

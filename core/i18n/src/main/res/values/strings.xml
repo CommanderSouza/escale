@@ -2091,6 +2091,7 @@
     <string name="auto_fail_no_torch">This phone has no torch</string>
     <string name="auto_fail_torch_used">The camera is being used</string>
     <string name="auto_fail_refused">Android refused</string>
+    <string name="auto_fail_kept">The phone kept it as it was</string>
     <string name="auto_fail_not_home">Only possible while Escale is your home screen</string>
     <string name="auto_fail_link">This is not a link that can be opened</string>
     <string name="auto_fail_token">The access token was stored on another phone. Enter it again</string>
