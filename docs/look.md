@@ -47,13 +47,18 @@ everywhere:
   navigation bar. A side panel that is the content itself (Carnet's file tree) is opened by a
   content icon (folder), not ☰, and holds no Settings or About.
 - **Background:** screens are `surfaceContainer`; content sits on `surfaceBright` cards. The
-  view-based forks keep upstream's `surface` screens and draw their groups on `surfaceContainer`.
+  view-based forks (Contacts, Messages, Phone, Gallery) do the same through escale-commons: lists set
+  `app:escaleCards="true"`, rows in a layout use `EscaleGroup` with `EscaleCards.group()`.
 - **Lists as Escale's preferences:** rows grouped in a card (`medium` corners for the group,
   `extraSmall` per row, 2 dp gaps between rows, 12 dp screen margins, 12 dp between groups).
   Row: 56 dp min, 16 dp padding, leading Material Symbol in `primary` in a 56 dp slot,
   title `titleMedium`, summary `bodyMedium` `onSurfaceVariant`, trailing control.
   Group title: `titleSmall` in `secondary`, padded 16/16/16/8.
   Long content lists (messages, notes) may be flat on `surface`, but with the same row metrics.
+- **People** are round at every roundness. A person's page: a 120 dp photo, the name, one row of equal
+  buttons (the main one filled), then the details as cards with an icon on the first row of each kind.
+  An index of letters stands in a 32 dp gutter beside the cards.
+- **Forms:** one card per kind of field, outlined fields with the type inside, "+" as the card's last row.
 - **Settings screens** are exactly Escale's `PreferenceScreen`: centred top bar, groups as above,
   switches trailing. The Fossify forks get this from escale-commons' `EscaleSettings`, which
   regroups any `settings_holder` at run time (upstream layouts untouched).
