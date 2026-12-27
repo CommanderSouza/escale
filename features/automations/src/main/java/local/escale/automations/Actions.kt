@@ -109,7 +109,7 @@ internal class Actions(
                 need(Need.Notify)
                 notices.show(here.id, text("title").ifBlank { here.name }, text("text"))
             }
-            StepKind.Toast -> main.post { Toast.makeText(context, text("text"), Toast.LENGTH_LONG).show() }
+            StepKind.Toast -> text("text").let { withContext(Dispatchers.Main) { Toast.makeText(context, it, Toast.LENGTH_LONG).show() } }
             StepKind.Speak -> speak(text("text"))
             StepKind.Ring -> play(step["sound"])
             StepKind.Vibrate -> vibrate((step["times"].toIntOrNull() ?: 1).coerceIn(1, 10))
@@ -215,7 +215,7 @@ internal class Actions(
                 val line = text("text") + "\n"
                 if (step["how"] == "replace") file.writeText(line) else file.appendText(line)
             }
-            StepKind.Copy -> main.post { context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText(here.name, text("text"))) }
+            StepKind.Copy -> text("text").let { withContext(Dispatchers.Main) { context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText(here.name, it)) } }
 
             StepKind.Wait -> here.wait((step["minutes"].toLongOrNull() ?: 0) * 60_000 + (step["seconds"].toLongOrNull() ?: 0) * 1000)
             StepKind.Set -> here.set(step["name"], text("value"))

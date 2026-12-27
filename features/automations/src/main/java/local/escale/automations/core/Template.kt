@@ -91,7 +91,7 @@ class Template(private val value: (String) -> String?) {
             "lower" -> text.lowercase()
             "trim" -> text.trim()
             "count" -> text.length.toString()
-            "round" -> number?.roundToLong()?.toString()
+            "round" -> number?.takeUnless { it.isNaN() }?.roundToLong()?.toString()
             "floor" -> number?.let { write(floor(it)) }
             "add" -> calculate(number, other, Double::plus)
             "sub" -> calculate(number, other, Double::minus)
