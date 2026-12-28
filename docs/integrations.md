@@ -1,7 +1,7 @@
 # Integrations
 
 How Escale shows notes from Carnet, the month from Tirelire, photos from Gallery, private
-contacts from Contacts, calls from Phone, messages from Messages, mail from Courrier, app updates from Store and documents from Documents, copies from the vault in Coffret and tasks from Calendar.
+contacts from Contacts, calls from Phone, messages from Messages, mail from Courrier, app updates from Store, copies from the vault in Coffret, tasks from Calendar, documents from Documents and alarms and timers from Clock.
 
 ## Trust
 
@@ -43,6 +43,10 @@ opened first (no storage access, no account).
 | Courrier | `search` | the words; `limit` | the same without `unread`: mail in every folder whose senders, recipients, subject or preview hold every word, newest first |
 | Store | `updates` | `limit` | `count` (how many there are), and the first of them: `packages`, `names`, `versions` (empty where the source names none) |
 | Documents | `recent` | `limit` | the starred documents, then those opened last: `paths` (a file, or the address another app gave), `names`, `kinds` (`Pdf`, `Words`, `Sheet`, `Slides`, `Text`, `Web`), `folders` (the name alone, empty where there is none), `opened` (ms, 0 for a star never opened) and `stars` |
+| Clock | `now` | `limit`, of the alarms | the alarms that ring next, and then those that are off: `alarmIds`, `alarmTimes` (`HH:MM`), `alarmLabels`, `alarmNext` (ms, 0 when off), `alarmRinging`, `alarmSnoozed`; the timers that were started, the one that ends first in front: `timerIds`, `timerLabels`, `timerLeft` and `timerAll` (ms, below zero after its end), `timerGoing`; and `stopwatchGoing`, `stopwatchTime` (ms) |
+| Clock | `alarm` | the id; `on` | turns it on or off, and answers like `now` |
+| Clock | `timer` | the id; `do`: `start`, `pause`, `more` (a minute) or `stop` | the same |
+| Clock | `stopwatch` | `do`: `start`, `pause` or `stop` | the same |
 | Navette | `pairs` | | `url` and `user` of its account (never the password), and per pair `names`, `locals`, `remotes` (relative to `url`), `intervals` (s), `hidden`, `ignores` (one pattern per line) and `paused`; for [Import from Navette](sync.md), Navette 0.5.1 and later |
 
 No secret passes through Escale. Coffret's `ready` is false while its vault is locked, unless the user lets it
@@ -65,6 +69,10 @@ Documents tells of nothing that was only passed to it by another app once, as it
 
 Store (its project is Echoppe) is not `ready` until its sources were chosen. It answers from its last look and never asks a source for
 the widget.
+
+Clock tells Escale nothing of the seconds that pass, only when something is started, stopped or due; Escale counts by itself. The line under
+the clock shows a timer that runs. The next alarm there comes from Android, so it needs no companion, and neither do the actions for a
+timer or an alarm in the search: they use Android's `AlarmClock` intents, which Clock answers.
 
 Courrier is not `ready` until it has an account. It searches only what it has downloaded, not the server.
 
@@ -90,4 +98,6 @@ just what is written.
 
 Explicit intents to `<package>.MainActivity`: `local.carnet.action.OPEN` (extra `path`),
 `local.carnet.action.CAPTURE`, `local.coffret.action.OPEN` (extra `id`), `local.gallery.action.OPEN` (extra `path`, a file or a folder), `local.contacts.action.OPEN` (extra `id`), `local.messages.action.OPEN` (extras `id` and `message`, longs, and `title`), `local.messages.action.NEW`, `local.courrier.action.OPEN` (extra `id`, a message reference), `local.courrier.action.COMPOSE`, `local.tirelire.action.ADD`, `local.tirelire.action.MONTH`,
-`local.echoppe.action.UPDATES`, `local.documents.action.OPEN` (extra `path`), `local.documents.action.PICK` (Android's file picker), `local.documents.action.TOOL` (the PDF tools, or the one in the extra `tool`), and Android's own `SHOW_APP_INFO` (extra `android.intent.extra.PACKAGE_NAME`) for one app in Store. Relais's `MainActivity` opens Relais itself.
+`local.documents.action.OPEN` (extra `path`), `local.documents.action.PICK` (Android's file picker), `local.documents.action.TOOL` (the PDF tools, or the one in the extra `tool`),
+`local.clock.action.ALARMS`, `…TIMERS`, `…STOPWATCH`, `…NEW_ALARM` and `…NEW_TIMER`,
+`local.echoppe.action.UPDATES`, and Android's own `SHOW_APP_INFO` (extra `android.intent.extra.PACKAGE_NAME`) for one app in Store. Relais's `MainActivity` opens Relais itself.

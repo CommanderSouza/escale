@@ -404,6 +404,7 @@ fun WidgetPickerSheet(
                                             CompanionWidget.Kind.Mail.type -> R.drawable.mail_24px
                                             CompanionWidget.Kind.Updates.type -> R.drawable.shopping_bag_24px
                                             CompanionWidget.Kind.Documents.type -> R.drawable.description_24px
+                                            CompanionWidget.Kind.Clock.type -> R.drawable.alarm_24px
                                             CompanionWidget.Kind.Network.type -> R.drawable.security_24px
                                             else -> R.drawable.widgets_24px
                                         }

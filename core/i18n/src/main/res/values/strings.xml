@@ -1142,6 +1142,15 @@
     <string name="documents_open">Open a file</string>
     <string name="documents_tools">PDF tools</string>
     <string name="documents_starred">Starred</string>
+    <string name="widget_name_clock_app">Alarms and timers</string>
+    <string name="clock_new_alarm">New alarm</string>
+    <string name="clock_no_alarms">No alarms yet</string>
+    <string name="clock_ringing">Ringing now</string>
+    <string name="clock_snoozed">Snoozed</string>
+    <string name="clock_stopwatch">Stopwatch</string>
+    <string name="clock_pause">Pause</string>
+    <string name="clock_resume">Resume</string>
+    <string name="clock_stop">Stop</string>
     <string name="contact_private">Private contact</string>
     <string name="contact_call">Call %1$s</string>
     <string name="widget_name_sync">Sync status</string>

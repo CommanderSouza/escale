@@ -11,7 +11,8 @@ Updated 2026-12-24.
 | Courrier | `courrier-android` | mail (K-9 fork) |
 | Calendar | `calendar-android` | Etar fork (views) |
 | Contacts, Phone, Messages, Gallery | `contacts-android`, `phone-android`, `messages-android`, `gallery-android` | Fossify forks (views) over the submodule `escale-commons` |
-| Tirelire, Carnet, Coffret, Echoppe, Documents | `tirelire-android`, `carnet-android`, `coffret-android`, `echoppe-android`, `documents-android` | his own (Compose); Echoppe is the app store, called Store on the phone |
+| Tirelire, Carnet, Coffret, Echoppe | `tirelire-android`, `carnet-android`, `coffret-android`, `echoppe-android` | his own (Compose); Echoppe is the app store, called Store on the phone |
+| Documents, Clock | `documents-android`, `clock-android` | his own (Compose), new and not released: see [handoff-companions.md](handoff-companions.md) |
 | Relais | `relais-android` | Syncthing as an app; retired once Escale's own Syncthing is in use |
 
 Every app follows [look.md](look.md).

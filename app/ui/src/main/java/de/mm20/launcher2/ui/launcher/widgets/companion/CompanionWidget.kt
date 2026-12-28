@@ -90,6 +90,7 @@ fun CompanionWidget(widget: CompanionWidget) {
             CompanionWidget.Kind.Mail -> MailContent()
             CompanionWidget.Kind.Updates -> UpdatesContent()
             CompanionWidget.Kind.Documents -> DocumentsContent()
+            CompanionWidget.Kind.Clock -> ClockContent()
             CompanionWidget.Kind.Network -> NetworkContent()
         }
     }

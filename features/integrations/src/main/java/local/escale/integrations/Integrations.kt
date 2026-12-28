@@ -126,7 +126,7 @@ class Integrations(val companions: Companions) {
      * Follows [app]: asks again when it says something changed, when it is installed or removed, and
      * whenever [also] emits.
      */
-    private fun <T> follow(
+    internal fun <T> follow(
         app: CompanionApp, method: String, arg: String? = null, extras: Bundle? = null, also: Flow<*> = emptyFlow<Unit>(),
         read: (Bundle) -> T,
     ): Flow<Answer<T>> =
