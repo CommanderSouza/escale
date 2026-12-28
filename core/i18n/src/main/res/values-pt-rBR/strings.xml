@@ -956,6 +956,17 @@
         <item quantity="many">Mais %1$d</item>
         <item quantity="other">Mais %1$d</item>
     </plurals>
+    <string name="widget_name_recordings">Gravações</string>
+    <string name="recordings_none">Nenhuma gravação ainda</string>
+    <string name="recordings_start">Gravar</string>
+    <string name="recordings_pause">Pausar a gravação</string>
+    <string name="recordings_resume">Continuar a gravar</string>
+    <string name="recordings_stop">Parar e salvar a gravação</string>
+    <string name="recordings_running">Gravando</string>
+    <string name="recordings_paused">Em pausa</string>
+    <string name="recordings_call">Em pausa por causa de uma ligação</string>
+    <string name="recordings_saving">Salvando</string>
+    <string name="recordings_failed">O Gravador não começou</string>
     <string name="contact_private">Contato privado</string>
     <string name="contact_call">Ligar para %1$s</string>
     <string name="widget_name_sync">Estado da sincronização</string>

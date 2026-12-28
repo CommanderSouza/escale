@@ -89,6 +89,7 @@ fun CompanionWidget(widget: CompanionWidget) {
             CompanionWidget.Kind.Messages -> MessagesContent()
             CompanionWidget.Kind.Mail -> MailContent()
             CompanionWidget.Kind.Updates -> UpdatesContent()
+            CompanionWidget.Kind.Recordings -> RecordingsContent()
             CompanionWidget.Kind.Network -> NetworkContent()
         }
     }
@@ -646,7 +647,7 @@ private fun Action(@DrawableRes icon: Int, label: String, intent: Intent) {
 }
 
 @Composable
-private fun OpenApp(app: CompanionApp) =
+internal fun OpenApp(app: CompanionApp) =
     Action(R.drawable.open_in_new_24px, stringResource(R.string.companion_open, app.name), koinInject<Integrations>().open(app))
 
 @Composable
@@ -672,7 +673,7 @@ internal fun Hint(text: String) = Text(
 
 /** Shows [content] once the app has answered, or what is in the way. */
 @Composable
-private fun <T> WhenReady(answer: Answer<T>?, app: CompanionApp, content: @Composable (T) -> Unit) {
+internal fun <T> WhenReady(answer: Answer<T>?, app: CompanionApp, content: @Composable (T) -> Unit) {
     val context = LocalContext.current
     val integrations: Integrations = koinInject()
     when (answer) {

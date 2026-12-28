@@ -107,6 +107,18 @@ data class AppUpdate(val packageName: String, val name: String, val version: Str
 /** The first of the updates that Store found, and how many there are. */
 data class AppUpdates(val some: List<AppUpdate>, val count: Int)
 
+/** A finished recording in Recorder; [time] and [length] are in ms, and [length] is 0 while Android has not read the file. */
+data class SoundRecording(val id: Long, val name: String, val time: Long, val length: Long)
+
+/** The newest recordings, and the one that is being made. */
+data class Recordings(val recent: List<SoundRecording>, val now: Now?) {
+    /**
+     * [elapsed] ms were recorded at [since], on the clock of `SystemClock.elapsedRealtime()`. It [runs], or is paused: by a
+     * call when it is still [wanted], else by hand.
+     */
+    data class Now(val runs: Boolean, val wanted: Boolean, val saving: Boolean, val elapsed: Long, val since: Long)
+}
+
 sealed interface CopyResult {
     data object Copied : CopyResult
 
@@ -115,7 +127,7 @@ sealed interface CopyResult {
     data object Failed : CopyResult
 }
 
-/** Notes, the month, Navette's pairs to import, the vault, photos, private contacts, calls, messages, mail and app updates, from the apps in [CompanionApp]. */
+/** Notes, the month, Navette's pairs to import, the vault, photos, private contacts, calls, messages, mail, app updates and recordings, from the apps in [CompanionApp]. */
 class Integrations(val companions: Companions) {
     /**
      * Follows [app]: asks again when it says something changed, when it is installed or removed, and
@@ -204,6 +216,22 @@ class Integrations(val companions: Companions) {
     fun appUpdates(limit: Int): Flow<Answer<AppUpdates>> =
         follow(CompanionApp.Store, "updates", extras = Bundle().apply { putInt("limit", limit) }, read = ::readUpdates)
 
+    fun recordings(limit: Int): Flow<Answer<Recordings>> =
+        follow(CompanionApp.Recorder, "recent", extras = Bundle().apply { putInt("limit", limit) }, read = ::readRecordings)
+
+    /** Recorder's way to begin a recording: a page that has to open for a moment, as Android gives the microphone only to an app on the screen. */
+    suspend fun record(): PendingIntent? =
+        companions.ask(CompanionApp.Recorder, "record")?.let { BundleCompat.getParcelable(it, "ask", PendingIntent::class.java) }
+
+    suspend fun pauseRecording(on: Boolean) {
+        companions.ask(CompanionApp.Recorder, if (on) "pause" else "resume")
+    }
+
+    /** Ends the recording, which Recorder then saves. */
+    suspend fun stopRecording() {
+        companions.ask(CompanionApp.Recorder, "stop")
+    }
+
     /** The budget of [month] (`YYYY-MM`), or of the current month. */
     fun month(month: String? = null): Flow<Answer<Month>> = follow(CompanionApp.Tirelire, "month", month, read = ::readMonth)
 
@@ -226,6 +254,8 @@ class Integrations(val companions: Companions) {
 
     fun openUpdates(): Intent = companions.intent(CompanionApp.Store, "local.echoppe.action.UPDATES")
     fun openInStore(update: AppUpdate): Intent = companions.intent(CompanionApp.Store, Intent.ACTION_SHOW_APP_INFO).putExtra(Intent.EXTRA_PACKAGE_NAME, update.packageName)
+
+    fun playRecording(recording: SoundRecording): Intent = companions.intent(CompanionApp.Recorder, "local.recorder.action.PLAY").putExtra("id", recording.id)
 
     /** Calls [number] at once if [now], for which Escale needs the permission to call, or puts it on the dialpad. */
     fun call(number: String, now: Boolean): Intent = Intent(if (now) Intent.ACTION_CALL else Intent.ACTION_DIAL, Uri.fromParts("tel", number, null))
@@ -321,6 +351,17 @@ class Integrations(val companions: Companions) {
         val names = b.getStringArray("names")!!
         val versions = b.getStringArray("versions")!!
         return AppUpdates(b.getStringArray("packages")!!.mapIndexed { i, name -> AppUpdate(name, names[i], versions[i]) }, b.getInt("count"))
+    }
+
+    private fun readRecordings(b: Bundle): Recordings {
+        val names = b.getStringArray("names")!!
+        val times = b.getLongArray("times")!!
+        val lengths = b.getLongArray("lengths")!!
+        val phase = b.getInt("phase") // 0 nothing, 1 recording, 2 paused, 3 saving
+        return Recordings(
+            b.getLongArray("ids")!!.mapIndexed { i, id -> SoundRecording(id, names[i], times[i], lengths[i]) },
+            if (phase == 0) null else Recordings.Now(phase == 1, b.getBoolean("wanted"), phase == 3, b.getLong("elapsed"), b.getLong("since")),
+        )
     }
 
     private fun readPhotos(b: Bundle): Photos {

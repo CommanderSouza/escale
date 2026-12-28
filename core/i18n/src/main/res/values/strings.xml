@@ -1092,7 +1092,7 @@
     <string name="hold_to_close">Hold to close</string>
     <string name="release_to_close">Release to close</string>
 
-    <!-- Companion apps: Carnet, Tirelire, Navette, Coffret, Gallery, Contacts, Phone, Messages, Courrier and Store -->
+    <!-- Companion apps: Carnet, Tirelire, Navette, Coffret, Gallery, Contacts, Phone, Messages, Courrier, Store and Recorder -->
     <string name="vault_copy_password">Copy password</string>
     <string name="vault_copy_user">Copy user name</string>
     <string name="vault_copy_code">Copy one-time code</string>
@@ -1137,6 +1137,17 @@
         <item quantity="one">%1$d more</item>
         <item quantity="other">%1$d more</item>
     </plurals>
+    <string name="widget_name_recordings">Recordings</string>
+    <string name="recordings_none">No recordings yet</string>
+    <string name="recordings_start">Record</string>
+    <string name="recordings_pause">Pause the recording</string>
+    <string name="recordings_resume">Go on recording</string>
+    <string name="recordings_stop">Stop and save the recording</string>
+    <string name="recordings_running">Recording</string>
+    <string name="recordings_paused">Paused</string>
+    <string name="recordings_call">Paused for a call</string>
+    <string name="recordings_saving">Saving</string>
+    <string name="recordings_failed">Recorder did not begin</string>
     <string name="contact_private">Private contact</string>
     <string name="contact_call">Call %1$s</string>
     <string name="widget_name_sync">Sync status</string>
