@@ -22,6 +22,7 @@ data class CompanionWidget(
         Updates("escale-updates", R.string.widget_name_updates),
         Documents("escale-documents", R.string.widget_name_documents),
         Clock("escale-clock", R.string.widget_name_clock_app),
+        Recordings("escale-recordings", R.string.widget_name_recordings),
         Network("escale-network", R.string.widget_name_network);
 
         companion object {

@@ -1156,6 +1156,17 @@
     <string name="clock_pause">Pause</string>
     <string name="clock_resume">Resume</string>
     <string name="clock_stop">Stop</string>
+    <string name="widget_name_recordings">Recordings</string>
+    <string name="recordings_none">No recordings yet</string>
+    <string name="recordings_start">Record</string>
+    <string name="recordings_pause">Pause the recording</string>
+    <string name="recordings_resume">Go on recording</string>
+    <string name="recordings_stop">Stop and save the recording</string>
+    <string name="recordings_running">Recording</string>
+    <string name="recordings_paused">Paused</string>
+    <string name="recordings_call">Paused for a call</string>
+    <string name="recordings_saving">Saving</string>
+    <string name="recordings_failed">Recorder did not begin</string>
     <string name="contact_private">Private contact</string>
     <string name="contact_call">Call %1$s</string>
     <string name="widget_name_sync">Sync status</string>

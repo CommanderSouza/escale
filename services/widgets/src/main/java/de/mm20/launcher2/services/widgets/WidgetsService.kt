@@ -89,6 +89,7 @@ class WidgetsService(
             CompanionWidget.Kind.Updates -> setOf(CompanionApp.Store)
             CompanionWidget.Kind.Documents -> setOf(CompanionApp.Documents)
             CompanionWidget.Kind.Clock -> setOf(CompanionApp.Clock)
+            CompanionWidget.Kind.Recordings -> setOf(CompanionApp.Recorder)
         }.any { app -> app in installed }
     }.map { BuiltInWidgetInfo(type = it.type, label = context.getString(it.label)) }
 

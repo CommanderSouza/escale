@@ -91,6 +91,7 @@ fun CompanionWidget(widget: CompanionWidget) {
             CompanionWidget.Kind.Updates -> UpdatesContent()
             CompanionWidget.Kind.Documents -> DocumentsContent()
             CompanionWidget.Kind.Clock -> ClockContent()
+            CompanionWidget.Kind.Recordings -> RecordingsContent()
             CompanionWidget.Kind.Network -> NetworkContent()
         }
     }

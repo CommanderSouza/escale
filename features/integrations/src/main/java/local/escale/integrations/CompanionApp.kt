@@ -16,6 +16,8 @@ enum class CompanionApp(val packageName: String, internal val certificate: Strin
     Documents("local.documents.android", "0000000000000000000000000000000000000000000000000000000000000000"),
     // Filled in when its release key exists; until then only a debug Clock counts, for a debug Escale
     Clock("local.clock.android", "0000000000000000000000000000000000000000000000000000000000000000"),
+    // The certificate of its release key goes here once there is one; until then only a debug Escale and a debug Recorder know each other.
+    Recorder("local.recorder.android", "0000000000000000000000000000000000000000000000000000000000000000"),
     Navette("local.navette.android", "08cf75d5cdfb5f98eef702a04716373dfd85795141d21fd5cf54349944d49e8b"),
     // Not signed yet: zeros match no app, so a release leaves Music out until its key's SHA-256 stands here
     Music("local.music.android", "0000000000000000000000000000000000000000000000000000000000000000"),
