@@ -15,7 +15,6 @@ import android.util.Log
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.async
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
@@ -25,7 +24,6 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.shareIn
-import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * Finds Escale's companion apps and asks them things, through the provider each one has for Escale
@@ -33,7 +31,8 @@ import kotlinx.coroutines.withTimeoutOrNull
  * talks to debug builds signed like itself instead.
  */
 class Companions(private val context: Context) {
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO.limitedParallelism(4))
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val lanes = Lanes<CompanionApp>()
     private val debug = context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
 
     /** Emits at once, and again when an app comes, goes or is updated. */
@@ -96,21 +95,17 @@ class Companions(private val context: Context) {
         }
     }
 
-    /** What [app] answers, or null when it is missing, refuses, fails or takes over [TIMEOUT] ms. */
-    internal suspend fun ask(app: CompanionApp, method: String, arg: String? = null, extras: Bundle? = null): Bundle? {
-        // In a scope of its own: a call that hangs cannot be cancelled, but it need not be waited for.
-        val answer = scope.async {
-            if (!isInstalled(app)) return@async null
-            try {
-                // Unstable: with the usual kind, the system stops Escale too if the app dies during the call.
-                context.contentResolver.acquireUnstableContentProviderClient(authority(app))
-                    ?.use { it.call(method, arg, extras) }
-            } catch (e: Exception) {
-                Log.w("Escale", "${app.name} did not answer $method", e)
-                null
-            }
-        }
-        return withTimeoutOrNull(TIMEOUT) { answer.await() }
+    /** What [app] answers, or null when it is missing, refuses, fails or takes too long. */
+    internal suspend fun ask(app: CompanionApp, method: String, arg: String? = null, extras: Bundle? = null): Bundle? =
+        lanes.ask(app) { if (isInstalled(app)) call(app, method, arg, extras) else null }
+
+    private fun call(app: CompanionApp, method: String, arg: String?, extras: Bundle?): Bundle? = try {
+        // Unstable: with the usual kind, the system stops Escale too if the app dies during the call.
+        context.contentResolver.acquireUnstableContentProviderClient(authority(app))
+            ?.use { it.call(method, arg, extras) }
+    } catch (e: Exception) {
+        Log.w("Escale", "${app.name} did not answer $method", e)
+        null
     }
 
     /** Emits at once, and again whenever [app] says that what it shares has changed. */
@@ -144,8 +139,4 @@ class Companions(private val context: Context) {
     /** Keyboard's settings. It has no entry among the apps: Escale's settings lead to it. */
     fun keyboardSettings(): Intent = Intent(Intent.ACTION_MAIN)
         .setClassName(packageOf(CompanionApp.Keyboard), "org.futo.inputmethod.latin.uix.settings.SettingsActivity")
-
-    private companion object {
-        const val TIMEOUT = 5000L
-    }
 }
