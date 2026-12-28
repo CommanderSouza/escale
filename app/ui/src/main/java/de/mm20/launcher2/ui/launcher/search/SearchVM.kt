@@ -54,6 +54,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.koin.core.component.KoinComponent
 import local.escale.integrations.Album
+import local.escale.integrations.Calculation
 import local.escale.integrations.Conversation
 import local.escale.integrations.Mail
 import local.escale.integrations.Note
@@ -122,6 +123,7 @@ class SearchVM : ViewModel(), KoinComponent {
     val albumResults = mutableStateListOf<Album>()
     val vaultResults = mutableStateListOf<VaultEntry>()
     val calculatorResults = mutableStateListOf<Calculator>()
+    val calculation = mutableStateOf<Calculation?>(null)
     val unitConverterResults = mutableStateListOf<UnitConverter>()
     val searchActionResults = mutableStateListOf<SearchAction>()
     val locationResults = mutableStateListOf<Location>()
@@ -336,6 +338,7 @@ class SearchVM : ViewModel(), KoinComponent {
                         albumResults.updateItems(results.photos?.albums)
                         vaultResults.updateItems(results.vault)
                         calculatorResults.updateItems(results.calculators)
+                        calculation.value = results.calculation
                         unitConverterResults.updateItems(results.unitConverters)
 
                         if (results.searchActions != null) {

@@ -107,6 +107,12 @@ data class AppUpdate(val packageName: String, val name: String, val version: Str
 /** The first of the updates that Store found, and how many there are. */
 data class AppUpdates(val some: List<AppUpdate>, val count: Int)
 
+/**
+ * What Calculator makes of the [query] typed into the search: the [formula] and its [result] ready to show, and the result
+ * to [copy]. [degrees] is how it read the angles, or null without any.
+ */
+data class Calculation(val query: String, val formula: String, val result: String, val copy: String, val degrees: Boolean?)
+
 sealed interface CopyResult {
     data object Copied : CopyResult
 
@@ -115,7 +121,7 @@ sealed interface CopyResult {
     data object Failed : CopyResult
 }
 
-/** Notes, the month, Navette's pairs to import, the vault, photos, private contacts, calls, messages, mail and app updates, from the apps in [CompanionApp]. */
+/** Notes, the month, Navette's pairs to import, the vault, photos, private contacts, calls, messages, mail, app updates and calculations, from the apps in [CompanionApp]. */
 class Integrations(val companions: Companions) {
     /**
      * Follows [app]: asks again when it says something changed, when it is installed or removed, and
@@ -204,6 +210,12 @@ class Integrations(val companions: Companions) {
     fun appUpdates(limit: Int): Flow<Answer<AppUpdates>> =
         follow(CompanionApp.Store, "updates", extras = Bundle().apply { putInt("limit", limit) }, read = ::readUpdates)
 
+    /** Null when [query] is nothing to calculate; a result with more digits than [room] ends in an ellipsis. */
+    suspend fun calculate(query: String, room: Int = 20): Calculation? {
+        val found = companions.ask(CompanionApp.Calculator, "calculate", query, Bundle().apply { putInt("room", room) })
+        return (answer(found) { readCalculation(query, it) } as? Answer.Ready)?.value
+    }
+
     /** The budget of [month] (`YYYY-MM`), or of the current month. */
     fun month(month: String? = null): Flow<Answer<Month>> = follow(CompanionApp.Tirelire, "month", month, read = ::readMonth)
 
@@ -226,6 +238,9 @@ class Integrations(val companions: Companions) {
 
     fun openUpdates(): Intent = companions.intent(CompanionApp.Store, "local.echoppe.action.UPDATES")
     fun openInStore(update: AppUpdate): Intent = companions.intent(CompanionApp.Store, Intent.ACTION_SHOW_APP_INFO).putExtra(Intent.EXTRA_PACKAGE_NAME, update.packageName)
+
+    fun openCalculation(calculation: Calculation): Intent =
+        companions.intent(CompanionApp.Calculator, "local.calculator.action.OPEN").putExtra("formula", calculation.query)
 
     /** Calls [number] at once if [now], for which Escale needs the permission to call, or puts it on the dialpad. */
     fun call(number: String, now: Boolean): Intent = Intent(if (now) Intent.ACTION_CALL else Intent.ACTION_DIAL, Uri.fromParts("tel", number, null))
@@ -321,6 +336,11 @@ class Integrations(val companions: Companions) {
         val names = b.getStringArray("names")!!
         val versions = b.getStringArray("versions")!!
         return AppUpdates(b.getStringArray("packages")!!.mapIndexed { i, name -> AppUpdate(name, names[i], versions[i]) }, b.getInt("count"))
+    }
+
+    private fun readCalculation(query: String, b: Bundle): Calculation? {
+        val result = b.getString("result") ?: return null
+        return Calculation(query, b.getString("formula")!!, result, b.getString("copy")!!, if (b.containsKey("degrees")) b.getBoolean("degrees") else null)
     }
 
     private fun readPhotos(b: Bundle): Photos {

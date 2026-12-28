@@ -1,7 +1,7 @@
 # Integrations
 
 How Escale shows notes from Carnet, the month from Tirelire, photos from Gallery, private
-contacts from Contacts, calls from Phone, messages from Messages, mail from Courrier and app updates from Store, copies from the vault in Coffret and tasks from Calendar.
+contacts from Contacts, calls from Phone, messages from Messages, mail from Courrier and app updates from Store, copies from the vault in Coffret, answers from Calculator and tasks from Calendar.
 
 ## Trust
 
@@ -32,6 +32,7 @@ opened first (no storage access, no account).
 | Tirelire | `month` | `YYYY-MM`, or none for the current month | `month`, `previous`, `next`, `current`, and `amounts` when there is a budget: `in`, `carry`, `pay`, `income`, `repayments`, `out`, `bills`, `cards`, `oneoffs`, `free`, as text ready to show |
 | Coffret | `search` | the words; `limit` | `ids`, `names`, `details` (string arrays), `kinds` (Bitwarden's numbers) and `offers` (what can be copied: 1 password, 2 user name, 4 one-time code, added up) |
 | Coffret | `copy` | the id; `what`, one of those numbers | `done`: Coffret put it on the clipboard. Otherwise `ask`, a `PendingIntent` for the page that unlocks or confirms, then copies |
+| Calculator | `calculate` | what was typed; `room`, the most characters to show of the result | nothing more than `ready` when it is nothing to calculate, otherwise `formula` and `result` as text ready to show, `copy` (up to 20 decimals) and, where there are angles, `degrees` (false for radians) |
 | Gallery | `recent` | `limit` | `ids` (new when the file changes), `paths`, `names`, `videos` (true for a video), `added` (ms), newest first |
 | Gallery | `search` | the words; `limit` | the same, and `folderPaths`, `folderNames`, `folderCovers` (an id), `folderCounts` |
 | Gallery | `thumbnail` | an id; `size` in pixels | `thumbnail`, a `Bitmap`, unless the file has none |
@@ -43,6 +44,9 @@ opened first (no storage access, no account).
 | Courrier | `search` | the words; `limit` | the same without `unread`: mail in every folder whose senders, recipients, subject or preview hold every word, newest first |
 | Store | `updates` | `limit` | `count` (how many there are), and the first of them: `packages`, `names`, `versions` (empty where the source names none) |
 | Navette | `pairs` | | `url` and `user` of its account (never the password), and per pair `names`, `locals`, `remotes` (relative to `url`), `intervals` (s), `hidden`, `ignores` (one pattern per line) and `paused`; for [Import from Navette](sync.md), Navette 0.5.1 and later |
+
+Calculator is asked only while the search's own calculator is on, and its answer takes the place of Escale's. Plain numbers
+and hexadecimal, octal and binary ones stay with Escale.
 
 No secret passes through Escale. Coffret's `ready` is false while its vault is locked, unless the user lets it
 share the names then.
@@ -86,5 +90,5 @@ just what is written.
 ## Screens
 
 Explicit intents to `<package>.MainActivity`: `local.carnet.action.OPEN` (extra `path`),
-`local.carnet.action.CAPTURE`, `local.coffret.action.OPEN` (extra `id`), `local.gallery.action.OPEN` (extra `path`, a file or a folder), `local.contacts.action.OPEN` (extra `id`), `local.messages.action.OPEN` (extras `id` and `message`, longs, and `title`), `local.messages.action.NEW`, `local.courrier.action.OPEN` (extra `id`, a message reference), `local.courrier.action.COMPOSE`, `local.tirelire.action.ADD`, `local.tirelire.action.MONTH`,
+`local.carnet.action.CAPTURE`, `local.calculator.action.OPEN` (extra `formula`, as it was typed), `local.coffret.action.OPEN` (extra `id`), `local.gallery.action.OPEN` (extra `path`, a file or a folder), `local.contacts.action.OPEN` (extra `id`), `local.messages.action.OPEN` (extras `id` and `message`, longs, and `title`), `local.messages.action.NEW`, `local.courrier.action.OPEN` (extra `id`, a message reference), `local.courrier.action.COMPOSE`, `local.tirelire.action.ADD`, `local.tirelire.action.MONTH`,
 `local.echoppe.action.UPDATES`, and Android's own `SHOW_APP_INFO` (extra `android.intent.extra.PACKAGE_NAME`) for one app in Store. Relais's `MainActivity` opens Relais itself.

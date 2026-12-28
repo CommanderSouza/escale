@@ -9,7 +9,8 @@ apps: [Carnet](https://github.com/CommanderSouza/carnet-android) (notes),
 [Contacts](https://github.com/CommanderSouza/contacts-android),
 [Phone](https://github.com/CommanderSouza/phone-android),
 [Messages](https://github.com/CommanderSouza/messages-android),
-[Courrier](https://github.com/CommanderSouza/courrier-android) (mail) and
+[Courrier](https://github.com/CommanderSouza/courrier-android) (mail),
+[Calculator](https://github.com/CommanderSouza/calculator-android) and
 [Echoppe](https://github.com/CommanderSouza/echoppe-android) (the app store). It also builds
 in the things those apps leave to others: a news feed, calendar and contact sync, folder sync with
 a WebDAV server (once the [Navette](https://github.com/CommanderSouza/navette-android) app), Syncthing
@@ -18,7 +19,7 @@ a WebDAV server (once the [Navette](https://github.com/CommanderSouza/navette-an
 <img src="docs/screenshot.png" alt="Escale: the home screen, and a search with a note and photos" width="620">
 
 **Status: phase 6, the last one planned.** The launcher is forked from Kvaesitso 1.42.2 and rebranded. Carnet,
-Tirelire, Coffret, Gallery, Contacts, Phone, Messages, Courrier and Echoppe follow its palette and roundness
+Tirelire, Coffret, Gallery, Contacts, Phone, Messages, Courrier, Calculator and Echoppe follow its palette and roundness
 ([the contract](docs/theme-contract.md)) and show up in its search and widgets ([integrations](docs/integrations.md)). [LocalSend](docs/localsend.md), the
 [feed](docs/feed.md), [calendar, contact and task sync](docs/dav.md),
 [network shares](docs/shares.md), [folder sync](docs/sync.md), [Syncthing](docs/syncthing.md), [network protection](docs/network.md), the

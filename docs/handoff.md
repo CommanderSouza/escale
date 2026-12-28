@@ -12,6 +12,7 @@ Updated 2026-12-24.
 | Calendar | `calendar-android` | Etar fork (views) |
 | Contacts, Phone, Messages, Gallery | `contacts-android`, `phone-android`, `messages-android`, `gallery-android` | Fossify forks (views) over the submodule `escale-commons` |
 | Tirelire, Carnet, Coffret, Echoppe | `tirelire-android`, `carnet-android`, `coffret-android`, `echoppe-android` | his own (Compose); Echoppe is the app store, called Store on the phone |
+| Calculator | `calculator-android` | his own (Compose), with exact arithmetic from Android's calculator; its handoff is [here](handoff-calculator.md) until it is merged |
 | Relais | `relais-android` | Syncthing as an app; retired once Escale's own Syncthing is in use |
 
 Every app follows [look.md](look.md).

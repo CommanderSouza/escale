@@ -11,13 +11,15 @@ import org.koin.core.component.KoinComponent
 import org.mariuszgromada.math.mxparser.Expression
 
 interface CalculatorRepository {
+    /** Whether the search is to calculate at all, here or in the app Calculator. */
+    val enabled: Flow<Boolean>
     fun search(query: String): Flow<Calculator?>
 }
 
 class CalculatorRepositoryImpl(
     private val settings: CalculatorSearchSettings
 ) : CalculatorRepository, KoinComponent {
-
+    override val enabled get() = settings.enabled
 
     override fun search(query: String): Flow<Calculator?> {
         return settings.enabled.map {
