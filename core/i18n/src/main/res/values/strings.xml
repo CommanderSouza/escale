@@ -1092,7 +1092,8 @@
     <string name="hold_to_close">Hold to close</string>
     <string name="release_to_close">Release to close</string>
 
-    <!-- Companion apps: Carnet, Tirelire, Navette, Coffret, Gallery, Contacts, Phone, Messages, Courrier, Store and Documents -->
+    <!-- The companion apps, as in CompanionApp.kt -->
+    <string name="music_play_all">Play %1$s</string>
     <string name="vault_copy_password">Copy password</string>
     <string name="vault_copy_user">Copy user name</string>
     <string name="vault_copy_code">Copy one-time code</string>

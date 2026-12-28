@@ -1,7 +1,7 @@
 # Integrations
 
 How Escale shows notes from Carnet, the month from Tirelire, photos from Gallery, private
-contacts from Contacts, calls from Phone, messages from Messages, mail from Courrier, app updates from Store, copies from the vault in Coffret, tasks from Calendar, documents from Documents, alarms and timers from Clock and answers from Calculator.
+contacts from Contacts, calls from Phone, messages from Messages, mail from Courrier, app updates from Store, copies from the vault in Coffret, tasks from Calendar, documents from Documents, alarms and timers from Clock, answers from Calculator and music from Music.
 
 ## Trust
 
@@ -42,6 +42,8 @@ opened first (no storage access, no account).
 | Messages | `search` | the words; `limit` | the same without `unread`: conversations by name or number first, then messages by what they say, with their id in `messages` |
 | Courrier | `recent` | `limit` | `ids` (K-9's message references), `accounts` (names), `colors` (the account's, ARGB), `senders`, `subjects`, `previews`, `times` (ms) and `unreadFlags`, from the unified inbox, unread first and then newest; and `unread`, the unread count there |
 | Courrier | `search` | the words; `limit` | the same without `unread`: mail in every folder whose senders, recipients, subject or preview hold every word, newest first |
+| Music | `search` | the words; `limit` for each kind | `ids` (its keys, such as `phone/album/12`), `kinds` (0 song, 1 album, 2 artist, 3 genre, 4 playlist), `titles`, `details`, `paths` (a song's file, else empty) and `covers` (true where there may be a picture): artists, albums, playlists, then songs |
+| Music | `cover` | an id; `size` in pixels | `cover`, a `Bitmap`, unless there is none |
 | Store | `updates` | `limit` | `count` (how many there are), and the first of them: `packages`, `names`, `versions` (empty where the source names none) |
 | Documents | `recent` | `limit` | the starred documents, then those opened last: `paths` (a file, or the address another app gave), `names`, `kinds` (`Pdf`, `Words`, `Sheet`, `Slides`, `Text`, `Web`), `folders` (the name alone, empty where there is none), `opened` (ms, 0 for a star never opened) and `stars` |
 | Clock | `now` | `limit`, of the alarms | the alarms that ring next, and then those that are off: `alarmIds`, `alarmTimes` (`HH:MM`), `alarmLabels`, `alarmNext` (ms, 0 when off), `alarmRinging`, `alarmSnoozed`; the timers that were started, the one that ends first in front: `timerIds`, `timerLabels`, `timerLeft` and `timerAll` (ms, below zero after its end), `timerGoing`; and `stopwatchGoing`, `stopwatchTime` (ms) |
@@ -80,6 +82,9 @@ timer or an alarm in the search: they use Android's `AlarmClock` intents, which 
 
 Courrier is not `ready` until it has an account. It searches only what it has downloaded, not the server.
 
+Music is not `ready` until it may read the phone's audio files. It answers with the music on the phone alone: words typed into Escale
+go to none of its servers. The music widget needs nothing from it, as it controls every player through Android.
+
 An app says its data changed with `notifyChange` on `content://<package>.escale`; Escale asks again. New photos are seen
 in Android's own media store, as Gallery need not be running then.
 
@@ -105,4 +110,5 @@ Explicit intents to `<package>.MainActivity`: `local.carnet.action.OPEN` (extra 
 `local.documents.action.OPEN` (extra `path`), `local.documents.action.PICK` (Android's file picker), `local.documents.action.TOOL` (the PDF tools, or the one in the extra `tool`),
 `local.clock.action.ALARMS`, `…TIMERS`, `…STOPWATCH`, `…NEW_ALARM` and `…NEW_TIMER`,
 `local.calculator.action.OPEN` (extra `formula`, as it was typed),
+`local.music.action.OPEN` and `local.music.action.PLAY` (extra `id`; opening a song plays it),
 `local.echoppe.action.UPDATES`, and Android's own `SHOW_APP_INFO` (extra `android.intent.extra.PACKAGE_NAME`) for one app in Store. Relais's `MainActivity` opens Relais itself.
