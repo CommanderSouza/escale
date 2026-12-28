@@ -218,7 +218,10 @@ class Integrations(val companions: Companions) {
         return (answer(found, ::readPhotos) as? Answer.Ready)?.value
     }
 
-    private val thumbnails = LruCache<String, Bitmap>(60)
+    /** Pictures of photos, videos and music, up to 32 MB of them. */
+    private val thumbnails = object : LruCache<String, Bitmap>(32 shl 20) {
+        override fun sizeOf(key: String, value: Bitmap) = value.allocationByteCount
+    }
 
     /** The picture of a photo or video, about [size] pixels wide; null when there is none. */
     suspend fun thumbnail(id: String, size: Int): Bitmap? = thumbnail(CompanionApp.Gallery, id, size, "$id-$size")

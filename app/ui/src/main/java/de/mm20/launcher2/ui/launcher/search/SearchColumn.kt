@@ -115,8 +115,8 @@ fun SearchColumn(
     val notes = viewModel.noteResults
     val photos = viewModel.photoResults
     val albums = viewModel.albumResults
-    val music = viewModel.musicResults
     val videos = viewModel.videoResults
+    val music = viewModel.musicResults
     val vault = viewModel.vaultResults
     val wikipedia = viewModel.articleResults
     val locations = viewModel.locationResults
@@ -324,13 +324,13 @@ fun SearchColumn(
                         reverse = reverse,
                     )
 
-                    MusicResults(
-                        items = music,
+                    VideoResults(
+                        videos = videos,
                         reverse = reverse,
                     )
 
-                    VideoResults(
-                        videos = videos,
+                    MusicResults(
+                        items = music,
                         reverse = reverse,
                     )
 

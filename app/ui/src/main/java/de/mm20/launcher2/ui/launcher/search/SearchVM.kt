@@ -302,7 +302,7 @@ class SearchVM : ViewModel(), KoinComponent {
                         // Gallery's photos, Video's videos and Music's songs have places of their own
                         val videoPaths = results.videos.orEmpty().mapTo(mutableSetOf()) { it.id }
                         val ownPaths = results.photos?.photos.orEmpty().mapTo(videoPaths.toMutableSet()) { it.path }
-                        results.music?.mapTo(ownPaths) { it.path }
+                        results.music?.filter { it.kind == MusicItem.Kind.Song }?.mapTo(ownPaths) { it.path }
                         fileResults.updateItems(
                             results.files
                             ?.filterNot { hiddenKeys.contains(it.key) || it.path in ownPaths }
