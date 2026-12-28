@@ -14,4 +14,6 @@ enum class CompanionApp(val packageName: String, internal val certificate: Strin
     Store("local.echoppe.android", "9b3f134ec51747b859588662b046cadf93cfb47d63f5d69c3e488955e3da2ede"),
     Navette("local.navette.android", "08cf75d5cdfb5f98eef702a04716373dfd85795141d21fd5cf54349944d49e8b"),
     Keyboard("local.keyboard.android", "142e9d13e87775e3ea5aee6280c4afabd2a667468e739973a9a6b9c15f36969b"),
+    // TODO: the certificate of Weather's release key, which is made on Ricardo's machine; until then only debug builds talk to it.
+    Weather("local.weather.android", "0000000000000000000000000000000000000000000000000000000000000000"),
 }

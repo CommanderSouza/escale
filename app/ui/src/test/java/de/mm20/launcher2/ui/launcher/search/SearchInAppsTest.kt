@@ -66,6 +66,16 @@ class SearchInAppsTest {
     }
 
     @Test
+    fun `Weather gets it too, to look for a place`() {
+        install(ComponentName("local.weather.android", "local.weather.android.MainActivity"))
+        SearchInAppAction(SearchableApp.Weather, "Lisbon").start(app)
+        val search = started().single()
+        assertEquals(Intent.ACTION_SEARCH, search.action)
+        assertEquals("local.weather.android.MainActivity", search.component!!.className)
+        assertEquals("Lisbon", search.getStringExtra(SearchManager.QUERY))
+    }
+
+    @Test
     fun `an app that is not here is not started`() {
         for (it in SearchableApp.entries) SearchInAppAction(it, "x").start(app)
         assertTrue(started().isEmpty())

@@ -702,6 +702,7 @@
     <string name="preference_shapes_rect">Retangular</string>
     <string name="preference_shapes_base">Forma base</string>
     <string name="preference_location_breezy">Gerenciar localização no Breezy Weather</string>
+    <string name="preference_location_companion">O primeiro lugar no app Tempo</string>
     <string name="confirmation_delete_shapes_scheme">Tem certeza que quer apagar o esquema de forma %1$s?</string>
     <string name="poi_category_fire_station">Corpo de bombeiros</string>
     <string name="contact_info_home">Residencial</string>
@@ -816,6 +817,7 @@
     <string name="no_selection">Nenhuma seleção</string>
     <string name="save_as_file">Salvar como arquivo</string>
     <string name="provider_breezy">Breezy Weather</string>
+    <string name="provider_companion">App Tempo</string>
     <string name="gesture_action_widgets">Widgets</string>
     <string name="import_theme_exists">Tema já existe e será atualizado</string>
     <string name="import_theme_contents">Conteúdos</string>
