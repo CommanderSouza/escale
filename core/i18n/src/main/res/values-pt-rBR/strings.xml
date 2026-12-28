@@ -956,6 +956,15 @@
         <item quantity="many">Mais %1$d</item>
         <item quantity="other">Mais %1$d</item>
     </plurals>
+    <string name="widget_name_clock_app">Alarmes e timers</string>
+    <string name="clock_new_alarm">Novo alarme</string>
+    <string name="clock_no_alarms">Ainda não há alarmes</string>
+    <string name="clock_ringing">Tocando agora</string>
+    <string name="clock_snoozed">Em soneca</string>
+    <string name="clock_stopwatch">Cronômetro</string>
+    <string name="clock_pause">Pausar</string>
+    <string name="clock_resume">Continuar</string>
+    <string name="clock_stop">Parar</string>
     <string name="contact_private">Contato privado</string>
     <string name="contact_call">Ligar para %1$s</string>
     <string name="widget_name_sync">Estado da sincronização</string>

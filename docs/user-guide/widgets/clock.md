@@ -33,4 +33,5 @@ Additionally, these conditional components are available:
 
 - **Media**: show media controls, only when there are active media sessions
 - **Alarm**: show the remaining time to the next alarm, only if there is an alarm scheduled to ring within the next 12 hours
+- **Timer**: what is left of a timer that runs in the companion app Clock; it needs no setting
 - **Battery**: shows the current battery level and remaining charging time, only if battery is charging or battery level is less than 15%

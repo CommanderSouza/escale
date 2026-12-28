@@ -16,6 +16,7 @@ import de.mm20.launcher2.ui.launcher.widgets.clock.parts.MusicPartProvider
 import de.mm20.launcher2.ui.launcher.widgets.clock.parts.PartProvider
 import de.mm20.launcher2.ui.launcher.widgets.clock.parts.SmartspacerPartProvider
 import de.mm20.launcher2.ui.launcher.widgets.clock.parts.SyncPartProvider
+import de.mm20.launcher2.ui.launcher.widgets.clock.parts.TimerPartProvider
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.channelFlow
@@ -23,6 +24,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import local.escale.integrations.Integrations
 import local.escale.sync.FolderSync
 import local.escale.syncthing.Syncthing
 import org.koin.core.component.KoinComponent
@@ -32,6 +34,7 @@ class ClockWidgetVM : ViewModel(), KoinComponent {
     private val settings: ClockWidgetSettings by inject()
     private val folderSync: FolderSync by inject()
     private val syncthing: Syncthing by inject()
+    private val integrations: Integrations by inject()
 
     private val partProviders = settings.parts.combine(settings.useSmartspacer) { p, s ->
         p to s
@@ -45,6 +48,7 @@ class ClockWidgetVM : ViewModel(), KoinComponent {
         if (parts.music) providers += MusicPartProvider()
         providers += BatteryPartProvider(parts.battery)
         if (parts.alarm) providers += AlarmPartProvider()
+        providers += TimerPartProvider(integrations)
         providers += SyncPartProvider(folderSync, syncthing)
         providers
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(), emptyList())
