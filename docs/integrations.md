@@ -1,7 +1,7 @@
 # Integrations
 
 How Escale shows notes from Carnet, the month from Tirelire, photos from Gallery, private
-contacts from Contacts, calls from Phone, messages from Messages, mail from Courrier and app updates from Store, copies from the vault in Coffret and tasks from Calendar.
+contacts from Contacts, calls from Phone, messages from Messages, mail from Courrier, music from Music and app updates from Store, copies from the vault in Coffret and tasks from Calendar.
 
 ## Trust
 
@@ -41,6 +41,8 @@ opened first (no storage access, no account).
 | Messages | `search` | the words; `limit` | the same without `unread`: conversations by name or number first, then messages by what they say, with their id in `messages` |
 | Courrier | `recent` | `limit` | `ids` (K-9's message references), `accounts` (names), `colors` (the account's, ARGB), `senders`, `subjects`, `previews`, `times` (ms) and `unreadFlags`, from the unified inbox, unread first and then newest; and `unread`, the unread count there |
 | Courrier | `search` | the words; `limit` | the same without `unread`: mail in every folder whose senders, recipients, subject or preview hold every word, newest first |
+| Music | `search` | the words; `limit` for each kind | `ids` (its keys, such as `phone/album/12`), `kinds` (0 song, 1 album, 2 artist, 3 genre, 4 playlist), `titles`, `details`, `paths` (a song's file, else empty) and `covers` (true where there may be a picture): artists, albums, playlists, then songs |
+| Music | `cover` | an id; `size` in pixels | `cover`, a `Bitmap`, unless there is none |
 | Store | `updates` | `limit` | `count` (how many there are), and the first of them: `packages`, `names`, `versions` (empty where the source names none) |
 | Navette | `pairs` | | `url` and `user` of its account (never the password), and per pair `names`, `locals`, `remotes` (relative to `url`), `intervals` (s), `hidden`, `ignores` (one pattern per line) and `paused`; for [Import from Navette](sync.md), Navette 0.5.1 and later |
 
@@ -65,6 +67,9 @@ the widget.
 
 Courrier is not `ready` until it has an account. It searches only what it has downloaded, not the server.
 
+Music is not `ready` until it may read the phone's audio files. It answers with the music on the phone alone: words typed into Escale
+go to none of its servers. The music widget needs nothing from it, as it controls every player through Android.
+
 An app says its data changed with `notifyChange` on `content://<package>.escale`; Escale asks again. New photos are seen
 in Android's own media store, as Gallery need not be running then.
 
@@ -86,5 +91,5 @@ just what is written.
 ## Screens
 
 Explicit intents to `<package>.MainActivity`: `local.carnet.action.OPEN` (extra `path`),
-`local.carnet.action.CAPTURE`, `local.coffret.action.OPEN` (extra `id`), `local.gallery.action.OPEN` (extra `path`, a file or a folder), `local.contacts.action.OPEN` (extra `id`), `local.messages.action.OPEN` (extras `id` and `message`, longs, and `title`), `local.messages.action.NEW`, `local.courrier.action.OPEN` (extra `id`, a message reference), `local.courrier.action.COMPOSE`, `local.tirelire.action.ADD`, `local.tirelire.action.MONTH`,
+`local.carnet.action.CAPTURE`, `local.coffret.action.OPEN` (extra `id`), `local.gallery.action.OPEN` (extra `path`, a file or a folder), `local.contacts.action.OPEN` (extra `id`), `local.messages.action.OPEN` (extras `id` and `message`, longs, and `title`), `local.messages.action.NEW`, `local.courrier.action.OPEN` (extra `id`, a message reference), `local.courrier.action.COMPOSE`, `local.music.action.OPEN` and `local.music.action.PLAY` (extra `id`; opening a song plays it), `local.tirelire.action.ADD`, `local.tirelire.action.MONTH`,
 `local.echoppe.action.UPDATES`, and Android's own `SHOW_APP_INFO` (extra `android.intent.extra.PACKAGE_NAME`) for one app in Store. Relais's `MainActivity` opens Relais itself.

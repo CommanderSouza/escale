@@ -101,6 +101,15 @@ data class Mail(
 /** Mail of the unified inbox, unread first, and how many in it are [unread]. */
 data class Mails(val recent: List<Mail>, val unread: Int)
 
+/**
+ * Something in Music. [id] opens and plays it there, [detail] is a line about it, [path] is a song's file (else empty), and
+ * [cover] says whether there may be a picture.
+ */
+data class MusicItem(val id: String, val kind: Kind, val title: String, val detail: String, val path: String, val cover: Boolean) {
+    /** In the order of Music's numbers for them. */
+    enum class Kind { Song, Album, Artist, Genre, Playlist }
+}
+
 /** An installed app with a newer [version], which may have no name. */
 data class AppUpdate(val packageName: String, val name: String, val version: String)
 
@@ -115,7 +124,7 @@ sealed interface CopyResult {
     data object Failed : CopyResult
 }
 
-/** Notes, the month, Navette's pairs to import, the vault, photos, private contacts, calls, messages, mail and app updates, from the apps in [CompanionApp]. */
+/** Notes, the month, Navette's pairs to import, the vault, photos, private contacts, calls, messages, mail, music and app updates, from the apps in [CompanionApp]. */
 class Integrations(val companions: Companions) {
     /**
      * Follows [app]: asks again when it says something changed, when it is installed or removed, and
@@ -201,6 +210,21 @@ class Integrations(val companions: Companions) {
         return (answer(found, ::readMail) as? Answer.Ready)?.value.orEmpty()
     }
 
+    /** Artists, albums, playlists and songs on the phone, up to [limit] of each. */
+    suspend fun searchMusic(query: String, limit: Int = 3): List<MusicItem> {
+        val found = companions.ask(CompanionApp.Music, "search", query, Bundle().apply { putInt("limit", limit) })
+        return (answer(found, ::readMusic) as? Answer.Ready)?.value.orEmpty()
+    }
+
+    /** The cover of [item], about [size] pixels wide; null when there is none. */
+    suspend fun cover(item: MusicItem, size: Int): Bitmap? {
+        if (!item.cover) return null
+        val key = "music-${item.id}-$size"
+        thumbnails[key]?.let { return it }
+        val answer = companions.ask(CompanionApp.Music, "cover", item.id, Bundle().apply { putInt("size", size) }) ?: return null
+        return BundleCompat.getParcelable(answer, "cover", Bitmap::class.java)?.also { thumbnails.put(key, it) }
+    }
+
     fun appUpdates(limit: Int): Flow<Answer<AppUpdates>> =
         follow(CompanionApp.Store, "updates", extras = Bundle().apply { putInt("limit", limit) }, read = ::readUpdates)
 
@@ -223,6 +247,12 @@ class Integrations(val companions: Companions) {
     fun newMessage(): Intent = companions.intent(CompanionApp.Messages, "local.messages.action.NEW")
     fun openMail(mail: Mail): Intent = companions.intent(CompanionApp.Courrier, "local.courrier.action.OPEN").putExtra("id", mail.id)
     fun newMail(): Intent = companions.intent(CompanionApp.Courrier, "local.courrier.action.COMPOSE")
+
+    /** Shows an album, an artist or a playlist, and plays a song. */
+    fun openMusic(item: MusicItem): Intent = companions.intent(CompanionApp.Music, "local.music.action.OPEN").putExtra("id", item.id)
+
+    /** Plays all of [item] at once. */
+    fun playMusic(item: MusicItem): Intent = companions.intent(CompanionApp.Music, "local.music.action.PLAY").putExtra("id", item.id)
 
     fun openUpdates(): Intent = companions.intent(CompanionApp.Store, "local.echoppe.action.UPDATES")
     fun openInStore(update: AppUpdate): Intent = companions.intent(CompanionApp.Store, Intent.ACTION_SHOW_APP_INFO).putExtra(Intent.EXTRA_PACKAGE_NAME, update.packageName)
@@ -314,6 +344,17 @@ class Integrations(val companions: Companions) {
         val unread = b.getBooleanArray("unreadFlags")!!
         return b.getStringArray("ids")!!.mapIndexed { i, id ->
             Mail(id, accounts[i], colors[i], senders[i], subjects[i], previews[i], times[i], unread[i])
+        }
+    }
+
+    private fun readMusic(b: Bundle): List<MusicItem> {
+        val kinds = b.getIntArray("kinds")!!
+        val titles = b.getStringArray("titles")!!
+        val details = b.getStringArray("details")!!
+        val paths = b.getStringArray("paths")!!
+        val covers = b.getBooleanArray("covers")!!
+        return b.getStringArray("ids")!!.mapIndexed { i, id ->
+            MusicItem(id, MusicItem.Kind.entries.getOrElse(kinds[i]) { MusicItem.Kind.Song }, titles[i], details[i], paths[i], covers[i])
         }
     }
 

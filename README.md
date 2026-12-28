@@ -86,6 +86,7 @@ Tirelire, Coffret, Gallery, Contacts, Phone, Messages, Courrier and Echoppe foll
   - Messages: a widget with the latest conversations, conversations and messages in search.
   - Courrier: a mail widget with the unread count, mail in search. Its OpenPGP keys come from Escale.
   - Echoppe: a widget with the app updates that wait.
+  - Music: artists, albums, playlists and songs in search.
 - **One theme for every app.** Escale publishes its palette and a roundness setting, where 0
   means square corners, and the family's apps follow them. Without Escale, they keep the
   device's dynamic colours.

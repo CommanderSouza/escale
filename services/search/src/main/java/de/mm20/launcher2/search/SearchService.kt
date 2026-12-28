@@ -28,6 +28,7 @@ import kotlinx.coroutines.supervisorScope
 import local.escale.integrations.Conversation
 import local.escale.integrations.Mail
 import local.escale.integrations.Integrations
+import local.escale.integrations.MusicItem
 import local.escale.integrations.Note
 import local.escale.integrations.Photos
 import local.escale.integrations.PrivateContact
@@ -79,6 +80,7 @@ internal class SearchServiceImpl(
                         files = if (filters.files) it.files else null,
                         notes = if (filters.files) it.notes else null,
                         photos = if (filters.files) it.photos else null,
+                        music = if (filters.files) it.music else null,
                         vault = if (filters.tools) it.vault else null,
                         calculators = if (filters.tools) it.calculators else null,
                         unitConverters = if (filters.tools) it.unitConverters else null,
@@ -291,6 +293,10 @@ internal class SearchServiceImpl(
                     results.update { it.copy(photos = photos) }
                 }
                 launch {
+                    val music = if (query.trim().length < 2) emptyList() else integrations.searchMusic(query)
+                    results.update { it.copy(music = music) }
+                }
+                launch {
                     fileRepository.search(
                         query,
                         filters.allowNetwork
@@ -371,6 +377,8 @@ data class SearchResults(
     val notes: List<Note>? = null,
     /** Photos and folders in Gallery, on the same terms. */
     val photos: Photos? = null,
+    /** Artists, albums, playlists and songs in Music, on the same terms. */
+    val music: List<MusicItem>? = null,
     /** Names from the vault in Coffret; like notes, they cannot be pinned or renamed. */
     val vault: List<VaultEntry>? = null,
     val calculators: List<Calculator>? = null,

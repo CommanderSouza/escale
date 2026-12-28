@@ -56,6 +56,7 @@ import org.koin.core.component.KoinComponent
 import local.escale.integrations.Album
 import local.escale.integrations.Conversation
 import local.escale.integrations.Mail
+import local.escale.integrations.MusicItem
 import local.escale.integrations.Note
 import local.escale.integrations.Photo
 import local.escale.integrations.PrivateContact
@@ -120,6 +121,7 @@ class SearchVM : ViewModel(), KoinComponent {
     val noteResults = mutableStateListOf<Note>()
     val photoResults = mutableStateListOf<Photo>()
     val albumResults = mutableStateListOf<Album>()
+    val musicResults = mutableStateListOf<MusicItem>()
     val vaultResults = mutableStateListOf<VaultEntry>()
     val calculatorResults = mutableStateListOf<Calculator>()
     val unitConverterResults = mutableStateListOf<UnitConverter>()
@@ -293,11 +295,12 @@ class SearchVM : ViewModel(), KoinComponent {
                             ?.filterNot { hiddenKeys.contains(it.key) }
                             ?.applyRanking(query)
                         )
-                        // Gallery's photos have a place of their own
-                        val photoPaths = results.photos?.photos.orEmpty().mapTo(mutableSetOf()) { it.path }
+                        // Gallery's photos and Music's songs have a place of their own
+                        val ownPaths = results.photos?.photos.orEmpty().mapTo(mutableSetOf()) { it.path }
+                        results.music?.mapTo(ownPaths) { it.path }
                         fileResults.updateItems(
                             results.files
-                            ?.filterNot { hiddenKeys.contains(it.key) || it.path in photoPaths }
+                            ?.filterNot { hiddenKeys.contains(it.key) || it.path in ownPaths }
                             ?.applyRanking(query)
                         )
 
@@ -334,6 +337,7 @@ class SearchVM : ViewModel(), KoinComponent {
                         mailResults.updateItems(results.mail)
                         photoResults.updateItems(results.photos?.photos)
                         albumResults.updateItems(results.photos?.albums)
+                        musicResults.updateItems(results.music)
                         vaultResults.updateItems(results.vault)
                         calculatorResults.updateItems(results.calculators)
                         unitConverterResults.updateItems(results.unitConverters)
