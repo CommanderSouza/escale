@@ -1099,6 +1099,10 @@
     <string name="vault_open">Open in Coffret</string>
     <string name="vault_copied">Copied for 30 seconds</string>
     <string name="vault_failed">Coffret could not copy it</string>
+    <string name="calculation_open">Open in Calculator</string>
+    <string name="calculation_copy">Copy result</string>
+    <string name="calculation_degrees">Degrees</string>
+    <string name="calculation_radians">Radians</string>
     <string name="widget_name_recent_notes">Recent notes</string>
     <string name="widget_name_month">Month budget</string>
     <string name="widget_name_recent_photos">Recent photos</string>

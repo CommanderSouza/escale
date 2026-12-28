@@ -112,6 +112,12 @@ data class RecentDocument(val path: String, val name: String, val folder: String
     enum class Kind { Pdf, Words, Sheet, Slides, Text, Web }
 }
 
+/**
+ * What Calculator makes of the [query] typed into the search: the [formula] and its [result] ready to show, and the result
+ * to [copy]. [degrees] is how it read the angles, or null without any.
+ */
+data class Calculation(val query: String, val formula: String, val result: String, val copy: String, val degrees: Boolean?)
+
 sealed interface CopyResult {
     data object Copied : CopyResult
 
@@ -120,7 +126,7 @@ sealed interface CopyResult {
     data object Failed : CopyResult
 }
 
-/** Notes, the month, Navette's pairs to import, the vault, photos, private contacts, calls, messages, mail, app updates and documents, from the apps in [CompanionApp]. */
+/** What the apps in [CompanionApp] share with Escale: notes, the month, photos, messages and the rest, each documented in docs/integrations.md. */
 class Integrations(val companions: Companions) {
     /**
      * Follows [app]: asks again when it says something changed, when it is installed or removed, and
@@ -213,6 +219,12 @@ class Integrations(val companions: Companions) {
     fun recentDocuments(limit: Int): Flow<Answer<List<RecentDocument>>> =
         follow(CompanionApp.Documents, "recent", extras = Bundle().apply { putInt("limit", limit) }, read = ::readDocuments)
 
+    /** Null when [query] is nothing to calculate; a result with more digits than [room] ends in an ellipsis. */
+    suspend fun calculate(query: String, room: Int = 20): Calculation? {
+        val found = companions.ask(CompanionApp.Calculator, "calculate", query, Bundle().apply { putInt("room", room) })
+        return (answer(found) { readCalculation(query, it) } as? Answer.Ready)?.value
+    }
+
     /** The budget of [month] (`YYYY-MM`), or of the current month. */
     fun month(month: String? = null): Flow<Answer<Month>> = follow(CompanionApp.Tirelire, "month", month, read = ::readMonth)
 
@@ -239,6 +251,9 @@ class Integrations(val companions: Companions) {
     fun openDocument(document: RecentDocument): Intent = companions.intent(CompanionApp.Documents, "local.documents.action.OPEN").putExtra("path", document.path)
     fun pickDocument(): Intent = companions.intent(CompanionApp.Documents, "local.documents.action.PICK")
     fun pdfTools(): Intent = companions.intent(CompanionApp.Documents, "local.documents.action.TOOL")
+
+    fun openCalculation(calculation: Calculation): Intent =
+        companions.intent(CompanionApp.Calculator, "local.calculator.action.OPEN").putExtra("formula", calculation.query)
 
     /** Calls [number] at once if [now], for which Escale needs the permission to call, or puts it on the dialpad. */
     fun call(number: String, now: Boolean): Intent = Intent(if (now) Intent.ACTION_CALL else Intent.ACTION_DIAL, Uri.fromParts("tel", number, null))
@@ -345,6 +360,11 @@ class Integrations(val companions: Companions) {
         return b.getStringArray("paths")!!.mapIndexed { i, path ->
             RecentDocument(path, names[i], folders[i], RecentDocument.Kind.entries.firstOrNull { it.name == kinds[i] } ?: RecentDocument.Kind.Text, opened[i], stars[i])
         }
+    }
+
+    private fun readCalculation(query: String, b: Bundle): Calculation? {
+        val result = b.getString("result") ?: return null
+        return Calculation(query, b.getString("formula")!!, result, b.getString("copy")!!, if (b.containsKey("degrees")) b.getBoolean("degrees") else null)
     }
 
     private fun readPhotos(b: Bundle): Photos {

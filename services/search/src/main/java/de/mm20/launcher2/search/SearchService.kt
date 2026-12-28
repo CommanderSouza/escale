@@ -25,6 +25,7 @@ import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.supervisorScope
+import local.escale.integrations.Calculation
 import local.escale.integrations.Conversation
 import local.escale.integrations.Mail
 import local.escale.integrations.Integrations
@@ -81,6 +82,7 @@ internal class SearchServiceImpl(
                         photos = if (filters.files) it.photos else null,
                         vault = if (filters.tools) it.vault else null,
                         calculators = if (filters.tools) it.calculators else null,
+                        calculation = if (filters.tools) it.calculation else null,
                         unitConverters = if (filters.tools) it.unitConverters else null,
                         websites = if (filters.websites) it.websites else null,
                         wikipedia = if (filters.articles) it.wikipedia else null,
@@ -216,6 +218,12 @@ internal class SearchServiceImpl(
                             it.copy(calculators = r?.let { listOf(it) }
                                 ?: listOf())
                         }
+                    }
+                }
+                launch {
+                    calculatorRepository.enabled.collectLatest { enabled ->
+                        val calculation = if (!enabled || query.trim().length < 2) null else integrations.calculate(query)
+                        results.update { it.copy(calculation = calculation) }
                     }
                 }
                 launch {
@@ -374,6 +382,8 @@ data class SearchResults(
     /** Names from the vault in Coffret; like notes, they cannot be pinned or renamed. */
     val vault: List<VaultEntry>? = null,
     val calculators: List<Calculator>? = null,
+    /** The answer of the app Calculator, shown instead of [calculators]. */
+    val calculation: Calculation? = null,
     val unitConverters: List<UnitConverter>? = null,
     val websites: List<Website>? = null,
     val wikipedia: List<Article>? = null,

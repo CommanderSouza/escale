@@ -18,4 +18,6 @@ enum class CompanionApp(val packageName: String, internal val certificate: Strin
     Clock("local.clock.android", "0000000000000000000000000000000000000000000000000000000000000000"),
     Navette("local.navette.android", "08cf75d5cdfb5f98eef702a04716373dfd85795141d21fd5cf54349944d49e8b"),
     Keyboard("local.keyboard.android", "142e9d13e87775e3ea5aee6280c4afabd2a667468e739973a9a6b9c15f36969b"),
+    // Not signed yet: with no real certificate here, only a debug Escale finds it (docs/handoff-calculator.md).
+    Calculator("local.calculator.android", "0000000000000000000000000000000000000000000000000000000000000000"),
 }

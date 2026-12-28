@@ -914,6 +914,10 @@
     <string name="vault_open">Abrir no Coffret</string>
     <string name="vault_copied">Copiado por 30 segundos</string>
     <string name="vault_failed">O Coffret não conseguiu copiar</string>
+    <string name="calculation_open">Abrir na Calculadora</string>
+    <string name="calculation_copy">Copiar resultado</string>
+    <string name="calculation_degrees">Graus</string>
+    <string name="calculation_radians">Radianos</string>
     <string name="widget_name_recent_notes">Notas recentes</string>
     <string name="widget_name_month">Orçamento do mês</string>
     <string name="widget_name_recent_photos">Fotos recentes</string>

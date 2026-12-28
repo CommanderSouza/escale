@@ -109,6 +109,7 @@ fun SearchColumn(
     val events = viewModel.calendarResults
     val unitConverter = viewModel.unitConverterResults
     val calculator = viewModel.calculatorResults
+    val calculation by viewModel.calculation
     val notes = viewModel.noteResults
     val photos = viewModel.photoResults
     val albums = viewModel.albumResults
@@ -299,6 +300,7 @@ fun SearchColumn(
 
                     CalculatorResults(
                         calculator,
+                        calculation,
                         reverse = reverse
                     )
 
