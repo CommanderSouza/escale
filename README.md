@@ -6,6 +6,7 @@ apps: [Carnet](https://github.com/CommanderSouza/carnet-android) (notes),
 [Tirelire](https://github.com/CommanderSouza/tirelire-android) (budget),
 [Coffret](https://github.com/CommanderSouza/coffret-android) (passwords),
 [Gallery](https://github.com/CommanderSouza/gallery-android) (photos and videos),
+[Video](https://github.com/CommanderSouza/video-android) (films and series),
 [Contacts](https://github.com/CommanderSouza/contacts-android),
 [Phone](https://github.com/CommanderSouza/phone-android),
 [Messages](https://github.com/CommanderSouza/messages-android),
@@ -81,6 +82,7 @@ Tirelire, Coffret, Gallery, Contacts, Phone, Messages, Courrier and Echoppe foll
   - Tirelire: a month-summary widget.
   - Coffret: passwords in search. A tap copies one, and Escale never sees it.
   - Gallery: photos and folders in search, a recent-photos widget.
+  - Video: videos in search, a widget to continue watching.
   - Contacts: its private contacts in search, if you allow it there.
   - Phone: a widget with your favourites and the latest calls.
   - Messages: a widget with the latest conversations, conversations and messages in search.

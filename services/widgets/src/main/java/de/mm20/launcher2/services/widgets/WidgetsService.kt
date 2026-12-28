@@ -83,6 +83,7 @@ class WidgetsService(
             CompanionWidget.Kind.Month -> setOf(CompanionApp.Tirelire)
             CompanionWidget.Kind.Sync, CompanionWidget.Kind.Network -> return@filter true
             CompanionWidget.Kind.Photos -> setOf(CompanionApp.Gallery)
+            CompanionWidget.Kind.Videos -> setOf(CompanionApp.Video)
             CompanionWidget.Kind.Calls -> setOf(CompanionApp.Phone)
             CompanionWidget.Kind.Messages -> setOf(CompanionApp.Messages)
             CompanionWidget.Kind.Mail -> setOf(CompanionApp.Courrier)

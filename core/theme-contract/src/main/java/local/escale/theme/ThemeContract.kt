@@ -13,7 +13,7 @@ object ThemeContract {
 
     /** The apps that follow the theme; a debug Escale tells their debug builds. */
     private val clients = listOf(
-        "local.navette.android", "local.carnet.android", "local.tirelire.android", "local.coffret.android", "local.gallery.android",
+        "local.navette.android", "local.carnet.android", "local.tirelire.android", "local.coffret.android", "local.gallery.android", "local.video.android",
         "local.contacts.android", "local.phone.android", "local.messages.android", "local.courrier.android", "local.calendar.android",
         "local.echoppe.android", "local.keyboard.android",
     )

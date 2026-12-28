@@ -57,6 +57,7 @@ import de.mm20.launcher2.ui.launcher.search.messages.MessageResults
 import de.mm20.launcher2.ui.launcher.search.notes.NoteResults
 import de.mm20.launcher2.ui.launcher.search.photos.PhotoResults
 import de.mm20.launcher2.ui.launcher.search.vault.VaultResults
+import de.mm20.launcher2.ui.launcher.search.videos.VideoResults
 import de.mm20.launcher2.ui.launcher.search.location.LocationResults
 import de.mm20.launcher2.ui.launcher.search.shortcut.ShortcutResults
 import de.mm20.launcher2.ui.launcher.search.unitconverter.UnitConverterResults
@@ -112,6 +113,7 @@ fun SearchColumn(
     val notes = viewModel.noteResults
     val photos = viewModel.photoResults
     val albums = viewModel.albumResults
+    val videos = viewModel.videoResults
     val vault = viewModel.vaultResults
     val wikipedia = viewModel.articleResults
     val locations = viewModel.locationResults
@@ -315,6 +317,11 @@ fun SearchColumn(
                     PhotoResults(
                         photos = photos,
                         albums = albums,
+                        reverse = reverse,
+                    )
+
+                    VideoResults(
+                        videos = videos,
                         reverse = reverse,
                     )
 

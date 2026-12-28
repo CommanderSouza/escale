@@ -60,6 +60,7 @@ import local.escale.integrations.Note
 import local.escale.integrations.Photo
 import local.escale.integrations.PrivateContact
 import local.escale.integrations.VaultEntry
+import local.escale.integrations.Video
 import org.koin.core.component.inject
 import kotlin.sequences.distinctBy
 
@@ -120,6 +121,7 @@ class SearchVM : ViewModel(), KoinComponent {
     val noteResults = mutableStateListOf<Note>()
     val photoResults = mutableStateListOf<Photo>()
     val albumResults = mutableStateListOf<Album>()
+    val videoResults = mutableStateListOf<Video>()
     val vaultResults = mutableStateListOf<VaultEntry>()
     val calculatorResults = mutableStateListOf<Calculator>()
     val unitConverterResults = mutableStateListOf<UnitConverter>()
@@ -293,8 +295,9 @@ class SearchVM : ViewModel(), KoinComponent {
                             ?.filterNot { hiddenKeys.contains(it.key) }
                             ?.applyRanking(query)
                         )
-                        // Gallery's photos have a place of their own
-                        val photoPaths = results.photos?.photos.orEmpty().mapTo(mutableSetOf()) { it.path }
+                        // Gallery's photos and Video's videos have places of their own
+                        val videoPaths = results.videos.orEmpty().mapTo(mutableSetOf()) { it.id }
+                        val photoPaths = results.photos?.photos.orEmpty().mapTo(videoPaths.toMutableSet()) { it.path }
                         fileResults.updateItems(
                             results.files
                             ?.filterNot { hiddenKeys.contains(it.key) || it.path in photoPaths }
@@ -332,8 +335,9 @@ class SearchVM : ViewModel(), KoinComponent {
                         privateContactResults.updateItems(results.privateContacts)
                         messageResults.updateItems(results.messages)
                         mailResults.updateItems(results.mail)
-                        photoResults.updateItems(results.photos?.photos)
+                        photoResults.updateItems(results.photos?.photos?.filterNot { it.path in videoPaths })
                         albumResults.updateItems(results.photos?.albums)
+                        videoResults.updateItems(results.videos)
                         vaultResults.updateItems(results.vault)
                         calculatorResults.updateItems(results.calculators)
                         unitConverterResults.updateItems(results.unitConverters)

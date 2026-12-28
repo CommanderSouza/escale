@@ -52,6 +52,7 @@ import de.mm20.launcher2.ui.launcher.search.mail.MailRow
 import de.mm20.launcher2.ui.launcher.search.messages.MessageRow
 import de.mm20.launcher2.ui.launcher.search.notes.NoteRow
 import de.mm20.launcher2.ui.launcher.search.photos.PhotoTile
+import de.mm20.launcher2.ui.launcher.search.videos.VideoTile
 import de.mm20.launcher2.ui.settings.sync.logLook
 import de.mm20.launcher2.ui.theme.transparency.transparency
 import de.mm20.launcher2.widgets.CompanionWidget
@@ -85,6 +86,7 @@ fun CompanionWidget(widget: CompanionWidget) {
             CompanionWidget.Kind.Month -> MonthContent()
             CompanionWidget.Kind.Sync -> SyncContent()
             CompanionWidget.Kind.Photos -> PhotosContent()
+            CompanionWidget.Kind.Videos -> VideosContent()
             CompanionWidget.Kind.Calls -> CallsContent()
             CompanionWidget.Kind.Messages -> MessagesContent()
             CompanionWidget.Kind.Mail -> MailContent()
@@ -459,6 +461,19 @@ private fun PhotosContent() {
 }
 
 private const val PHOTO_COLUMNS = 4
+
+@Composable
+private fun VideosContent() {
+    val integrations: Integrations = koinInject()
+    val videos by remember { integrations.goingVideos(10) }.collectAsStateWithLifecycle(null)
+    Header(stringResource(R.string.widget_name_videos)) { OpenApp(CompanionApp.Video) }
+    WhenReady(videos, CompanionApp.Video) { list ->
+        if (list.isEmpty()) Tile { Hint(stringResource(R.string.videos_none)) }
+        else LazyRow(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(list, key = { it.id }) { VideoTile(it, Modifier.width(176.dp)) }
+        }
+    }
+}
 
 @Composable
 private fun CallsContent() {

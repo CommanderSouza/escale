@@ -1108,6 +1108,10 @@
         <item quantity="one">%d item</item>
         <item quantity="other">%d items</item>
     </plurals>
+    <string name="widget_name_videos">Continue watching</string>
+    <string name="videos_none">No videos left in the middle</string>
+    <string name="videos_left">%1$s left</string>
+    <string name="videos_next">Next</string>
     <string name="widget_name_calls">Calls</string>
     <string name="calls_none">No calls yet</string>
     <string name="calls_unknown">Unknown caller</string>
