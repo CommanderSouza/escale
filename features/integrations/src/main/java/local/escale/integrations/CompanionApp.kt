@@ -12,6 +12,8 @@ enum class CompanionApp(val packageName: String, internal val certificate: Strin
     Gallery("local.gallery.android", "b3ba06a39dabe7b6c4bf2b3807afc7d9b42fee6a2a0951fb247e6c7cf0d887bf"),
     Calendar("local.calendar.android", "4eafbb89f9fe32acd977628a426699355658525bd5faaee86bf50507baba594a"),
     Store("local.echoppe.android", "9b3f134ec51747b859588662b046cadf93cfb47d63f5d69c3e488955e3da2ede"),
+    // The certificate of its release key goes here once there is one; until then only a debug Escale and a debug Documents know each other.
+    Documents("local.documents.android", "0000000000000000000000000000000000000000000000000000000000000000"),
     Navette("local.navette.android", "08cf75d5cdfb5f98eef702a04716373dfd85795141d21fd5cf54349944d49e8b"),
     Keyboard("local.keyboard.android", "142e9d13e87775e3ea5aee6280c4afabd2a667468e739973a9a6b9c15f36969b"),
 }

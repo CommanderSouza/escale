@@ -86,6 +86,7 @@ Tirelire, Coffret, Gallery, Contacts, Phone, Messages, Courrier and Echoppe foll
   - Messages: a widget with the latest conversations, conversations and messages in search.
   - Courrier: a mail widget with the unread count, mail in search. Its OpenPGP keys come from Escale.
   - Echoppe: a widget with the app updates that wait.
+  - Documents: a widget with the documents opened lately, a button for any other and one for the PDF tools.
 - **One theme for every app.** Escale publishes its palette and a roundness setting, where 0
   means square corners, and the family's apps follow them. Without Escale, they keep the
   device's dynamic colours.
@@ -101,7 +102,7 @@ Each phase ends in a release.
    (`local.escale.android.theme`) with the colour roles and the corner size, plus a
    `local.escale.THEME_CHANGED` broadcast. Each app carries one small client file,
    `EscaleTheme.kt`.
-2. **Integrations.** Carnet, Tirelire, Navette, Coffret, Gallery, Contacts, Phone, Messages, Courrier and Echoppe each expose a small
+2. **Integrations.** Carnet, Tirelire, Navette, Coffret, Gallery, Contacts, Phone, Messages, Courrier, Echoppe and Documents each expose a small
    provider. Escale checks each app's signing certificate before trusting it. LocalSend gets its own module and
    service.
 3. **Feed.** The left page, its feeds, offline cache, reader and ranking.
