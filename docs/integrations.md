@@ -1,7 +1,7 @@
 # Integrations
 
 How Escale shows notes from Carnet, the month from Tirelire, photos from Gallery, private
-contacts from Contacts, calls from Phone, messages from Messages, mail from Courrier and app updates from Store, copies from the vault in Coffret and tasks from Calendar.
+contacts from Contacts, calls from Phone, messages from Messages, mail from Courrier, app updates from Store and documents from Documents, copies from the vault in Coffret and tasks from Calendar.
 
 ## Trust
 
@@ -42,6 +42,7 @@ opened first (no storage access, no account).
 | Courrier | `recent` | `limit` | `ids` (K-9's message references), `accounts` (names), `colors` (the account's, ARGB), `senders`, `subjects`, `previews`, `times` (ms) and `unreadFlags`, from the unified inbox, unread first and then newest; and `unread`, the unread count there |
 | Courrier | `search` | the words; `limit` | the same without `unread`: mail in every folder whose senders, recipients, subject or preview hold every word, newest first |
 | Store | `updates` | `limit` | `count` (how many there are), and the first of them: `packages`, `names`, `versions` (empty where the source names none) |
+| Documents | `recent` | `limit` | the starred documents, then those opened last: `paths` (a file, or the address another app gave), `names`, `kinds` (`Pdf`, `Words`, `Sheet`, `Slides`, `Text`, `Web`), `folders` (the name alone, empty where there is none), `opened` (ms, 0 for a star never opened) and `stars` |
 | Navette | `pairs` | | `url` and `user` of its account (never the password), and per pair `names`, `locals`, `remotes` (relative to `url`), `intervals` (s), `hidden`, `ignores` (one pattern per line) and `paused`; for [Import from Navette](sync.md), Navette 0.5.1 and later |
 
 No secret passes through Escale. Coffret's `ready` is false while its vault is locked, unless the user lets it
@@ -59,6 +60,8 @@ default SMS app, nor while the whole app has a lock.
 
 The sync widget and the line under the clock need no companion app: they read Escale's own [folder sync](sync.md) and
 [Syncthing](syncthing.md) directly. Navette is only asked for its pairs, once.
+
+Documents tells of nothing that was only passed to it by another app once, as it could not open that again.
 
 Store (its project is Echoppe) is not `ready` until its sources were chosen. It answers from its last look and never asks a source for
 the widget.
@@ -87,4 +90,4 @@ just what is written.
 
 Explicit intents to `<package>.MainActivity`: `local.carnet.action.OPEN` (extra `path`),
 `local.carnet.action.CAPTURE`, `local.coffret.action.OPEN` (extra `id`), `local.gallery.action.OPEN` (extra `path`, a file or a folder), `local.contacts.action.OPEN` (extra `id`), `local.messages.action.OPEN` (extras `id` and `message`, longs, and `title`), `local.messages.action.NEW`, `local.courrier.action.OPEN` (extra `id`, a message reference), `local.courrier.action.COMPOSE`, `local.tirelire.action.ADD`, `local.tirelire.action.MONTH`,
-`local.echoppe.action.UPDATES`, and Android's own `SHOW_APP_INFO` (extra `android.intent.extra.PACKAGE_NAME`) for one app in Store. Relais's `MainActivity` opens Relais itself.
+`local.echoppe.action.UPDATES`, `local.documents.action.OPEN` (extra `path`), `local.documents.action.PICK` (Android's file picker), `local.documents.action.TOOL` (the PDF tools, or the one in the extra `tool`), and Android's own `SHOW_APP_INFO` (extra `android.intent.extra.PACKAGE_NAME`) for one app in Store. Relais's `MainActivity` opens Relais itself.

@@ -107,6 +107,11 @@ data class AppUpdate(val packageName: String, val name: String, val version: Str
 /** The first of the updates that Store found, and how many there are. */
 data class AppUpdates(val some: List<AppUpdate>, val count: Int)
 
+/** A document opened lately in Documents; [path] is its place on the phone, or the address another app gave for it. */
+data class RecentDocument(val path: String, val name: String, val folder: String, val kind: Kind, val opened: Long, val star: Boolean) {
+    enum class Kind { Pdf, Words, Sheet, Slides, Text, Web }
+}
+
 sealed interface CopyResult {
     data object Copied : CopyResult
 
@@ -115,7 +120,7 @@ sealed interface CopyResult {
     data object Failed : CopyResult
 }
 
-/** Notes, the month, Navette's pairs to import, the vault, photos, private contacts, calls, messages, mail and app updates, from the apps in [CompanionApp]. */
+/** Notes, the month, Navette's pairs to import, the vault, photos, private contacts, calls, messages, mail, app updates and documents, from the apps in [CompanionApp]. */
 class Integrations(val companions: Companions) {
     /**
      * Follows [app]: asks again when it says something changed, when it is installed or removed, and
@@ -204,6 +209,10 @@ class Integrations(val companions: Companions) {
     fun appUpdates(limit: Int): Flow<Answer<AppUpdates>> =
         follow(CompanionApp.Store, "updates", extras = Bundle().apply { putInt("limit", limit) }, read = ::readUpdates)
 
+    /** The starred documents first, then the ones opened last. */
+    fun recentDocuments(limit: Int): Flow<Answer<List<RecentDocument>>> =
+        follow(CompanionApp.Documents, "recent", extras = Bundle().apply { putInt("limit", limit) }, read = ::readDocuments)
+
     /** The budget of [month] (`YYYY-MM`), or of the current month. */
     fun month(month: String? = null): Flow<Answer<Month>> = follow(CompanionApp.Tirelire, "month", month, read = ::readMonth)
 
@@ -226,6 +235,10 @@ class Integrations(val companions: Companions) {
 
     fun openUpdates(): Intent = companions.intent(CompanionApp.Store, "local.echoppe.action.UPDATES")
     fun openInStore(update: AppUpdate): Intent = companions.intent(CompanionApp.Store, Intent.ACTION_SHOW_APP_INFO).putExtra(Intent.EXTRA_PACKAGE_NAME, update.packageName)
+
+    fun openDocument(document: RecentDocument): Intent = companions.intent(CompanionApp.Documents, "local.documents.action.OPEN").putExtra("path", document.path)
+    fun pickDocument(): Intent = companions.intent(CompanionApp.Documents, "local.documents.action.PICK")
+    fun pdfTools(): Intent = companions.intent(CompanionApp.Documents, "local.documents.action.TOOL")
 
     /** Calls [number] at once if [now], for which Escale needs the permission to call, or puts it on the dialpad. */
     fun call(number: String, now: Boolean): Intent = Intent(if (now) Intent.ACTION_CALL else Intent.ACTION_DIAL, Uri.fromParts("tel", number, null))
@@ -321,6 +334,17 @@ class Integrations(val companions: Companions) {
         val names = b.getStringArray("names")!!
         val versions = b.getStringArray("versions")!!
         return AppUpdates(b.getStringArray("packages")!!.mapIndexed { i, name -> AppUpdate(name, names[i], versions[i]) }, b.getInt("count"))
+    }
+
+    private fun readDocuments(b: Bundle): List<RecentDocument> {
+        val names = b.getStringArray("names")!!
+        val folders = b.getStringArray("folders")!!
+        val kinds = b.getStringArray("kinds")!!
+        val opened = b.getLongArray("opened")!!
+        val stars = b.getBooleanArray("stars")!!
+        return b.getStringArray("paths")!!.mapIndexed { i, path ->
+            RecentDocument(path, names[i], folders[i], RecentDocument.Kind.entries.firstOrNull { it.name == kinds[i] } ?: RecentDocument.Kind.Text, opened[i], stars[i])
+        }
     }
 
     private fun readPhotos(b: Bundle): Photos {
