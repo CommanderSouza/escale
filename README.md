@@ -96,6 +96,8 @@ Tirelire, Coffret, Gallery, Contacts, Phone, Messages, Courrier, Echoppe, Docume
   - Courrier: a mail widget with the unread count, mail in search. Its OpenPGP keys come from Escale.
   - Echoppe: a widget with the app updates that wait.
   - Documents: a widget with the documents opened lately, a button for any other and one for the PDF tools.
+  - Clock: a widget with alarms, timers and the stopwatch; a timer that runs shows under the clock.
+  - Calculator: its answers in search, in place of Escale's own.
   - Music: artists, albums, playlists and songs in search.
   - Recorder: a widget with the newest recordings, which begins, pauses and stops one.
   - Weather: the forecast of the weather widget, and places in search.
