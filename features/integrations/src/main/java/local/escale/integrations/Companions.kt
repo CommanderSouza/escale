@@ -91,6 +91,7 @@ class Companions(private val context: Context) {
             debug -> packages.checkSignatures(context.packageName, name) == PackageManager.SIGNATURE_MATCH
             // Older systems cannot check a certificate this way, and the apps need a newer one anyway.
             Build.VERSION.SDK_INT < Build.VERSION_CODES.P -> false
+            app.certificate == null -> false
             else -> packages.hasSigningCertificate(name, app.certificate.hexToByteArray(), PackageManager.CERT_INPUT_SHA256)
         }
     }
