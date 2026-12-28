@@ -1,7 +1,7 @@
 # Handoff
 
 For a Duet session working from the GitHub copies while Claude Code on Ricardo's machine rests.
-Updated 2026-12-24.
+Updated 2026-12-28.
 
 ## The apps
 
@@ -12,6 +12,7 @@ Updated 2026-12-24.
 | Calendar | `calendar-android` | Etar fork (views) |
 | Contacts, Phone, Messages, Gallery | `contacts-android`, `phone-android`, `messages-android`, `gallery-android` | Fossify forks (views) over the submodule `escale-commons` |
 | Tirelire, Carnet, Coffret, Echoppe | `tirelire-android`, `carnet-android`, `coffret-android`, `echoppe-android` | his own (Compose); Echoppe is the app store, called Store on the phone |
+| Weather | `weather-android` | his own (Compose), new and not released: forecast, warnings and air, and the source of Escale's weather widget |
 | Relais | `relais-android` | Syncthing as an app; retired once Escale's own Syncthing is in use |
 
 Every app follows [look.md](look.md).
@@ -56,6 +57,13 @@ Not now: the "Veilleuse" light app, new features.
 
 ## Where it stopped
 
+- **`duet/weather`** (2026-12-28) ties in Weather, a new app whose own `docs/handoff.md` has the order of merging, what was never
+  tried and the tests for a phone. Finished here: `Integrations.forecast`, `CompanionWeatherProvider`, the widget's tap, the row in
+  the weather settings, and Weather among the apps to search in.
+  - **Before a release:** `CompanionApp.Weather` holds zeros in place of its certificate, since the key is made on Ricardo's machine.
+  - Read `WeatherRepository.kt` first: while Weather is the provider, each change it reports makes Escale ask again at once.
+  - Other `duet/` branches of new apps add to the same lists; keep every entry.
+  - The whole launcher was not put together here, only the modules with changes, and the new row in the settings was not drawn.
 - Duet's three branches (the notes widget, codes, ntfy and feeds; task sync; network protection with
   WireGuard) are reviewed and merged in 0.22.0.
 - 0.23.0 keeps synced tasks in Calendar (0.4.0 or newer) instead of Tasks.org, and adds a widget and a tile for network

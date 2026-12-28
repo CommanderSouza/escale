@@ -9,6 +9,9 @@ Home screen > Weather.
 The service that provides the weather data. Weather data might differ in quality depending on your
 location so pick whatever is working best for you.
 
+**Weather app** is there while the [Weather](https://github.com/CommanderSouza/weather-android) app is installed. The widget
+then shows the forecast of the first place in the app, and a tap on it opens the app.
+
 ## Location
 
 You can either use your current location automatically (you need to grant location permission for

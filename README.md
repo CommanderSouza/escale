@@ -9,8 +9,9 @@ apps: [Carnet](https://github.com/CommanderSouza/carnet-android) (notes),
 [Contacts](https://github.com/CommanderSouza/contacts-android),
 [Phone](https://github.com/CommanderSouza/phone-android),
 [Messages](https://github.com/CommanderSouza/messages-android),
-[Courrier](https://github.com/CommanderSouza/courrier-android) (mail) and
-[Echoppe](https://github.com/CommanderSouza/echoppe-android) (the app store). It also builds
+[Courrier](https://github.com/CommanderSouza/courrier-android) (mail),
+[Echoppe](https://github.com/CommanderSouza/echoppe-android) (the app store) and
+[Weather](https://github.com/CommanderSouza/weather-android). It also builds
 in the things those apps leave to others: a news feed, calendar and contact sync, folder sync with
 a WebDAV server (once the [Navette](https://github.com/CommanderSouza/navette-android) app), Syncthing
 (once the [Relais](https://github.com/CommanderSouza/relais-android) app), and LocalSend.
@@ -86,6 +87,7 @@ Tirelire, Coffret, Gallery, Contacts, Phone, Messages, Courrier and Echoppe foll
   - Messages: a widget with the latest conversations, conversations and messages in search.
   - Courrier: a mail widget with the unread count, mail in search. Its OpenPGP keys come from Escale.
   - Echoppe: a widget with the app updates that wait.
+  - Weather: the forecast of the weather widget, and places in search.
 - **One theme for every app.** Escale publishes its palette and a roundness setting, where 0
   means square corners, and the family's apps follow them. Without Escale, they keep the
   device's dynamic colours.
