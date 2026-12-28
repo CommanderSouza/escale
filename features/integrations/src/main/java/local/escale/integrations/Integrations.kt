@@ -67,6 +67,12 @@ data class Album(val path: String, val name: String, val cover: String, val coun
 /** Photos and folders; nothing while Gallery is [locked] as a whole. */
 data class Photos(val photos: List<Photo>, val albums: List<Album>, val locked: Boolean = false)
 
+/**
+ * A video in Video: left at [position] of its [duration] (both in ms, 0 when it is not known), or the [next] part of a series
+ * after one that was watched.
+ */
+data class Video(val id: String, val title: String, val folder: String, val position: Long, val duration: Long, val next: Boolean)
+
 /** A private contact, which only Contacts has; [number] is empty without one. */
 data class PrivateContact(val id: Int, val name: String, val number: String)
 
@@ -200,12 +206,25 @@ class Integrations(val companions: Companions) {
     private val thumbnails = LruCache<String, Bitmap>(60)
 
     /** The picture of a photo or video, about [size] pixels wide; null when there is none. */
-    suspend fun thumbnail(id: String, size: Int): Bitmap? {
-        val key = "$id-$size"
+    suspend fun thumbnail(id: String, size: Int): Bitmap? = thumbnail(CompanionApp.Gallery, id, size, "$id-$size")
+
+    private suspend fun thumbnail(app: CompanionApp, id: String, size: Int, key: String): Bitmap? {
         thumbnails[key]?.let { return it }
-        val answer = companions.ask(CompanionApp.Gallery, "thumbnail", id, Bundle().apply { putInt("size", size) }) ?: return null
+        val answer = companions.ask(app, "thumbnail", id, Bundle().apply { putInt("size", size) }) ?: return null
         return BundleCompat.getParcelable(answer, "thumbnail", Bitmap::class.java)?.also { thumbnails.put(key, it) }
     }
+
+    /** Videos that were left in the middle and the next parts of series, the latest first. */
+    fun goingVideos(limit: Int): Flow<Answer<List<Video>>> =
+        follow(CompanionApp.Video, "going", extras = Bundle().apply { putInt("limit", limit) }, read = ::readVideos)
+
+    suspend fun searchVideos(query: String, limit: Int = 20): List<Video> {
+        val found = companions.ask(CompanionApp.Video, "search", query, Bundle().apply { putInt("limit", limit) })
+        return (answer(found, ::readVideos) as? Answer.Ready)?.value.orEmpty()
+    }
+
+    /** The frame where [video] was left, or one that stands for it. */
+    suspend fun thumbnail(video: Video, size: Int): Bitmap? = thumbnail(CompanionApp.Video, video.id, size, "video-${video.id}-${video.position}-$size")
 
     suspend fun searchPrivateContacts(query: String, limit: Int = 5): List<PrivateContact> {
         val found = companions.ask(CompanionApp.Contacts, "search", query, Bundle().apply { putInt("limit", limit) })
@@ -321,6 +340,7 @@ class Integrations(val companions: Companions) {
     fun openPhoto(photo: Photo): Intent = openInGallery(photo.path)
     fun openAlbum(album: Album): Intent = openInGallery(album.path)
     private fun openInGallery(path: String) = companions.intent(CompanionApp.Gallery, "local.gallery.action.OPEN").putExtra("path", path)
+    fun openVideo(video: Video): Intent = companions.intent(CompanionApp.Video, "local.video.action.OPEN").putExtra("id", video.id)
     fun quickNote(): Intent = companions.intent(CompanionApp.Carnet, "local.carnet.action.CAPTURE")
     fun addPurchase(): Intent = companions.intent(CompanionApp.Tirelire, "local.tirelire.action.ADD")
     fun openMonth(): Intent = companions.intent(CompanionApp.Tirelire, "local.tirelire.action.MONTH")
@@ -462,6 +482,16 @@ class Integrations(val companions: Companions) {
             b.getStringArray("ids").orEmpty().mapIndexed { i, id -> Photo(id, paths[i], names[i], videos[i], added[i]) },
             b.getStringArray("folderPaths").orEmpty().mapIndexed { i, path -> Album(path, folderNames[i], covers[i], counts[i]) },
         )
+    }
+
+    private fun readVideos(b: Bundle): List<Video> {
+        val titles = b.getStringArray("titles")!!
+        val folders = b.getStringArray("folders")!!
+        val durations = b.getLongArray("durations")!!
+        // What was searched for has neither
+        val positions = b.getLongArray("positions")
+        val nexts = b.getBooleanArray("nexts")
+        return b.getStringArray("ids")!!.mapIndexed { i, id -> Video(id, titles[i], folders[i], positions?.get(i) ?: 0, durations[i], nexts?.get(i) ?: false) }
     }
 
     private fun readMonth(b: Bundle) = Month(

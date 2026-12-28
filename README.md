@@ -6,6 +6,7 @@ apps: [Carnet](https://github.com/CommanderSouza/carnet-android) (notes),
 [Tirelire](https://github.com/CommanderSouza/tirelire-android) (budget),
 [Coffret](https://github.com/CommanderSouza/coffret-android) (passwords),
 [Gallery](https://github.com/CommanderSouza/gallery-android) (photos and videos),
+[Video](https://github.com/CommanderSouza/video-android) (films and series),
 [Contacts](https://github.com/CommanderSouza/contacts-android),
 [Phone](https://github.com/CommanderSouza/phone-android),
 [Messages](https://github.com/CommanderSouza/messages-android),
@@ -14,7 +15,8 @@ apps: [Carnet](https://github.com/CommanderSouza/carnet-android) (notes),
 [Clock](https://github.com/CommanderSouza/clock-android),
 [Calculator](https://github.com/CommanderSouza/calculator-android),
 [Music](https://github.com/CommanderSouza/music-android),
-[Recorder](https://github.com/CommanderSouza/recorder-android) (sound) and
+[Recorder](https://github.com/CommanderSouza/recorder-android) (sound),
+[Video](https://github.com/CommanderSouza/video-android) (films and series) and
 [Echoppe](https://github.com/CommanderSouza/echoppe-android) (the app store). It also builds
 in the things those apps leave to others: a news feed, calendar and contact sync, folder sync with
 a WebDAV server (once the [Navette](https://github.com/CommanderSouza/navette-android) app), Syncthing
@@ -23,7 +25,7 @@ a WebDAV server (once the [Navette](https://github.com/CommanderSouza/navette-an
 <img src="docs/screenshot.png" alt="Escale: the home screen, and a search with a note and photos" width="620">
 
 **Status: phase 6, the last one planned.** The launcher is forked from Kvaesitso 1.42.2 and rebranded. Carnet,
-Tirelire, Coffret, Gallery, Contacts, Phone, Messages, Courrier, Echoppe, Documents, Clock, Calculator, Music and Recorder follow its palette and roundness
+Tirelire, Coffret, Gallery, Contacts, Phone, Messages, Courrier, Echoppe, Documents, Clock, Calculator, Music, Recorder and Video follow its palette and roundness
 ([the contract](docs/theme-contract.md)) and show up in its search and widgets ([integrations](docs/integrations.md)). [LocalSend](docs/localsend.md), the
 [feed](docs/feed.md), [calendar, contact and task sync](docs/dav.md),
 [network shares](docs/shares.md), [folder sync](docs/sync.md), [Syncthing](docs/syncthing.md), [network protection](docs/network.md), the
@@ -86,6 +88,7 @@ Tirelire, Coffret, Gallery, Contacts, Phone, Messages, Courrier, Echoppe, Docume
   - Tirelire: a month-summary widget.
   - Coffret: passwords in search. A tap copies one, and Escale never sees it.
   - Gallery: photos and folders in search, a recent-photos widget.
+  - Video: videos in search, a widget to continue watching.
   - Contacts: its private contacts in search, if you allow it there.
   - Phone: a widget with your favourites and the latest calls.
   - Messages: a widget with the latest conversations, conversations and messages in search.
@@ -109,7 +112,7 @@ Each phase ends in a release.
    (`local.escale.android.theme`) with the colour roles and the corner size, plus a
    `local.escale.THEME_CHANGED` broadcast. Each app carries one small client file,
    `EscaleTheme.kt`.
-2. **Integrations.** Carnet, Tirelire, Navette, Coffret, Gallery, Contacts, Phone, Messages, Courrier, Echoppe, Documents, Clock, Calculator, Music and Recorder each expose a small
+2. **Integrations.** Carnet, Tirelire, Navette, Coffret, Gallery, Contacts, Phone, Messages, Courrier, Echoppe, Documents, Clock, Calculator, Music, Recorder and Video each expose a small
    provider. Escale checks each app's signing certificate before trusting it. LocalSend gets its own module and
    service.
 3. **Feed.** The left page, its feeds, offline cache, reader and ranking.

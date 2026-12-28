@@ -16,6 +16,7 @@ data class CompanionWidget(
         Month("escale-month", R.string.widget_name_month),
         Sync("escale-sync", R.string.widget_name_sync),
         Photos("escale-photos", R.string.widget_name_recent_photos),
+        Videos("escale-videos", R.string.widget_name_videos),
         Calls("escale-calls", R.string.widget_name_calls),
         Messages("escale-messages", R.string.widget_name_messages),
         Mail("escale-mail", R.string.widget_name_mail),

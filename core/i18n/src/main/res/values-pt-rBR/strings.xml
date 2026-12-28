@@ -929,6 +929,10 @@
         <item quantity="many">%d itens</item>
         <item quantity="other">%d itens</item>
     </plurals>
+    <string name="widget_name_videos">Continuar assistindo</string>
+    <string name="videos_none">Nenhum vídeo pela metade</string>
+    <string name="videos_left">Faltam %1$s</string>
+    <string name="videos_next">Próximo</string>
     <string name="widget_name_calls">Chamadas</string>
     <string name="calls_none">Nenhuma chamada ainda</string>
     <string name="calls_unknown">Número desconhecido</string>

@@ -1,7 +1,7 @@
 # Integrations
 
 How Escale shows notes from Carnet, the month from Tirelire, photos from Gallery, private
-contacts from Contacts, calls from Phone, messages from Messages, mail from Courrier, app updates from Store, copies from the vault in Coffret, tasks from Calendar, documents from Documents, alarms and timers from Clock, answers from Calculator, music from Music and recordings from Recorder.
+contacts from Contacts, calls from Phone, messages from Messages, mail from Courrier, app updates from Store, copies from the vault in Coffret, tasks from Calendar, documents from Documents, alarms and timers from Clock, answers from Calculator, music from Music, recordings from Recorder and videos from Video.
 
 ## Trust
 
@@ -36,6 +36,9 @@ opened first (no storage access, no account).
 | Gallery | `recent` | `limit` | `ids` (new when the file changes), `paths`, `names`, `videos` (true for a video), `added` (ms), newest first |
 | Gallery | `search` | the words; `limit` | the same, and `folderPaths`, `folderNames`, `folderCovers` (an id), `folderCounts` |
 | Gallery | `thumbnail` | an id; `size` in pixels | `thumbnail`, a `Bitmap`, unless the file has none |
+| Video | `going` | `limit` | `ids`, `titles`, `folders`, `positions` and `durations` (ms, 0 when not known) and `nexts` (true for the next part of a series, not begun), the latest first |
+| Video | `search` | the words; `limit` | the same without `positions` and `nexts`; a match in the name before one in the folder |
+| Video | `thumbnail` | an id; `size` in pixels | `thumbnail`, a `Bitmap` of the frame where the video was left or one that stands for it, unless there is none |
 | Contacts | `search` | the words; `limit` | `ids` (int array), `names`, `numbers` (empty without one), of private contacts only |
 | Phone | `recent` | `limit` | `numbers` (empty when hidden), `names`, `times` (ms), `types` (Android's `CallLog.Calls` numbers) and `counts` (calls in a row with one number), newest first; and `favoriteNames`, `favoriteNumbers`, `favoritePhotos` (Android's contact pictures, or empty) |
 | Messages | `recent` | `limit` | `ids`, `titles`, `texts` (empty for an attachment alone), `times` (ms), `unreadCounts`, `groups` (true for one), `photos` (Android's contact pictures, or empty) and `messages` (always -1), newest first; and `unread`, the number of conversations with something unread |
@@ -63,6 +66,9 @@ share the names then.
 
 Gallery leaves out folders that are hidden, excluded or locked. With a lock on the whole app, `locked` is true and
 it shares nothing.
+
+Video shares nothing while its setting for that is off, and leaves out the folders that are hidden in it. It is not `ready`
+until it may see videos. In search, what Video shows is left out of Gallery's photos and of the files.
 
 Contacts finds nothing unless its setting to share private contacts is on; Android's own contacts Escale finds by itself.
 Phone never places a call for Escale: the widget opens the dialpad, or calls through Android with Escale's own
@@ -118,4 +124,5 @@ Explicit intents to `<package>.MainActivity`: `local.carnet.action.OPEN` (extra 
 `local.calculator.action.OPEN` (extra `formula`, as it was typed),
 `local.music.action.OPEN` and `local.music.action.PLAY` (extra `id`; opening a song plays it),
 `local.recorder.action.OPEN` and `local.recorder.action.PLAY` (extra `id`, a long),
+`local.video.action.OPEN` (extra `id`),
 `local.echoppe.action.UPDATES`, and Android's own `SHOW_APP_INFO` (extra `android.intent.extra.PACKAGE_NAME`) for one app in Store. Relais's `MainActivity` opens Relais itself.

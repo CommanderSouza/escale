@@ -17,6 +17,7 @@ object ThemeContract {
         "local.contacts.android", "local.phone.android", "local.messages.android", "local.courrier.android", "local.calendar.android",
         "local.echoppe.android", "local.keyboard.android",
         "local.documents.android", "local.clock.android", "local.calculator.android", "local.music.android", "local.recorder.android",
+        "local.video.android",
     )
 
     fun clientsOf(ownPackage: String): List<String> =

@@ -34,6 +34,7 @@ import local.escale.integrations.Note
 import local.escale.integrations.Photos
 import local.escale.integrations.PrivateContact
 import local.escale.integrations.VaultEntry
+import local.escale.integrations.Video
 
 interface SearchService {
     fun search(
@@ -82,6 +83,7 @@ internal class SearchServiceImpl(
                         notes = if (filters.files) it.notes else null,
                         photos = if (filters.files) it.photos else null,
                         music = if (filters.files) it.music else null,
+                        videos = if (filters.files) it.videos else null,
                         vault = if (filters.tools) it.vault else null,
                         calculators = if (filters.tools) it.calculators else null,
                         calculation = if (filters.tools) it.calculation else null,
@@ -305,6 +307,10 @@ internal class SearchServiceImpl(
                     results.update { it.copy(music = music) }
                 }
                 launch {
+                    val videos = if (query.trim().length < 2) emptyList() else integrations.searchVideos(query)
+                    results.update { it.copy(videos = videos) }
+                }
+                launch {
                     fileRepository.search(
                         query,
                         filters.allowNetwork
@@ -387,6 +393,8 @@ data class SearchResults(
     val photos: Photos? = null,
     /** Artists, albums, playlists and songs in Music, on the same terms. */
     val music: List<MusicItem>? = null,
+    /** Videos in Video, on the same terms. */
+    val videos: List<Video>? = null,
     /** Names from the vault in Coffret; like notes, they cannot be pinned or renamed. */
     val vault: List<VaultEntry>? = null,
     val calculators: List<Calculator>? = null,
