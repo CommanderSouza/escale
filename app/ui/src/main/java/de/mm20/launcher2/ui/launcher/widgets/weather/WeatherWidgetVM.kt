@@ -18,12 +18,16 @@ import de.mm20.launcher2.ui.settings.SettingsActivity
 import de.mm20.launcher2.weather.DailyForecast
 import de.mm20.launcher2.weather.Forecast
 import de.mm20.launcher2.weather.WeatherRepository
+import de.mm20.launcher2.weather.companion.CompanionWeatherProvider
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import local.escale.integrations.CompanionApp
+import local.escale.integrations.Integrations
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import kotlin.math.max
@@ -34,6 +38,7 @@ class WeatherWidgetVM : ViewModel(), KoinComponent {
     private val weatherSettings: WeatherSettings by inject()
 
     private val permissionsManager: PermissionsManager by inject()
+    private val integrations: Integrations by inject()
 
     /**
      * Index of the currently selected day in [dailyForecasts]
@@ -117,7 +122,8 @@ class WeatherWidgetVM : ViewModel(), KoinComponent {
         permissionsManager.requestPermission(context, PermissionGroup.Location)
     }
 
-    val autoLocation = weatherSettings.autoLocation
+    /** False where another app knows the place, as then Escale's own permission changes nothing. */
+    val autoLocation = combine(weatherSettings.autoLocation, weatherRepository.getActiveProvider()) { auto, provider -> auto && provider?.managedLocation != true }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
 
     fun selectDay(index: Int) {
@@ -151,6 +157,9 @@ class WeatherWidgetVM : ViewModel(), KoinComponent {
             }
         )
     }
+
+    /** Opens the companion app where the forecast is from there, whatever other weather apps there are; null for Android's own choice. */
+    val weatherApp: Flow<Intent?> = weatherSettings.providerId.map { if (it == CompanionWeatherProvider.Id) integrations.open(CompanionApp.Weather) else null }
 
     val isProviderAvailable: Flow<Boolean> = weatherRepository.getActiveProvider().map {
         it != null

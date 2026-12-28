@@ -58,5 +58,8 @@ dependencies {
     implementation(project(":core:permissions"))
     implementation(project(":core:i18n"))
     implementation(project(":core:devicepose"))
+    implementation(project(":features:integrations"))
+
+    testImplementation(libs.junit)
 
 }

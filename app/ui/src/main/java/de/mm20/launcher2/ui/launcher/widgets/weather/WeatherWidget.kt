@@ -190,7 +190,8 @@ fun WeatherWidget(widget: WeatherWidget) {
         }
 
 
-        CurrentWeather(forecast, measurementSystem, timeFormat)
+        val companionApp by viewModel.weatherApp.collectAsStateWithLifecycle(null)
+        CurrentWeather(forecast, measurementSystem, timeFormat, companionApp)
 
         if (!compactMode) {
 
@@ -247,6 +248,7 @@ fun CurrentWeather(
     forecast: Forecast,
     measurementSystem: MeasurementSystem,
     timeFormat: TimeFormat,
+    companionApp: Intent? = null,
 ) {
     val context = LocalContext.current
     val weatherApp = remember {
@@ -276,10 +278,10 @@ fun CurrentWeather(
                 )
             }
             .clickable(
-                enabled = weatherApp != null,
+                enabled = companionApp != null || weatherApp != null,
                 onClick = {
                     context.tryStartActivity(
-                        Intent().also {
+                        companionApp ?: Intent().also {
                             it.component = weatherApp?.activityInfo?.let {
                                 ComponentName(it.packageName, it.name)
                             }

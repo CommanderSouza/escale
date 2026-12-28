@@ -442,6 +442,8 @@
     <string name="provider_brightsky">Deutscher Wetterdienst (Germany only)</string>
     <string name="provider_here">HERE</string>
     <string name="provider_breezy">Breezy Weather</string>
+    <!-- The companion app that is called Weather on the phone -->
+    <string name="provider_companion">Weather app</string>
     <string name="preference_category_location">Location</string>
     <string name="preference_automatic_location">Automatic location</string>
     <string name="preference_automatic_location_summary">Use location services to determine location automatically</string>
@@ -449,6 +451,7 @@
     <string name="preference_location_managed_summary">The location for this provider is managed by the plugin app</string>
     <string name="preference_location">Location</string>
     <string name="preference_location_breezy">Manage location in Breezy Weather</string>
+    <string name="preference_location_companion">The first place in the Weather app</string>
     <string name="preference_imperial_units_summary">Use degrees Fahrenheit and miles per hour</string>
     <string name="preference_imperial_units">Imperial units</string>
     <string name="widget_config_weather_compact">Compact mode</string>

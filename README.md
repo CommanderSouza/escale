@@ -16,7 +16,8 @@ apps: [Carnet](https://github.com/CommanderSouza/carnet-android) (notes),
 [Calculator](https://github.com/CommanderSouza/calculator-android),
 [Music](https://github.com/CommanderSouza/music-android),
 [Recorder](https://github.com/CommanderSouza/recorder-android) (sound),
-[Video](https://github.com/CommanderSouza/video-android) (films and series) and
+[Video](https://github.com/CommanderSouza/video-android) (films and series),
+[Weather](https://github.com/CommanderSouza/weather-android) and
 [Echoppe](https://github.com/CommanderSouza/echoppe-android) (the app store). It also builds
 in the things those apps leave to others: a news feed, calendar and contact sync, folder sync with
 a WebDAV server (once the [Navette](https://github.com/CommanderSouza/navette-android) app), Syncthing
@@ -25,7 +26,7 @@ a WebDAV server (once the [Navette](https://github.com/CommanderSouza/navette-an
 <img src="docs/screenshot.png" alt="Escale: the home screen, and a search with a note and photos" width="620">
 
 **Status: phase 6, the last one planned.** The launcher is forked from Kvaesitso 1.42.2 and rebranded. Carnet,
-Tirelire, Coffret, Gallery, Contacts, Phone, Messages, Courrier, Echoppe, Documents, Clock, Calculator, Music, Recorder and Video follow its palette and roundness
+Tirelire, Coffret, Gallery, Contacts, Phone, Messages, Courrier, Echoppe, Documents, Clock, Calculator, Music, Recorder, Video and Weather follow its palette and roundness
 ([the contract](docs/theme-contract.md)) and show up in its search and widgets ([integrations](docs/integrations.md)). [LocalSend](docs/localsend.md), the
 [feed](docs/feed.md), [calendar, contact and task sync](docs/dav.md),
 [network shares](docs/shares.md), [folder sync](docs/sync.md), [Syncthing](docs/syncthing.md), [network protection](docs/network.md), the
@@ -97,6 +98,7 @@ Tirelire, Coffret, Gallery, Contacts, Phone, Messages, Courrier, Echoppe, Docume
   - Documents: a widget with the documents opened lately, a button for any other and one for the PDF tools.
   - Music: artists, albums, playlists and songs in search.
   - Recorder: a widget with the newest recordings, which begins, pauses and stops one.
+  - Weather: the forecast of the weather widget, and places in search.
 - **One theme for every app.** Escale publishes its palette and a roundness setting, where 0
   means square corners, and the family's apps follow them. Without Escale, they keep the
   device's dynamic colours.
@@ -112,7 +114,7 @@ Each phase ends in a release.
    (`local.escale.android.theme`) with the colour roles and the corner size, plus a
    `local.escale.THEME_CHANGED` broadcast. Each app carries one small client file,
    `EscaleTheme.kt`.
-2. **Integrations.** Carnet, Tirelire, Navette, Coffret, Gallery, Contacts, Phone, Messages, Courrier, Echoppe, Documents, Clock, Calculator, Music, Recorder and Video each expose a small
+2. **Integrations.** Carnet, Tirelire, Navette, Coffret, Gallery, Contacts, Phone, Messages, Courrier, Echoppe, Documents, Clock, Calculator, Music, Recorder, Video and Weather each expose a small
    provider. Escale checks each app's signing certificate before trusting it. LocalSend gets its own module and
    service.
 3. **Feed.** The left page, its feeds, offline cache, reader and ranking.

@@ -145,6 +145,21 @@ data class Recordings(val recent: List<SoundRecording>, val now: Now?) {
     data class Now(val runs: Boolean, val wanted: Boolean, val saving: Boolean, val elapsed: Long, val since: Long)
 }
 
+/**
+ * The forecast of the first place in Weather, by the hour (or by more where the source has no more detail). [taken] is in ms, and
+ * [link] leads to who made it.
+ */
+data class SharedForecast(val place: String, val source: String, val link: String, val taken: Long, val hours: List<Hour>) {
+    /**
+     * [icon] is one of Escale's own numbers. Metric units: °C, mm in an hour, m/s, degrees the wind comes from, hPa, percent. Null
+     * where the source does not tell.
+     */
+    data class Hour(
+        val time: Long, val icon: Int, val condition: String, val night: Boolean, val temperature: Double, val rain: Double?, val chance: Int?,
+        val wind: Double?, val direction: Double?, val pressure: Double?, val uv: Double?, val humidity: Int?, val clouds: Int?,
+    )
+}
+
 sealed interface CopyResult {
     data object Copied : CopyResult
 
@@ -295,6 +310,16 @@ class Integrations(val companions: Companions) {
     suspend fun stopRecording() {
         companions.ask(CompanionApp.Recorder, "stop")
     }
+
+    /** What Weather has now. It asks its source again by itself when that is old, and then says so in [forecastChanges]. */
+    suspend fun forecast(): Answer<SharedForecast> {
+        if (!companions.isInstalled(CompanionApp.Weather)) return Answer.Missing
+        return answer(companions.ask(CompanionApp.Weather, "forecast"), ::readForecast)
+    }
+
+    /** Emits at once while Weather is here, and again at each new forecast. */
+    fun forecastChanges(): Flow<Unit> = companions.installed.map { CompanionApp.Weather in it }.distinctUntilChanged()
+        .flatMapLatest { here -> if (here) companions.changes(CompanionApp.Weather) else emptyFlow() }
 
     /** The budget of [month] (`YYYY-MM`), or of the current month. */
     fun month(month: String? = null): Flow<Answer<Month>> = follow(CompanionApp.Tirelire, "month", month, read = ::readMonth)
@@ -467,6 +492,29 @@ class Integrations(val companions: Companions) {
             b.getLongArray("ids")!!.mapIndexed { i, id -> SoundRecording(id, names[i], times[i], lengths[i]) },
             if (phase == 0) null else Recordings.Now(phase == 1, b.getBoolean("wanted"), phase == 3, b.getLong("elapsed"), b.getLong("since")),
         )
+    }
+
+    private fun readForecast(b: Bundle): SharedForecast {
+        val icons = b.getIntArray("icons")!!
+        val conditions = b.getStringArray("conditions")!!
+        val nights = b.getBooleanArray("nights")!!
+        fun numbers(name: String): (Int) -> Double? = b.getDoubleArray(name)!!.let { list -> { i -> list[i].takeUnless(Double::isNaN) } }
+        fun counts(name: String): (Int) -> Int? = b.getIntArray(name)!!.let { list -> { i -> list[i].takeIf { it >= 0 } } }
+        val temperatures = numbers("temperatures")
+        val rain = numbers("rain")
+        val winds = numbers("winds")
+        val directions = numbers("directions")
+        val pressures = numbers("pressures")
+        val uv = numbers("uv")
+        val chances = counts("chances")
+        val humidities = counts("humidities")
+        val clouds = counts("clouds")
+        val hours = b.getLongArray("times")!!.mapIndexed { i, time ->
+            SharedForecast.Hour(
+                time, icons[i], conditions[i], nights[i], temperatures(i)!!, rain(i), chances(i), winds(i), directions(i), pressures(i), uv(i), humidities(i), clouds(i),
+            )
+        }
+        return SharedForecast(b.getString("place")!!, b.getString("source")!!, b.getString("link").orEmpty(), b.getLong("taken"), hours)
     }
 
     private fun readPhotos(b: Bundle): Photos {

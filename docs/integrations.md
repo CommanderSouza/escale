@@ -1,7 +1,7 @@
 # Integrations
 
 How Escale shows notes from Carnet, the month from Tirelire, photos from Gallery, private
-contacts from Contacts, calls from Phone, messages from Messages, mail from Courrier, app updates from Store, copies from the vault in Coffret, tasks from Calendar, documents from Documents, alarms and timers from Clock, answers from Calculator, music from Music, recordings from Recorder and videos from Video.
+contacts from Contacts, calls from Phone, messages from Messages, mail from Courrier, app updates from Store, copies from the vault in Coffret, tasks from Calendar, documents from Documents, alarms and timers from Clock, answers from Calculator, music from Music, recordings from Recorder, videos from Video and the forecast from Weather.
 
 ## Trust
 
@@ -57,6 +57,7 @@ opened first (no storage access, no account).
 | Recorder | `record` | | `ask`, a `PendingIntent` for the page that begins a recording: Android gives the microphone only to an app on the screen |
 | Recorder | `pause`, `resume`, `stop` | | `done` |
 | Navette | `pairs` | | `url` and `user` of its account (never the password), and per pair `names`, `locals`, `remotes` (relative to `url`), `intervals` (s), `hidden`, `ignores` (one pattern per line) and `paused`; for [Import from Navette](sync.md), Navette 0.5.1 and later |
+| Weather | `forecast` | | `place`, `source` and `link` (who made it), `taken` (ms), and one entry for each hour from the one before this on: `times` (ms), `icons` (Escale's own numbers, `Forecast.icon`), `conditions` (text), `nights`, `temperatures` (°C), `rain` (mm in an hour), `winds` (m/s), `directions` (degrees the wind comes from), `pressures` (hPa), `uv`, and `chances`, `humidities` and `clouds` (percent). NaN and -1 stand for what the source does not tell |
 
 Calculator is asked only while the search's own calculator is on, and its answer takes the place of Escale's. Plain numbers
 and hexadecimal, octal and binary ones stay with Escale.
@@ -88,6 +89,10 @@ the widget.
 Clock tells Escale nothing of the seconds that pass, only when something is started, stopped or due; Escale counts by itself. The line under
 the clock shows a timer that runs. The next alarm there comes from Android, so it needs no companion, and neither do the actions for a
 timer or an alarm in the search: they use Android's `AlarmClock` intents, which Clock answers.
+
+Weather is a provider of Escale's own weather widget, so only one of the two asks a weather service. It is not `ready` until its first
+place has a forecast. A question makes it look again when what it has is older than 20 minutes: it answers with that at once, and says so when
+the new one is here. The place is the first in the app; Escale's own location setting does not count then.
 
 Courrier is not `ready` until it has an account. It searches only what it has downloaded, not the server.
 
@@ -125,4 +130,4 @@ Explicit intents to `<package>.MainActivity`: `local.carnet.action.OPEN` (extra 
 `local.music.action.OPEN` and `local.music.action.PLAY` (extra `id`; opening a song plays it),
 `local.recorder.action.OPEN` and `local.recorder.action.PLAY` (extra `id`, a long),
 `local.video.action.OPEN` (extra `id`),
-`local.echoppe.action.UPDATES`, and Android's own `SHOW_APP_INFO` (extra `android.intent.extra.PACKAGE_NAME`) for one app in Store. Relais's `MainActivity` opens Relais itself.
+`local.echoppe.action.UPDATES`, and Android's own `SHOW_APP_INFO` (extra `android.intent.extra.PACKAGE_NAME`) for one app in Store. Weather takes Android's `SEARCH` (extra `query`) to look for a place. Relais's `MainActivity` opens Relais itself.

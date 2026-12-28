@@ -37,6 +37,7 @@ import de.mm20.launcher2.ui.component.preferences.SwitchPreference
 import de.mm20.launcher2.ui.locals.LocalBackStack
 import de.mm20.launcher2.ui.settings.locale.LocaleSettingsRoute
 import de.mm20.launcher2.weather.breezy.BreezyWeatherProvider
+import de.mm20.launcher2.weather.companion.CompanionWeatherProvider
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -111,6 +112,14 @@ fun WeatherIntegrationSettingsScreen() {
                                     ?: return@Preference
                             context.tryStartActivity(intent)
                         }
+                    )
+                } else if (selectedProviderInfo?.id == CompanionWeatherProvider.Id) {
+                    val location by viewModel.location.collectAsStateWithLifecycle()
+                    Preference(
+                        title = location ?: stringResource(R.string.preference_location),
+                        summary = stringResource(R.string.preference_location_companion),
+                        icon = R.drawable.open_in_new_24px,
+                        onClick = { context.tryStartActivity(viewModel.companionApp()) }
                     )
                 } else if (selectedProviderInfo?.managedLocation == true) {
                     Preference(

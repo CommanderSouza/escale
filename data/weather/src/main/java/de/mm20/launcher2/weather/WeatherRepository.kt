@@ -23,12 +23,15 @@ import de.mm20.launcher2.preferences.weather.WeatherSettings
 import de.mm20.launcher2.preferences.weather.WeatherSettingsData
 import de.mm20.launcher2.weather.breezy.BreezyWeatherProvider
 import de.mm20.launcher2.weather.brightsky.BrightSkyProvider
+import de.mm20.launcher2.weather.companion.CompanionWeatherProvider
 import de.mm20.launcher2.weather.metno.MetNoProvider
 import de.mm20.launcher2.weather.openweathermap.OpenWeatherMapProvider
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import local.escale.integrations.CompanionApp
+import local.escale.integrations.Integrations
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import java.time.Duration
@@ -52,7 +55,8 @@ internal class WeatherRepositoryImpl(
     private val context: Context,
     private val database: AppDatabase,
     private val settings: WeatherSettings,
-    private val pluginRepository: PluginRepository
+    private val pluginRepository: PluginRepository,
+    private val integrations: Integrations,
 ) : WeatherRepository, KoinComponent {
 
     private val scope = CoroutineScope(Job() + Dispatchers.Default)
@@ -112,6 +116,11 @@ internal class WeatherRepositoryImpl(
             settings.lastUpdate.drop(1).filter { it == 0L }.collect {
                 requestUpdate()
             }
+        }
+        scope.launch {
+            // The companion app says when it has a new forecast; reading it costs nothing, so the interval does not count.
+            settings.providerId.flatMapLatest { if (it == CompanionWeatherProvider.Id) integrations.forecastChanges() else emptyFlow() }
+                .collect { settings.setLastUpdate(0L) }
         }
     }
 
@@ -219,8 +228,11 @@ internal class WeatherRepositoryImpl(
             )
         }
         val pluginProviders = pluginRepository.findMany(type = PluginType.Weather, enabled = true)
-        return pluginProviders.map {
-            providers + it.mapNotNull {
+        return combine(pluginProviders, integrations.companions.installed) { plugins, apps ->
+            val companion = if (CompanionApp.Weather in apps) {
+                listOf(WeatherProviderInfo(CompanionWeatherProvider.Id, context.getString(R.string.provider_companion), managedLocation = true))
+            } else emptyList()
+            companion + providers + plugins.mapNotNull {
                 val config = PluginApi(it.authority, context.contentResolver).getWeatherPluginConfig() ?: return@mapNotNull null
                 WeatherProviderInfo(it.authority, it.label, config.managedLocation)
             }
@@ -265,7 +277,9 @@ class WeatherUpdateWorker(
             return Result.success()
         }
 
-        val weatherData = if (settingsData.autoLocation) {
+        val weatherData = if (provider is CompanionWeatherProvider) {
+            provider.getWeatherData()
+        } else if (settingsData.autoLocation) {
             val latLon = getLastKnownLocation() ?: settingsData.lastLocation
             if (latLon == null) {
                 Log.e("WeatherUpdateWorker", "Could not get location")

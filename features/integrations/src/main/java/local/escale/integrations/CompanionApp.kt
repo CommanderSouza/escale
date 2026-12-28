@@ -26,4 +26,6 @@ enum class CompanionApp(val packageName: String, internal val certificate: Strin
     Keyboard("local.keyboard.android", "142e9d13e87775e3ea5aee6280c4afabd2a667468e739973a9a6b9c15f36969b"),
     // Not signed yet: with no real certificate here, only a debug Escale finds it (docs/handoff-calculator.md).
     Calculator("local.calculator.android", "0000000000000000000000000000000000000000000000000000000000000000"),
+    // TODO: the certificate of Weather's release key, which is made on Ricardo's machine; until then only debug builds talk to it.
+    Weather("local.weather.android", "0000000000000000000000000000000000000000000000000000000000000000"),
 }
