@@ -51,7 +51,8 @@ All of them follow the palette and the roundness (`ThemeContract.clients`). What
 2. `SearchService.kt` and `SearchVM.kt`: nine questions beside the searches of Escale's own; what is kept from the last search until an answer comes, and what is
    left out where.
 3. `WeatherRepository.kt`: while Weather is the provider, each change that it reports makes Escale ask again at once, whatever the interval. Weather tells only
-   news (`Station.fetch` there); if it told more, the two would go round for ever.
+   news (`Station.fetch` there); if it told more, the two would go round for ever. A change told in
+   the moment that the last forecast is being saved is overwritten by `setLastUpdate` and waits for the next interval; rare, but look at it.
 4. `ClockContent.kt` and `TimerPartProvider.kt`: they count the seconds themselves, four times a second, while a timer runs and Escale is in front.
 5. `RecordingsWidget.kt`: the page that begins a recording is a `PendingIntent` of Recorder's, opened with Escale's right to do so.
 6. `CompanionWeatherProvider.kt`: units. Weather tells °C, m/s, hPa and mm in an hour; Escale keeps kelvin.
@@ -106,12 +107,12 @@ First with a debug Escale and debug apps, all signed with one key. The numbers i
 8. **Music.** Search a part of an artist's name, without its accents: artists, albums, songs with covers, and no song a second time among the files. An album opens there,
    its play button plays it, a song plays at once. The music widget shows it, with heart, shuffle and repeat. [Music 1 to 12]
 9. Take Music's permission away: no music in the search, and nothing hangs.
-10. **Video.** Add *Continue watching*. Watch some of a video and come back: it is there within seconds, with the right picture. Search one by name: it stands under *videos*, and
-    not among the photos or the files. Turn off *Share with Escale* in the app: both are empty. [Video 1 to 9]
+10. **Video.** Add *Continue watching*. Watch some of a video and come back: it is there within seconds, with the right picture. Search one by name: it stands in a row of
+    its own under the photos, and not among them or the files. Turn off *Share with Escale* in the app: both are empty. [Video 1 to 9]
 11. **Weather.** The app's own first test comes first: its sites were never asked. Then choose *Weather app* in Escale's weather settings: the row for the place names
     the app's first place and opens it. The widget shows the same numbers as the app; a tap opens it. Change the first place there: the widget follows at once.
-12. Watch `adb logcat` for a minute with the weather widget on the screen: Weather is asked now and then, not over and over. Turn on *Weather* among the search actions, and look for a
-    town. [Weather 1 to 7]
+12. Leave the weather widget on the screen for a minute with `adb logcat -s WeatherUpdateWorker`: a line now and then, not one after the other. Turn on *Weather* among the
+    search actions, and look for a town. [Weather 1 to 7]
 
 **All of them together**
 
