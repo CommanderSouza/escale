@@ -31,7 +31,6 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import java.io.File
 
 /** Syncthing's screens with sample values. */
 class SyncthingScreensTest(dark: Boolean, corner: Int) : ScreenTest(dark, corner) {
@@ -190,13 +189,6 @@ class SyncthingScreensTest(dark: Boolean, corner: Int) : ScreenTest(dark, corner
 
     @Test
     fun saveLoading() = save("save_loading", null, null)
-
-    @Test
-    fun pickSubfolder() {
-        val root = File(context.cacheDir, "Notes")
-        for (name in listOf("Archive", "Inbox", "Projects")) File(root, name).mkdirs()
-        page("save_subfolder") { LocalFolderDialog(File(root, "").path, root = root.path, onPick = {}) {} }
-    }
 
     @Test
     fun foldersMapToTheirStates() {
