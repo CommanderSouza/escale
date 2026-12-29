@@ -86,7 +86,7 @@ internal fun OptionsScreen(state: EngineOptions?, onChange: (EngineOptions, Stri
         if (!on) item { Explanation(stringResource(R.string.syncthing_needs_running)) }
         item {
             PreferenceCategory {
-                TextPreference(stringResource(R.string.syncthing_device_name), now.deviceName, enabled = on, onValueChanged = { change(now.copy(deviceName = it)) })
+                TextPreference(stringResource(R.string.syncthing_device_name), now.deviceName, enabled = on, onValueChanged = { change(now.copy(deviceName = it)) }, icon = R.drawable.smartphone_24px)
             }
         }
         item {
@@ -95,13 +95,13 @@ internal fun OptionsScreen(state: EngineOptions?, onChange: (EngineOptions, Stri
                 SwitchPreference(title = stringResource(R.string.syncthing_global_announce_enabled), icon = R.drawable.travel_explore_24px, value = now.globalDiscovery, enabled = on, onValueChanged = { change(now.copy(globalDiscovery = it)) })
                 SwitchPreference(title = stringResource(R.string.syncthing_enable_relaying), icon = R.drawable.sync_24px, value = now.relays, enabled = on, onValueChanged = { change(now.copy(relays = it)) })
                 SwitchPreference(title = stringResource(R.string.syncthing_enable_nat_traversal), icon = R.drawable.lan_24px, value = now.nat, enabled = on, onValueChanged = { change(now.copy(nat = it)) })
-                TextPreference(stringResource(R.string.syncthing_listen_address), now.listenAddresses, enabled = on, onValueChanged = { change(now.copy(listenAddresses = it)) })
-                TextPreference(stringResource(R.string.syncthing_global_announce_server), now.globalServers, enabled = on, onValueChanged = { change(now.copy(globalServers = it)) })
+                TextPreference(stringResource(R.string.syncthing_listen_address), now.listenAddresses, enabled = on, onValueChanged = { change(now.copy(listenAddresses = it)) }, icon = R.drawable.call_received_24px)
+                TextPreference(stringResource(R.string.syncthing_global_announce_server), now.globalServers, enabled = on, onValueChanged = { change(now.copy(globalServers = it)) }, icon = R.drawable.public_24px)
                 val none = stringResource(R.string.syncthing_no_limit)
                 TextPreference(stringResource(R.string.syncthing_max_recv_kbps), now.incomingLimit.toString(), if (now.incomingLimit == 0) none else now.incomingLimit.toString(), on,
-                    { text -> number(text, 0..Int.MAX_VALUE) { change(now.copy(incomingLimit = it)) } })
+                    { text -> number(text, 0..Int.MAX_VALUE) { change(now.copy(incomingLimit = it)) } }, icon = R.drawable.download_24px)
                 TextPreference(stringResource(R.string.syncthing_max_send_kbps), now.outgoingLimit.toString(), if (now.outgoingLimit == 0) none else now.outgoingLimit.toString(), on,
-                    { text -> number(text, 0..Int.MAX_VALUE) { change(now.copy(outgoingLimit = it)) } })
+                    { text -> number(text, 0..Int.MAX_VALUE) { change(now.copy(outgoingLimit = it)) } }, icon = R.drawable.upload_24px)
             }
         }
         item {
@@ -111,10 +111,10 @@ internal fun OptionsScreen(state: EngineOptions?, onChange: (EngineOptions, Stri
                     icon = R.drawable.public_24px, value = now.webRemote, enabled = on, onValueChanged = { change(now.copy(webRemote = it)) },
                 )
                 TextPreference(stringResource(R.string.syncthing_webui_tcp_port_title), now.webPort.toString(), enabled = on,
-                    onValueChanged = { text -> number(text, 1024..65535) { change(now.copy(webPort = it)) } })
-                TextPreference(stringResource(R.string.syncthing_webui_username_title), now.webUser, enabled = on, onValueChanged = { change(now.copy(webUser = it.trim())) })
+                    onValueChanged = { text -> number(text, 1024..65535) { change(now.copy(webPort = it)) } }, icon = R.drawable._123_24px)
+                TextPreference(stringResource(R.string.syncthing_webui_username_title), now.webUser, enabled = on, onValueChanged = { change(now.copy(webUser = it.trim())) }, icon = R.drawable.person_24px)
                 TextPreference(stringResource(R.string.syncthing_webui_password_title), "", stringResource(R.string.syncthing_web_password_summary), on,
-                    { if (it.isNotEmpty()) onChange(now, it) })
+                    { if (it.isNotEmpty()) onChange(now, it) }, icon = R.drawable.password_24px)
             }
         }
         item {
@@ -162,7 +162,7 @@ fun SyncthingAdvancedScreen() {
     var state by remember { mutableStateOf<Advanced?>(null) }
     var facilities by remember { mutableStateOf(FACILITIES) }
     var bundling by remember { mutableStateOf(false) }
-    val info by produceState(EngineInfo()) {
+    val info by produceState<EngineInfo?>(null) {
         value = syncthing.use { EngineInfo(api?.version.orEmpty(), api?.apiKey.orEmpty(), Constants.getIndexDbFolder(context).walk().filter { it.isFile }.sumOf { it.length() }) }
     }
     LaunchedEffect(Unit) {
@@ -223,7 +223,7 @@ fun SyncthingAdvancedScreen() {
             }
         },
         onCopyKey = {
-            val clip = ClipData.newPlainText("Syncthing", info.key)
+            val clip = ClipData.newPlainText("Syncthing", info?.key.orEmpty())
             if (Build.VERSION.SDK_INT >= 33) clip.description.extras = PersistableBundle().apply { putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true) }
             scope.launch { clipboard.setClipEntry(ClipEntry(clip)) }
         },
@@ -232,12 +232,14 @@ fun SyncthingAdvancedScreen() {
 
 @Composable
 internal fun AdvancedScreen(
-    now: Advanced, info: EngineInfo, facilities: Set<String>, bundling: Boolean, onChange: (Advanced) -> Unit,
+    now: Advanced, info: EngineInfo?, facilities: Set<String>, bundling: Boolean, onChange: (Advanced) -> Unit,
     onBundle: () -> Unit, onRepair: (Repair) -> Unit, onCopyKey: () -> Unit,
 ) {
     val context = LocalContext.current
     var choosing by remember { mutableStateOf(false) }
     var repair by remember { mutableStateOf<Repair?>(null) }
+    val running = !info?.key.isNullOrEmpty()
+    val needsRunning = if (running || info == null) null else stringResource(R.string.syncthing_only_while_running)
     PreferenceScreen(title = stringResource(R.string.syncthing_advanced), helpUrl = HELP) {
         item {
             PreferenceCategory(stringResource(R.string.syncthing_category_proxy)) {
@@ -248,10 +250,10 @@ internal fun AdvancedScreen(
                 val none = stringResource(R.string.syncthing_do_not_use_proxy)
                 TextPreference(stringResource(R.string.syncthing_socks_proxy_address_title), now.socks, now.socks.ifEmpty { none }, !now.tor,
                     { if (it.isEmpty() || it.matches(SOCKS)) onChange(now.copy(socks = it)) else toast(context, R.string.syncthing_toast_invalid_socks_proxy_address) },
-                    placeholder = "socks5://192.168.0.1:1080")
+                    placeholder = "socks5://192.168.0.1:1080", icon = R.drawable.lan_24px)
                 TextPreference(stringResource(R.string.syncthing_http_proxy_address_title), now.http, now.http.ifEmpty { none }, !now.tor,
                     { if (it.isEmpty() || it.matches(HTTP)) onChange(now.copy(http = it)) else toast(context, R.string.syncthing_toast_invalid_http_proxy_address) },
-                    placeholder = "http://192.168.0.1:8080")
+                    placeholder = "http://192.168.0.1:8080", icon = R.drawable.public_24px)
             }
         }
         item {
@@ -265,13 +267,13 @@ internal fun AdvancedScreen(
                     summary = if (now.facilities.isEmpty()) stringResource(R.string.syncthing_sttrace_none_selected) else now.facilities.sorted().joinToString(),
                     onClick = { choosing = true },
                 )
-                TextPreference(stringResource(R.string.syncthing_environment_variables), now.environment, now.environment, onValueChanged = { text ->
+                TextPreference(stringResource(R.string.syncthing_environment_variables), now.environment, now.environment.ifEmpty { stringResource(R.string.syncthing_none).trim() }, onValueChanged = { text ->
                     if (text.isBlank() || text.trim().split(" ").all { it.indexOf('=') > 0 }) onChange(now.copy(environment = text.trim()))
                     else toast(context, R.string.syncthing_toast_invalid_environment_variables)
-                }, placeholder = "NAME=VALUE")
+                }, placeholder = "NAME=VALUE", icon = R.drawable.data_object_24px)
                 Preference(
-                    title = stringResource(R.string.syncthing_download_support_bundle_title), icon = R.drawable.folder_zip_24px, enabled = !bundling && info.key.isNotEmpty(),
-                    summary = if (bundling) stringResource(R.string.syncthing_download_support_bundle_in_progress) else null,
+                    title = stringResource(R.string.syncthing_download_support_bundle_title), icon = R.drawable.folder_zip_24px, enabled = !bundling && running,
+                    summary = if (bundling) stringResource(R.string.syncthing_download_support_bundle_in_progress) else needsRunning,
                     onClick = onBundle,
                 )
             }
@@ -279,17 +281,16 @@ internal fun AdvancedScreen(
         item {
             PreferenceCategory(stringResource(R.string.syncthing_category_repair)) {
                 Preference(title = stringResource(Repair.Versions.title), summary = stringResource(R.string.syncthing_clear_versions_summary), icon = R.drawable.delete_24px, onClick = { repair = Repair.Versions })
-                Preference(title = stringResource(Repair.Ignored.title), icon = R.drawable.restore_24px, enabled = info.key.isNotEmpty(), onClick = { repair = Repair.Ignored })
+                Preference(title = stringResource(Repair.Ignored.title), summary = needsRunning, icon = R.drawable.restore_24px, enabled = running, onClick = { repair = Repair.Ignored })
                 Preference(title = stringResource(Repair.Deltas.title), icon = R.drawable.autorenew_24px, onClick = { repair = Repair.Deltas })
                 Preference(title = stringResource(Repair.Database.title), icon = R.drawable.warning_24px, onClick = { repair = Repair.Database })
             }
         }
-        item {
+        if (info != null) item {
             PreferenceCategory {
                 if (info.version.isNotEmpty()) Preference(title = stringResource(R.string.syncthing_version_title), summary = info.version, icon = R.drawable.info_24px)
                 Preference(title = stringResource(R.string.syncthing_index_size), summary = android.text.format.Formatter.formatShortFileSize(context, info.index), icon = R.drawable.storage_24px)
-                val label = stringResource(R.string.syncthing_api_key)
-                if (info.key.isNotEmpty()) Preference(title = label, icon = R.drawable.key_24px, onClick = onCopyKey)
+                if (running) Preference(title = stringResource(R.string.syncthing_api_key), icon = R.drawable.key_24px, onClick = onCopyKey)
             }
         }
     }

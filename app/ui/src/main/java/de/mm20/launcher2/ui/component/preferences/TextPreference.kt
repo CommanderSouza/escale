@@ -1,5 +1,6 @@
 package de.mm20.launcher2.ui.component.preferences
 
+import androidx.annotation.DrawableRes
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.res.stringResource
@@ -11,11 +12,13 @@ fun TextPreference(
     summary: String? = value,
     enabled: Boolean = true,
     onValueChanged: (String) -> Unit,
-    placeholder: String? = null
+    placeholder: String? = null,
+    @DrawableRes icon: Int? = null,
 ) {
     var showDialog by remember { mutableStateOf(false) }
     Preference(
         title = title,
+        icon = icon,
         summary = summary,
         enabled = enabled,
         onClick = { showDialog = true }

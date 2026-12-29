@@ -222,6 +222,7 @@
     <string name="syncthing_notifications_other_channel">Outras notificações</string>
     <string name="syncthing_notifications_persistent_channel">Syncthing está ativo</string>
     <string name="syncthing_off">Desl.</string>
+    <string name="syncthing_only_while_running">Só com o Syncthing em execução</string>
     <string name="syncthing_open_file_manager">Abrir gerenciador de arquivos</string>
     <string name="syncthing_open_log">Abrir registros</string>
     <string name="syncthing_override_changes">Sobrescrever alterações</string>
