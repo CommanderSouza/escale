@@ -137,7 +137,7 @@ internal data class Advanced(
     val environment: String = "",
 )
 
-private enum class Repair(val title: Int, val question: Int) {
+internal enum class Repair(val title: Int, val question: Int) {
     Versions(R.string.syncthing_clear_stversions_title, R.string.syncthing_clear_stversions_question),
     Ignored(R.string.syncthing_undo_ignored_devices_folders_title, R.string.syncthing_undo_ignored_devices_folders_question),
     Deltas(R.string.syncthing_st_reset_deltas_title, R.string.syncthing_st_reset_deltas_question),
@@ -161,11 +161,9 @@ fun SyncthingAdvancedScreen() {
     val scope = rememberCoroutineScope()
     var state by remember { mutableStateOf<Advanced?>(null) }
     var facilities by remember { mutableStateOf(FACILITIES) }
-    var choosing by remember { mutableStateOf(false) }
-    var repair by remember { mutableStateOf<Repair?>(null) }
     var bundling by remember { mutableStateOf(false) }
-    val info by produceState(Info()) {
-        value = syncthing.use { Info(api?.version.orEmpty(), api?.apiKey.orEmpty(), Constants.getIndexDbFolder(context).walk().filter { it.isFile }.sumOf { it.length() }) }
+    val info by produceState(EngineInfo()) {
+        value = syncthing.use { EngineInfo(api?.version.orEmpty(), api?.apiKey.orEmpty(), Constants.getIndexDbFolder(context).walk().filter { it.isFile }.sumOf { it.length() }) }
     }
     LaunchedEffect(Unit) {
         state = syncthing.use {
@@ -180,7 +178,6 @@ fun SyncthingAdvancedScreen() {
             )
         }
     }
-    val now = state ?: Advanced()
     /** All of these are read when the engine starts, so it starts again. */
     fun change(new: Advanced) {
         state = new
@@ -196,19 +193,64 @@ fun SyncthingAdvancedScreen() {
         }
     }
 
+    AdvancedScreen(
+        state ?: Advanced(), info, facilities, bundling, ::change,
+        onBundle = {
+            bundling = true
+            scope.launch {
+                val file = File(context.cacheDir, "syncthing-support-bundle.zip")
+                val done = syncthing.use { supportBundle(file) }
+                bundling = false
+                if (done) open(context, Intent.createChooser(
+                    Intent(Intent.ACTION_SEND).setType("application/zip").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        .putExtra(Intent.EXTRA_STREAM, FileProvider.getUriForFile(context, context.packageName + ".fileprovider", file)), null,
+                )) else toast(context, R.string.syncthing_support_bundle_failed)
+            }
+        },
+        onRepair = { repair ->
+            scope.launch {
+                when (repair) {
+                    // Reads the folders on Syncthing's thread, deletes on another.
+                    Repair.Versions -> withContext(Dispatchers.IO) { syncthing.versionsOf().forEach(::deleteVersions) }
+                    Repair.Ignored -> syncthing.use {
+                        api?.undoIgnoredDevicesAndFolders()
+                        api?.sendConfig()
+                    }
+                    Repair.Deltas -> syncthing.use { command(SyncthingService.ACTION_RESET_DELTAS) }
+                    Repair.Database -> syncthing.use { command(SyncthingService.ACTION_RESET_DATABASE) }
+                }
+                toast(context, R.string.syncthing_done)
+            }
+        },
+        onCopyKey = {
+            val clip = ClipData.newPlainText("Syncthing", info.key)
+            if (Build.VERSION.SDK_INT >= 33) clip.description.extras = PersistableBundle().apply { putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true) }
+            scope.launch { clipboard.setClipEntry(ClipEntry(clip)) }
+        },
+    )
+}
+
+@Composable
+internal fun AdvancedScreen(
+    now: Advanced, info: EngineInfo, facilities: Set<String>, bundling: Boolean, onChange: (Advanced) -> Unit,
+    onBundle: () -> Unit, onRepair: (Repair) -> Unit, onCopyKey: () -> Unit,
+) {
+    val context = LocalContext.current
+    var choosing by remember { mutableStateOf(false) }
+    var repair by remember { mutableStateOf<Repair?>(null) }
     PreferenceScreen(title = stringResource(R.string.syncthing_advanced), helpUrl = HELP) {
         item {
             PreferenceCategory(stringResource(R.string.syncthing_category_proxy)) {
                 SwitchPreference(
                     title = stringResource(R.string.syncthing_use_tor_title), summary = stringResource(R.string.syncthing_use_tor_summary),
-                    icon = R.drawable.lock_24px, value = now.tor, onValueChanged = { change(now.copy(tor = it)) },
+                    icon = R.drawable.lock_24px, value = now.tor, onValueChanged = { onChange(now.copy(tor = it)) },
                 )
                 val none = stringResource(R.string.syncthing_do_not_use_proxy)
                 TextPreference(stringResource(R.string.syncthing_socks_proxy_address_title), now.socks, now.socks.ifEmpty { none }, !now.tor,
-                    { if (it.isEmpty() || it.matches(SOCKS)) change(now.copy(socks = it)) else toast(context, R.string.syncthing_toast_invalid_socks_proxy_address) },
+                    { if (it.isEmpty() || it.matches(SOCKS)) onChange(now.copy(socks = it)) else toast(context, R.string.syncthing_toast_invalid_socks_proxy_address) },
                     placeholder = "socks5://192.168.0.1:1080")
                 TextPreference(stringResource(R.string.syncthing_http_proxy_address_title), now.http, now.http.ifEmpty { none }, !now.tor,
-                    { if (it.isEmpty() || it.matches(HTTP)) change(now.copy(http = it)) else toast(context, R.string.syncthing_toast_invalid_http_proxy_address) },
+                    { if (it.isEmpty() || it.matches(HTTP)) onChange(now.copy(http = it)) else toast(context, R.string.syncthing_toast_invalid_http_proxy_address) },
                     placeholder = "http://192.168.0.1:8080")
             }
         }
@@ -216,7 +258,7 @@ fun SyncthingAdvancedScreen() {
             PreferenceCategory(stringResource(R.string.syncthing_category_debug)) {
                 SwitchPreference(
                     title = stringResource(R.string.syncthing_verbose_log_title), summary = stringResource(R.string.syncthing_verbose_log_summary),
-                    icon = R.drawable.description_24px, value = now.verbose, onValueChanged = { change(now.copy(verbose = it)) },
+                    icon = R.drawable.description_24px, value = now.verbose, onValueChanged = { onChange(now.copy(verbose = it)) },
                 )
                 Preference(
                     title = stringResource(R.string.syncthing_sttrace_title), icon = R.drawable.bug_report_24px,
@@ -224,24 +266,13 @@ fun SyncthingAdvancedScreen() {
                     onClick = { choosing = true },
                 )
                 TextPreference(stringResource(R.string.syncthing_environment_variables), now.environment, now.environment, onValueChanged = { text ->
-                    if (text.isBlank() || text.trim().split(" ").all { it.indexOf('=') > 0 }) change(now.copy(environment = text.trim()))
+                    if (text.isBlank() || text.trim().split(" ").all { it.indexOf('=') > 0 }) onChange(now.copy(environment = text.trim()))
                     else toast(context, R.string.syncthing_toast_invalid_environment_variables)
                 }, placeholder = "NAME=VALUE")
                 Preference(
                     title = stringResource(R.string.syncthing_download_support_bundle_title), icon = R.drawable.folder_zip_24px, enabled = !bundling && info.key.isNotEmpty(),
                     summary = if (bundling) stringResource(R.string.syncthing_download_support_bundle_in_progress) else null,
-                    onClick = {
-                        bundling = true
-                        scope.launch {
-                            val file = File(context.cacheDir, "syncthing-support-bundle.zip")
-                            val done = syncthing.use { supportBundle(file) }
-                            bundling = false
-                            if (done) open(context, Intent.createChooser(
-                                Intent(Intent.ACTION_SEND).setType("application/zip").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                                    .putExtra(Intent.EXTRA_STREAM, FileProvider.getUriForFile(context, context.packageName + ".fileprovider", file)), null,
-                            )) else toast(context, R.string.syncthing_support_bundle_failed)
-                        }
-                    },
+                    onClick = onBundle,
                 )
             }
         }
@@ -258,37 +289,22 @@ fun SyncthingAdvancedScreen() {
                 if (info.version.isNotEmpty()) Preference(title = stringResource(R.string.syncthing_version_title), summary = info.version, icon = R.drawable.info_24px)
                 Preference(title = stringResource(R.string.syncthing_index_size), summary = android.text.format.Formatter.formatShortFileSize(context, info.index), icon = R.drawable.storage_24px)
                 val label = stringResource(R.string.syncthing_api_key)
-                if (info.key.isNotEmpty()) Preference(title = label, icon = R.drawable.key_24px, onClick = {
-                    val clip = ClipData.newPlainText("Syncthing", info.key)
-                    if (Build.VERSION.SDK_INT >= 33) clip.description.extras = PersistableBundle().apply { putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true) }
-                    scope.launch { clipboard.setClipEntry(ClipEntry(clip)) }
-                })
+                if (info.key.isNotEmpty()) Preference(title = label, icon = R.drawable.key_24px, onClick = onCopyKey)
             }
         }
     }
     if (choosing) ChooseDialog(stringResource(R.string.syncthing_sttrace_title), facilities.sorted().map { it to it }, now.facilities, onDismiss = { choosing = false }) {
         choosing = false
-        change(now.copy(facilities = it))
+        onChange(now.copy(facilities = it))
     }
     repair?.let { asked ->
         Confirm(stringResource(asked.title), stringResource(asked.question), { repair = null }) {
-            scope.launch {
-                when (asked) {
-                    // Reads the folders on Syncthing's thread, deletes on another.
-                    Repair.Versions -> withContext(Dispatchers.IO) { syncthing.versionsOf().forEach(::deleteVersions) }
-                    Repair.Ignored -> syncthing.use {
-                        api?.undoIgnoredDevicesAndFolders()
-                        api?.sendConfig()
-                    }
-                    Repair.Deltas -> syncthing.use { command(SyncthingService.ACTION_RESET_DELTAS) }
-                    Repair.Database -> syncthing.use { command(SyncthingService.ACTION_RESET_DATABASE) }
-                }
-                toast(context, R.string.syncthing_done)
-            }
+            onRepair(asked)
         }
     }
 }
 
-private class Info(val version: String = "", val key: String = "", val index: Long = 0)
+/** What the engine tells about itself; nothing while it does not run, but for the size of its index. */
+internal class EngineInfo(val version: String = "", val key: String = "", val index: Long = 0)
 
 private suspend fun Syncthing.versionsOf(): List<String> = use { config.getFolders(api).map { it.path } }

@@ -103,7 +103,7 @@ class SyncthingShareActivity : BaseActivity() {
                 ProvideSettings {
                     OverlayHost {
                         DismissableBottomSheet(expanded = true, onDismissRequest = { finish() }) {
-                            SaveSheet(shared, targets, chosen, { chosen = it }, { finish() }) { target, directory, names ->
+                            SaveSheet(shared?.items?.map { it.name }, targets, chosen, { chosen = it }, { finish() }) { target, directory, names ->
                                 val ready = holder.shared.value ?: return@SaveSheet
                                 holder.shared.value = null // the copying closes the files now
                                 save(target, directory, ready, names)
@@ -164,19 +164,18 @@ internal fun copyInto(directory: File, name: String, open: () -> java.io.InputSt
 }
 
 @Composable
-private fun SaveSheet(
-    shared: Shared?, targets: List<SyncthingShareActivity.Target>?, chosen: String?, onChoose: (String) -> Unit, onCancel: () -> Unit,
+internal fun SaveSheet(
+    files: List<String>?, targets: List<SyncthingShareActivity.Target>?, chosen: String?, onChoose: (String) -> Unit, onCancel: () -> Unit,
     onSave: (SyncthingShareActivity.Target, File, List<String>) -> Unit,
 ) {
-    var name by remember(shared) { mutableStateOf(shared?.items?.singleOrNull()?.name.orEmpty()) }
+    var name by remember(files) { mutableStateOf(files?.singleOrNull().orEmpty()) }
     var picked by remember(chosen) { mutableStateOf<String?>(null) }
     var picking by remember { mutableStateOf(false) }
     val target = targets?.firstOrNull { it.id == chosen }
     val directory = target?.let { File(picked ?: listOf(it.path, it.inside).filter(String::isNotEmpty).joinToString("/")) }
     Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text(stringResource(R.string.syncthing_share_name), style = MaterialTheme.typography.titleLarge)
-        val items = shared?.items
-        if (items == null || targets == null) {
+        if (files == null || targets == null) {
             LinearProgressIndicator(Modifier.fillMaxWidth())
             return@Column
         }
@@ -184,8 +183,8 @@ private fun SaveSheet(
             Text(stringResource(R.string.syncthing_no_folders_yet), color = MaterialTheme.colorScheme.error)
             return@Column
         }
-        if (items.size == 1) OutlinedTextField(name, { name = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.syncthing_file_name)) }, singleLine = true)
-        else Text(items.take(3).joinToString { it.name } + if (items.size > 3) "… (${items.size})" else "", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (files.size == 1) OutlinedTextField(name, { name = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.syncthing_file_name)) }, singleLine = true)
+        else Text(files.take(3).joinToString() + if (files.size > 3) "… (${files.size})" else "", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         PreferenceCategory {
             ListPreference(
                 title = stringResource(R.string.syncthing_folder), icon = R.drawable.sync_24px,
@@ -198,7 +197,7 @@ private fun SaveSheet(
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
             OutlinedButton(onClick = onCancel) { Text(stringResource(android.R.string.cancel)) }
-            Button(enabled = items.size > 1 || name.isNotBlank(), onClick = { onSave(target, directory, if (items.size == 1) listOf(name) else items.map { it.name }) }) {
+            Button(enabled = files.size > 1 || name.isNotBlank(), onClick = { onSave(target, directory, if (files.size == 1) listOf(name) else files) }) {
                 Text(stringResource(R.string.save))
             }
         }

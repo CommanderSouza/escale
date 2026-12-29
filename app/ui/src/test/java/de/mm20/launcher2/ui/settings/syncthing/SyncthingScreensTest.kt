@@ -1,16 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package de.mm20.launcher2.ui.settings.syncthing
 
-import android.app.Application
 import android.content.Context
-import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.material3.MaterialExpressiveTheme
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.BottomSheetDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
-import org.robolectric.RuntimeEnvironment
-import com.github.takahirom.roborazzi.captureRoboImage
 import com.nutomic.syncthingandroid.model.CachedFolderStatus
 import com.nutomic.syncthingandroid.model.Connection
 import com.nutomic.syncthingandroid.model.Device
@@ -18,79 +20,38 @@ import com.nutomic.syncthingandroid.model.Folder
 import com.nutomic.syncthingandroid.model.FolderStatus
 import com.nutomic.syncthingandroid.model.SystemStatus
 import com.nutomic.syncthingandroid.service.Constants
-import de.mm20.launcher2.preferences.preferencesModule
-import de.mm20.launcher2.themes.DefaultThemeId
-import de.mm20.launcher2.themes.colors.DefaultDarkColorScheme
-import de.mm20.launcher2.themes.colors.DefaultLightColorScheme
-import de.mm20.launcher2.themes.colors.EmptyCorePalette
-import de.mm20.launcher2.themes.shapes.CornerStyle
-import de.mm20.launcher2.themes.shapes.Shape
+import de.mm20.launcher2.ui.ScreenTest
 import de.mm20.launcher2.ui.locals.LocalBackStack
-import de.mm20.launcher2.ui.theme.colorscheme.darkColorSchemeOf
-import de.mm20.launcher2.ui.theme.colorscheme.lightColorSchemeOf
-import de.mm20.launcher2.ui.theme.shapes.shapesOf
+import de.mm20.launcher2.ui.sync.SaveSheet
+import de.mm20.launcher2.ui.sync.SyncthingShareActivity
 import local.escale.syncthing.EngineOptions
 import local.escale.syncthing.RunMode
-import org.koin.android.ext.koin.androidContext
-import org.koin.core.context.startKoin
-import org.koin.core.context.stopKoin
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
-import org.junit.After
-import org.junit.Before
 import org.junit.Test
-import org.junit.runner.RunWith
-import org.robolectric.ParameterizedRobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import org.robolectric.annotation.GraphicsMode
-import java.util.TimeZone
+import java.io.File
 
-/**
- * Syncthing's screens with sample values, drawn on the JVM in light and dark and with Escale's
- * square and round corners. `gradle :app:ui:recordRoborazziDebug` draws them into
- * build/screenshots.
- */
-@RunWith(ParameterizedRobolectricTestRunner::class)
-@GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(application = Application::class, sdk = [36], qualifiers = "w360dp-h780dp-xhdpi")
-class SyncthingScreensTest(private val dark: Boolean, private val corner: Int) {
+/** Syncthing's screens with sample values. */
+class SyncthingScreensTest(dark: Boolean, corner: Int) : ScreenTest(dark, corner) {
     private val context: Context get() = RuntimeEnvironment.getApplication()
 
-    @Before
-    fun setUp() {
-        TimeZone.setDefault(TimeZone.getTimeZone("UTC"))
-        if (dark) RuntimeEnvironment.setQualifiers("+night")
-        // The colours ask Escale's settings whether to use the device's palette.
-        startKoin {
-            androidContext(context)
-            modules(preferencesModule)
+    private fun page(file: String, content: @Composable () -> Unit) = shoot(file) {
+        CompositionLocalProvider(LocalBackStack provides NavBackStack<NavKey>(SyncthingRoute), content = content)
+    }
+
+    /** What a sheet holds, on a sheet of its height. */
+    private fun sheet(file: String, content: @Composable () -> Unit) = page(file) {
+        Surface(Modifier.fillMaxWidth(), shape = BottomSheetDefaults.ExpandedShape, color = MaterialTheme.colorScheme.surfaceContainerLow) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                BottomSheetDefaults.DragHandle()
+                content()
+            }
         }
     }
 
-    @After
-    fun tearDown() = stopKoin()
-
-    private fun shoot(file: String, content: @Composable () -> Unit) =
-        captureRoboImage("build/screenshots/${file}_${if (dark) "dark" else "light"}_r$corner.png") { Themed(content) }
-
-    @Composable
-    private fun Themed(content: @Composable () -> Unit) {
-        val colors = de.mm20.launcher2.themes.colors.Colors(
-            id = DefaultThemeId, builtIn = true, name = "", corePalette = EmptyCorePalette,
-            lightColorScheme = DefaultLightColorScheme, darkColorScheme = DefaultDarkColorScheme,
-        )
-        val shapes = de.mm20.launcher2.themes.shapes.Shapes(
-            id = DefaultThemeId, builtIn = true, name = "",
-            baseShape = Shape(corners = CornerStyle.Rounded, radii = intArrayOf(corner, corner, corner, corner)),
-        )
-        CompositionLocalProvider(LocalBackStack provides NavBackStack<NavKey>(SyncthingRoute)) {
-            MaterialExpressiveTheme(
-                if (isSystemInDarkTheme()) darkColorSchemeOf(colors) else lightColorSchemeOf(colors), shapes = shapesOf(shapes), content = content,
-            )
-        }
-    }
-
-    private fun main(file: String, state: MainState, tab: Tab) = shoot(file) { SyncthingMain(state, MainActions(), tab) {} }
+    private fun main(file: String, state: MainState, tab: Tab) = page(file) { SyncthingMain(state, MainActions(), tab) {} }
 
     @Test
     fun folders() = main("folders", Samples.state(context), Tab.Folders)
@@ -112,7 +73,7 @@ class SyncthingScreensTest(private val dark: Boolean, private val corner: Int) {
 
     @Test
     @Config(qualifiers = "w360dp-h1900dp-xhdpi")
-    fun folder() = shoot("folder") {
+    fun folder() = page("folder") {
         FolderScreen(
             FolderForm(
                 id = "photos-7k2wq", label = "Camera", path = "/storage/emulated/0/DCIM/Camera", shared = mapOf("AAA" to "", "BBB" to "secret"),
@@ -125,14 +86,14 @@ class SyncthingScreensTest(private val dark: Boolean, private val corner: Int) {
 
     @Test
     @Config(qualifiers = "w360dp-h1600dp-xhdpi")
-    fun newFolder() = shoot("folder_new") {
+    fun newFolder() = page("folder_new") {
         FolderScreen(FolderForm(id = "abcde-fghij", versioning = "staggered"), isNew = true, changed = false, saving = false, devices = emptyList(),
             canWrite = true, {}, {}, {}, {}, {}, {})
     }
 
     @Test
     @Config(qualifiers = "w360dp-h1500dp-xhdpi")
-    fun device() = shoot("device") {
+    fun device() = page("device") {
         DeviceScreen(
             DeviceForm(id = Samples.PHONE, name = "Laptop", introducer = true, folders = mapOf("photos" to "")),
             isNew = false, changed = false, saving = false, folders = listOf(Choice("photos", "Camera"), Choice("notes", "Notes")),
@@ -142,7 +103,7 @@ class SyncthingScreensTest(private val dark: Boolean, private val corner: Int) {
 
     @Test
     @Config(qualifiers = "w360dp-h1300dp-xhdpi")
-    fun newDevice() = shoot("device_new") {
+    fun newDevice() = page("device_new") {
         DeviceScreen(
             DeviceForm(), isNew = true, changed = false, saving = false, folders = emptyList(),
             seen = listOf(Seen(Samples.PHONE, "192.168.1.20:22000")), connection = null, {}, {}, {}, {}, {},
@@ -151,13 +112,13 @@ class SyncthingScreensTest(private val dark: Boolean, private val corner: Int) {
 
     @Test
     @Config(qualifiers = "w360dp-h1500dp-xhdpi")
-    fun runConditions() = shoot("run_conditions") {
+    fun runConditions() = page("run_conditions") {
         RunConditionsScreen(RunConditions(chosenWifi = false, mobile = true, minimumBattery = 20, schedule = true)) {}
     }
 
     @Test
     @Config(qualifiers = "w360dp-h1100dp-xhdpi")
-    fun conditions() = shoot("conditions") {
+    fun conditions() = page("conditions") {
         SyncConditionsScreen(
             "Camera",
             SyncConditions(whitelistAllowed = true, whitelist = true, networks = listOf("\"Home\"", "\"Office\""),
@@ -167,10 +128,10 @@ class SyncthingScreensTest(private val dark: Boolean, private val corner: Int) {
 
     @Test
     @Config(qualifiers = "w360dp-h1500dp-xhdpi")
-    fun options() = shoot("options") { OptionsScreen(EngineOptions(deviceName = "Phone", localDiscovery = true, globalDiscovery = true)) { _, _ -> } }
+    fun options() = page("options") { OptionsScreen(EngineOptions(deviceName = "Phone", localDiscovery = true, globalDiscovery = true)) { _, _ -> } }
 
     @Test
-    fun recentChanges() = shoot("changes") {
+    fun recentChanges() = page("changes") {
         val now = System.currentTimeMillis()
         ChangesScreen(
             listOf(
@@ -179,6 +140,59 @@ class SyncthingScreensTest(private val dark: Boolean, private val corner: Int) {
                 Change("Old drafts", "Notes", "Laptop", now - 26 * 3_600_000, directory = true, deleted = true, added = false, path = ""),
             ),
         ) {}
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h1400dp-xhdpi")
+    fun advanced() = advanced("advanced", Advanced(), EngineInfo("v2.2.0", "key", 38_400_000))
+
+    @Test
+    @Config(qualifiers = "w360dp-h1400dp-xhdpi")
+    fun advancedInUse() = advanced(
+        "advanced_used",
+        Advanced(socks = "socks5://192.168.0.1:1080", verbose = true, facilities = setOf("model", "connections", "scanner"), environment = "GOMAXPROCS=2 STHASHING=minio"),
+        EngineInfo(), bundling = true,
+    )
+
+    private fun advanced(file: String, now: Advanced, info: EngineInfo, bundling: Boolean = false) =
+        page(file) { AdvancedScreen(now, info, setOf("model"), bundling, {}, {}, {}, {}) }
+
+    @Test
+    fun traceChoice() = page("advanced_trace") {
+        ChooseDialog("STTRACE Options", listOf("connections", "db", "model", "scanner").map { it to it }, setOf("model"), onDismiss = {}) {}
+    }
+
+    @Test
+    fun webLoading() = page("web_loading") { WebScreen(null, loaded = false, {}) {} }
+
+    @Test
+    fun webFailed() = page("web_failed") { WebScreen("net::ERR_CONNECTION_REFUSED (-6)", loaded = false, {}) {} }
+
+    private val targets = listOf(
+        SyncthingShareActivity.Target("photos", "Camera", "/storage/emulated/0/DCIM/Camera", ""),
+        SyncthingShareActivity.Target("notes", "Notes", "/storage/emulated/0/Notes", "Inbox/2026"),
+    )
+
+    private fun save(file: String, files: List<String>?, targets: List<SyncthingShareActivity.Target>?) =
+        sheet(file) { SaveSheet(files, targets, "notes", {}, {}) { _, _, _ -> } }
+
+    @Test
+    fun saveOne() = save("save_one", listOf("Invoice December 2026.pdf"), targets)
+
+    @Test
+    fun saveMany() = save("save_many", List(5) { "IMG_20261223_10150$it.jpg" }, targets)
+
+    @Test
+    fun saveWithoutFolder() = save("save_no_folder", listOf("Invoice.pdf"), emptyList())
+
+    @Test
+    fun saveLoading() = save("save_loading", null, null)
+
+    @Test
+    fun pickSubfolder() {
+        val root = File(context.cacheDir, "Notes")
+        for (name in listOf("Archive", "Inbox", "Projects")) File(root, name).mkdirs()
+        page("save_subfolder") { LocalFolderDialog(File(root, "").path, root = root.path, onPick = {}) {} }
     }
 
     @Test
@@ -198,12 +212,6 @@ class SyncthingScreensTest(private val dark: Boolean, private val corner: Int) {
         assertEquals(listOf("Notes", "/p", ".marker", 77), listOf(folder.label, folder.path, folder.markerName, folder.rescanIntervalS))
         assertEquals(listOf("tcp://10.0.0.1:22000", "dynamic"), parseAddresses("tcp://10.0.0.1:22000, dynamic"))
         assertEquals(listOf("dynamic"), parseAddresses(" "))
-    }
-
-    companion object {
-        @JvmStatic
-        @ParameterizedRobolectricTestRunner.Parameters(name = "dark={0} corner={1}")
-        fun parameters() = listOf(arrayOf<Any>(false, 12), arrayOf<Any>(true, 0))
     }
 }
 

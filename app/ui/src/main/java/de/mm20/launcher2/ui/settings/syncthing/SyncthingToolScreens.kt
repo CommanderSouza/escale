@@ -235,40 +235,46 @@ fun SyncthingWebScreen() {
     }
     val leave: () -> Unit = { if (backStack.size <= 1) activity?.finish() else backStack.removeLastOrNull() }
     BackHandler { view?.takeIf { it.canGoBack() }?.goBack() ?: leave() }
+    WebScreen(problem, loaded, leave) {
+        val target = web
+        if (target != null) AndroidView(
+            factory = { context ->
+                WebView(context).apply {
+                    settings.javaScriptEnabled = true
+                    settings.domStorageEnabled = true
+                    settings.allowFileAccess = false
+                    settings.allowContentAccess = false
+                    webViewClient = Client(target, context, onLoaded = { loaded = true }) { problem = it }
+                    val credentials = Base64.encodeToString("${target.user}:${target.password}".toByteArray(), Base64.NO_WRAP)
+                    loadUrl(target.url, mapOf("Authorization" to "Basic $credentials"))
+                    view = this
+                }
+            },
+            modifier = Modifier.fillMaxSize(),
+            onRelease = {
+                view = null
+                it.destroy()
+            },
+        )
+    }
+}
+
+@Composable
+internal fun WebScreen(problem: String?, loaded: Boolean, onLeave: () -> Unit, page: @Composable () -> Unit) {
     Scaffold(
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
         topBar = {
             CenterAlignedTopAppBar(
                 title = { Text(stringResource(R.string.syncthing_web_gui_title)) },
-                navigationIcon = { IconButton(onClick = leave) { Sym(R.drawable.arrow_back_24px, stringResource(R.string.syncthing_back)) } },
+                navigationIcon = { IconButton(onClick = onLeave) { Sym(R.drawable.arrow_back_24px, stringResource(R.string.syncthing_back)) } },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
             )
         },
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding).imePadding(), contentAlignment = Alignment.Center) {
-            val target = web
-            if (target != null && problem == null) AndroidView(
-                factory = { context ->
-                    WebView(context).apply {
-                        settings.javaScriptEnabled = true
-                        settings.domStorageEnabled = true
-                        settings.allowFileAccess = false
-                        settings.allowContentAccess = false
-                        webViewClient = Client(target, context, onLoaded = { loaded = true }) { problem = it }
-                        val credentials = Base64.encodeToString("${target.user}:${target.password}".toByteArray(), Base64.NO_WRAP)
-                        loadUrl(target.url, mapOf("Authorization" to "Basic $credentials"))
-                        view = this
-                    }
-                },
-                modifier = Modifier.fillMaxSize(),
-                onRelease = {
-                    view = null
-                    it.destroy()
-                },
-            )
-            val text = problem
-            if (text != null) Text(
-                stringResource(R.string.syncthing_web_failed, text), Modifier.padding(32.dp), textAlign = TextAlign.Center,
+            if (problem == null) page()
+            if (problem != null) Text(
+                stringResource(R.string.syncthing_web_failed, problem), Modifier.padding(32.dp), textAlign = TextAlign.Center,
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
             ) else if (!loaded) LoadingIndicator()
         }
