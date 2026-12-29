@@ -180,6 +180,7 @@ fun SyncthingAdvancedScreen() {
     }
     /** All of these are read when the engine starts, so it starts again. */
     fun change(new: Advanced) {
+        if (state == null) return // not read yet: it would save the defaults over the other settings
         state = new
         scope.launch {
             syncthing.use {
