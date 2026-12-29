@@ -9,6 +9,7 @@ import android.net.http.SslCertificate
 import android.net.http.SslError
 import android.text.format.DateUtils
 import android.util.Base64
+import android.view.ContextThemeWrapper
 import android.webkit.RenderProcessGoneDetail
 import android.webkit.SslErrorHandler
 import android.webkit.WebResourceError
@@ -20,6 +21,7 @@ import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
@@ -35,6 +37,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -42,10 +45,11 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -54,12 +58,15 @@ import androidx.navigation3.runtime.NavKey
 import com.nutomic.syncthingandroid.model.Device
 import com.nutomic.syncthingandroid.model.DiskEvent
 import com.nutomic.syncthingandroid.service.Constants
+import com.nutomic.syncthingandroid.service.SyncthingService
 import com.nutomic.syncthingandroid.util.ConfigXml
 import de.mm20.launcher2.ui.R
+import de.mm20.launcher2.ui.component.LargeMessage
 import de.mm20.launcher2.ui.component.preferences.Preference
 import de.mm20.launcher2.ui.component.preferences.PreferenceCategory
 import de.mm20.launcher2.ui.component.preferences.PreferenceScreen
 import de.mm20.launcher2.ui.locals.LocalBackStack
+import de.mm20.launcher2.ui.locals.LocalDarkTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -211,40 +218,60 @@ fun SyncthingLogScreen() {
 
 private class Web(val url: String, val user: String, val password: String, val certificate: X509Certificate)
 
+internal sealed interface WebState {
+    data object Loading : WebState
+    data object Shown : WebState
+    /** The engine is not running, so there is no page. */
+    data object Stopped : WebState
+    data class Failed(val reason: String) : WebState
+}
+
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
 fun SyncthingWebScreen() {
     val backStack = LocalBackStack.current
     val activity = LocalActivity.current
     val syncthing: Syncthing = koinInject()
+    val dark = LocalDarkTheme.current
+    val background = MaterialTheme.colorScheme.surfaceContainer.toArgb()
     var view by remember { mutableStateOf<WebView?>(null) }
-    var problem by remember { mutableStateOf<String?>(null) }
-    var loaded by remember { mutableStateOf(false) }
-    val web by produceState<Web?>(null) {
+    var state by remember { mutableStateOf<WebState>(WebState.Loading) }
+    var attempt by remember { mutableIntStateOf(0) }
+    val web by produceState<Web?>(null, attempt) {
+        value = null
         while (value == null) {
-            value = syncthing.use {
-                if (api == null) return@use null
-                runCatching {
+            val (found, engine) = syncthing.use {
+                val found = if (api == null) null else runCatching {
                     val config = ConfigXml(context).apply { loadConfig() }
                     val certificate = Constants.getHttpsCertFile(context).inputStream().use { CertificateFactory.getInstance("X.509").generateCertificate(it) as X509Certificate }
                     Web(config.webGuiUrl.toString(), config.webUIUsername, config.webUIPassword, certificate)
                 }.getOrNull()
+                found to service?.currentState
             }
+            // Without a service Escale is just starting it.
+            state = if (engine == SyncthingService.State.DISABLED || engine == SyncthingService.State.ERROR) WebState.Stopped else WebState.Loading
+            value = found
             delay(1000)
         }
     }
     val leave: () -> Unit = { if (backStack.size <= 1) activity?.finish() else backStack.removeLastOrNull() }
     BackHandler { view?.takeIf { it.canGoBack() }?.goBack() ?: leave() }
-    WebScreen(problem, loaded, leave) {
+    WebScreen(state, leave, onRetry = {
+        state = WebState.Loading
+        attempt++
+    }) {
         val target = web
         if (target != null) AndroidView(
             factory = { context ->
-                WebView(context).apply {
+                // The page asks its theme for light or dark, which Escale's own setting may have turned around.
+                val themed = ContextThemeWrapper(context, if (dark) android.R.style.Theme_DeviceDefault else android.R.style.Theme_DeviceDefault_Light)
+                WebView(themed).apply {
+                    setBackgroundColor(background)
                     settings.javaScriptEnabled = true
                     settings.domStorageEnabled = true
                     settings.allowFileAccess = false
                     settings.allowContentAccess = false
-                    webViewClient = Client(target, context, onLoaded = { loaded = true }) { problem = it }
+                    webViewClient = Client(target, context, onLoaded = { if (state == WebState.Loading) state = WebState.Shown }) { state = WebState.Failed(it) }
                     val credentials = Base64.encodeToString("${target.user}:${target.password}".toByteArray(), Base64.NO_WRAP)
                     loadUrl(target.url, mapOf("Authorization" to "Basic $credentials"))
                     view = this
@@ -260,23 +287,30 @@ fun SyncthingWebScreen() {
 }
 
 @Composable
-internal fun WebScreen(problem: String?, loaded: Boolean, onLeave: () -> Unit, page: @Composable () -> Unit) {
+internal fun WebScreen(state: WebState, onLeave: () -> Unit, onRetry: () -> Unit, page: @Composable () -> Unit) {
+    val background = MaterialTheme.colorScheme.surfaceContainer
     Scaffold(
-        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+        containerColor = background,
         topBar = {
             CenterAlignedTopAppBar(
-                title = { Text(stringResource(R.string.syncthing_web_gui_title)) },
+                title = { Text(stringResource(R.string.syncthing_web_gui_title), Modifier.padding(horizontal = 16.dp), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 navigationIcon = { IconButton(onClick = onLeave) { Sym(R.drawable.arrow_back_24px, stringResource(R.string.syncthing_back)) } },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = background),
             )
         },
     ) { padding ->
-        Box(Modifier.fillMaxSize().padding(padding).imePadding(), contentAlignment = Alignment.Center) {
-            if (problem == null) page()
-            if (problem != null) Text(
-                stringResource(R.string.syncthing_web_failed, problem), Modifier.padding(32.dp), textAlign = TextAlign.Center,
-                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-            ) else if (!loaded) LoadingIndicator()
+        Box(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).imePadding(), contentAlignment = Alignment.Center) {
+            // One call for both, or the page would be made again when it is there.
+            if (state == WebState.Loading || state == WebState.Shown) page()
+            when (state) {
+                WebState.Shown -> Unit
+                // Over the page, which is white until its style is there.
+                WebState.Loading -> Box(Modifier.fillMaxSize().background(background), contentAlignment = Alignment.Center) { LoadingIndicator() }
+                WebState.Stopped -> LargeMessage(Modifier.padding(horizontal = 32.dp), R.drawable.pause_circle_24px, stringResource(R.string.syncthing_web_stopped),
+                    MaterialTheme.colorScheme.onSurfaceVariant)
+                is WebState.Failed -> EmptyMessage(R.drawable.error_24px, stringResource(R.string.syncthing_web_failed, state.reason),
+                    stringResource(R.string.syncthing_try_again), R.drawable.refresh_24px, onClick = onRetry)
+            }
         }
     }
 }
@@ -316,7 +350,7 @@ private class Client(private val web: Web, private val context: Context, private
 
     /** Without this a crash of the web page would take the launcher with it. */
     override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
-        onProblem("renderer")
+        onProblem(context.getString(R.string.syncthing_web_crashed))
         return true
     }
 }

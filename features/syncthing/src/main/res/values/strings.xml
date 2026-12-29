@@ -395,6 +395,7 @@
     <string name="syncthing_turn_off_summary">Turning it off stops everything and keeps the setup.</string>
     <string name="syncthing_turn_on">Use Syncthing</string>
     <string name="syncthing_turn_on_summary">Keeps folders the same on your devices, directly between them. Runs in the background with a notification.</string>
+    <string name="syncthing_try_again">Try again</string>
     <string name="syncthing_undo_ignored_devices_folders_question">This will undo previous decisions to ignore devices and folders. Continue\?</string>
     <string name="syncthing_undo_ignored_devices_folders_title">Undo ignoring devices and folders</string>
     <string name="syncthing_uninstall_relais">Uninstall Relais</string>
@@ -419,10 +420,12 @@
     <string name="syncthing_versioning_type_trashcan">TrashCan</string>
     <string name="syncthing_versions_path">Versions Path</string>
     <string name="syncthing_versions_path_default">.stversions in the folder</string>
+    <string name="syncthing_web_crashed">the page stopped working</string>
     <string name="syncthing_web_failed">The web GUI could not be shown: %1$s</string>
     <string name="syncthing_web_gui_title">Web GUI</string>
     <string name="syncthing_web_password_summary">Tap to set a new one</string>
     <string name="syncthing_web_remote_summary">Lets other devices on the network open the web GUI. Set a good password first.</string>
+    <string name="syncthing_web_stopped">Start Syncthing to open the web GUI</string>
     <string name="syncthing_webui_password_title">Web UI Password</string>
     <string name="syncthing_webui_remote_access_title">Web UI remote access</string>
     <string name="syncthing_webui_tcp_port_title">Web UI TCP Port</string>

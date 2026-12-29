@@ -163,10 +163,13 @@ class SyncthingScreensTest(dark: Boolean, corner: Int) : ScreenTest(dark, corner
     }
 
     @Test
-    fun webLoading() = page("web_loading") { WebScreen(null, loaded = false, {}) {} }
+    fun webLoading() = page("web_loading") { WebScreen(WebState.Loading, {}, {}) {} }
 
     @Test
-    fun webFailed() = page("web_failed") { WebScreen("net::ERR_CONNECTION_REFUSED (-6)", loaded = false, {}) {} }
+    fun webFailed() = page("web_failed") { WebScreen(WebState.Failed("net::ERR_CONNECTION_REFUSED (-6)"), {}, {}) {} }
+
+    @Test
+    fun webStopped() = page("web_stopped") { WebScreen(WebState.Stopped, {}, {}) {} }
 
     private val targets = listOf(
         SyncthingShareActivity.Target("photos", "Camera", "/storage/emulated/0/DCIM/Camera", ""),

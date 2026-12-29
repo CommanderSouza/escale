@@ -387,6 +387,7 @@
     <string name="syncthing_turn_off_summary">Ao desligar, tudo para e a configuração é mantida.</string>
     <string name="syncthing_turn_on">Usar o Syncthing</string>
     <string name="syncthing_turn_on_summary">Mantém pastas iguais nos seus dispositivos, diretamente entre eles. Roda em segundo plano com uma notificação.</string>
+    <string name="syncthing_try_again">Tentar novamente</string>
     <string name="syncthing_undo_ignored_devices_folders_question">Isto irá desfazer todas as decisões prévias de ignorar certos dispositivos e pastas. Continuar?</string>
     <string name="syncthing_undo_ignored_devices_folders_title">Desfazer ignoração de dispositivos e pastas</string>
     <string name="syncthing_uninstall_relais">Desinstalar o Relais</string>
@@ -411,10 +412,12 @@
     <string name="syncthing_versioning_type_trashcan">Lixeira</string>
     <string name="syncthing_versions_path">Caminho das versões</string>
     <string name="syncthing_versions_path_default">.stversions na pasta</string>
+    <string name="syncthing_web_crashed">a página parou de funcionar</string>
     <string name="syncthing_web_failed">A interface web não pôde ser mostrada: %1$s</string>
     <string name="syncthing_web_gui_title">Interface web</string>
     <string name="syncthing_web_password_summary">Toque para definir uma nova</string>
     <string name="syncthing_web_remote_summary">Deixa outros dispositivos da rede abrirem a interface web. Defina uma boa senha antes.</string>
+    <string name="syncthing_web_stopped">Inicie o Syncthing para abrir a interface web</string>
     <string name="syncthing_webui_password_title">Senha da interface web</string>
     <string name="syncthing_webui_remote_access_title">Acesso remoto à interface web</string>
     <string name="syncthing_webui_tcp_port_title">Porta TCP da interface web</string>
