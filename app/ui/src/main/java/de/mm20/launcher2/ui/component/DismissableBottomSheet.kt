@@ -65,12 +65,14 @@ import kotlinx.coroutines.CancellationException
 fun DismissableBottomSheet(
     expanded: Boolean,
     onDismissRequest: () -> Unit,
+    skipHalf: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     DismissableBottomSheet(
         state = expanded,
         expanded = { it },
         onDismissRequest = onDismissRequest,
+        skipHalf = skipHalf,
     ) {
         content()
     }
@@ -83,6 +85,7 @@ fun DismissableBottomSheet(
  *
  * @param expanded Whether the bottom sheet is visible.
  * @param onDismissRequest Called when the bottom sheet is dismissed.
+ * @param skipHalf Opens at its full height, for a sheet that ends with the buttons it is about. Else a sheet higher than half the screen stops there first.
  * @param content The content of the bottom sheet.
  */
 @Composable
@@ -90,6 +93,7 @@ fun <T> DismissableBottomSheet(
     state: T,
     expanded: (T) -> Boolean,
     onDismissRequest: () -> Unit,
+    skipHalf: Boolean = false,
     content: @Composable (state: T) -> Unit,
 ) {
 
@@ -221,7 +225,7 @@ fun <T> DismissableBottomSheet(
                             sheetHeight = it.height
                             val newAnchors = DraggableAnchors {
                                 SheetValue.Hidden at 0f
-                                if (it.height > containerHeight * 0.5f) {
+                                if (!skipHalf && it.height > containerHeight * 0.5f) {
                                     SheetValue.PartiallyExpanded at containerHeight * -0.5f
                                     SheetValue.Expanded at it.height * -1f
                                 } else {

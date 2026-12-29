@@ -331,6 +331,11 @@
     <string name="syncthing_sd_card">Cartão SD %1$s</string>
     <string name="syncthing_settings_title">Configurações</string>
     <string name="syncthing_setup_failed">Não foi possível criar as chaves e a configuração. O registro diz mais.</string>
+    <plurals name="syncthing_share_files">
+        <item quantity="one">%1$d arquivo</item>
+        <item quantity="many">%1$d arquivos</item>
+        <item quantity="other">%1$d arquivos</item>
+    </plurals>
     <string name="syncthing_share_name">Salvar no Syncthing</string>
     <string name="syncthing_show_device_id">Mostrar ID do dispositivo</string>
     <string name="syncthing_show_password">Mostrar ou ocultar a senha</string>

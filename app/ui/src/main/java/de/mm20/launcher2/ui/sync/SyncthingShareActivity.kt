@@ -12,11 +12,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -25,8 +24,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
@@ -42,6 +41,9 @@ import de.mm20.launcher2.ui.component.preferences.ListPreference
 import de.mm20.launcher2.ui.component.preferences.Preference
 import de.mm20.launcher2.ui.component.preferences.PreferenceCategory
 import de.mm20.launcher2.ui.overlays.OverlayHost
+import de.mm20.launcher2.ui.settings.syncthing.ContentButton
+import de.mm20.launcher2.ui.settings.syncthing.EmptyMessage
+import de.mm20.launcher2.ui.settings.syncthing.Field
 import de.mm20.launcher2.ui.settings.syncthing.LocalFolderDialog
 import de.mm20.launcher2.ui.theme.LauncherTheme
 import kotlinx.coroutines.CoroutineScope
@@ -52,6 +54,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import local.escale.localsend.Shared
 import local.escale.syncthing.Syncthing
+import local.escale.syncthing.SyncthingScreens
 import org.koin.android.ext.android.inject
 import java.io.File
 import java.io.IOException
@@ -102,8 +105,11 @@ class SyncthingShareActivity : BaseActivity() {
             LauncherTheme {
                 ProvideSettings {
                     OverlayHost {
-                        DismissableBottomSheet(expanded = true, onDismissRequest = { finish() }) {
-                            SaveSheet(shared?.items?.map { it.name }, targets, chosen, { chosen = it }, { finish() }) { target, directory, names ->
+                        DismissableBottomSheet(expanded = true, onDismissRequest = { finish() }, skipHalf = true) {
+                            SaveSheet(shared?.items?.map { it.name }, targets, chosen, { chosen = it }, { finish() }, {
+                                startActivity(SyncthingScreens.intent(this@SyncthingShareActivity, SyncthingScreens.ROUTE_FOLDER))
+                                finish()
+                            }) { target, directory, names ->
                                 val ready = holder.shared.value ?: return@SaveSheet
                                 holder.shared.value = null // the copying closes the files now
                                 save(target, directory, ready, names)
@@ -165,7 +171,7 @@ internal fun copyInto(directory: File, name: String, open: () -> java.io.InputSt
 
 @Composable
 internal fun SaveSheet(
-    files: List<String>?, targets: List<SyncthingShareActivity.Target>?, chosen: String?, onChoose: (String) -> Unit, onCancel: () -> Unit,
+    files: List<String>?, targets: List<SyncthingShareActivity.Target>?, chosen: String?, onChoose: (String) -> Unit, onCancel: () -> Unit, onAddFolder: () -> Unit,
     onSave: (SyncthingShareActivity.Target, File, List<String>) -> Unit,
 ) {
     var name by remember(files) { mutableStateOf(files?.singleOrNull().orEmpty()) }
@@ -173,32 +179,37 @@ internal fun SaveSheet(
     var picking by remember { mutableStateOf(false) }
     val target = targets?.firstOrNull { it.id == chosen }
     val directory = target?.let { File(picked ?: listOf(it.path, it.inside).filter(String::isNotEmpty).joinToString("/")) }
-    Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    // Scrolls, as the keyboard can leave less room than it needs.
+    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text(stringResource(R.string.syncthing_share_name), style = MaterialTheme.typography.titleLarge)
         if (files == null || targets == null) {
             LinearProgressIndicator(Modifier.fillMaxWidth())
             return@Column
         }
         if (target == null || directory == null) {
-            Text(stringResource(R.string.syncthing_no_folders_yet), color = MaterialTheme.colorScheme.error)
+            EmptyMessage(R.drawable.folder_24px, stringResource(R.string.syncthing_folders_empty_hint), stringResource(R.string.syncthing_add_folder), R.drawable.add_24px,
+                Modifier.fillMaxWidth().padding(vertical = 16.dp), onAddFolder)
             return@Column
         }
-        if (files.size == 1) OutlinedTextField(name, { name = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.syncthing_file_name)) }, singleLine = true)
-        else Text(files.take(3).joinToString() + if (files.size > 3) "… (${files.size})" else "", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         PreferenceCategory {
+            if (files.size == 1) Field(stringResource(R.string.syncthing_file_name), name, { name = it })
+            else Preference(
+                title = pluralStringResource(R.plurals.syncthing_share_files, files.size, files.size), icon = R.drawable.draft_24px,
+                summary = files.take(3).joinToString("\n") + if (files.size > 3) " …" else "",
+            )
             ListPreference(
-                title = stringResource(R.string.syncthing_folder), icon = R.drawable.sync_24px,
+                title = stringResource(R.string.syncthing_folder), icon = R.drawable.folder_24px,
                 items = targets.map { it.name to it.id }, value = target.id, onValueChanged = onChoose,
             )
             Preference(
-                title = stringResource(R.string.syncthing_subfolder), icon = R.drawable.folder_24px,
+                title = stringResource(R.string.syncthing_subfolder), icon = R.drawable.folder_open_24px,
                 summary = directory.path.removePrefix(target.path).trim('/').ifEmpty { "/" }, onClick = { picking = true },
             )
         }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
-            OutlinedButton(onClick = onCancel) { Text(stringResource(android.R.string.cancel)) }
-            Button(enabled = files.size > 1 || name.isNotBlank(), onClick = { onSave(target, directory, if (files.size == 1) listOf(name) else files) }) {
-                Text(stringResource(R.string.save))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ContentButton(stringResource(android.R.string.cancel), null, Modifier.weight(1f), onClick = onCancel)
+            ContentButton(stringResource(R.string.save), null, Modifier.weight(1f), main = true, enabled = files.size > 1 || name.isNotBlank()) {
+                onSave(target, directory, if (files.size == 1) listOf(name) else files)
             }
         }
     }

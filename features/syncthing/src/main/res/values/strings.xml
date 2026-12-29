@@ -330,6 +330,10 @@
     <string name="syncthing_sd_card">SD card %1$s</string>
     <string name="syncthing_settings_title">Settings</string>
     <string name="syncthing_setup_failed">The keys and the config could not be made. The log says more.</string>
+    <plurals name="syncthing_share_files">
+        <item quantity="one">%1$d file</item>
+        <item quantity="other">%1$d files</item>
+    </plurals>
     <string name="syncthing_share_name">Save to Syncthing</string>
     <string name="syncthing_show_device_id">Show device ID</string>
     <string name="syncthing_show_password">Show or hide the password</string>

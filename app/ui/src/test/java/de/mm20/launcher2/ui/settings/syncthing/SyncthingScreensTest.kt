@@ -177,7 +177,7 @@ class SyncthingScreensTest(dark: Boolean, corner: Int) : ScreenTest(dark, corner
     )
 
     private fun save(file: String, files: List<String>?, targets: List<SyncthingShareActivity.Target>?) =
-        sheet(file) { SaveSheet(files, targets, "notes", {}, {}) { _, _, _ -> } }
+        sheet(file) { SaveSheet(files, targets, "notes", {}, {}, {}) { _, _, _ -> } }
 
     @Test
     fun saveOne() = save("save_one", listOf("Invoice December 2026.pdf"), targets)
