@@ -21,6 +21,7 @@ everywhere:
 
 - No full pills (`CircleShape`, `50%`, Material's default `SegmentedButton`, `ButtonGroupDefaults`
   pill ends) unless Escale draws that very control as a pill. Pass shapes from the scale.
+- **Exception:** the shutter in Camera is a circle at every roundness, as Ricardo asked: square, it no longer looks like one.
 - Views: `EscaleLook` sets `shapeAppearance*` and the corner values in `res/values/escale.xml`;
   any drawable with a hard-coded radius uses those dimens instead.
 

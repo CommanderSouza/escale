@@ -9,6 +9,7 @@ For Claude Code. Branch `duet/camera`, from 0.27.0 (`641ad2f`). Its other half i
 - **A widget, "Camera"** (`CompanionWidget.Kind.Camera`, `widgets/companion/CameraWidget.kt`): four buttons that open the camera for a
   photo, a selfie, a video or a night photo, and its last four photos. A tap on one shows it in Gallery, or in another app without it.
 - `Integrations`: `cameraShots`, `openCamera`, `openShot`.
+- `docs/look.md`: the camera's shutter is round at every roundness, his one exception to the corners.
 - Texts in English and pt-BR, `photo_camera_24px` and `videocam_24px`, `docs/integrations.md`.
 
 ## To do when merging
