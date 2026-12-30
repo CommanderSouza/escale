@@ -19,7 +19,17 @@ For Claude Code. Branch `duet/camera`, from 0.27.0 (`641ad2f`). Its other half i
 
 ## Merging with the others
 
-@@MERGE@@
+Order: `duet/companions`, then `duet/router`, then this one. `duet/syncthing-look` and `main` (0.27.0) have no conflicts with it, in any order.
+
+- **After `duet/companions`** twelve files conflict, with or without `duet/router`: `README.md`, `docs/handoff.md`, `docs/integrations.md`,
+  `docs/theme-contract.md`, `strings.xml` twice, `ThemeContract.kt`, `CompanionWidget.kt` in `data/widgets` and in `app/ui`,
+  `WidgetPickerSheet.kt`, `Integrations.kt` and `WidgetsService.kt`. In each, both sides only add to the same place: keep both.
+- A union merge is not enough in `Integrations.kt`: `readShots` and the reader above it end in the same brace, so one of the two needs its own.
+  Of the comment above `class Integrations`, keep the one from `duet/companions`. In `ThemeContract.clients`, keep
+  `"local.echoppe.android", "local.keyboard.android"` once.
+- `CompanionApp.certificate` that may be `null`, and its check in `Companions.kt`, are the same change in all three branches.
+
+The merge was tried here file by file, and not compiled.
 
 ## Choices
 
