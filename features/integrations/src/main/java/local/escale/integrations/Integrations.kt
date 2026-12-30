@@ -107,6 +107,12 @@ data class AppUpdate(val packageName: String, val name: String, val version: Str
 /** The first of the updates that Store found, and how many there are. */
 data class AppUpdates(val some: List<AppUpdate>, val count: Int)
 
+/** A photo or a video that Camera made; [path] is where the file is, [time] is in ms, and [picture] is a small one of it, a JPEG. */
+class CameraShot(val uri: String, val path: String, val video: Boolean, val time: Long, val picture: ByteArray)
+
+/** What Camera can be opened for. */
+enum class CameraUse { Photo, Selfie, Video, Night }
+
 sealed interface CopyResult {
     data object Copied : CopyResult
 
@@ -115,7 +121,7 @@ sealed interface CopyResult {
     data object Failed : CopyResult
 }
 
-/** Notes, the month, Navette's pairs to import, the vault, photos, private contacts, calls, messages, mail and app updates, from the apps in [CompanionApp]. */
+/** Notes, the month, Navette's pairs to import, the vault, photos, private contacts, calls, messages, mail, app updates and the camera's last photos, from the apps in [CompanionApp]. */
 class Integrations(val companions: Companions) {
     /**
      * Follows [app]: asks again when it says something changed, when it is installed or removed, and
@@ -204,6 +210,9 @@ class Integrations(val companions: Companions) {
     fun appUpdates(limit: Int): Flow<Answer<AppUpdates>> =
         follow(CompanionApp.Store, "updates", extras = Bundle().apply { putInt("limit", limit) }, read = ::readUpdates)
 
+    fun cameraShots(limit: Int): Flow<Answer<List<CameraShot>>> =
+        follow(CompanionApp.Camera, "recent", extras = Bundle().apply { putInt("limit", limit) }, read = ::readShots)
+
     /** The budget of [month] (`YYYY-MM`), or of the current month. */
     fun month(month: String? = null): Flow<Answer<Month>> = follow(CompanionApp.Tirelire, "month", month, read = ::readMonth)
 
@@ -226,6 +235,13 @@ class Integrations(val companions: Companions) {
 
     fun openUpdates(): Intent = companions.intent(CompanionApp.Store, "local.echoppe.action.UPDATES")
     fun openInStore(update: AppUpdate): Intent = companions.intent(CompanionApp.Store, Intent.ACTION_SHOW_APP_INFO).putExtra(Intent.EXTRA_PACKAGE_NAME, update.packageName)
+
+    fun openCamera(use: CameraUse): Intent = companions.intent(CompanionApp.Camera, "local.camera.action.OPEN").putExtra("for", use.name.lowercase())
+
+    /** In Gallery where it is installed, else in whatever shows pictures. */
+    fun openShot(shot: CameraShot): Intent =
+        if (shot.path.isNotEmpty() && companions.isInstalled(CompanionApp.Gallery)) openInGallery(shot.path)
+        else Intent(Intent.ACTION_VIEW).setDataAndType(Uri.parse(shot.uri), if (shot.video) "video/*" else "image/*")
 
     /** Calls [number] at once if [now], for which Escale needs the permission to call, or puts it on the dialpad. */
     fun call(number: String, now: Boolean): Intent = Intent(if (now) Intent.ACTION_CALL else Intent.ACTION_DIAL, Uri.fromParts("tel", number, null))
@@ -321,6 +337,13 @@ class Integrations(val companions: Companions) {
         val names = b.getStringArray("names")!!
         val versions = b.getStringArray("versions")!!
         return AppUpdates(b.getStringArray("packages")!!.mapIndexed { i, name -> AppUpdate(name, names[i], versions[i]) }, b.getInt("count"))
+    }
+
+    private fun readShots(b: Bundle): List<CameraShot> {
+        val paths = b.getStringArray("paths")!!
+        val videos = b.getBooleanArray("videos")!!
+        val times = b.getLongArray("times")!!
+        return b.getStringArray("uris")!!.mapIndexed { i, uri -> CameraShot(uri, paths[i], videos[i], times[i], b.getByteArray("picture$i")!!) }
     }
 
     private fun readPhotos(b: Bundle): Photos {

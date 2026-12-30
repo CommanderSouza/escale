@@ -956,6 +956,14 @@
         <item quantity="many">Mais %1$d</item>
         <item quantity="other">Mais %1$d</item>
     </plurals>
+    <string name="widget_name_camera">Câmera</string>
+    <string name="camera_none">Nenhuma foto ainda</string>
+    <string name="camera_photo">Tirar uma foto</string>
+    <string name="camera_selfie">Tirar uma selfie</string>
+    <string name="camera_video">Gravar um vídeo</string>
+    <string name="camera_night">Tirar uma foto noturna</string>
+    <string name="camera_shot_photo">Foto</string>
+    <string name="camera_shot_video">Vídeo</string>
     <string name="contact_private">Contato privado</string>
     <string name="contact_call">Ligar para %1$s</string>
     <string name="widget_name_sync">Estado da sincronização</string>
