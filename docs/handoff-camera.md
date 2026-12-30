@@ -39,9 +39,10 @@ The merge was tried here file by file, and not compiled.
 - **The buttons open the camera as anyone can**, by `local.camera.action.OPEN`: it only opens, and takes nothing by itself.
 - **No step for Automations**: a camera that takes photos unasked is better not there.
 
-## Never tried
+## Tried, and not
 
-Everything between the two apps on a phone: the check of the certificates, the buttons, a new photo showing in the widget by itself.
+Ricardo tried the widget on his phone on 2026-12-30, with a test Escale and a test Camera signed with one key, and it works. **Never tried:** the check
+of the certificate, which only a release does.
 
 `gradle :app:app:assembleDebug` builds. The widget was looked at on an emulator with made-up photos, light and dark, roundness 0 and 24.
 `gradle :app:ui:testDebugUnitTest --tests '*CameraWidgetTest'` compiles but never ran here, since Maven Central limits Robolectric's Android
