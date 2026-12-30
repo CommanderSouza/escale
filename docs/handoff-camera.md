@@ -40,5 +40,8 @@ The merge was tried here file by file, and not compiled.
 
 ## Never tried
 
-Everything between the two apps on a phone: the check of the certificates, the buttons, a new photo showing in the widget by itself. The widget
-was only drawn, by `CameraWidgetTest`.
+Everything between the two apps on a phone: the check of the certificates, the buttons, a new photo showing in the widget by itself.
+
+`gradle :app:app:assembleDebug` builds. The widget was looked at on an emulator with made-up photos, light and dark, roundness 0 and 24.
+`gradle :app:ui:testDebugUnitTest --tests '*CameraWidgetTest'` compiles but never ran here, since Maven Central limits Robolectric's Android
+from where this was made; nor did the other tests on this branch. Run `gradle testDebugUnitTest` once.
