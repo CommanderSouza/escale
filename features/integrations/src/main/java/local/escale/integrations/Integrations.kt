@@ -8,7 +8,10 @@ import android.os.Bundle
 import android.provider.CallLog
 import android.util.LruCache
 import androidx.core.os.BundleCompat
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.channelFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.drop
@@ -18,6 +21,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
+import kotlinx.coroutines.launch
 
 /** What a companion app answered. */
 sealed interface Answer<out T> {
@@ -107,6 +111,14 @@ data class AppUpdate(val packageName: String, val name: String, val version: Str
 /** The first of the updates that Store found, and how many there are. */
 data class AppUpdates(val some: List<AppUpdate>, val count: Int)
 
+/**
+ * A router saved in Router, as it was at [time] (ms); [name] is empty when it has not told it yet. [internet], [clients] and [started]
+ * (ms) are null where it did not say. One that is not [reachable] keeps what was last seen of it, or has a [time] of 0.
+ */
+data class RouterState(
+    val id: String, val name: String, val reachable: Boolean, val internet: Boolean?, val clients: Int?, val started: Long?, val time: Long,
+)
+
 sealed interface CopyResult {
     data object Copied : CopyResult
 
@@ -115,7 +127,7 @@ sealed interface CopyResult {
     data object Failed : CopyResult
 }
 
-/** Notes, the month, Navette's pairs to import, the vault, photos, private contacts, calls, messages, mail and app updates, from the apps in [CompanionApp]. */
+/** Notes, the month, Navette's pairs to import, the vault, photos, private contacts, calls, messages, mail, app updates and routers, from the apps in [CompanionApp]. */
 class Integrations(val companions: Companions) {
     /**
      * Follows [app]: asks again when it says something changed, when it is installed or removed, and
@@ -204,6 +216,22 @@ class Integrations(val companions: Companions) {
     fun appUpdates(limit: Int): Flow<Answer<AppUpdates>> =
         follow(CompanionApp.Store, "updates", extras = Bundle().apply { putInt("limit", limit) }, read = ::readUpdates)
 
+    /**
+     * How the routers are: what Router last saw, at once, and what it finds now. It looks when this is first collected and every minute
+     * after that, for as long as the call is waited for: Android gives an app that nobody waits for no network.
+     */
+    fun routers(): Flow<Answer<List<RouterState>>> = channelFlow {
+        launch {
+            companions.installed.map { CompanionApp.Router in it }.distinctUntilChanged().collectLatest { here ->
+                while (here) {
+                    companions.ask(CompanionApp.Router, "refresh")
+                    delay(60_000)
+                }
+            }
+        }
+        follow(CompanionApp.Router, "status", read = ::readRouters).collect { send(it) }
+    }
+
     /** The budget of [month] (`YYYY-MM`), or of the current month. */
     fun month(month: String? = null): Flow<Answer<Month>> = follow(CompanionApp.Tirelire, "month", month, read = ::readMonth)
 
@@ -226,6 +254,8 @@ class Integrations(val companions: Companions) {
 
     fun openUpdates(): Intent = companions.intent(CompanionApp.Store, "local.echoppe.action.UPDATES")
     fun openInStore(update: AppUpdate): Intent = companions.intent(CompanionApp.Store, Intent.ACTION_SHOW_APP_INFO).putExtra(Intent.EXTRA_PACKAGE_NAME, update.packageName)
+
+    fun openRouter(router: RouterState): Intent = companions.intent(CompanionApp.Router, "local.luci.action.OPEN").putExtra("id", router.id)
 
     /** Calls [number] at once if [now], for which Escale needs the permission to call, or puts it on the dialpad. */
     fun call(number: String, now: Boolean): Intent = Intent(if (now) Intent.ACTION_CALL else Intent.ACTION_DIAL, Uri.fromParts("tel", number, null))
@@ -321,6 +351,21 @@ class Integrations(val companions: Companions) {
         val names = b.getStringArray("names")!!
         val versions = b.getStringArray("versions")!!
         return AppUpdates(b.getStringArray("packages")!!.mapIndexed { i, name -> AppUpdate(name, names[i], versions[i]) }, b.getInt("count"))
+    }
+
+    private fun readRouters(b: Bundle): List<RouterState> {
+        val names = b.getStringArray("names")!!
+        val reachable = b.getBooleanArray("reachable")!!
+        val internet = b.getIntArray("internet")!!
+        val clients = b.getIntArray("clients")!!
+        val uptimes = b.getLongArray("uptimes")!!
+        val times = b.getLongArray("times")!!
+        return b.getStringArray("ids")!!.mapIndexed { i, id ->
+            RouterState(
+                id, names[i], reachable[i], internet[i].takeIf { it >= 0 }?.let { it == 1 }, clients[i].takeIf { it >= 0 },
+                uptimes[i].takeIf { it >= 0 }?.let { times[i] - it * 1000 }, times[i],
+            )
+        }
     }
 
     private fun readPhotos(b: Bundle): Photos {

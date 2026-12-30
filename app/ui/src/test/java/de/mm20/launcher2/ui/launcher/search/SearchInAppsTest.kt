@@ -66,6 +66,15 @@ class SearchInAppsTest {
     }
 
     @Test
+    fun `Router gets it too, for its clients`() {
+        install(ComponentName("local.luci.android", "local.luci.android.MainActivity"))
+        SearchInAppAction(SearchableApp.Router, "printer").start(app)
+        val search = started().single()
+        assertEquals(Intent.ACTION_SEARCH, search.action)
+        assertEquals("printer", search.getStringExtra(SearchManager.QUERY))
+    }
+
+    @Test
     fun `an app that is not here is not started`() {
         for (it in SearchableApp.entries) SearchInAppAction(it, "x").start(app)
         assertTrue(started().isEmpty())

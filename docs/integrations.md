@@ -1,7 +1,7 @@
 # Integrations
 
 How Escale shows notes from Carnet, the month from Tirelire, photos from Gallery, private
-contacts from Contacts, calls from Phone, messages from Messages, mail from Courrier and app updates from Store, copies from the vault in Coffret and tasks from Calendar.
+contacts from Contacts, calls from Phone, messages from Messages, mail from Courrier, app updates from Store and routers from Router, copies from the vault in Coffret and tasks from Calendar.
 
 ## Trust
 
@@ -10,6 +10,7 @@ contacts from Contacts, calls from Phone, messages from Messages, mail from Cour
 - **The app checks Escale.** Each app's provider answers only `call()`, and only from
   `local.escale.android` signed with Escale's certificate. Anyone else gets a `SecurityException`.
 - A debug Escale (`local.escale.android.debug`) talks only to debug apps signed with the same key.
+- An app whose release key does not exist yet has no certificate there (`null`), and a release of Escale does not talk to it.
 
 The app's side is one file, `features/integrations/client/EscaleProvider.kt`, copied unchanged into
 each app at `local/escale/integration/`. Change every copy together.
@@ -42,6 +43,8 @@ opened first (no storage access, no account).
 | Courrier | `recent` | `limit` | `ids` (K-9's message references), `accounts` (names), `colors` (the account's, ARGB), `senders`, `subjects`, `previews`, `times` (ms) and `unreadFlags`, from the unified inbox, unread first and then newest; and `unread`, the unread count there |
 | Courrier | `search` | the words; `limit` | the same without `unread`: mail in every folder whose senders, recipients, subject or preview hold every word, newest first |
 | Store | `updates` | `limit` | `count` (how many there are), and the first of them: `packages`, `names`, `versions` (empty where the source names none) |
+| Router | `status` | | what it last saw of the saved routers: `ids`, `names` (empty until a router told its own), `reachable`, `internet` (1 up, 0 down), `clients` (devices with an address from it), `uptimes` (s) and `times` (ms, when that was so); -1 where a router did not say |
+| Router | `refresh` | | the same, after asking the routers. It can take 20 seconds, and it asks them at most every 45 |
 | Navette | `pairs` | | `url` and `user` of its account (never the password), and per pair `names`, `locals`, `remotes` (relative to `url`), `intervals` (s), `hidden`, `ignores` (one pattern per line) and `paused`; for [Import from Navette](sync.md), Navette 0.5.1 and later |
 
 No secret passes through Escale. Coffret's `ready` is false while its vault is locked, unless the user lets it
@@ -62,6 +65,11 @@ The sync widget and the line under the clock need no companion app: they read Es
 
 Store (its project is Echoppe) is not `ready` until its sources were chosen. It answers from its last look and never asks a source for
 the widget.
+
+Router (its project is luCI-android) is not `ready` until a router was saved and answered once, nor after signing out. Escale asks `refresh`
+once a minute, only while the widget is on the screen: Android gives an app in the background no network, except while another
+one waits for it. It never shares an address, a user name, a password, a network's name or a device, and has no call that
+changes a router.
 
 Courrier is not `ready` until it has an account. It searches only what it has downloaded, not the server.
 
@@ -87,4 +95,4 @@ just what is written.
 
 Explicit intents to `<package>.MainActivity`: `local.carnet.action.OPEN` (extra `path`),
 `local.carnet.action.CAPTURE`, `local.coffret.action.OPEN` (extra `id`), `local.gallery.action.OPEN` (extra `path`, a file or a folder), `local.contacts.action.OPEN` (extra `id`), `local.messages.action.OPEN` (extras `id` and `message`, longs, and `title`), `local.messages.action.NEW`, `local.courrier.action.OPEN` (extra `id`, a message reference), `local.courrier.action.COMPOSE`, `local.tirelire.action.ADD`, `local.tirelire.action.MONTH`,
-`local.echoppe.action.UPDATES`, and Android's own `SHOW_APP_INFO` (extra `android.intent.extra.PACKAGE_NAME`) for one app in Store. Relais's `MainActivity` opens Relais itself.
+`local.echoppe.action.UPDATES`, and Android's own `SHOW_APP_INFO` (extra `android.intent.extra.PACKAGE_NAME`) for one app in Store, `local.luci.action.OPEN` (extra `id`) and Android's own `ACTION_SEARCH` (extra `query`, among the devices) in Router. Relais's `MainActivity` opens Relais itself.

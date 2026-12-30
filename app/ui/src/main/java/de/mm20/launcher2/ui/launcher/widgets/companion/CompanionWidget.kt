@@ -65,6 +65,7 @@ import local.escale.integrations.AppUpdates
 import local.escale.integrations.CompanionApp
 import local.escale.integrations.Integrations
 import local.escale.integrations.RecentCall
+import local.escale.integrations.RouterState
 import local.escale.sync.FolderSync
 import local.escale.sync.FolderSyncScreens
 import local.escale.sync.PairStatus
@@ -90,6 +91,7 @@ fun CompanionWidget(widget: CompanionWidget) {
             CompanionWidget.Kind.Mail -> MailContent()
             CompanionWidget.Kind.Updates -> UpdatesContent()
             CompanionWidget.Kind.Network -> NetworkContent()
+            CompanionWidget.Kind.Routers -> RoutersContent()
         }
     }
 }
@@ -606,6 +608,60 @@ internal fun UpdatesTile(updates: AppUpdates, onOpen: (AppUpdate) -> Unit, onMor
         Modifier.fillMaxWidth().clickable(onClick = onMore).padding(horizontal = 12.dp, vertical = 10.dp),
         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary,
     )
+}
+
+@Composable
+private fun RoutersContent() {
+    val integrations: Integrations = koinInject()
+    val answer by remember { integrations.routers() }.collectAsStateWithLifecycle(null)
+    Header(stringResource(R.string.widget_name_routers)) { OpenApp(CompanionApp.Router) }
+    val context = LocalContext.current
+    WhenReady(answer, CompanionApp.Router) { routers ->
+        RoutersTile(routers) { context.tryStartActivity(integrations.openRouter(it)) }
+    }
+}
+
+/** The saved routers and how they are; a tap opens one in Router. */
+@Composable
+internal fun RoutersTile(routers: List<RouterState>, onOpen: (RouterState) -> Unit) = Tile {
+    for (router in routers) {
+        val trouble = !router.reachable || router.internet == false
+        Row(
+            Modifier.fillMaxWidth().clickable { onOpen(router) }.padding(horizontal = 12.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            Icon(
+                painterResource(R.drawable.router_24px), contentDescription = null,
+                tint = if (trouble) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
+            )
+            Column(Modifier.weight(1f)) {
+                Text(
+                    router.name.ifEmpty { stringResource(R.string.routers_unnamed) },
+                    style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    routerState(router),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (trouble) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 2, overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun routerState(router: RouterState): String {
+    fun ago(time: Long) = DateUtils.getRelativeTimeSpanString(time, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS).toString()
+    if (!router.reachable) {
+        return if (router.time == 0L) stringResource(R.string.routers_away) else stringResource(R.string.routers_away_since, ago(router.time))
+    }
+    return listOfNotNull(
+        router.internet?.let { stringResource(if (it) R.string.routers_online else R.string.routers_offline) },
+        router.clients?.let { pluralStringResource(R.plurals.routers_clients, it, it) },
+        router.started?.let { stringResource(R.string.routers_started, ago(it)) },
+    ).joinToString(" · ").ifEmpty { stringResource(R.string.routers_reachable) }
 }
 
 // The parts they share.

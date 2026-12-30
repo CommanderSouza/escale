@@ -16,6 +16,7 @@ How Escale shares its look with the family's apps. Version 1.
   Tirelire, Coffret, Echoppe, Keyboard and Courrier (which also lays it over its views). Gallery, Contacts, Phone, Messages and Calendar read the provider
   through `EscaleLook` in escale-commons, as they are built with views. The client keeps the last theme, so an app draws at once and never waits for the launcher, and
   falls back to the device's dynamic colours when Escale is not installed. Change every copy together.
+  Router is written in Flutter: its own `EscaleTheme.kt` reads the provider the same way and hands the answer to Dart.
 
 An app sizes its own corners with `rounded(16.dp)`, which scales them by `corner / 12`. Material's own
 fully round parts (buttons, chips, switches) stay round at 0: no theme can change them.

@@ -907,7 +907,7 @@
     <string name="preference_transliteration">Transliteração preferida</string>
     <string name="tag_icon_emoji">Emoji</string>
 
-    <!-- Companion apps: Carnet, Tirelire, Navette, Coffret, Gallery, Contacts, Phone, Messages, Courrier and Store -->
+    <!-- Companion apps: Carnet, Tirelire, Navette, Coffret, Gallery, Contacts, Phone, Messages, Courrier, Store and Router -->
     <string name="vault_copy_password">Copiar senha</string>
     <string name="vault_copy_user">Copiar nome de usuário</string>
     <string name="vault_copy_code">Copiar código único</string>
@@ -955,6 +955,21 @@
         <item quantity="one">Mais %1$d</item>
         <item quantity="many">Mais %1$d</item>
         <item quantity="other">Mais %1$d</item>
+    </plurals>
+    <string name="widget_name_routers">Roteadores</string>
+    <string name="routers_unnamed">Roteador</string>
+    <string name="routers_online">Internet funcionando</string>
+    <string name="routers_offline">Sem internet</string>
+    <string name="routers_reachable">Ao alcance</string>
+    <string name="routers_away">Fora de alcance</string>
+    <!-- %1$s is a time such as "2 hours ago" -->
+    <string name="routers_away_since">Fora de alcance, visto %1$s</string>
+    <!-- %1$s is a time such as "4 days ago" -->
+    <string name="routers_started">ligado %1$s</string>
+    <plurals name="routers_clients">
+        <item quantity="one">%1$d dispositivo</item>
+        <item quantity="many">%1$d dispositivos</item>
+        <item quantity="other">%1$d dispositivos</item>
     </plurals>
     <string name="contact_private">Contato privado</string>
     <string name="contact_call">Ligar para %1$s</string>

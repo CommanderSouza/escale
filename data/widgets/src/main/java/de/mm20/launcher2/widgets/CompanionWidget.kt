@@ -20,7 +20,8 @@ data class CompanionWidget(
         Messages("escale-messages", R.string.widget_name_messages),
         Mail("escale-mail", R.string.widget_name_mail),
         Updates("escale-updates", R.string.widget_name_updates),
-        Network("escale-network", R.string.widget_name_network);
+        Network("escale-network", R.string.widget_name_network),
+        Routers("escale-routers", R.string.widget_name_routers);
 
         companion object {
             fun of(type: String) = entries.firstOrNull { it.type == type }

@@ -1092,7 +1092,7 @@
     <string name="hold_to_close">Hold to close</string>
     <string name="release_to_close">Release to close</string>
 
-    <!-- Companion apps: Carnet, Tirelire, Navette, Coffret, Gallery, Contacts, Phone, Messages, Courrier and Store -->
+    <!-- Companion apps: Carnet, Tirelire, Navette, Coffret, Gallery, Contacts, Phone, Messages, Courrier, Store and Router -->
     <string name="vault_copy_password">Copy password</string>
     <string name="vault_copy_user">Copy user name</string>
     <string name="vault_copy_code">Copy one-time code</string>
@@ -1136,6 +1136,20 @@
     <plurals name="updates_more">
         <item quantity="one">%1$d more</item>
         <item quantity="other">%1$d more</item>
+    </plurals>
+    <string name="widget_name_routers">Routers</string>
+    <string name="routers_unnamed">Router</string>
+    <string name="routers_online">Internet works</string>
+    <string name="routers_offline">No internet</string>
+    <string name="routers_reachable">Reachable</string>
+    <string name="routers_away">Out of reach</string>
+    <!-- %1$s is a time such as "2 hours ago" -->
+    <string name="routers_away_since">Out of reach, last seen %1$s</string>
+    <!-- %1$s is a time such as "4 days ago" -->
+    <string name="routers_started">started %1$s</string>
+    <plurals name="routers_clients">
+        <item quantity="one">%1$d device</item>
+        <item quantity="other">%1$d devices</item>
     </plurals>
     <string name="contact_private">Private contact</string>
     <string name="contact_call">Call %1$s</string>

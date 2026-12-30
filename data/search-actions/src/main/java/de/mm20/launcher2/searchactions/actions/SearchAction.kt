@@ -37,7 +37,8 @@ enum class SearchActionIcon(private val value: Int) {
     Share(22),
     PrivateSpace(23),
     Code(24),
-    Shopping(25);
+    Shopping(25),
+    Router(26);
     fun toInt(): Int {
         return value
     }

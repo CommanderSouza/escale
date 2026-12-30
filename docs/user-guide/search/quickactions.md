@@ -28,7 +28,7 @@ actions.
 - **Schedule event**: Create a new event, only shown if the search term is a date or a date with a
   time. The date format depends on the system's locale.
 - **Open website**: Open a website, only shown if the search term is a URL.
-- **Store**, **PipePipe** and **Metrolist**: Search for the search term in that app, only listed while it is
+- **Store**, **Router**, **PipePipe** and **Metrolist**: Search for the search term in that app, only listed while it is
   installed.
 
 ## Web search
