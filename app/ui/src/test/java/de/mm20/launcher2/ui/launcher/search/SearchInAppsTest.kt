@@ -66,6 +66,16 @@ class SearchInAppsTest {
     }
 
     @Test
+    fun `Files gets it too`() {
+        install(ComponentName("local.files.android", "local.files.android.MainActivity"))
+        SearchInAppAction(SearchableApp.Files, "lease 2026").start(app)
+        val search = started().single()
+        assertEquals(Intent.ACTION_SEARCH, search.action)
+        assertEquals("local.files.android.MainActivity", search.component!!.className)
+        assertEquals("lease 2026", search.getStringExtra(SearchManager.QUERY))
+    }
+
+    @Test
     fun `an app that is not here is not started`() {
         for (it in SearchableApp.entries) SearchInAppAction(it, "x").start(app)
         assertTrue(started().isEmpty())

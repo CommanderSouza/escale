@@ -8,6 +8,8 @@ Everything is under Settings > Integrations > Network shares.
 The WebDAV folder of file search shows up there too, named after its server, when "Show in
 Files" is on in its settings ([WebDAV](webdav.md)).
 
+Files, the file manager of the same family, opens all of them by itself.
+
 ## Add a share
 
 **Add a share** asks for the address, such as `\\192.168.1.10\Public` or `smb://nas/Photos/2026`,

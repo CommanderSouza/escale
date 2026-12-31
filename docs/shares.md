@@ -9,7 +9,8 @@ the user: [the guide](user-guide/integrations/network-shares.md).
   much smaller: SMB 2 and 3 only, through [smbj](https://github.com/hierynomus/smbj).
 - **The provider** (`SharesProvider.kt`) is a `DocumentsProvider`: every share is a root, and a
   document is the share's id with the path inside it. Only the system can call it, and apps get the
-  files a person picks.
+  files a person picks. `PlacesProvider.kt` lets Files, the family's file manager, into all of it
+  ([integrations](integrations.md)).
 - **Connections** (`Smb.kt`): one per share. It opens by itself, is checked when it was idle for more
   than 10 seconds, and closes after a minute without use. smbj's directory leasing is off, because
   it then answers from its own copy of a folder and misses changes.

@@ -1,7 +1,7 @@
 # Integrations
 
 How Escale shows notes from Carnet, the month from Tirelire, photos from Gallery, private
-contacts from Contacts, calls from Phone, messages from Messages, mail from Courrier and app updates from Store, copies from the vault in Coffret and tasks from Calendar.
+contacts from Contacts, calls from Phone, messages from Messages, mail from Courrier and app updates from Store, copies from the vault in Coffret, tasks from Calendar and files from Files.
 
 ## Trust
 
@@ -42,6 +42,8 @@ opened first (no storage access, no account).
 | Courrier | `recent` | `limit` | `ids` (K-9's message references), `accounts` (names), `colors` (the account's, ARGB), `senders`, `subjects`, `previews`, `times` (ms) and `unreadFlags`, from the unified inbox, unread first and then newest; and `unread`, the unread count there |
 | Courrier | `search` | the words; `limit` | the same without `unread`: mail in every folder whose senders, recipients, subject or preview hold every word, newest first |
 | Store | `updates` | `limit` | `count` (how many there are), and the first of them: `packages`, `names`, `versions` (empty where the source names none) |
+| Files | `recent` | `limit` | the files that changed last: `paths`, `names`, `kinds` (`Picture`, `Pdf` and so on, `RecentFile.Kind`), `folders` (the name alone), `sizes` and `changed` (ms), newest first |
+| Files | `places` | `limit` | `keys` (what opens them), `titles`, `details` (or empty), `icons` (`folder`, `cloud`, `share` or `app`) and `apps` (whose icon to show, or empty): the folders pinned in Files, then the storage of other apps that is open there; and `phone`, `free` and `total`, the name, free bytes and size of the phone's own |
 | Navette | `pairs` | | `url` and `user` of its account (never the password), and per pair `names`, `locals`, `remotes` (relative to `url`), `intervals` (s), `hidden`, `ignores` (one pattern per line) and `paused`; for [Import from Navette](sync.md), Navette 0.5.1 and later |
 
 No secret passes through Escale. Coffret's `ready` is false while its vault is locked, unless the user lets it
@@ -65,8 +67,17 @@ the widget.
 
 Courrier is not `ready` until it has an account. It searches only what it has downloaded, not the server.
 
+Files is not `ready` until it may see the phone's files. Its places leave out what is hidden there, and what still has to be let in.
+
 An app says its data changed with `notifyChange` on `content://<package>.escale`; Escale asks again. New photos are seen
 in Android's own media store, as Gallery need not be running then.
+
+## Escale's shares in Files
+
+Files asks Escale too: `content://<Escale's package>.places`, call `places` (`PlacesProvider` in `features/shares`). It answers nobody but Files,
+known by its certificate like the others. The answer has `trees`, `titles`, `details` and `clouds` (true for the WebDAV folder), and with it Escale
+gives Files lasting access to each of these trees of its own `SharesProvider`, as Android's picker would after a tap. Removing a share takes the access away.
+Files gets the files only, never an address with a password.
 
 ## Tasks
 
@@ -87,4 +98,5 @@ just what is written.
 
 Explicit intents to `<package>.MainActivity`: `local.carnet.action.OPEN` (extra `path`),
 `local.carnet.action.CAPTURE`, `local.coffret.action.OPEN` (extra `id`), `local.gallery.action.OPEN` (extra `path`, a file or a folder), `local.contacts.action.OPEN` (extra `id`), `local.messages.action.OPEN` (extras `id` and `message`, longs, and `title`), `local.messages.action.NEW`, `local.courrier.action.OPEN` (extra `id`, a message reference), `local.courrier.action.COMPOSE`, `local.tirelire.action.ADD`, `local.tirelire.action.MONTH`,
+`local.files.action.OPEN` (one of the extras `path`, with `file` set to open the file and not show where it lies, `place`, a key or `phone`, and `group`), `local.files.action.SEARCH` and Android's `SEARCH` (extra `query`),
 `local.echoppe.action.UPDATES`, and Android's own `SHOW_APP_INFO` (extra `android.intent.extra.PACKAGE_NAME`) for one app in Store. Relais's `MainActivity` opens Relais itself.

@@ -58,6 +58,8 @@ import de.mm20.launcher2.ui.locals.LocalGridSettings
 import de.mm20.launcher2.ui.locals.LocalTimeFormat
 import de.mm20.launcher2.ui.modifier.scale
 import de.mm20.launcher2.ui.utils.formatFileSize
+import local.escale.integrations.CompanionApp
+import local.escale.integrations.Integrations
 import java.time.ZoneId
 import java.util.Date
 
@@ -210,6 +212,18 @@ fun FileItem(
                                 action = {
                                     context.tryStartActivity(shareIntent(context).setClass(context, ShareActivity::class.java))
                                 }
+                            ))
+                    }
+
+                    val integrations = koinInject<Integrations>()
+                    val apps by integrations.companions.installed.collectAsState(emptySet())
+                    val path = file.path
+                    if (CompanionApp.Files in apps && path != null && path.startsWith("/storage/")) {
+                        toolbarActions.add(
+                            DefaultToolbarAction(
+                                label = stringResource(R.string.files_show),
+                                icon = R.drawable.folder_open_24px,
+                                action = { context.tryStartActivity(integrations.showInFiles(path)) }
                             ))
                     }
 

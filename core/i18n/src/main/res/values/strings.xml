@@ -1092,7 +1092,7 @@
     <string name="hold_to_close">Hold to close</string>
     <string name="release_to_close">Release to close</string>
 
-    <!-- Companion apps: Carnet, Tirelire, Navette, Coffret, Gallery, Contacts, Phone, Messages, Courrier and Store -->
+    <!-- Companion apps: Carnet, Tirelire, Navette, Coffret, Gallery, Contacts, Phone, Messages, Courrier, Store and Files -->
     <string name="vault_copy_password">Copy password</string>
     <string name="vault_copy_user">Copy user name</string>
     <string name="vault_copy_code">Copy one-time code</string>
@@ -1137,6 +1137,12 @@
         <item quantity="one">%1$d more</item>
         <item quantity="other">%1$d more</item>
     </plurals>
+    <string name="widget_name_files">Files</string>
+    <string name="files_search">Search files</string>
+    <string name="files_none">No files changed lately</string>
+    <string name="files_phone">This phone</string>
+    <string name="files_free">%1$s free</string>
+    <string name="files_show">Show in Files</string>
     <string name="contact_private">Private contact</string>
     <string name="contact_call">Call %1$s</string>
     <string name="widget_name_sync">Sync status</string>

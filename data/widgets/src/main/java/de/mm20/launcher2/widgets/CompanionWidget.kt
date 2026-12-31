@@ -20,6 +20,7 @@ data class CompanionWidget(
         Messages("escale-messages", R.string.widget_name_messages),
         Mail("escale-mail", R.string.widget_name_mail),
         Updates("escale-updates", R.string.widget_name_updates),
+        Files("escale-files", R.string.widget_name_files),
         Network("escale-network", R.string.widget_name_network);
 
         companion object {

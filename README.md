@@ -9,8 +9,9 @@ apps: [Carnet](https://github.com/CommanderSouza/carnet-android) (notes),
 [Contacts](https://github.com/CommanderSouza/contacts-android),
 [Phone](https://github.com/CommanderSouza/phone-android),
 [Messages](https://github.com/CommanderSouza/messages-android),
-[Courrier](https://github.com/CommanderSouza/courrier-android) (mail) and
-[Echoppe](https://github.com/CommanderSouza/echoppe-android) (the app store). It also builds
+[Courrier](https://github.com/CommanderSouza/courrier-android) (mail),
+[Echoppe](https://github.com/CommanderSouza/echoppe-android) (the app store) and
+[Files](https://github.com/CommanderSouza/files-android) (the file manager). It also builds
 in the things those apps leave to others: a news feed, calendar and contact sync, folder sync with
 a WebDAV server (once the [Navette](https://github.com/CommanderSouza/navette-android) app), Syncthing
 (once the [Relais](https://github.com/CommanderSouza/relais-android) app), and LocalSend.
@@ -18,7 +19,7 @@ a WebDAV server (once the [Navette](https://github.com/CommanderSouza/navette-an
 <img src="docs/screenshot.png" alt="Escale: the home screen, and a search with a note and photos" width="620">
 
 **Status: phase 6, the last one planned.** The launcher is forked from Kvaesitso 1.42.2 and rebranded. Carnet,
-Tirelire, Coffret, Gallery, Contacts, Phone, Messages, Courrier and Echoppe follow its palette and roundness
+Tirelire, Coffret, Gallery, Contacts, Phone, Messages, Courrier, Echoppe and Files follow its palette and roundness
 ([the contract](docs/theme-contract.md)) and show up in its search and widgets ([integrations](docs/integrations.md)). [LocalSend](docs/localsend.md), the
 [feed](docs/feed.md), [calendar, contact and task sync](docs/dav.md),
 [network shares](docs/shares.md), [folder sync](docs/sync.md), [Syncthing](docs/syncthing.md), [network protection](docs/network.md), the
@@ -86,6 +87,8 @@ Tirelire, Coffret, Gallery, Contacts, Phone, Messages, Courrier and Echoppe foll
   - Messages: a widget with the latest conversations, conversations and messages in search.
   - Courrier: a mail widget with the unread count, mail in search. Its OpenPGP keys come from Escale.
   - Echoppe: a widget with the app updates that wait.
+  - Files: a widget with the newest files and the places, *Show in Files* and *Files* in search. It opens Escale's network shares and
+    WebDAV folder without asking.
 - **One theme for every app.** Escale publishes its palette and a roundness setting, where 0
   means square corners, and the family's apps follow them. Without Escale, they keep the
   device's dynamic colours.
@@ -101,7 +104,7 @@ Each phase ends in a release.
    (`local.escale.android.theme`) with the colour roles and the corner size, plus a
    `local.escale.THEME_CHANGED` broadcast. Each app carries one small client file,
    `EscaleTheme.kt`.
-2. **Integrations.** Carnet, Tirelire, Navette, Coffret, Gallery, Contacts, Phone, Messages, Courrier and Echoppe each expose a small
+2. **Integrations.** Carnet, Tirelire, Navette, Coffret, Gallery, Contacts, Phone, Messages, Courrier, Echoppe and Files each expose a small
    provider. Escale checks each app's signing certificate before trusting it. LocalSend gets its own module and
    service.
 3. **Feed.** The left page, its feeds, offline cache, reader and ranking.

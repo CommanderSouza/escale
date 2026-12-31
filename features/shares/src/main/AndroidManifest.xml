@@ -16,6 +16,12 @@
                 <action android:name="android.content.action.DOCUMENTS_PROVIDER" />
             </intent-filter>
         </provider>
+
+        <!-- The same places for Files, the family's file manager, which it checks is really asking (docs/integrations.md). -->
+        <provider
+            android:name=".PlacesProvider"
+            android:authorities="${applicationId}.places"
+            android:exported="true" />
     </application>
 
 </manifest>

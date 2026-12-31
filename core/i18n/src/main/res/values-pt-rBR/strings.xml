@@ -907,7 +907,7 @@
     <string name="preference_transliteration">Transliteração preferida</string>
     <string name="tag_icon_emoji">Emoji</string>
 
-    <!-- Companion apps: Carnet, Tirelire, Navette, Coffret, Gallery, Contacts, Phone, Messages, Courrier and Store -->
+    <!-- Companion apps: Carnet, Tirelire, Navette, Coffret, Gallery, Contacts, Phone, Messages, Courrier, Store and Files -->
     <string name="vault_copy_password">Copiar senha</string>
     <string name="vault_copy_user">Copiar nome de usuário</string>
     <string name="vault_copy_code">Copiar código único</string>
@@ -956,6 +956,12 @@
         <item quantity="many">Mais %1$d</item>
         <item quantity="other">Mais %1$d</item>
     </plurals>
+    <string name="widget_name_files">Arquivos</string>
+    <string name="files_search">Pesquisar arquivos</string>
+    <string name="files_none">Nenhum arquivo mudou há pouco</string>
+    <string name="files_phone">Este celular</string>
+    <string name="files_free">%1$s livres</string>
+    <string name="files_show">Mostrar no Arquivos</string>
     <string name="contact_private">Contato privado</string>
     <string name="contact_call">Ligar para %1$s</string>
     <string name="widget_name_sync">Estado da sincronização</string>

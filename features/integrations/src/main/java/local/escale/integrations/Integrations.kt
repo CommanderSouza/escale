@@ -107,6 +107,19 @@ data class AppUpdate(val packageName: String, val name: String, val version: Str
 /** The first of the updates that Store found, and how many there are. */
 data class AppUpdates(val some: List<AppUpdate>, val count: Int)
 
+/** A file of the phone that changed lately; [changed] is in ms and [folder] the name of the one it is in. */
+data class RecentFile(val path: String, val name: String, val folder: String, val kind: Kind, val changed: Long) {
+    enum class Kind { Picture, Video, Sound, Pdf, Words, Sheet, Slides, Text, Web, Code, Archive, App, Book, Font, Other }
+}
+
+/** A place in Files: a folder that was pinned there, a cloud, a share, or the storage of the app [owner]. [key] opens it. */
+data class FilePlace(val key: String, val title: String, val detail: String, val kind: Kind, val owner: String?) {
+    enum class Kind { Folder, Cloud, Share, App }
+}
+
+/** The places in Files, with the name of the phone's own storage there, the bytes that are [free] in it and its size. */
+data class FilePlaces(val places: List<FilePlace>, val phone: String, val free: Long, val total: Long)
+
 sealed interface CopyResult {
     data object Copied : CopyResult
 
@@ -115,7 +128,7 @@ sealed interface CopyResult {
     data object Failed : CopyResult
 }
 
-/** Notes, the month, Navette's pairs to import, the vault, photos, private contacts, calls, messages, mail and app updates, from the apps in [CompanionApp]. */
+/** Notes, the month, Navette's pairs to import, the vault, photos, private contacts, calls, messages, mail, app updates and files, from the apps in [CompanionApp]. */
 class Integrations(val companions: Companions) {
     /**
      * Follows [app]: asks again when it says something changed, when it is installed or removed, and
@@ -204,6 +217,15 @@ class Integrations(val companions: Companions) {
     fun appUpdates(limit: Int): Flow<Answer<AppUpdates>> =
         follow(CompanionApp.Store, "updates", extras = Bundle().apply { putInt("limit", limit) }, read = ::readUpdates)
 
+    /** What changed lately on the phone, newest first. Files is asked again when Android's own list of the media changes. */
+    fun recentFiles(limit: Int): Flow<Answer<List<RecentFile>>> = follow(
+        CompanionApp.Files, "recent", extras = Bundle().apply { putInt("limit", limit) },
+        also = companions.mediaChanges().drop(1).debounce(500), read = ::readFiles,
+    )
+
+    fun filePlaces(limit: Int): Flow<Answer<FilePlaces>> =
+        follow(CompanionApp.Files, "places", extras = Bundle().apply { putInt("limit", limit) }, read = ::readPlaces)
+
     /** The budget of [month] (`YYYY-MM`), or of the current month. */
     fun month(month: String? = null): Flow<Answer<Month>> = follow(CompanionApp.Tirelire, "month", month, read = ::readMonth)
 
@@ -226,6 +248,15 @@ class Integrations(val companions: Companions) {
 
     fun openUpdates(): Intent = companions.intent(CompanionApp.Store, "local.echoppe.action.UPDATES")
     fun openInStore(update: AppUpdate): Intent = companions.intent(CompanionApp.Store, Intent.ACTION_SHOW_APP_INFO).putExtra(Intent.EXTRA_PACKAGE_NAME, update.packageName)
+
+    /** Opens a file in the app for it, with Files underneath. */
+    fun openFile(file: RecentFile): Intent = showInFiles(file.path).putExtra("file", true)
+
+    /** Shows the file or folder at [path] where it lies. */
+    fun showInFiles(path: String): Intent = companions.intent(CompanionApp.Files, "local.files.action.OPEN").putExtra("path", path)
+    fun openPlace(place: FilePlace): Intent = companions.intent(CompanionApp.Files, "local.files.action.OPEN").putExtra("place", place.key)
+    fun openPhoneStorage(): Intent = companions.intent(CompanionApp.Files, "local.files.action.OPEN").putExtra("place", "phone")
+    fun searchFiles(): Intent = companions.intent(CompanionApp.Files, "local.files.action.SEARCH")
 
     /** Calls [number] at once if [now], for which Escale needs the permission to call, or puts it on the dialpad. */
     fun call(number: String, now: Boolean): Intent = Intent(if (now) Intent.ACTION_CALL else Intent.ACTION_DIAL, Uri.fromParts("tel", number, null))
@@ -321,6 +352,33 @@ class Integrations(val companions: Companions) {
         val names = b.getStringArray("names")!!
         val versions = b.getStringArray("versions")!!
         return AppUpdates(b.getStringArray("packages")!!.mapIndexed { i, name -> AppUpdate(name, names[i], versions[i]) }, b.getInt("count"))
+    }
+
+    private fun readFiles(b: Bundle): List<RecentFile> {
+        val names = b.getStringArray("names")!!
+        val folders = b.getStringArray("folders")!!
+        val kinds = b.getStringArray("kinds")!!
+        val changed = b.getLongArray("changed")!!
+        return b.getStringArray("paths")!!.mapIndexed { i, path ->
+            RecentFile(path, names[i], folders[i], RecentFile.Kind.entries.find { it.name == kinds[i] } ?: RecentFile.Kind.Other, changed[i])
+        }
+    }
+
+    private fun readPlaces(b: Bundle): FilePlaces {
+        val titles = b.getStringArray("titles")!!
+        val details = b.getStringArray("details")!!
+        val icons = b.getStringArray("icons")!!
+        val apps = b.getStringArray("apps")!!
+        val places = b.getStringArray("keys")!!.mapIndexed { i, key ->
+            val kind = when (icons[i]) {
+                "folder" -> FilePlace.Kind.Folder
+                "cloud" -> FilePlace.Kind.Cloud
+                "share" -> FilePlace.Kind.Share
+                else -> FilePlace.Kind.App
+            }
+            FilePlace(key, titles[i], details[i], kind, apps[i].ifEmpty { null })
+        }
+        return FilePlaces(places, b.getString("phone").orEmpty(), b.getLong("free"), b.getLong("total"))
     }
 
     private fun readPhotos(b: Bundle): Photos {

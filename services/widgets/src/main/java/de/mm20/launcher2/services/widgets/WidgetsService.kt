@@ -87,6 +87,7 @@ class WidgetsService(
             CompanionWidget.Kind.Messages -> setOf(CompanionApp.Messages)
             CompanionWidget.Kind.Mail -> setOf(CompanionApp.Courrier)
             CompanionWidget.Kind.Updates -> setOf(CompanionApp.Store)
+            CompanionWidget.Kind.Files -> setOf(CompanionApp.Files)
         }.any { app -> app in installed }
     }.map { BuiltInWidgetInfo(type = it.type, label = context.getString(it.label)) }
 

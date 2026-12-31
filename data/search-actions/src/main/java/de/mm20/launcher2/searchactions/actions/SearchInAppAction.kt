@@ -7,7 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 
-/** Apps that can be opened on the results of a search. All but Store do not take Android's own search intent. */
+/** Apps that can be opened on the results of a search. All but Store and Files do not take Android's own search intent. */
 enum class SearchableApp(val label: String, val packageName: String, val icon: SearchActionIcon) {
     PipePipe("PipePipe", "InfinityLoop1309.NewPipeEnhanced", SearchActionIcon.Movie) {
         // The extras are those of NewPipe, which it is made from. It only looks at them while it is running, and
@@ -31,11 +31,18 @@ enum class SearchableApp(val label: String, val packageName: String, val icon: S
 
     /** The family's own app store, Echoppe. */
     Store("Store", "local.echoppe.android", SearchActionIcon.Shopping) {
-        override fun intents(context: Context, query: String): List<Intent>? {
-            if (!isInstalled(context)) return null
-            return listOf(Intent(Intent.ACTION_SEARCH).setClassName(packageName, "$packageName.MainActivity").putExtra(SearchManager.QUERY, query))
-        }
+        override fun intents(context: Context, query: String) = androidSearch(context, query)
+    },
+
+    /** The family's own file manager, which looks in every folder, also of clouds and shares. */
+    Files("Files", "local.files.android", SearchActionIcon.Folder) {
+        override fun intents(context: Context, query: String) = androidSearch(context, query)
     };
+
+    protected fun androidSearch(context: Context, query: String): List<Intent>? {
+        if (!isInstalled(context)) return null
+        return listOf(Intent(Intent.ACTION_SEARCH).setClassName(packageName, "$packageName.MainActivity").putExtra(SearchManager.QUERY, query))
+    }
 
     fun isInstalled(context: Context) = context.packageManager.getLaunchIntentForPackage(packageName) != null
 
