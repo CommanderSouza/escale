@@ -11,6 +11,8 @@ For Claude Code, from a cloud session that had no phone. Branch `duet/files`, fr
   Android's picker, and tells how much space is free. Ricardo's word: WebDAV, network shares and folder sync all come from Escale, so Files has nothing of the kind.
 - **`SyncedProvider`** (`features/sync`): the synced folders with their state, and "sync now". `FolderSync` tells it of changes.
 - **`SharesProvider`** gives small pictures of photos in the WebDAV folder now, from the start of each file (`WebDavApi.start`, a `Range` request).
+- **`awaitStart`**: when Files' call is what starts Escale, Android lets it in before Koin is there, and it failed. The providers wait for that now, also
+  `SharesProvider`, which had the same gap when a file picker woke Escale up.
 - **Two routes** in `SettingsActivity`, for the pages WebDAV and Network shares; folder sync had its own already.
 - **`CompanionApp.Files`**, without a certificate until the release key is made: a release of Escale takes no app for Files until then.
   `Companions.isInstalled` says so.

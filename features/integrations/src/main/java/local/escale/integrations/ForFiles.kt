@@ -19,6 +19,7 @@ abstract class ForFiles : ContentProvider(), KoinComponent {
     protected abstract fun answer(method: String, arg: String?): Bundle?
 
     final override fun call(method: String, arg: String?, extras: Bundle?): Bundle? {
+        awaitStart()
         // Android checked that the name belongs to the caller
         if (callingPackage != files || !companions.isInstalled(CompanionApp.Files)) throw SecurityException("Only for Files")
         val caller = Binder.clearCallingIdentity()

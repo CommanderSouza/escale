@@ -23,8 +23,9 @@ import android.webkit.MimeTypeMap
 import de.mm20.launcher2.webdav.DavEntry
 import de.mm20.launcher2.webdav.WebDav
 import androidx.core.content.getSystemService
+import local.escale.integrations.awaitStart
 import org.koin.core.component.KoinComponent
-import org.koin.core.component.inject
+import org.koin.core.component.get
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.FileNotFoundException
@@ -34,7 +35,7 @@ import kotlin.concurrent.thread
 
 /** Shows the shares in Android's Files app and in the file picker of every app. */
 class SharesProvider : DocumentsProvider(), KoinComponent {
-    private val repository: SharesRepository by inject()
+    private val repository by lazy { awaitStart(); get<SharesRepository>() }
 
     override fun onCreate() = true
 
