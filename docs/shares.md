@@ -29,6 +29,8 @@ the user: [the guide](user-guide/integrations/network-shares.md).
   whole into the cache, as apps expect to seek; one opened for writing is uploaded with PUT when the
   app closes it, unless it did not change. A failed upload is logged and shown as a notification.
   Search results open through this root, so editors save back to the server.
+  A picture's thumbnail is the small one inside a photo, from its first 128 KB; larger pictures
+  without one get none, so that a list doesn't fetch them all.
 
 Left out of CIFS Documents Provider: SMB 1, FTP, SFTP, sending files from other apps, and Kerberos.
 

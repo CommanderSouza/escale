@@ -49,6 +49,7 @@ internal object WebDavRows {
         var flags = if (entry.isDirectory) Document.FLAG_DIR_SUPPORTS_CREATE else Document.FLAG_SUPPORTS_WRITE or Document.FLAG_SUPPORTS_COPY
         if (path.isNotEmpty()) flags = flags or Document.FLAG_SUPPORTS_DELETE or Document.FLAG_SUPPORTS_RENAME or
             Document.FLAG_SUPPORTS_MOVE or Document.FLAG_SUPPORTS_REMOVE
+        if (type.startsWith("image/")) flags = flags or Document.FLAG_SUPPORTS_THUMBNAIL
         return DocumentRow(
             id = id(path),
             name = if (path.isEmpty()) title else path.substringAfterLast('/'),
@@ -101,6 +102,12 @@ internal class WebDavDocuments(
         if (path.isEmpty()) DavEntry(account.url, title(account), true, null, null, null, null)
         else WebDavApi.entry(webDav.client, account, url(account, path)) ?: throw FileNotFoundException(path)
     }
+
+    /** The bytes that are free in the folder of [path], or -1 when the server doesn't tell. */
+    fun free(path: String): Long = dav { account -> WebDavApi.free(webDav.client, account, url(account, path, folder = true)) }
+
+    /** The first [limit] bytes of a file, or all of a smaller one. */
+    fun start(path: String, limit: Int): ByteArray = dav { account -> WebDavApi.start(webDav.client, account, url(account, path), limit) }
 
     fun exists(path: String): Boolean = dav { account -> WebDavApi.entry(webDav.client, account, url(account, path)) != null }
 

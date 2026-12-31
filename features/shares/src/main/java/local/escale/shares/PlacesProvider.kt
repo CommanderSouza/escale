@@ -1,50 +1,43 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package local.escale.shares
 
-import android.content.ContentProvider
-import android.content.ContentValues
 import android.content.Intent
-import android.database.Cursor
 import android.net.Uri
-import android.os.Binder
 import android.os.Bundle
 import android.provider.DocumentsContract
 import android.util.Log
 import de.mm20.launcher2.webdav.WebDav
-import local.escale.integrations.CompanionApp
-import local.escale.integrations.Companions
-import org.koin.core.component.KoinComponent
+import local.escale.integrations.ForFiles
 import org.koin.core.component.inject
+import java.io.IOException
 
 /**
- * Tells Files, the family's file manager, of the network shares and the WebDAV folder, and lets it open them, so that nobody has to pick
- * each one in Android's own picker first. It answers only the genuine Files.
+ * Tells Files of the network shares and the WebDAV folder, and lets it open them, so that nobody has to pick each one in Android's own
+ * picker first (docs/integrations.md).
  */
-class PlacesProvider : ContentProvider(), KoinComponent {
+class PlacesProvider : ForFiles() {
     private val repository: SharesRepository by inject()
-    private val companions: Companions by inject()
 
-    override fun onCreate() = true
-
-    override fun call(method: String, arg: String?, extras: Bundle?): Bundle? {
-        val files = companions.packageOf(CompanionApp.Files)
-        // Android checked that the name belongs to the caller
-        if (method != "places" || callingPackage != files || !companions.isInstalled(CompanionApp.Files)) throw SecurityException("Only for Files")
-        val caller = Binder.clearCallingIdentity()
-        try {
-            val places = places(repository.shares.value, repository.webdav.account()?.let { repository.webdav.title(it) to it.user })
-            return answer(places) { tree ->
-                try {
-                    context!!.grantUriPermission(files, tree, ACCESS)
-                    true
-                } catch (e: SecurityException) {
-                    Log.w("Escale", "Files was not let into a share", e)
-                    false
-                }
+    override fun answer(method: String, arg: String?): Bundle? = when (method) {
+        "places" -> answer(places(repository.shares.value, repository.webdav.account()?.let { repository.webdav.title(it) to it.user })) { tree ->
+            try {
+                context!!.grantUriPermission(files, tree, ACCESS)
+                true
+            } catch (e: SecurityException) {
+                Log.w("Escale", "Files was not let into a share", e)
+                false
             }
-        } finally {
-            Binder.restoreCallingIdentity(caller)
         }
+        "free" -> Bundle().apply { putLong("free", arg?.let(DocumentPath::parse)?.let(::free) ?: -1) }
+        else -> null
+    }
+
+    /** The bytes that are free where [at] is, or -1 when the server doesn't tell. */
+    private fun free(at: DocumentPath): Long = try {
+        if (at.share == WebDav.DOCUMENT_ROOT) repository.webdav.free(at.path) else repository.smb(at.share)?.free() ?: -1
+    } catch (e: IOException) {
+        Log.w("Escale", "How much is free is not known", e)
+        -1
     }
 
     private fun answer(places: List<SharedPlace>, letIn: (Uri) -> Boolean): Bundle {
@@ -56,12 +49,6 @@ class PlacesProvider : ContentProvider(), KoinComponent {
             putBooleanArray("clouds", open.map { (_, place) -> place.cloud }.toBooleanArray())
         }
     }
-
-    override fun query(uri: Uri, projection: Array<out String>?, selection: String?, args: Array<out String>?, order: String?): Cursor? = null
-    override fun getType(uri: Uri): String? = null
-    override fun insert(uri: Uri, values: ContentValues?): Uri? = null
-    override fun delete(uri: Uri, selection: String?, args: Array<out String>?) = 0
-    override fun update(uri: Uri, values: ContentValues?, selection: String?, args: Array<out String>?) = 0
 
     private companion object {
         /** For good, as Android's own picker gives it, until the share is removed. */

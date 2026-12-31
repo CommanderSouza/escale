@@ -72,12 +72,20 @@ Files is not `ready` until it may see the phone's files. Its places leave out wh
 An app says its data changed with `notifyChange` on `content://<package>.escale`; Escale asks again. New photos are seen
 in Android's own media store, as Gallery need not be running then.
 
-## Escale's shares in Files
+## What Files asks of Escale
 
-Files asks Escale too: `content://<Escale's package>.places`, call `places` (`PlacesProvider` in `features/shares`). It answers nobody but Files,
-known by its certificate like the others. The answer has `trees`, `titles`, `details` and `clouds` (true for the WebDAV folder), and with it Escale
-gives Files lasting access to each of these trees of its own `SharesProvider`, as Android's picker would after a tap. Removing a share takes the access away.
-Files gets the files only, never an address with a password.
+Files has no accounts, no network code and no permission for the internet. Escale keeps the WebDAV login, the network shares and the folder sync, and Files asks for them.
+Both providers extend `ForFiles`, which answers nobody but Files, known by its certificate like the others.
+
+| Authority | Method | Argument | Answer |
+|---|---|---|---|
+| `<Escale>.places` | `places` | | `trees`, `titles`, `details` and `clouds` (true for the WebDAV folder). With it Escale gives Files lasting access to each of these trees of its own `SharesProvider`, as Android's picker would after a tap. Removing a share takes the access away. Files gets files only, never an address with a password |
+| `<Escale>.places` | `free` | a document's id | `free`: the bytes that are left there, or -1 when the server doesn't tell |
+| `<Escale>.synced` | `synced` | | the folder pairs: `names`, `folders` (on the phone), `remotes`, `states` (`PairStatus.State`), `errors`, `synced` (ms, 0 when not since Escale started) and `conflicts` |
+| `<Escale>.synced` | `sync` | a pair's name | `done`: false for a pair that is paused or not there |
+
+`<Escale>.synced` tells of a change with `notifyChange`, but not how far a run is. Setting up stays in Escale: Files opens `SettingsActivity` with one of its routes (`ROUTE_WEBDAV`,
+`ROUTE_SHARES`, `ROUTE_FOLDER_SYNC`, and `ROUTE_SYNC_PAIR` with the pair's name).
 
 ## Tasks
 

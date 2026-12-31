@@ -684,6 +684,8 @@ class SettingsActivity : BaseActivity() {
             ROUTE_MEDIA_INTEGRATION -> MediaIntegrationSettingsRoute
             ROUTE_LOCALSEND -> LocalSendSettingsRoute
             ROUTE_FOLDER_SYNC -> FolderSyncSettingsRoute
+            ROUTE_WEBDAV -> WebDavSettingsRoute
+            ROUTE_SHARES -> SharesSettingsRoute
             ROUTE_SYNC_ACTIVITY -> SyncJournalRoute()
             ROUTE_SYNC_PAIR -> SyncPairRoute(intent.getStringExtra(EXTRA_KEY).orEmpty())
             Network.ROUTE -> NetworkRoute
@@ -732,6 +734,9 @@ class SettingsActivity : BaseActivity() {
         const val ROUTE_FOLDER_SYNC = FolderSyncScreens.ROUTE
         const val ROUTE_SYNC_PAIR = FolderSyncScreens.ROUTE_PAIR
         const val ROUTE_SYNC_ACTIVITY = FolderSyncScreens.ROUTE_ACTIVITY
+        /** The two that Files leads to, besides folder sync (docs/integrations.md). */
+        const val ROUTE_WEBDAV = "settings/integrations/webdav"
+        const val ROUTE_SHARES = "settings/integrations/shares"
         const val ROUTE_SEARCH_ACTIONS = "settings/search/searchactions"
         const val ROUTE_HIDDEN_ITEMS = "settings/search/hiddenitems"
         const val ROUTE_CRASH_REPORT = "settings/debug/crashreport"

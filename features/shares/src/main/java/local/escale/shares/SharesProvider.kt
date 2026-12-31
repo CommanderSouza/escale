@@ -119,8 +119,7 @@ class SharesProvider : DocumentsProvider(), KoinComponent {
     /** The small picture inside a photo, or a small copy of a picture that is not too large to fetch. */
     override fun openDocumentThumbnail(documentId: String, sizeHint: Point, signal: CancellationSignal?): AssetFileDescriptor {
         val at = path(documentId)
-        if (at.dav) throw FileNotFoundException("No thumbnail")
-        val picture = smb(at) { smb ->
+        val picture = if (at.dav) davPicture(at, sizeHint) else smb(at) { smb ->
             val file = smb.open(at.path, write = false, truncate = false)
             try {
                 fun read(limit: Int): ByteArray {
@@ -145,6 +144,13 @@ class SharesProvider : DocumentsProvider(), KoinComponent {
         val (reader, writer) = ParcelFileDescriptor.createPipe()
         thread { runCatching { ParcelFileDescriptor.AutoCloseOutputStream(writer).use { it.write(picture) } } }
         return AssetFileDescriptor(reader, 0, AssetFileDescriptor.UNKNOWN_LENGTH)
+    }
+
+    /** Of a cloud, which may be far away, only the start of a photo is fetched, or a picture that fits in as much. */
+    private fun davPicture(at: DocumentPath, sizeHint: Point): ByteArray? {
+        val start = repository.webdav.start(at.path, EXIF.toInt())
+        return runCatching { ExifInterface(ByteArrayInputStream(start)).thumbnailBytes }.getOrNull()
+            ?: if (start.size < EXIF && Build.VERSION.SDK_INT >= 28) shrink(start, sizeHint) else null
     }
 
     @androidx.annotation.RequiresApi(28)

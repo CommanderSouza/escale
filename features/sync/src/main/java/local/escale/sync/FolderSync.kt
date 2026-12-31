@@ -6,6 +6,7 @@ import android.content.Intent
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
+import android.net.Uri
 import android.os.Build
 import android.system.ErrnoException
 import android.system.Os
@@ -24,6 +25,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -93,6 +95,11 @@ class FolderSync(
         scope.launch {
             journal.load()
             _config.value.pairs.forEach(::findConflicts)
+        }
+        // Files shows the state beside the folders; how far a run is doesn't matter there.
+        scope.launch {
+            overview().map { all -> all.folders.map { listOf(it.name, it.state, it.error, it.lastSync, it.conflicts) } }.distinctUntilChanged().drop(1)
+                .collect { context.contentResolver.notifyChange(Uri.parse("content://${context.packageName}.synced"), null) }
         }
         // The service runs while there is something to watch; a new login syncs every pair.
         scope.launch {

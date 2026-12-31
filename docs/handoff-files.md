@@ -5,8 +5,13 @@ For Claude Code, from a cloud session that had no phone. Branch `duet/files`, fr
 
 ## What is new
 
+- **`ForFiles`** (`features/integrations`): the base of the two providers below. It answers only `CompanionApp.Files` with the right certificate, by the name that
+  Android vouches for. Review this one most carefully.
 - **`PlacesProvider`** (`features/shares`): hands Escale's network shares and WebDAV folder to Files, so that they are open there without
-  Android's picker. It answers only `CompanionApp.Files` with the right certificate, by the name that Android vouches for. Review this one most carefully.
+  Android's picker, and tells how much space is free. Ricardo's word: WebDAV, network shares and folder sync all come from Escale, so Files has nothing of the kind.
+- **`SyncedProvider`** (`features/sync`): the synced folders with their state, and "sync now". `FolderSync` tells it of changes.
+- **`SharesProvider`** gives small pictures of photos in the WebDAV folder now, from the start of each file (`WebDavApi.start`, a `Range` request).
+- **Two routes** in `SettingsActivity`, for the pages WebDAV and Network shares; folder sync had its own already.
 - **`CompanionApp.Files`**, without a certificate until the release key is made: a release of Escale takes no app for Files until then.
   `Companions.isInstalled` says so.
 - **The Files widget** (`FilesWidget.kt`): the phone's free space, the places, the four files that changed last, and a search button. A tap opens a file in the

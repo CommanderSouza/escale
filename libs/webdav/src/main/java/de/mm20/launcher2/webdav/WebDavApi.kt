@@ -25,6 +25,7 @@ import io.ktor.utils.io.jvm.javaio.toInputStream
 import kotlinx.coroutines.ensureActive
 import java.io.File
 import java.io.IOException
+import java.io.InputStream
 import java.net.UnknownHostException
 import javax.net.ssl.SSLException
 import kotlinx.coroutines.currentCoroutineContext
@@ -85,6 +86,8 @@ object WebDavApi {
         @PROPS@
         </d:propfind>
     """.trimIndent().replace("@PROPS@", PROPS)
+
+    private val QUOTA = """<?xml version="1.0" encoding="UTF-8"?><d:propfind xmlns:d="DAV:"><d:prop><d:quota-available-bytes/></d:prop></d:propfind>"""
 
     fun createClient() = HttpClient(OkHttp) {
         expectSuccess = false
@@ -269,6 +272,37 @@ object WebDavApi {
                 else -> throw HttpStatusException(status)
             }
         }
+
+    /** The first [limit] bytes of the file at [url]; servers without ranges send it all, and the rest is not read. */
+    suspend fun start(client: HttpClient, account: WebDavAccount, url: String, limit: Int): ByteArray =
+        send(client, account, "GET", url, depth = null, body = null, headers = mapOf("Range" to "bytes=0-${limit - 1}")) { response, _ ->
+            when (response.status.value) {
+                200, 206 -> response.bodyAsChannel().toInputStream().upTo(limit)
+                416 -> ByteArray(0) // an empty file has no first byte
+                else -> throw HttpStatusException(response.status.value)
+            }
+        }
+
+    /** The bytes that are free at the folder [url] (RFC 4331), or -1 when the server doesn't say or has no limit. */
+    suspend fun free(client: HttpClient, account: WebDavAccount, url: String): Long =
+        send(client, account, "PROPFIND", url, depth = "0", body = QUOTA) { response, _ ->
+            if (response.status.value != 207) throw HttpStatusException(response.status.value)
+            freeIn(response.bodyAsChannel().toInputStream().readBytes().decodeToString())
+        }
+
+    private fun InputStream.upTo(limit: Int): ByteArray {
+        val bytes = ByteArray(limit)
+        var length = 0
+        while (length < limit) {
+            val count = read(bytes, length, limit - length)
+            if (count < 0) break
+            length += count
+        }
+        return bytes.copyOf(length)
+    }
+
+    internal fun freeIn(multistatus: String): Long =
+        Regex("""quota-available-bytes[^>]*>\s*(\d+)\s*<""").find(multistatus)?.groupValues?.get(1)?.toLongOrNull() ?: -1
 
     /** Uploads [file], or an empty file when it is null. With [create], never replaces one that is there. */
     suspend fun put(client: HttpClient, account: WebDavAccount, url: String, file: File?, create: Boolean = false) {

@@ -39,6 +39,9 @@ internal class Smb(private val scope: CoroutineScope, private val address: Addre
         }
     }
 
+    /** The bytes that may still be written there. */
+    fun free(): Long = use { it.shareInformation.freeSpace }
+
     fun entry(path: String): Entry = use { it.getFileInformation(full(path)).entry(path) }
 
     private fun FileAllInformation.entry(path: String) =

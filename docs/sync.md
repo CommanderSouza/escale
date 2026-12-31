@@ -31,6 +31,8 @@ user: [the guide](user-guide/integrations/folder-sync.md).
   Escale's palette.
 - **Home screen:** `FolderSync.overview()` feeds the sync widget and the line under the clock
   directly, beside [Syncthing](syncthing.md).
+- **Files**, the family's file manager, shows the pairs and their state, and can ask for a sync now
+  (`SyncedProvider.kt`, [integrations](integrations.md)). It warns before something leaves a synced folder.
 - **Upload to cloud:** a share target. Files are opened while the activity lives, then uploaded by
   `CloudUpload` under a short "data sync" foreground service, with a progress notification. The folder
   is made when missing; a taken name gets a number (`name (2).ext`); nothing is replaced. A failure
