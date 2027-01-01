@@ -20,6 +20,12 @@ Keyboard is a fork of [FUTO Keyboard](https://github.com/futo-org/android-keyboa
 own because its license does not mix with Escale's GPL, but it has no icon: Escale leaves it out of the
 apps, and **Settings > Keyboard** opens its settings while it is installed and genuine.
 
+## Shizuku
+
+Escale works with any app that provides Shizuku's permission, and opens it the way Android opens apps
+(`getLaunchIntentForPackage`, which finds an activity of the category `INFO` before one of `LAUNCHER`). When it has no icon,
+**Settings > Shizuku** opens it. `ShizukuAccess` in `features/shizuku` holds all of this.
+
 ## Calls
 
 Authority: `<package>.escale`. Every answer has `ready`: false means the app has to be

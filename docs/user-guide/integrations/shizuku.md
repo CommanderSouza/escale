@@ -14,6 +14,9 @@ settings pages. Escale works without it. Everything is under Settings > Integrat
 Shizuku stops when the phone restarts and has to be started again, unless your version of it starts
 by itself. What Escale has already changed stays.
 
+While Shizuku runs, the first row says its version and opens its own pages. A Shizuku that shows no icon among the apps has a
+row in Escale's settings too, below Keyboard, so that there is always a way to it.
+
 ## What Escale may do
 
 The page lists the permissions Escale uses. Tap one to allow it, or **Allow all** for the ones that

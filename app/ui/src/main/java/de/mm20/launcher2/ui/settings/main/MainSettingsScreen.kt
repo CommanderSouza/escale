@@ -2,9 +2,12 @@ package de.mm20.launcher2.ui.settings.main
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavKey
 import de.mm20.launcher2.ktx.tryStartActivity
@@ -24,10 +27,12 @@ import de.mm20.launcher2.ui.settings.integrations.IntegrationsSettingsRoute
 import de.mm20.launcher2.ui.settings.locale.LocaleSettingsRoute
 import de.mm20.launcher2.ui.settings.plugins.PluginsSettingsRoute
 import de.mm20.launcher2.ui.settings.search.SearchSettingsRoute
+import de.mm20.launcher2.ui.settings.shizuku.OpenShizuku
 import de.mm20.launcher2.ui.settings.tools.ToolsSettingsRoute
 import kotlinx.serialization.Serializable
 import local.escale.integrations.CompanionApp
 import local.escale.integrations.Companions
+import local.escale.shizuku.ShizukuAccess
 import org.koin.compose.koinInject
 
 @Serializable
@@ -38,7 +43,13 @@ fun MainSettingsScreen() {
     val backStack = LocalBackStack.current
     val context = LocalContext.current
     val companions: Companions = koinInject()
+    val shizuku: ShizukuAccess = koinInject()
     val installed by remember { companions.installed }.collectAsStateWithLifecycle(emptySet())
+    var shizukuHidden by remember { mutableStateOf(shizuku.isWithoutIcon()) }
+    LifecycleResumeEffect(Unit) {
+        shizukuHidden = shizuku.isWithoutIcon()
+        onPauseOrDispose { }
+    }
     PreferenceScreen(
         title = stringResource(R.string.settings),
     ) {
@@ -94,6 +105,7 @@ fun MainSettingsScreen() {
                         }
                     )
                 }
+                if (shizukuHidden) OpenShizuku()
                 Preference(
                     icon = R.drawable.handyman_24px,
                     title = stringResource(id = R.string.preference_screen_tools),

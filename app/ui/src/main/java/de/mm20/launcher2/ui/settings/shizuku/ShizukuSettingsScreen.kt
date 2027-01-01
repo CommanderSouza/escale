@@ -63,6 +63,7 @@ fun ShizukuSettingsScreen() {
     val shizuku: ShizukuAccess = koinInject()
     val permissions: PermissionsManager = koinInject()
     val state by shizuku.state.collectAsStateWithLifecycle()
+    val running by shizuku.running.collectAsStateWithLifecycle()
     val all = remember { rights(context) }
     var missing by remember { mutableStateOf(all.filterNot { it.has(context) }) }
     val update = {
@@ -83,6 +84,8 @@ fun ShizukuSettingsScreen() {
 
     PreferenceScreen(title = stringResource(R.string.shizuku_name), helpUrl = HELP) {
         if (state != ShizukuState.Ready) item { ShizukuBanner(state) }
+        // The banner opens it while it does not run
+        if (running != null) item { PreferenceCategory { OpenShizuku() } }
         item {
             PreferenceCategory(title = stringResource(R.string.shizuku_permissions)) {
                 if (missing.size > 1) Preference(
@@ -123,6 +126,30 @@ fun ShizukuSettingsScreen() {
     }
 }
 
+/** Leads to Shizuku's own pages and says how it runs. */
+@Composable
+internal fun OpenShizuku() {
+    val context = LocalContext.current
+    val shizuku: ShizukuAccess = koinInject()
+    val running by shizuku.running.collectAsStateWithLifecycle()
+    LifecycleResumeEffect(Unit) {
+        shizuku.refresh()
+        onPauseOrDispose { }
+    }
+    Preference(
+        icon = R.drawable.security_24px,
+        title = stringResource(R.string.shizuku_name),
+        summary = running.let {
+            when {
+                it == null -> stringResource(R.string.shizuku_stopped)
+                it.root -> stringResource(R.string.shizuku_running_root, it.version)
+                else -> stringResource(R.string.shizuku_running_adb, it.version)
+            }
+        },
+        onClick = { shizuku.settings()?.let { context.tryStartActivity(it) } },
+    )
+}
+
 /** Says why Shizuku cannot be used, with the step that changes it. [more] is what that means for the page. */
 @Composable
 internal fun ShizukuBanner(state: ShizukuState, more: String? = null) {
@@ -145,7 +172,7 @@ internal fun ShizukuBanner(state: ShizukuState, more: String? = null) {
                 when {
                     manager == null -> context.tryStartActivity(Intent(Intent.ACTION_VIEW, WEBSITE.toUri()))
                     state == ShizukuState.NotAllowed && shizuku.request() -> {}
-                    else -> context.packageManager.getLaunchIntentForPackage(manager)?.let { context.tryStartActivity(it) }
+                    else -> shizuku.settings()?.let { context.tryStartActivity(it) }
                 }
             }) {
                 Text(

@@ -1213,6 +1213,9 @@
     <string name="shizuku_get">Site</string>
     <string name="shizuku_open">Abrir o Shizuku</string>
     <string name="shizuku_allow">Permitir</string>
+    <string name="shizuku_running_adb">Versão %1$s, com os direitos do adb</string>
+    <string name="shizuku_running_root">Versão %1$s, com root</string>
+    <string name="shizuku_stopped">Parado</string>
     <string name="shizuku_permissions">O que o Escale pode fazer</string>
     <string name="shizuku_allow_all">Permitir tudo</string>
     <string name="shizuku_allow_all_summary">Tudo o que falta abaixo</string>

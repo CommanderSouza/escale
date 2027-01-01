@@ -1389,6 +1389,9 @@
     <string name="shizuku_get">Website</string>
     <string name="shizuku_open">Open Shizuku</string>
     <string name="shizuku_allow">Allow</string>
+    <string name="shizuku_running_adb">Version %1$s, with the rights of adb</string>
+    <string name="shizuku_running_root">Version %1$s, with root</string>
+    <string name="shizuku_stopped">Not running</string>
     <string name="shizuku_permissions">What Escale may do</string>
     <string name="shizuku_allow_all">Allow all</string>
     <string name="shizuku_allow_all_summary">Everything below that is missing</string>

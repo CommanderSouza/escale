@@ -3,6 +3,7 @@ package local.escale.shizuku
 
 import android.content.ComponentName
 import android.content.Context
+import android.content.Intent
 import android.content.ServiceConnection
 import android.content.pm.PackageManager
 import android.os.IBinder
@@ -23,11 +24,19 @@ import rikka.shizuku.ShizukuProvider
 
 enum class ShizukuState { NotInstalled, NotRunning, NotAllowed, Ready }
 
+/** The Shizuku that runs: its version, and whether it has root or what adb has. */
+data class RunningShizuku(val version: String, val root: Boolean)
+
 /** Escale's connection to the installed Shizuku app. The helper starts at the first use and ends with Escale. */
 class ShizukuAccess(private val context: Context) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val _state = MutableStateFlow(ShizukuState.NotInstalled)
     val state: StateFlow<ShizukuState> = _state
+
+    private val _running = MutableStateFlow<RunningShizuku?>(null)
+
+    /** Null while it does not run. */
+    val running: StateFlow<RunningShizuku?> = _running
 
     private val connecting = Mutex()
     @Volatile private var helper: IHelper? = null
@@ -43,6 +52,12 @@ class ShizukuAccess(private val context: Context) {
     }
 
     fun refresh() {
+        _running.value = try {
+            if (Shizuku.pingBinder()) RunningShizuku("${Shizuku.getVersion()}.${Shizuku.getServerPatchVersion().coerceAtLeast(0)}", Shizuku.getUid() == 0) else null
+        } catch (e: Exception) {
+            // It ended between the two questions
+            null
+        }
         _state.value = when {
             !Shizuku.pingBinder() -> if (manager() == null) ShizukuState.NotInstalled else ShizukuState.NotRunning
             Shizuku.isPreV11() || Shizuku.checkSelfPermission() != PackageManager.PERMISSION_GRANTED -> ShizukuState.NotAllowed
@@ -55,6 +70,16 @@ class ShizukuAccess(private val context: Context) {
         context.packageManager.getPermissionInfo(ShizukuProvider.PERMISSION, 0).packageName
     } catch (_: PackageManager.NameNotFoundException) {
         null
+    }
+
+    /** Opens Shizuku's own pages. Null when it is not installed. */
+    fun settings(): Intent? = manager()?.let { context.packageManager.getLaunchIntentForPackage(it) }
+
+    /** Whether the installed Shizuku shows no icon among the apps, so that Escale's settings have to lead to it. */
+    fun isWithoutIcon(): Boolean {
+        val manager = manager() ?: return false
+        val icon = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setPackage(manager)
+        return context.packageManager.queryIntentActivities(icon, 0).isEmpty()
     }
 
     /** Asks for Escale to be let in. False when the answer was "never": then only Shizuku's own list can change it. */
